@@ -42,7 +42,7 @@ button,select{font:inherit;color:inherit}
 .side .who{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
 .side .who i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
 .side.h .who i{background:var(--home)}.side.c .who i{background:var(--city)}
-.side .p{font-size:48px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:8px;white-space:nowrap}
+.side .p{font-size:clamp(24px,7vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:8px;white-space:nowrap}
 .side.h .p{color:var(--home)}.side.c .p{color:var(--city)}
 .side .p small{font-size:22px;margin-left:4px}
 .side select{margin-top:2px;border:0;background:transparent;font-size:18px;font-weight:700;padding:0;cursor:pointer;max-width:100%}
@@ -82,7 +82,7 @@ footer a{color:var(--city);font-weight:600}
 .sample{background:var(--home-l);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;margin-bottom:10px}
 .fade{transition:opacity .2s}.fade.out{opacity:0}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.mapbox{height:400px}}
-@media(max-width:560px){.vs{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3;flex-direction:row;gap:12px;min-width:0;padding:4px 0}.mid .pct{font-size:34px}.side{padding:14px 14px}.side .p{font-size:34px}.side .p small{font-size:17px}.brand{font-size:17px}}
+@media(max-width:560px){.vs{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3;flex-direction:row;gap:12px;min-width:0;padding:4px 0}.mid .pct{font-size:34px}.side{padding:14px 14px}.side .p{font-size:clamp(22px,7.4vw,34px)}.side .p small{font-size:17px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
@@ -116,14 +116,14 @@ const V=document.currentScript.dataset.vendor||(location.pathname.includes('/cit
 document.querySelectorAll('style').forEach(s=>s.textContent=s.textContent.replaceAll('VENDOR/',V));
 const T={
  hy:{brand:"Գները Երևանում և այլ քաղաքներում",groups:{cafe:"Սրճարան",food:"Խանութ",transport:"Տրանսպորտ",home:"Բնակարան",leisure:"Ժամանց",salary:"Աշխատավարձ"},
-  dearer:"թանկ է Երևանում",cheaper:"էժան է Երևանում",same:"նույնն է",
+  dearer:"թանկ է Երևանում",cheaper:"էժան է Երևանում",same:"նույնն է",higher:"բարձր է Երևանում",lower:"ցածր է Երևանում",higherT:"Երևանից բարձր",lowerT:"Երևանից ցածր",keyL:"Ցածր է, քան Երևանում",keyH:"Բարձր է, քան Երևանում",
   cheaperT:"Երևանից էժան",dearerT:"Երևանից թանկ",unc:"Քիչ տվյալ",
   keyC:"Էժան է, քան Երևանում",keyD:"Թանկ է, քան Երևանում",
   foot:(m,b)=>`Թարմացվել է ${b} · Գները՝ <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · Փոխարժեքները՝ ՀՀ Կենտրոնական բանկ`,
   method:n=>`Մեթոդ՝ Numbeo-ի միջին գինը քաղաքում, վերահաշվարկված դրամի ՀՀ ԿԲ փոխարժեքով։ «Քիչ տվյալ»՝ ${n}-ից պակաս մուտքագրում։`,
   loc:"hy-AM",mon:['հունվար','փետրվար','մարտ','ապրիլ','մայիս','հունիս','հուլիս','օգոստոս','սեպտեմբեր','հոկտեմբեր','նոյեմբեր','դեկտեմբեր']},
  en:{brand:"Prices in Yerevan and other cities",groups:{cafe:"Café",food:"Shop",transport:"Transport",home:"Home",leisure:"Leisure",salary:"Salary"},
-  dearer:"dearer in Yerevan",cheaper:"cheaper in Yerevan",same:"the same",
+  dearer:"dearer in Yerevan",cheaper:"cheaper in Yerevan",same:"the same",higher:"higher in Yerevan",lower:"lower in Yerevan",higherT:"Higher than Yerevan",lowerT:"Lower than Yerevan",keyL:"Lower than in Yerevan",keyH:"Higher than in Yerevan",
   cheaperT:"Cheaper than Yerevan",dearerT:"Dearer than Yerevan",unc:"Few reports",
   keyC:"Cheaper than in Yerevan",keyD:"Dearer than in Yerevan",
   foot:(m,b)=>`Updated ${b} · Prices: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · Exchange rates: Central Bank of Armenia`,
@@ -131,7 +131,7 @@ const T={
   loc:"en-GB",mon:['January','February','March','April','May','June','July','August','September','October','November','December']}
 };
 const STILL=new URLSearchParams(location.search).has('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-let L=(()=>{try{return localStorage.getItem('cp_lang')||'hy'}catch(e){return 'hy'}})();
+let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='hy')return q;try{return localStorage.getItem('cp_lang')||'hy'}catch(e){return 'hy'}})();
 let D=null,prod='cappuccino',group='cafe',cmp='Rome',WORLD=null;
 const $=id=>document.getElementById(id), t=k=>T[L][k];
 const amd=x=>x==null?'–':Math.round(x).toLocaleString(t('loc'));
@@ -154,7 +154,6 @@ function setLang(l){
   $('lhy').classList.toggle('on',l==='hy');$('len').classList.toggle('on',l==='en');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   $('csel').innerHTML=D.cities.filter(c=>c.id!==D.meta.home).map(c=>`<option value="${c.id}">${c[L]}</option>`).join('');
-  $('key').innerHTML=`<span><i style="background:var(--city)"></i>${t('keyC')}</span><span><i style="border:2.5px solid var(--city)"></i>${t('keyD')}</span>`;
   const [y,m]=D.meta.month.split('-'),b=D.meta.built.split('-');
   $('foot').innerHTML=t('foot')(`${t('mon')[+m-1]} ${y}`,`${b[2]}.${b[1]}.${b[0]}`)+`<div class="note">${t('method')(D.meta.min_points)}</div>`;
   if(D.meta.sample){$('sample').hidden=false;$('sample').textContent=L==='hy'?'Նմուշ․ թվերը հորինված են դիզայնը ստուգելու համար, իրական գներ չեն։':'Sample: invented numbers for checking the design, not real prices.'}
@@ -187,10 +186,12 @@ function render(fresh){
   $('hunc').textContent=H&&H.n<D.meta.min_points?t('unc'):'';$('cunc').textContent=C&&C.n<D.meta.min_points?t('unc'):'';
   if(H&&C){const d=H.v/C.v-1,r=Math.round(d*100);
     $('pct').textContent=r===0?'0%':(r>0?'+':'−')+Math.abs(r)+'%';$('pct').style.color=r>0?'var(--home)':r<0?'var(--city)':'var(--text)';
-    $('plab').textContent=r===0?t('same'):r>0?t('dearer'):t('cheaper');}
+    $('plab').textContent=r===0?t('same'):r>0?t(isPay()?'higher':'dearer'):t(isPay()?'lower':'cheaper');}
   else{$('pct').textContent='–';$('plab').textContent=''}
+  $('key').innerHTML=`<span><i style="background:var(--city)"></i>${t(isPay()?'keyL':'keyC')}</span><span><i style="border:2.5px solid var(--city)"></i>${t(isPay()?'keyH':'keyD')}</span>`;
   drawList();drawPins();
 }
+function isPay(){return (D.products.find(p=>p.id===prod)||{}).group==='salary'}
 
 function drawList(){
   const home=D.meta.home,H=price(prod,home);
@@ -198,7 +199,7 @@ function drawList(){
   const max=d3.max(rows,r=>r.p.v)||1;
   const row=r=>`<div class="row ${r.id===home?'home':''} ${r.id===cmp?'sel':''} ${H&&r.p.v>H.v?'more':''}" data-c="${r.id}"><span class="nm">${cname(r.id)}</span><span><div class="bar" style="width:${Math.max(4,100*r.p.v/max)}%"></div></span><span class="v">${amd(r.p.v)} ֏${r.p.n<D.meta.min_points?' ~':''}</span></div>`;
   const cheap=rows.filter(r=>H&&r.p.v<H.v),dear=rows.filter(r=>H&&r.p.v>H.v);
-  const html=(cheap.length?`<div class="sep">${t('cheaperT')}</div>`+cheap.map(row).join(''):'')+(H?row({id:home,p:H}):'')+(dear.length?`<div class="sep">${t('dearerT')}</div>`+dear.map(row).join(''):'');
+  const html=(cheap.length?`<div class="sep">${t(isPay()?'lowerT':'cheaperT')}</div>`+cheap.map(row).join(''):'')+(H?row({id:home,p:H}):'')+(dear.length?`<div class="sep">${t(isPay()?'higherT':'dearerT')}</div>`+dear.map(row).join(''):'');
   const el=$('list');el.classList.add('out');setTimeout(()=>{el.innerHTML=html;el.classList.remove('out');
     el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{if(r.dataset.c!==home){cmp=r.dataset.c;render(false)}})},150);
 }
