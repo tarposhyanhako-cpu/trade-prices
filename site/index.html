@@ -117,11 +117,17 @@ table.ct{width:100%;border-collapse:collapse;font-size:17px}
 .ct td{border-bottom:1px solid var(--line);padding:12px 8px;cursor:pointer}
 .ct td.n,.ct th.n{text-align:right}
 .ct tr:hover td{background:var(--pale)}
-.ct tr.off td{opacity:.4;text-decoration:line-through}
-.ct td:first-child,.ct th:first-child{width:34px;padding-right:0}
-.ct .ck{width:20px;height:20px;border-radius:5px;border:2px solid var(--text);display:inline-block;vertical-align:-3px;position:relative}
-.ct tr:not(.off) .ck{background:var(--accent);border-color:var(--accent)}
-.ct tr:not(.off) .ck:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ct tr.open td{background:var(--pale);font-weight:700}
+.ct td .arr{display:inline-block;width:18px;transition:transform .2s}
+.ct tr.open .arr{transform:rotate(90deg)}
+.ct tr.det td{cursor:default;background:var(--card);padding:6px 8px 18px}
+.ct tr.det:hover td{background:var(--card)}
+.det .bh{margin:4px 0 6px}
+.det .bh .seg button{height:40px;padding:0 16px}
+.det .x{border:1.5px solid var(--text);background:var(--card);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:20px;line-height:1;margin-left:8px}
+.det svg{display:block;width:100%;height:240px}
+.det .bar{fill:var(--accent-l)}.det .bar.sel{fill:var(--accent)}.det .bar:hover{fill:var(--accent-d)}
+.det .ax text{font-size:15px;fill:var(--text)}.det .ax line{stroke:var(--line)}
 .more{margin-top:14px;border:1.5px solid var(--text);background:var(--card);border-radius:10px;height:46px;padding:0 18px;cursor:pointer;font-size:17px;font-weight:600}
 
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:16px}
@@ -129,7 +135,7 @@ footer a{color:var(--accent);font-weight:600}
 .method{font-size:14px;margin-top:6px}
 .noanim *{transition:none!important;animation:none!important}
 @media(max-width:900px){.find{grid-template-columns:1fr}.morepanel{grid-template-columns:1fr 1fr}.mapbox{height:420px}.price{font-size:56px}.sw{margin-left:0}}
-@media(max-width:520px){.wrap{padding:16px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct td:nth-child(5),.ct th:nth-child(5){display:none}}
+@media(max-width:520px){.wrap{padding:16px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct tr:not(.det) td:nth-child(4),.ct th:nth-child(4){display:none}}
 </style>
 </head>
 <body>
@@ -271,12 +277,12 @@ $('q').addEventListener('keydown',e=>{const it=[...$('list').querySelectorAll('[
   if(e.key==='Enter')load(it[hi].dataset.hs);if(e.key==='Escape')$('list').style.display='none'});
 $('list').addEventListener('click',e=>{const d=e.target.closest('[data-hs]');if(d)load(d.dataset.hs)});
 document.addEventListener('click',e=>{if(!e.target.closest('.q'))$('list').style.display='none'});
-$('fX').onclick=()=>{flow='X';excluded.clear();render(true)};
-$('fM').onclick=()=>{flow='M';excluded.clear();render(true)};
+$('fX').onclick=()=>{flow='X';openC=null;render(true)};
+$('fM').onclick=()=>{flow='M';openC=null;render(true)};
 
 function load(hs){
   $('list').style.display='none';
-  fetch(`data/p/${hs}.json?v=${META.built}`).then(r=>r.json()).then(r=>{rec=r;excluded.clear();showAll=false;
+  fetch(`data/p/${hs}.json?v=${META.built}`).then(r=>r.json()).then(r=>{rec=r;openC=null;showAll=false;
     if(!rec.f[flow])flow=rec.f.X?'X':'M';$('q').value=`${rec.hs} · ${prodName(rec)}`;$('q').blur();render(true)});
 }
 
@@ -339,18 +345,54 @@ function syncFilters(){
   $('from').value=from;$('to').value=to;$('minkg').value=minKg;
   const span=to-from+1;$('pchips').querySelectorAll('button').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('on',to===maxM()&&(n?span===n:from===0))});
 }
-function toggle(c){excluded.has(c)?excluded.delete(c):excluded.add(c);render()}
 
 /* ---------- country table ---------- */
+let openC=null;
 function drawTable(){
   const tot=R.tot.v||1;
   const rows=[...R.parts].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(b.v-a.v));
-  const show=showAll?rows:rows.slice(0,8);
-  $('ct').innerHTML=`<tr><th></th><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th></tr>`+
-    show.map(a=>`<tr class="${excluded.has(a.c)?'off':''}" data-c="${a.c}"><td><span class="ck"></span></td><td>${pname(a.c)}</td><td class="n"><b>${fmtP(a.pkg)}</b></td><td class="n">${t('vfmt')(a.v)}</td><td class="n">${excluded.has(a.c)?'–':pct(a.v/tot)}</td></tr>`).join('');
+  if(openC!=null&&!rows.some(a=>a.c===openC))openC=null;
+  let show=showAll?rows:rows.slice(0,8);
+  if(openC!=null&&!show.some(a=>a.c===openC))show=[...show,rows.find(a=>a.c===openC)];
+  $('ct').innerHTML=`<tr><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th></tr>`+
+    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${pname(a.c)}</td><td class="n"><b>${fmtP(a.pkg)}</b></td><td class="n">${t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td></tr>`+
+      (a.c===openC?`<tr class="det"><td colspan="4"><div class="det"><div class="bh"><h2>${pname(a.c)}</h2><div style="display:flex;align-items:center"><div class="seg"><button data-m="Y" class="${tsMode==='Y'?'on':''}">${t('yearly')}</button><button data-m="M" class="${tsMode==='M'?'on':''}">${t('monthly')}</button></div><button class="x" aria-label="close">×</button></div></div><svg id="dsv"></svg></div></td></tr>`:'')).join('');
   $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
-  $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>toggle(+tr.dataset.c));
+  $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>openCountry(+tr.dataset.c,false));
+  const det=$('ct').querySelector('.det');
+  if(det){det.querySelector('.x').onclick=()=>{openC=null;drawTable()};
+    det.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tsMode=b.dataset.m;drawTable()});
+    drawDetail(openC)}
   $('more').style.display=rows.length>8?'inline-block':'none';$('more').textContent=showAll?t('showless'):t('showall')(rows.length);
+}
+function openCountry(c,scroll){
+  openC=openC===c&&!scroll?null:c;drawTable();
+  if(scroll&&openC!=null){const tr=$('ct').querySelector(`tr[data-c="${c}"]`);if(tr)tr.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+/* value of one country over time: yearly (last 5 years) or monthly (last 36 months) */
+function drawDetail(c){
+  const F=rec.f[flow];if(!F)return;
+  const end=maxM();
+  const start=tsMode==='M'?Math.max(0,end-35):Math.max(0,(yearOf(end)-4)*12-mabs(0));
+  const rows=clean(F.r.filter(r=>r[0]>=start&&r[0]<=end)).filter(r=>r[1]===c);
+  let bins;
+  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,lab:mname(start+k),a:start+k,b:start+k,v:0,kg:0}));
+    rows.forEach(r=>{const b=bins[r[0]-start];b.v+=r[2];b.kg+=r[3]})}
+  else{const ys=[];for(let y=yearOf(start);y<=yearOf(end);y++)ys.push(y);
+    bins=ys.map(y=>{const a=Math.max(0,y*12-mabs(0)),b=Math.min(end,y*12+11-mabs(0));return {key:y,a,b,lab:b-a<11?`${y}*`:String(y),v:0,kg:0}});
+    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}})}
+  bins.forEach(b=>b.sel=(b.a>=from&&b.b<=to)||(b.a<=from&&b.b>=to));
+  const el=d3.select('#dsv'),w=el.node().getBoundingClientRect().width||900,h=240,m={l:70,r:4,t:10,b:32};
+  el.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
+  const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>12?.2:.35);
+  const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.v)||1]).nice().range([h-m.b,m.t]);
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
+  const every=Math.ceil(bins.length/(w<600?4:8));
+  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>i%every===0).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em');
+  el.append('g').selectAll('rect').data(bins).join('rect').attr('class',b=>'bar'+(b.sel?' sel':'')).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
+    .attr('y',b=>y(b.v)).attr('height',b=>y(0)-y(b.v)).attr('rx',4)
+    .on('mousemove',(e,b)=>{$('tip').innerHTML=`<h4>${b.lab}</h4><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.v/b.kg:null)}</td></tr></table>`;placeTip(e)})
+    .on('mouseleave',hideTip);
 }
 
 /* ---------- map ---------- */
@@ -362,7 +404,7 @@ function initMap(){
   gRoot=svg.append('g');gLand=gRoot.append('g');gArcs=gRoot.append('g');gDots=gRoot.append('g');
   gLand.selectAll('path').data(WORLD.features).join('path').attr('class','country').attr('d',path)
     .on('mousemove',(e,d)=>{const a=d.__a;if(a)showTip(e,a);else hideTip()}).on('mouseleave',hideTip)
-    .on('click',(e,d)=>{if(d.__a)toggle(d.__a.c)});
+    .on('click',(e,d)=>{if(d.__a)openCountry(d.__a.c,true)});
   const [hx,hy]=proj(YEREVAN);
   gDots.append('circle').attr('class','home').attr('cx',hx).attr('cy',hy).attr('r',4);
   zoom=d3.zoom().scaleExtent([1,40]).filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey||document.activeElement===svg.node()):!e.button).on('zoom',e=>{gRoot.attr('transform',e.transform);K=e.transform.k;scaleDots()});
@@ -389,7 +431,7 @@ function drawMap(fit){
     const bend=Math.min(.32,.18+40/dist);return `M${hx},${hy}Q${(hx+x)/2-dy*bend},${(hy+y)/2+dx*bend} ${x},${y}`};
   gArcs.selectAll('path.arc').data(vis,a=>a.c).join('path').attr('class','arc').attr('d',arcD).style('stroke-width',a=>w(a.v)+'px')
     .on('mousemove',(e,a)=>{showTip(e,a);d3.select(e.currentTarget).classed('hi',true)}).on('mouseleave',e=>{hideTip();d3.select(e.currentTarget).classed('hi',false)})
-    .on('click',(e,a)=>toggle(a.c));
+    .on('click',(e,a)=>openCountry(a.c,true));
   gArcs.selectAll('path.flow').data(vis,a=>a.c).join('path').attr('class','flow'+(flow==='M'?' rev':'')).attr('d',arcD).style('stroke-width',a=>Math.max(1.2,w(a.v)*.45)+'px');
   gDots.selectAll('circle.dot').data(vis.map(a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);return {x,y,r:rr(a.v)}}))
     .join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
