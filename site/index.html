@@ -20,7 +20,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h2{font-size:21px;font-weight:700;margin:0}
 
 .top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
-.top .in{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:20px}
+.top .in{max-width:1180px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
 .brand .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
 .brand .mark i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
@@ -28,9 +28,11 @@ h2{font-size:21px;font-weight:700;margin:0}
 .lang button{border:0;background:none;padding:6px 12px;cursor:pointer;font-size:16px;font-weight:700;border-radius:7px}
 .lang button.on{background:var(--text);color:#fff}
 
-.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 50px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 24px 50px}
 
-.find{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.find{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:start}
+.find .btn{height:56px}
+.find .seg{height:56px}
 .q{position:relative}
 .q input,.qbox{display:block;width:100%;min-height:56px;border:1.5px solid var(--text);border-radius:14px;padding:14px 16px 14px 48px;font-size:18px;line-height:1.4;outline:none;background:var(--card);font-weight:600}
 .q input{height:56px;padding-top:0;padding-bottom:0}
@@ -50,12 +52,12 @@ h2{font-size:21px;font-weight:700;margin:0}
 .seg button.on{background:var(--accent);color:#fff}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
 
-.answer{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin:28px 0 22px}
+.answer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:14px 0 14px}
 .pname{font-size:22px;font-weight:700;margin-bottom:10px;max-width:780px;line-height:1.3}
 .pname .code{display:inline-block;background:var(--pale);border-radius:7px;padding:1px 9px;margin-right:8px;font-size:18px;vertical-align:2px}
-.price{font-size:68px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--accent)}
+.price{font-size:60px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--accent)}
 .price small{font-size:22px;font-weight:600;color:var(--text);margin-left:8px;letter-spacing:0}
-.plabel{font-size:17px;margin-top:10px}
+.plabel{font-size:17px;margin-top:6px}
 .facts{display:flex;gap:40px}
 .facts div{font-size:16px}
 .facts b{display:block;font-size:28px;font-weight:700}
@@ -70,14 +72,14 @@ h2{font-size:21px;font-weight:700;margin:0}
 .ctl .btn{margin-left:auto}
 .btn{border:1.5px solid var(--text);background:var(--card);border-radius:10px;height:46px;padding:0 16px;cursor:pointer;font-size:17px;font-weight:600}
 .btn.on{background:var(--text);color:#fff}
-.morepanel{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.morepanel{margin-top:12px;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .morepanel.open{display:grid}
 .morepanel .full{grid-column:1/-1}
 .morepanel .full .seg{display:inline-flex}
 .morepanel label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
 select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;padding:0 10px;background:var(--card);font-size:16px}
 
-.mapbox{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);height:540px}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);height:max(360px,calc(100vh - 270px))}
 #map{width:100%;height:100%;display:block;cursor:grab;outline:none}
 #map:active{cursor:grabbing}
 .country{fill:var(--land);stroke:var(--edge);stroke-width:.7px;vector-effect:non-scaling-stroke}
@@ -137,8 +139,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-si
 footer a{color:var(--accent);font-weight:600}
 .method{font-size:14px;margin-top:6px}
 .noanim *{transition:none!important;animation:none!important}
-@media(max-width:900px){.find{grid-template-columns:1fr}.morepanel{grid-template-columns:1fr 1fr}.mapbox{height:420px}.price{font-size:56px}.sw{margin-left:0}}
-@media(max-width:520px){.wrap{padding:16px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct tr:not(.det) td:nth-child(4),.ct th:nth-child(4){display:none}}
+@media(max-width:900px){.find{grid-template-columns:1fr auto}.find .q{grid-column:1/-1}.find .seg{justify-self:start}.morepanel{grid-template-columns:1fr 1fr}.mapbox{height:max(340px,calc(100vh - 330px))}.price{font-size:56px}.sw{margin-left:0}}
+@media(max-width:520px){.find .seg{justify-self:stretch;min-width:0}.find .seg button{flex:1;padding:0 6px;font-size:16px}.find .btn{padding:0 12px;font-size:16px}.answer{margin:12px 0}.wrap{padding:12px 16px 40px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct tr:not(.det) td:nth-child(4),.ct th:nth-child(4){display:none}}
 </style>
 </head>
 <body>
@@ -156,11 +158,6 @@ footer a{color:var(--accent);font-weight:600}
       <div class="list" id="list"></div>
     </div>
     <div class="seg"><button id="fX" data-t="export"></button><button id="fM" data-t="import"></button></div>
-  </div>
-
-  <section class="answer" id="answer"></section>
-
-  <div class="ctl">
     <button class="btn" id="mbtn" data-t="more_f"></button>
   </div>
   <div class="morepanel" id="mpanel">
@@ -169,6 +166,8 @@ footer a{color:var(--accent);font-weight:600}
     <div><label data-t="to"></label><select id="to"></select></div>
     <div><label data-t="small"></label><select id="minkg"></select></div>
   </div>
+
+  <section class="answer" id="answer"></section>
 
   <div class="mapbox" id="mapbox">
     <svg id="map"></svg>
