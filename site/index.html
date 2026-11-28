@@ -2,226 +2,217 @@
 <html lang="hy">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Արտահանման և ներմուծման գներ · Հայաստան</title>
 <style>
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
 :root{
-  --bg:#F2F2F7;--card:#FFFFFF;--text:#000000;--text2:#6E6E73;--line:#E5E5EA;--fill:#E9E9EE;--pill:#FFFFFF;
-  --accent:#E8792B;--on-accent:#FFFFFF;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);
-  --land:#E5E5EA;--edge:#FFFFFF;--ramp0:#D1D1D6;--ramp1:#1C1C1E;--ink:#000000;--bar:#D1D1D6;
+  --bg:#FFFFFF;--text:#0D2B33;--line:#D7E2E3;--pale:#F0F7F7;
+  --accent:#0FA3A3;--accent-d:#0B7F80;--accent-l:#BDE5E2;--accent2:#B8264A;
+  --land:#E8EEEF;--edge:#FFFFFF;--arm:#0D2B33;--ramp0:#CFEEEB;--ramp1:#0A6E70;
+  --arc:#0A6E70;--arc-op:.45;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#000000;--card:#1C1C1E;--text:#FFFFFF;--text2:#98989F;--line:#38383A;--fill:#2C2C2E;--pill:#636366;
-  --accent:#FF9F45;--on-accent:#000000;
-  --shadow:0 1px 2px rgba(0,0,0,.4);
-  --land:#2C2C2E;--edge:#1C1C1E;--ramp0:#48484A;--ramp1:#F2F2F7;--ink:#FFFFFF;--bar:#48484A;
-}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text)}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans Armenian","Arial Armenian","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.45}
 button,input,select{font:inherit;color:inherit}
-.app{max-width:760px;margin:0 auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}
+h2{font-size:18px;font-weight:700;margin:0}
 
 /* top bar */
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-.bar .in{max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center}
-.bar .seg{flex:1}
-.lang{border:0;background:var(--fill);border-radius:9px;height:32px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1240px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.brand .mark{width:24px;height:24px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.brand .mark i{width:8px;height:8px;border-radius:50%;background:#fff;display:block}
+.lang{margin-left:auto;display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px}
+.lang button{border:0;background:none;padding:5px 10px;cursor:pointer;font-size:13px;font-weight:700;border-radius:7px}
+.lang button.on{background:var(--text);color:#fff}
 
-/* segmented control */
-.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
-.seg button{flex:1;border:0;background:none;border-radius:7px;height:30px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text);transition:background .2s,box-shadow .2s}
-.seg button.on{background:var(--pill);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.seg button:disabled{opacity:.3;cursor:default}
-.seg.acc button.on{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 50px}
 
 /* search */
-.search{position:relative;margin:6px 0 10px}
-.search input{width:100%;height:40px;border:0;border-radius:11px;background:var(--fill);padding:0 12px 0 36px;font-size:16px;outline:none;text-overflow:ellipsis}
-.search svg{position:absolute;left:11px;top:11px}
-.search svg *{stroke:var(--text2)}
-.list{position:absolute;left:0;right:0;top:46px;background:var(--card);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);max-height:60vh;overflow:auto;z-index:30;display:none}
-.list div{padding:11px 14px;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);font-size:15px}
-.list div:last-child{border-bottom:0}
-.list div.on,.list div:hover{background:var(--fill)}
-.list b{font-weight:600}
-.list span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.list em{font-style:normal;color:var(--text2);font-size:13px;white-space:nowrap}
+.find{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.q{position:relative}
+.q input{width:100%;height:52px;border:1.5px solid var(--text);border-radius:12px;padding:0 16px 0 46px;font-size:16px;outline:none;background:#fff}
+.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(15,163,163,.15)}
+.q svg{position:absolute;left:16px;top:16px}
+.q svg *{stroke:var(--text)}
+.list{position:absolute;left:0;right:0;top:58px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(13,43,51,.14);max-height:420px;overflow:auto;z-index:30;display:none}
+.list div{padding:10px 16px;cursor:pointer;display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line)}
+.list div:hover,.list div.on{background:var(--pale)}
+.list b{min-width:60px;font-weight:700;font-variant-numeric:tabular-nums}
+.list span{flex:1}
+.list em{font-style:normal;font-size:13px;white-space:nowrap}
+.seg{display:flex;background:var(--pale);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;height:44px;padding:0 22px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:600}
+.seg button.on{background:var(--accent);color:#fff}
+.seg button:disabled{opacity:.3;cursor:not-allowed}
+.seg.sm{display:inline-flex;padding:3px}.seg.sm button{height:30px;padding:0 14px;font-size:13px}
 
-/* cards */
-.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-top:14px}
-.card h2{margin:0;font-size:17px;font-weight:600}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.ch .seg{width:200px;flex:none}
-.fade{transition:opacity .22s ease}
-.fade.out{opacity:0}
+/* answer */
+.answer{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin:24px 0 18px}
+.pname{font-size:20px;font-weight:700;margin-bottom:8px;max-width:760px}
+.pname .code{display:inline-block;background:var(--pale);border-radius:6px;padding:1px 8px;margin-right:8px;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:2px}
+.price{font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--accent-d);font-variant-numeric:tabular-nums}
+.price small{font-size:18px;font-weight:600;color:var(--text);margin-left:8px;letter-spacing:0}
+.plabel{font-size:14px;margin-top:8px}
+.facts{display:flex;gap:30px}
+.facts div{font-size:13px}
+.facts b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 
-/* hero */
-.code{font-size:13px;color:var(--text2);font-weight:600;letter-spacing:.02em}
-.pname{font-size:17px;font-weight:600;margin:4px 0 14px;line-height:1.3}
-.big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
-.big small{font-size:20px;font-weight:600;letter-spacing:0;margin-left:6px;color:var(--text2)}
-.sub{font-size:14px;color:var(--text2);margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.stats b{display:block;font-size:19px;font-weight:600}
-.stats span{font-size:12px;color:var(--text2)}
-.periods{margin-top:14px}
-
-/* charts */
-.charts svg{display:block;width:100%;height:150px}
-.charts h3{margin:14px 0 4px;font-size:13px;font-weight:600;color:var(--text2)}
-.charts h3:first-of-type{margin-top:0}
-.charts .bar{fill:var(--bar);cursor:pointer;transition:fill .25s}
-.charts .bar.sel{fill:var(--accent)}
-.charts .ax text{font-size:11px;fill:var(--text2)}
-.charts .ax line{stroke:var(--line)}
-
-/* map */
-.mapcard{padding:0;overflow:hidden}
-.mapbox{position:relative;height:380px}
-#map{width:100%;height:100%;display:block;cursor:grab;outline:none;touch-action:none}
-.country{fill:var(--land);stroke:var(--edge);stroke-width:.6px;vector-effect:non-scaling-stroke;transition:fill .35s}
+/* board */
+.board{display:grid;grid-template-columns:1fr 290px;gap:18px}
+.board.full{grid-template-columns:1fr}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FAFCFC;height:520px}
+#map{width:100%;height:100%;display:block;cursor:grab;outline:none}
+#map:active{cursor:grabbing}
+.country{fill:var(--land);stroke:var(--edge);stroke-width:.7px;vector-effect:non-scaling-stroke}
 .country.has{cursor:pointer}
-.country.off{fill:var(--card);stroke:var(--line);stroke-dasharray:3 2}
-.country.dest{fill:var(--ink)!important}
-.arc{fill:none;stroke:var(--ink);stroke-opacity:.32;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:stroke-opacity .2s}
-.arc:hover,.arc.hi{stroke-opacity:.9}
-.flow{fill:none;stroke:var(--card);stroke-opacity:.9;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 8s linear infinite;pointer-events:none}
+.country.has:hover{stroke:var(--text);stroke-width:1.2px}
+.country.arm{fill:var(--arm)}
+.country.off{fill:#F7F9F9;stroke:var(--line);stroke-dasharray:3 2}
+.country.dest{fill:var(--accent2)!important}
+.arc{fill:none;stroke:var(--arc);stroke-opacity:var(--arc-op);stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.arc:hover,.arc.hi{stroke:var(--accent);stroke-opacity:1}
+.flow{fill:none;stroke:#fff;stroke-opacity:.95;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 7s linear infinite;pointer-events:none}
 .flow.rev{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-150}}
-.dot{fill:var(--ink);stroke:var(--card);stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
-.home{fill:var(--card);stroke:var(--ink);stroke-width:3px;vector-effect:non-scaling-stroke}
-.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:34px;height:34px;border:0;background:var(--card);border-radius:50%;cursor:pointer;font-size:17px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.legend{position:absolute;left:12px;bottom:12px;font-size:11px;color:var(--text2)}
-.legend .ramp{width:110px;height:6px;border-radius:3px;margin:4px 0 3px}
-.legend .ends{display:flex;justify-content:space-between}
-.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--text2);font-size:15px}
-.tip{position:fixed;pointer-events:none;background:var(--card);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.2);padding:12px 14px;font-size:13px;min-width:190px;opacity:0;transition:opacity .15s;z-index:40}
-.tip h4{margin:0 0 4px;font-size:15px;font-weight:600}
-.tip .tp{font-size:26px;font-weight:700;line-height:1.1}
-.tip .tp small{font-size:12px;color:var(--text2);font-weight:600}
+.dot{fill:var(--accent);stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
+.home{fill:#fff;stroke:var(--arm);stroke-width:3px;vector-effect:non-scaling-stroke}
+.homepulse{fill:none;stroke:var(--arm);stroke-width:1.5px;vector-effect:non-scaling-stroke;animation:pulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes pulse{from{opacity:.8}to{opacity:0}}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;font-size:17px;line-height:1}
+.zoom button:hover{border-color:var(--text)}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;display:flex;gap:18px;align-items:flex-end}
+.legend .ramp{width:120px;height:8px;border-radius:4px;margin:5px 0 3px}
+.legend .ends{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.legend svg{display:block;margin-top:5px}
+.legend line{stroke:var(--arc);stroke-opacity:.5}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.75)}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(13,43,51,.16);padding:12px 14px;font-size:13px;min-width:210px;opacity:0;transition:opacity .12s;z-index:40}
+.tip h4{margin:0 0 6px;font-size:15px}
+.tip .tp{font-size:26px;font-weight:700;color:var(--accent-d);line-height:1.1;font-variant-numeric:tabular-nums}
+.tip .tp small{font-size:12px;color:var(--text);font-weight:600}
 .tip table{border-collapse:collapse;margin-top:6px;width:100%}
-.tip td{padding:2px 0;color:var(--text2)}
-.tip td+td{text-align:right;padding-left:14px;color:var(--text);font-weight:600}
+.tip td{padding:2px 0;font-variant-numeric:tabular-nums}
+.tip td+td{text-align:right;padding-left:14px;font-weight:600}
+.tip .act{margin-top:7px;font-size:12px;color:var(--accent-d);font-weight:600}
 
-/* lists */
-.rows{margin:0 -18px}
-.row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);cursor:pointer}
-.rows .row:first-child{border-top:0}
-.row.nock{grid-template-columns:22px 1fr auto}
-.row .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--text2);position:relative;transition:background .2s,border-color .2s}
-.row:not(.off) .ck{background:var(--ink);border-color:var(--ink)}
-.row:not(.off) .ck:after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--card);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.row .nm{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .nm small{display:block;font-size:12px;color:var(--text2);margin-top:2px}
-.row .pv{text-align:right;font-size:15px;font-weight:600}
-.row .pv small{display:block;font-size:12px;color:var(--text2);font-weight:400;margin-top:2px}
-.row.off .nm,.row.off .pv{opacity:.35}
-.row.me .nm,.row.me .pv{font-weight:700}
-.row .rk{font-size:13px;color:var(--text2);text-align:center}
-.more{width:100%;margin-top:8px;border:0;background:var(--fill);border-radius:10px;height:38px;font-size:14px;font-weight:600;cursor:pointer}
+/* filters */
+.filters{border:1px solid var(--line);border-radius:16px;padding:14px 16px;height:520px;overflow:auto}
+.filters h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.filters h3 button{border:0;background:none;color:var(--accent-d);cursor:pointer;font-size:13px;font-weight:700;padding:0}
+.fg{border-top:1px solid var(--line);padding:12px 0 12px}
+.fg:first-of-type{border-top:0}
+.fg label.t{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+.chips button.on{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#fff;font-size:14px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:8px;cursor:pointer}
+.sw input{display:none}
+.sw i{width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i:after{left:19px}
+.note{font-size:13px;line-height:1.45}
 
-/* settings rows */
-.set{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.set:first-of-type{border-top:0}
-.set .v{color:var(--text2);font-size:14px}
-.set select{border:0;background:var(--fill);border-radius:8px;height:32px;padding:0 8px;font-size:14px;max-width:180px}
-.sel2{display:flex;gap:6px}
-.sw{position:relative;width:51px;height:31px;flex:none}
-.sw input{opacity:0;width:0;height:0;position:absolute}
-.sw i{position:absolute;inset:0;border-radius:16px;background:var(--fill);transition:background .2s;cursor:pointer}
-.sw i:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
-.sw input:checked+i{background:var(--ink)}
-.sw input:checked+i:after{transform:translateX(20px)}
-@media (prefers-color-scheme:dark){.sw input:checked+i:after{background:#000}}
-.link{border:0;background:none;padding:0;font-size:15px;font-weight:600;cursor:pointer}
+/* sections below */
+.block{margin-top:26px;border-top:2px solid var(--text);padding-top:14px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.bh .sub{font-size:13px;margin-top:2px}
+.tsgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tsgrid h4{margin:4px 0 2px;font-size:14px;font-weight:700}
+.tsgrid svg{display:block;width:100%;height:220px}
+.tsgrid .bar{fill:var(--accent-l)}.tsgrid .bar.sel{fill:var(--accent)}.tsgrid .bar:hover{fill:var(--accent-d)}
+.tsgrid .ax text{font-size:12px;fill:var(--text)}.tsgrid .ax line{stroke:var(--line)}
+table.ct{width:100%;border-collapse:collapse;font-size:14px}
+.ct th{text-align:left;font-weight:700;border-bottom:1.5px solid var(--text);padding:8px 8px;white-space:nowrap}
+.ct th[data-s]{cursor:pointer}
+.ct th[data-s].on{color:var(--accent-d)}
+.ct td{border-bottom:1px solid var(--line);padding:8px 8px;font-variant-numeric:tabular-nums;cursor:pointer}
+.ct td.n,.ct th.n{text-align:right}
+.ct tr:hover td{background:var(--pale)}
+.ct tr.off td{opacity:.4;text-decoration:line-through}
+.ct td:first-child,.ct th:first-child{width:28px;padding-right:0}
+.ct .ck{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--text);display:inline-block;vertical-align:-2px;position:relative}
+.ct tr:not(.off) .ck{background:var(--accent);border-color:var(--accent)}
+.ct tr:not(.off) .ck:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ct td.pb{width:34%}
+.ct .bar{display:inline-block;height:9px;background:var(--accent-l);border-radius:5px;vertical-align:middle}
+.ct tr.arm td{font-weight:700;color:var(--accent-d)}
+.ct tr.arm .bar{background:var(--accent)}
+.ct tr.reg td.nm:after{content:" ●";color:var(--accent2);font-size:10px;vertical-align:2px}
+.more{margin-top:10px;border:1.5px solid var(--text);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:600}
 
-/* compare */
-.cmpsel{display:flex;gap:8px;margin-bottom:16px}
-.cmpsel select{flex:1;border:0;background:var(--fill);border-radius:10px;height:38px;padding:0 10px;font-size:15px;min-width:0}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
-.vs .lab{font-size:13px;color:var(--text2);margin-bottom:6px}
-.vs .big{font-size:44px}
-.vs .mid{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.08}
-.vs .mid small,.vs .big small{font-size:15px;font-weight:600;color:var(--text2);margin-left:4px;letter-spacing:0}
 
-footer{margin-top:20px;text-align:center;font-size:12px;color:var(--text2)}
-footer a{color:var(--text2)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.6}
+footer a{color:var(--accent-d);font-weight:600}
 .hide{display:none!important}
-.noanim *,.noanim *:after{transition:none!important;animation:none!important}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}
-@media (min-width:700px){.big{font-size:64px}.mapbox{height:440px}.stats b{font-size:21px}}
-@media (max-width:420px){.big{font-size:52px}.stats{grid-template-columns:1fr 1fr;row-gap:14px}.stats b{font-size:20px}.ch .seg{width:170px}.vs .big{font-size:38px}.vs .mid{font-size:26px}}
+.noanim *{transition:none!important}
+@media(max-width:960px){.board{grid-template-columns:1fr}.filters{height:auto}.mapbox{height:420px}.find{grid-template-columns:1fr}.tsgrid{grid-template-columns:1fr}.price{font-size:44px}.top .in{gap:14px}.brand span+span{display:none}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="in">
-  <div class="seg"><button id="mP" class="on" data-t="m_price"></button><button id="mC" data-t="m_cmp"></button></div>
-  <button class="lang" id="lang">ENG</button>
+<header class="top"><div class="in">
+  <div class="brand"><span class="mark"><i></i></span><span data-t="brand"></span></div>
+  <div class="lang"><button id="lhy" class="on">ՀԱՅ</button><button id="len">ENG</button></div>
 </div></header>
 
-<main class="app">
-  <div class="search">
-    <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke-width="2"/><path d="M13.5 13.5 L18 18" stroke-width="2" stroke-linecap="round"/></svg>
-    <input id="q" autocomplete="off" enterkeyhint="search">
-    <div class="list" id="list"></div>
-  </div>
-  <div class="seg"><button id="fX" data-t="export"></button><button id="fM" data-t="import"></button></div>
-
-  <section class="card" id="heroP">
-    <div class="code" id="pcode"></div>
-    <div class="pname" id="pname"></div>
-    <div class="big"><span id="pprice">–</span><small data-t="perkg"></small></div>
-    <div class="sub" id="psub"></div>
-    <div class="stats">
-      <div><b id="sV">–</b><span data-t="value_s"></span></div>
-      <div><b id="sK">–</b><span data-t="weight_s"></span></div>
-      <div><b id="sN">–</b><span data-t="countries"></span></div>
-      <div><b id="sM">–</b><span data-t="months"></span></div>
+<main class="wrap">
+  <div class="find">
+    <div class="q">
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke-width="2"/><path d="M13.5 13.5 L18 18" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" autocomplete="off">
+      <div class="list" id="list"></div>
     </div>
-    <div class="seg acc periods" id="pchips"></div>
-  </section>
+    <div class="seg"><button id="fX" data-t="export"></button><button id="fM" data-t="import"></button></div>
+  </div>
 
-  <section class="card charts" id="tsCard">
-    <div class="ch"><h2 id="tstitle"></h2><div class="seg"><button id="tsY" class="on" data-t="yearly"></button><button id="tsM" data-t="monthly"></button></div></div>
-    <h3 data-t="tsval"></h3><svg id="tsv"></svg>
-    <h3 data-t="tsvol"></h3><svg id="tsq"></svg>
-  </section>
+  <section class="answer" id="answer"></section>
 
-  <section class="card hide" id="heroC"></section>
-
-  <section class="card mapcard">
+  <div class="board" id="board">
     <div class="mapbox" id="mapbox">
       <svg id="map"></svg>
-      <div class="zoom"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="−">−</button><button id="zfit" aria-label="fit">⤢</button></div>
+      <div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zfit">⤢</button></div>
       <div class="legend" id="legend"></div>
       <div class="empty" id="empty"></div>
     </div>
+    <aside class="filters" id="filters">
+      <h3><span data-t="filters"></span><button id="reset" data-t="reset"></button></h3>
+      <div class="fg">
+        <label class="t" data-t="period"></label>
+        <div class="chips" id="pchips"></div>
+        <div class="two"><select id="from"></select><select id="to"></select></div>
+      </div>
+      <div class="fg">
+        <label class="sw"><span data-t="outliers"></span><input type="checkbox" id="out" checked><i></i></label>
+        <select id="outk"></select>
+        <div class="note" id="outnote" style="margin-top:6px"></div>
+      </div>
+      <div class="fg">
+        <label class="t" data-t="small"></label>
+        <select id="minkg"></select>
+      </div>
+      <div class="fg note" data-t="exclnote"></div>
+    </aside>
+  </div>
+
+  <section class="block" id="tsblock">
+    <div class="bh"><div><h2 id="tstitle"></h2><div class="sub" data-t="tsnote"></div></div>
+      <div class="seg sm"><button id="tsY" class="on" data-t="yearly"></button><button id="tsM" data-t="monthly"></button></div></div>
+    <div class="tsgrid"><div><h4 data-t="tsval"></h4><svg id="tsv"></svg></div><div><h4 data-t="tsvol"></h4><svg id="tsq"></svg></div></div>
   </section>
 
-  <section class="card" id="ctCard">
-    <div class="ch"><h2 id="cttitle"></h2><div class="seg"><button id="sv" class="on" data-t="byv"></button><button id="sp" data-t="byp"></button></div></div>
-    <div class="rows fade" id="ct"></div>
+  <section class="block" id="ctblock">
+    <div class="bh"><div><h2 id="cttitle"></h2><div class="sub" data-t="click_hint"></div></div></div>
+    <table class="ct" id="ct"></table>
     <button class="more" id="more"></button>
   </section>
 
-  <section class="card" id="fCard">
-    <div class="ch"><h2 data-t="filters"></h2><button class="link" id="reset" data-t="reset"></button></div>
-    <div class="set"><span data-t="period"></span><span class="sel2"><select id="from"></select><select id="to"></select></span></div>
-    <div class="set"><span data-t="outliers"></span><label class="sw"><input type="checkbox" id="out" checked><i></i></label></div>
-    <div class="set"><span class="v" id="outnote"></span><select id="outk"></select></div>
-    <div class="set"><span data-t="small"></span><select id="minkg"></select></div>
-  </section>
-
-  <section class="card hide" id="rankCard"></section>
 
   <footer id="foot"></footer>
 </main>
@@ -231,73 +222,78 @@ footer a{color:var(--text2)}
 <script src="vendor/topojson-client.min.js"></script>
 <script>
 const T={
- hy:{brand:"Արտահանման և ներմուծման գներ · Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
-  m_price:"Գին",m_cmp:"Համեմատություն",perkg:"$/կգ",perunit:u=>`$/${u}`,
-  value_s:"Արժեք, $",weight_s:"Քաշ, կգ",countries:"Երկրներ",months:"Ամիսներ",
-  p3:"3 ամիս",p12:"12 ամիս",p36:"3 տարի",pall:"Բոլորը",
-  yearly:"Տարեկան",monthly:"Ամսական",tstitle:"Արժեք և քաշ",tsval:"Արժեք, $",tsvol:"Քաշ, կգ",
-  ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",byv:"Արժեք",byp:"Գին",
-  filters:"Ֆիլտրեր",reset:"Վերականգնել",period:"Ժամանակահատված",outliers:"Ծայրահեղ գներ",
-  k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` · ×${k}`,removed:n=>`−${n} գրառում`,
-  small:"Փոքր առաքումներ",none:"Բոլորը",below:x=>`< ${x}/ամիս`,
-  more:n=>`Բոլորը · ${n}`,less:"Քիչ",nodata:"Տվյալներ չկան",noprice:"Քաշ չկա",excl:"Բացառված է",
-  updated:"Թարմացվել է",world:"Ամբողջ աշխարհ",
-  armprice:"Հայաստան",others:"Այլ երկրներ",rank:"Տեղը",
-  rk_X:"Արտահանողներ",rk_M:"Ներմուծողներ",cmpwait:"Տվյալները բեռնվում են",hs:"ԱՏԳ ԱԱ",
-  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":Math.round(x).toLocaleString('hy-AM'),
-  kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
+ hy:{brand:"Արտահանման և ներմուծման գներ · Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր (օր. 070200)",export:"Արտահանում",import:"Ներմուծում",
+  m_price:"Գին",m_cmp:"Համեմատություն այլ երկրների հետ",
+  dest_X:"Նշանակման երկիր",dest_M:"Ծագման երկիր",world:"Ամբողջ աշխարհ",year:"Տարի",
+  armprice_X:"Հայաստանի արտահանման գինը",armprice_M:"Հայաստանի ներմուծման գինը",others:"Այլ երկրների միջինը",
+  rankof:(r,n)=>r?`Հայաստանը ${r}-րդն է ${n} երկրից՝ ըստ գնի`:"Հայաստանը այս ուղղությամբ առևտուր չունի",noarm:"Հայաստան՝ առևտուր չկա",
+  cmploading:"Այս ապրանքի համեմատության տվյալները դեռ ներբեռնվում են։ Ամեն գիշեր ավելանում են նոր տարիներ։",
+  cmptitle_X:"Արտահանողները՝ ըստ գնի",cmptitle_M:"Ներմուծողները՝ ըստ գնի",
+  regnote:"● Տարածաշրջանի երկիր։ Ցույց են տրված խոշորագույն արտահանողները և տարածաշրջանը։",regnoteM:"● Տարածաշրջանի երկիր։ Ցույց են տրված խոշորագույն ներմուծողները և տարածաշրջանը։",
+  cmpsrc:y=>`Աղբյուր՝ ՄԱԿ Comtrade, տարեկան տվյալներ, ${y}։ Գին = արժեք ÷ քաշ։`,
+  yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, ԱՄՆ դոլար",tsvol:"Ծավալ, կգ",tstitle:"Արժեքը և ծավալը վերջին 5 տարում",
+  tsnote:"Մուգ գույնով՝ գնի համար ընտրված ժամանակահատվածը։ * Տարին դեռ ամբողջական չէ։",
+  avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
+  value:"Արժեք, $",qty:"Քաշ, կգ",ncountries:"Երկրներ",months:"Ամիսներ",
+  filters:"Ֆիլտրեր",reset:"Վերականգնել",period:"Ժամանակահատված",
+  p3:"3 ամիս",p12:"12 ամիս",p36:"3 տարի",pall:"Ամբողջը",outliers:"Բացառել ծայրահեղ գները",
+  k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` (միջնարժեքից ×${k})`,outnote:n=>n?`Բացառվել է ${n} ամսական գրառում։`:"Ծայրահեղ գներ չկան։",
+  small:"Անտեսել փոքր առաքումները",none:"Չանտեսել",below:x=>`Ամսական ${x}-ից պակաս`,
+  exclnote:"Երկիրը բացառելու համար սեղմեք այն քարտեզի վրա կամ աղյուսակում։",
+  ct_X:"Նշանակման երկրները",ct_M:"Ծագման երկրները",click_hint:"Սեղմեք տողը՝ երկիրը հաշվարկից բացառելու կամ վերադարձնելու համար։",
+  country:"Երկիր",price:"$/կգ",share:"Բաժին",
+  showall:n=>`Ցույց տալ բոլորը (${n})`,showless:"Ցույց տալ քիչ",
+  click_off:"Սեղմեք՝ բացառելու համար",click_on:"Բացառված է։ Սեղմեք՝ վերադարձնելու համար",nodata:"Այս ֆիլտրերով տվյալներ չկան",
+  noprice:"Քաշի տվյալներ չկան",width:"Գծի հաստությունը՝ արժեք",
+  per:(a,b)=>`${a} – ${b}`,
+  qc:d=>` Տվյալներն անցել են ավտոմատ որակի ստուգում (${d})։`,
+  foot:(f,l,b)=>`Միջին գին = ընդհանուր արժեք ÷ ընդհանուր քաշ։ Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվությամբ ամսական տվյալներ (${f} – ${l})։ Նոր տվյալներ ստուգվում են ամեն շաբաթ, վերջին թարմացումը՝ ${b}։ Ապրանքների անվանումները՝ ՀՀ ՊԵԿ, ԱՏԳ ԱԱ։ Երկրների անվանումները՝ Արմստատ և Unicode CLDR։ Ներբեռնել՝ <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
+  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":String(Math.round(x)),
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
- en:{brand:"Export and import prices · Armenia",ph:"Product or HS code",export:"Export",import:"Import",
-  m_price:"Price",m_cmp:"Compare",perkg:"$/kg",perunit:u=>`$/${u}`,
-  value_s:"Value, $",weight_s:"Weight, kg",countries:"Countries",months:"Months",
-  p3:"3 months",p12:"12 months",p36:"3 years",pall:"All",
-  yearly:"Yearly",monthly:"Monthly",tstitle:"Value and weight",tsval:"Value, $",tsvol:"Weight, kg",
-  ct_X:"Destinations",ct_M:"Origins",byv:"Value",byp:"Price",
-  filters:"Filters",reset:"Reset",period:"Period",outliers:"Extreme prices",
-  k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` · ×${k}`,removed:n=>`−${n} records`,
-  small:"Small shipments",none:"All",below:x=>`< ${x}/month`,
-  more:n=>`All · ${n}`,less:"Fewer",nodata:"No data",noprice:"No weight",excl:"Excluded",
-  updated:"Updated",world:"World",
-  armprice:"Armenia",others:"Other countries",rank:"Rank",
-  rk_X:"Exporters",rk_M:"Importers",cmpwait:"Data loading",hs:"HS",
+ en:{brand:"Export and import prices · Armenia",ph:"Product or HS code (e.g. 070200 or tomatoes)",export:"Export",import:"Import",
+  m_price:"Price",m_cmp:"Compare with other countries",
+  dest_X:"Destination",dest_M:"Origin",world:"Whole world",year:"Year",
+  armprice_X:"Armenia’s export price",armprice_M:"Armenia’s import price",others:"Average of other countries",
+  rankof:(r,n)=>r?`Armenia ranks ${r} of ${n} by price`:"Armenia has no trade on this route",noarm:"Armenia: no trade",
+  cmploading:"Comparison data for this product is still downloading. New years are added every night.",
+  cmptitle_X:"Exporters by price",cmptitle_M:"Importers by price",
+  regnote:"● Country in the region. Showing the largest exporters and the region.",regnoteM:"● Country in the region. Showing the largest importers and the region.",
+  cmpsrc:y=>`Source: UN Comtrade, yearly data, ${y}. Price = value ÷ weight.`,
+  yearly:"Yearly",monthly:"Monthly",tsval:"Value, USD",tsvol:"Volume, kg",tstitle:"Value and volume over the last 5 years",
+  tsnote:"Dark colour: the period chosen for the price. * Year not complete yet.",
+  avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
+  value:"Value, $",qty:"Weight, kg",ncountries:"Countries",months:"Months",
+  filters:"Filters",reset:"Reset",period:"Period",
+  p3:"3 months",p12:"12 months",p36:"3 years",pall:"All",outliers:"Remove extreme prices",
+  k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` (×${k} from median)`,outnote:n=>n?`${n} monthly records removed.`:"No extreme prices.",
+  small:"Ignore small shipments",none:"Keep all",below:x=>`Below ${x} a month`,
+  exclnote:"To exclude a country, click it on the map or in the table.",
+  ct_X:"Destination countries",ct_M:"Countries of origin",click_hint:"Click a row to exclude the country from the price, or to add it back.",
+  country:"Country",price:"$/kg",share:"Share",
+  showall:n=>`Show all (${n})`,showless:"Show fewer",
+  click_off:"Click to exclude",click_on:"Excluded. Click to add back",nodata:"No data with these filters",
+  noprice:"No weight reported",width:"Line width: value",
+  per:(a,b)=>`${a} – ${b}`,
+  qc:d=>` The data passed automatic quality checks (${d}).`,
+  foot:(f,l,b)=>`Average price = total value ÷ total weight. Source: UN Comtrade, monthly data reported by Armenia (${f} – ${l}). New data are looked for every week, last update on ${b}. Armenian product names: State Revenue Committee of Armenia (HS nomenclature). Country names: Armstat and Unicode CLDR. Download: <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
   vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+" bn":x>=1e6?(x/1e6).toFixed(1)+" m":x>=1e3?(x/1e3).toFixed(0)+" k":String(Math.round(x)),
-  kgfmt:x=>x>=1000?x/1000+" t":x+" kg",
   loc:"en-GB",units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
 };
-const SHOT=!!new URLSearchParams(location.search).get('shot');
-const REDUCED=SHOT||matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(SHOT)document.documentElement.classList.add('noanim');
+if((new URLSearchParams(location.search)).get('shot'))document.documentElement.classList.add('noanim');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const YEREVAN=[44.51,40.18];
 let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
 let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v';
-let mode='price',CMP=null,dest=0,cyear=null,csort='v',tsMode='Y',R=null;
+let QCI=null;fetch('data/qc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(q=>{QCI=q;if(rec)render()}).catch(()=>{});
+let tsMode='Y',R=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
 const fmtP=x=>x==null||!isFinite(x)?'–':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
-const fmtI=x=>!isFinite(x)?'–':Math.round(x).toLocaleString(t('loc'));
-const fmtV=x=>!isFinite(x)||x==null?'–':t('vfmt')(x);
-const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const MHY=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սեպ','հոկ','նոյ','դեկ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const mabs=i=>(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;
-const mname=i=>{const k=mabs(i);return (L==='hy'?MHY:MEN)[k%12]+' '+Math.floor(k/12)};
-const yearOf=i=>Math.floor(mabs(i)/12);
+const mname=i=>{const k=(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;return (L==='hy'?MHY:MEN)[k%12]+' '+Math.floor(k/12)};
 const pname=c=>{const p=PART.get(c);return p?(L==='hy'?p.hy:p.en):String(c)};
 const prodName=p=>L==='hy'?(p.hy||`ԱՏԳ ԱԱ ${p.hs}`):p.en;
-const maxM=()=>monthIdx(META.latest);
-function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(4))-(+META.first.slice(4))}
-
-/* ---------- motion: numbers count up, lists fade ---------- */
-function countUp(el,to,fmt,fromZero){
-  if(!el)return;cancelAnimationFrame(el._raf);
-  const ok=to!=null&&isFinite(to);
-  const start=fromZero?0:(+el.dataset.v||0);el.dataset.v=ok?to:0;
-  if(REDUCED||!ok){el.textContent=fmt(to);return}
-  const t0=performance.now(),d=700;
-  const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(start+(to-start)*e);if(k<1)el._raf=requestAnimationFrame(step)};
-  el._raf=requestAnimationFrame(step);
-}
-function fadeSwap(el,fn){if(REDUCED||!el.innerHTML){fn();return}el.classList.add('out');clearTimeout(el._ft);el._ft=setTimeout(()=>{fn();requestAnimationFrame(()=>el.classList.remove('out'))},180)}
+const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 
 /* ---------- load ---------- */
 Promise.all([fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/partners.json',{cache:'no-cache'}).then(r=>r.json()),fetch('vendor/countries-50m.json').then(r=>r.json())])
@@ -310,20 +306,22 @@ Promise.all([fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()),fe
   const start=P.find(p=>p.hs===h[0])||P.find(p=>p.hs==='220820')||P[0];
   if(h[1]==='M'||h[1]==='X')flow=h[1];
   if(h[2]&&/^\d+-\d+$/.test(h[2])){[from,to]=h[2].split('-').map(Number)}else{to=maxM();from=Math.max(0,to-11)}
-  if(new URLSearchParams(location.search).get('mode')==='cmp')mode='cmp';
   load(start.hs);
 });
+const maxM=()=>monthIdx(META.latest);
+function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(4))-(+META.first.slice(4))}
 
 /* ---------- language ---------- */
 function setLang(l){
   L=l;try{localStorage.setItem('tp_lang',l)}catch(e){}
-  document.documentElement.lang=l==='hy'?'hy':'en';$('lang').textContent=l==='hy'?'ENG':'ՀԱՅ';
+  document.documentElement.lang=l==='hy'?'hy':'en';
+  $('lhy').classList.toggle('on',l==='hy');$('len').classList.toggle('on',l==='en');
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
   $('q').placeholder=t('ph');document.title=t('brand');
-  fillFilterLabels();$('heroC').dataset.k='';
-  if(rec){$('q').value=`${rec.hs} · ${prodName(rec)}`;render(false,false)}
+  fillFilterLabels();
+  if(rec){$('q').value=`${rec.hs} · ${prodName(rec)}`;render()}
 }
-$('lang').onclick=()=>setLang(L==='hy'?'en':'hy');
+$('lhy').onclick=()=>setLang('hy');$('len').onclick=()=>setLang('en');
 
 /* ---------- search ---------- */
 let hi=0;
@@ -333,7 +331,7 @@ function search(s){
   const res=P.filter(p=>p.hs.startsWith(s.replace(/\s/g,''))||words.every(w=>(p.en+' '+(p.hy||'')).toLowerCase().includes(w)))
     .sort((a,b)=>((b.v[flow]||0)-(a.v[flow]||0))).slice(0,60);
   hi=0;
-  $('list').innerHTML=res.length?res.map((p,i)=>`<div data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${prodName(p)}</span><em>${p.v[flow]?t('vfmt')(p.v[flow])+' $':''}</em></div>`).join(''):`<div><b>–</b><span>${t('nodata')}</span></div>`;
+  $('list').innerHTML=res.length?res.map((p,i)=>`<div data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${prodName(p)}</span><em>${p.v[flow]?t('vfmt')(p.v[flow])+' $':''}</em></div>`).join(''):`<div>—</div>`;
   $('list').style.display='block';
 }
 $('q').addEventListener('input',e=>search(e.target.value));
@@ -342,25 +340,24 @@ $('q').addEventListener('keydown',e=>{const it=[...$('list').querySelectorAll('[
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[hi].classList.remove('on');hi=(hi+(e.key==='ArrowDown'?1:it.length-1))%it.length;it[hi].classList.add('on');it[hi].scrollIntoView({block:'nearest'})}
   if(e.key==='Enter')load(it[hi].dataset.hs);if(e.key==='Escape')$('list').style.display='none'});
 $('list').addEventListener('click',e=>{const d=e.target.closest('[data-hs]');if(d)load(d.dataset.hs)});
-document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('list').style.display='none'});
-$('fX').onclick=()=>{if(flow==='X')return;flow='X';excluded.clear();render(true,true)};
-$('fM').onclick=()=>{if(flow==='M')return;flow='M';excluded.clear();render(true,true)};
+document.addEventListener('click',e=>{if(!e.target.closest('.q'))$('list').style.display='none'});
+$('fX').onclick=()=>{flow='X';excluded.clear();render(true)};
+$('fM').onclick=()=>{flow='M';excluded.clear();render(true)};
 
 function load(hs){
   $('list').style.display='none';
-  CMP=null;fetch(`data/c/${hs}.json?v=${META.built}`).then(r=>r.ok?r.json():null).catch(()=>null).then(c=>{CMP=c;if(mode==='cmp'&&rec&&rec.hs===hs)render(true,true)});
-  fetch(`data/p/${hs}.json?v=${META.built}`).then(r=>r.json()).then(r=>{rec=r;excluded.clear();showAll=false;$('heroC').dataset.k='';
-    if(!rec.f[flow])flow=rec.f.X?'X':'M';$('q').value=`${rec.hs} · ${prodName(rec)}`;$('q').blur();setMode(mode)});
+  fetch(`data/p/${hs}.json?v=${META.built}`).then(r=>r.json()).then(r=>{rec=r;excluded.clear();showAll=false;
+    if(!rec.f[flow])flow=rec.f.X?'X':'M';$('q').value=`${rec.hs} · ${prodName(rec)}`;$('q').blur();render(true)});
 }
 
 /* ---------- calculation ---------- */
 function median(a){if(!a.length)return NaN;a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function clean(rows){
-  if(minKg>0)rows=rows.filter(r=>r[3]>=minKg);
+  let small=0;if(minKg>0){const n=rows.length;rows=rows.filter(r=>r[3]>=minKg);small=n-rows.length}
   let removed=0;
   if(outOn){const uv=rows.filter(r=>r[3]>0).map(r=>r[2]/r[3]);const med=median(uv);
     if(isFinite(med)){const n=rows.length;rows=rows.filter(r=>!(r[3]>0)||((r[2]/r[3])<=med*outK&&(r[2]/r[3])>=med/outK));removed=n-rows.length}}
-  return {rows,removed};
+  return {rows,small,removed};
 }
 function compute(){
   const F=rec.f[flow];if(!F)return null;
@@ -372,60 +369,45 @@ function compute(){
   for(const a of parts.values()){a.pkg=a.kg>0?a.vw/a.kg:null;a.pq=a.q>0?a.vq/a.q:null;
     if(excluded.has(a.c))continue;tot.v+=a.v;tot.vw+=a.vw;tot.kg+=a.kg;tot.vq+=a.vq;tot.q+=a.q;a.ms.forEach(m=>tot.ms.add(m));tot.n++}
   tot.pkg=tot.kg>0?tot.vw/tot.kg:null;tot.pq=tot.q>0?tot.vq/tot.q:null;
-  return {tot,parts:[...parts.values()].sort((a,b)=>b.v-a.v),removed:c.removed,unit:F.u};
+  return {tot,parts:[...parts.values()].sort((a,b)=>b.v-a.v),removed:c.removed,small:c.small,unit:F.u};
 }
 
 /* ---------- mode and render ---------- */
-$('mP').onclick=()=>mode!=='price'&&setMode('price');$('mC').onclick=()=>mode!=='cmp'&&setMode('cmp');
-function setMode(m){
-  mode=m;const c=m==='cmp';
-  $('mP').classList.toggle('on',!c);$('mC').classList.toggle('on',c);
-  ['heroP','tsCard','ctCard','fCard'].forEach(id=>$(id).classList.toggle('hide',c));
-  ['heroC','rankCard'].forEach(id=>$(id).classList.toggle('hide',!c));
-  const sp=new URLSearchParams(location.search);if(c)sp.set('mode','cmp');else sp.delete('mode');
-  const qs=sp.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
-  render(true,true);
-}
-// fit: frame the map again; fresh: numbers count up from zero (new product, new period)
-function render(fit,fresh){
+function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
-  const b=META.built.split('-');
-  $('foot').innerHTML=`${t('updated')} ${L==='hy'?`${b[2]}.${b[1]}.${b[0]}`:new Date(META.built+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · UN Comtrade · <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`;
-  if(mode==='cmp'){renderCmp(fit,fresh);return}
-  history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}`);
+  $('foot').innerHTML=t('foot')(mname(0),mname(maxM()),META.built)+(QCI&&QCI.passed?t('qc')(QCI.checked):'');
+  history.replaceState(null,'',location.pathname+`#${rec.hs}/${flow}/${from}-${to}`);
   syncFilters();
   R=compute();if(!R)return;
   const {tot,unit}=R, uname=unit&&T[L].units[unit]?T[L].units[unit]:unit;
-  $('pcode').textContent=`${t('hs')} ${rec.hs}`;
-  $('pname').textContent=prodName(rec);
-  countUp($('pprice'),tot.pkg,fmtP,fresh);
-  $('psub').textContent=`${mname(from)} – ${mname(to)}`+(tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:'');
-  countUp($('sV'),tot.v,fmtV,fresh);countUp($('sK'),tot.kg,fmtV,fresh);countUp($('sN'),tot.n,fmtI,fresh);countUp($('sM'),tot.ms.size,fmtI,fresh);
-  $('outnote').textContent=outOn?t('removed')(R.removed):'';
+  $('answer').innerHTML=`<div>
+      <div class="pname"><span class="code">${rec.hs}</span>${prodName(rec)}</div>
+      <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small></div>
+      <div class="plabel">${t('avg_'+flow)} · ${t('per')(mname(from),mname(to))}${tot.pq?` · <b>${fmtP(tot.pq)}</b> ${t('perunit')(uname)}`:''}</div></div>
+      <div class="facts"><div><b>${t('vfmt')(tot.v)}</b>${t('value')}</div><div><b>${t('vfmt')(tot.kg)}</b>${t('qty')}</div><div><b>${tot.n}</b>${t('ncountries')}</div><div><b>${tot.ms.size}</b>${t('months')}</div></div>`;
+  $('outnote').textContent=outOn?t('outnote')(R.removed):'';
   $('cttitle').textContent=t('ct_'+flow);
-  drawMap(fit);drawTable(fresh);drawTS();
+  drawMap(fit);drawTable();drawTS();
 }
 
 /* ---------- filters ---------- */
-function setPeriod(a,b){from=a;to=b;render(false,true)}
 function initFilters(){
-  ['from','to'].forEach(id=>$(id).onchange=e=>{const v=+e.target.value;if(id==='from')setPeriod(Math.min(v,to),to);else setPeriod(from,Math.max(v,from))});
+  ['from','to'].forEach(id=>$(id).onchange=e=>{const v=+e.target.value;if(id==='from'){from=Math.min(v,to)}else{to=Math.max(v,from)}render()});
   $('out').onchange=e=>{outOn=e.target.checked;render()};
   $('outk').onchange=e=>{outK=+e.target.value;render()};
   $('minkg').onchange=e=>{minKg=+e.target.value;render()};
-  $('reset').onclick=()=>{excluded.clear();outOn=true;outK=5;minKg=0;to=maxM();from=Math.max(0,to-11);render(true,true)};
-  $('more').onclick=()=>{showAll=!showAll;drawTable(true)};
-  $('sv').onclick=()=>{sortKey='v';drawTable(true)};$('sp').onclick=()=>{sortKey='p';drawTable(true)};
-  $('tsY').onclick=()=>{tsMode='Y';drawTS()};$('tsM').onclick=()=>{tsMode='M';drawTS()};
+  $('reset').onclick=()=>{excluded.clear();outOn=true;outK=5;minKg=0;to=maxM();from=Math.max(0,to-11);render(true)};
+  $('more').onclick=()=>{showAll=!showAll;drawTable()};
 }
 function fillFilterLabels(){
   const n=maxM()+1, mopts=[...Array(n).keys()].map(i=>`<option value="${i}">${mname(i)}</option>`).join('');
   $('from').innerHTML=mopts;$('to').innerHTML=mopts;
   $('outk').innerHTML=[3,5,10].map(k=>`<option value="${k}">${t('k')(k)}</option>`).join('');
-  $('minkg').innerHTML=[0,100,1000,10000].map(x=>`<option value="${x}">${x?t('below')(t('kgfmt')(x)):t('none')}</option>`).join('');
+  const kg=x=>L==='hy'?(x>=1000?x/1000+' տ':x+' կգ'):(x>=1000?x/1000+' t':x+' kg');
+  $('minkg').innerHTML=[0,100,1000,10000].map(x=>`<option value="${x}">${x?t('below')(kg(x)):t('none')}</option>`).join('');
   $('pchips').innerHTML=[['p3',3],['p12',12],['p36',36],['pall',0]].map(([k,n])=>`<button data-n="${n}">${t(k)}</button>`).join('');
-  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,e=maxM();setPeriod(n?Math.max(0,e-n+1):0,e)});
+  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;to=maxM();from=n?Math.max(0,to-n+1):0;render()});
 }
 function syncFilters(){
   $('from').value=from;$('to').value=to;$('out').checked=outOn;$('outk').value=outK;$('outk').disabled=!outOn;$('minkg').value=minKg;
@@ -433,176 +415,99 @@ function syncFilters(){
 }
 function toggle(c){excluded.has(c)?excluded.delete(c):excluded.add(c);render()}
 
-/* ---------- country list ---------- */
-function drawTable(fade){
+/* ---------- country table ---------- */
+function drawTable(){
   const tot=R.tot.v||1;
   const rows=[...R.parts].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(b.v-a.v));
-  const show=showAll?rows:rows.slice(0,10);
-  const html=show.map(a=>{const off=excluded.has(a.c);return `<div class="row ${off?'off':''}" data-c="${a.c}"><span class="ck"></span>
-     <span class="nm">${pname(a.c)}<small>${t('vfmt')(a.v)} $ · ${off?'–':pct(a.v/tot)}</small></span>
-     <span class="pv">${fmtP(a.pkg)}<small>${t('perkg')}</small></span></div>`}).join('');
-  const put=()=>{$('ct').innerHTML=html;$('ct').querySelectorAll('.row').forEach(el=>el.onclick=()=>toggle(+el.dataset.c))};
-  fade?fadeSwap($('ct'),put):put();
-  $('sv').classList.toggle('on',sortKey==='v');$('sp').classList.toggle('on',sortKey==='p');
-  $('more').style.display=rows.length>10?'block':'none';$('more').textContent=showAll?t('less'):t('more')(rows.length);
+  const show=showAll?rows:rows.slice(0,15);
+  const maxp=d3.max(rows.filter(a=>!excluded.has(a.c)),a=>a.pkg||0)||1;
+  $('ct').innerHTML=`<tr><th></th><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th></th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('qty')}</th><th class="n">${t('share')}</th></tr>`+
+    show.map(a=>`<tr class="${excluded.has(a.c)?'off':''}" data-c="${a.c}"><td><span class="ck"></span></td><td>${pname(a.c)}</td><td class="n"><b>${fmtP(a.pkg)}</b></td><td class="pb"><span class="bar" style="width:${a.pkg?Math.max(1,100*Math.min(a.pkg,maxp)/maxp).toFixed(1):0}%"></span></td><td class="n">${t('vfmt')(a.v)}</td><td class="n">${t('vfmt')(a.kg)}</td><td class="n">${excluded.has(a.c)?'–':pct(a.v/tot)}</td></tr>`).join('');
+  $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
+  $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>toggle(+tr.dataset.c));
+  $('more').style.display=rows.length>15?'inline-block':'none';$('more').textContent=showAll?t('showless'):t('showall')(rows.length);
 }
 
-/* ---------- value and weight over time: tap a bar to open that year or month ---------- */
+/* ---------- value and volume over time ---------- */
+$('tsY').onclick=()=>{tsMode='Y';drawTS()};$('tsM').onclick=()=>{tsMode='M';drawTS()};
 function drawTS(){
   $('tsY').classList.toggle('on',tsMode==='Y');$('tsM').classList.toggle('on',tsMode==='M');$('tstitle').textContent=t('tstitle');
   const F=rec.f[flow];if(!F)return;
   const end=maxM();
-  const start=tsMode==='M'?Math.max(0,end-23):Math.max(0,(yearOf(end)-4)*12-mabs(0));
+  const y0=+META.first.slice(0,4),m0=+META.first.slice(4)-1;
+  const yearOf=i=>Math.floor((y0*12+m0+i)/12);
+  const start=tsMode==='M'?Math.max(0,end-59):Math.max(0,(yearOf(end)-4)*12-(y0*12+m0));
   const rows=clean(F.r.filter(r=>r[0]>=start&&r[0]<=end&&!excluded.has(r[1]))).rows;
   let bins;
-  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,a:start+k,b:start+k,lab:mname(start+k),v:0,kg:0}));
+  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,lab:mname(start+k),v:0,kg:0,sel:start+k>=from&&start+k<=to}));
     rows.forEach(r=>{const b=bins[r[0]-start];b.v+=r[2];b.kg+=r[3]})}
   else{const ys=[];for(let y=yearOf(start);y<=yearOf(end);y++)ys.push(y);
-    bins=ys.map(y=>{const a=Math.max(0,y*12-mabs(0)),b=Math.min(end,y*12+11-mabs(0));return {key:y,a,b,lab:b-a<11?`${y}*`:String(y),v:0,kg:0}});
-    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}})}
-  bins.forEach(b=>b.sel=(b.a>=from&&b.b<=to)||(b.a<=from&&b.b>=to));
+    bins=ys.map(y=>{const full=(y*12+11)<=(y0*12+m0+end);return {key:y,lab:full?String(y):`${y}*`,v:0,kg:0,sel:false}});
+    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}});
+    bins.forEach(b=>{b.sel=yearOf(from)<=b.key&&yearOf(to)>=b.key})}
   bars('#tsv',bins,'v');bars('#tsq',bins,'kg');
 }
 function bars(sel,bins,key){
-  const el=d3.select(sel),w=el.node().getBoundingClientRect().width||500,h=150,m={l:46,r:2,t:6,b:22};
-  el.attr('viewBox',`0 0 ${w} ${h}`);
-  const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>12?.22:.36);
+  const el=d3.select(sel),w=el.node().getBoundingClientRect().width||500,h=220,m={l:58,r:6,t:8,b:26};
+  el.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
+  const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>20?.18:.32);
   const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b[key])||1]).nice().range([h-m.b,m.t]);
-  el.selectAll('g.ax').remove();
-  el.insert('g',':first-child').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-6));
-  const every=Math.ceil(bins.length/6);
-  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>i%every===0).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.1em');
-  let g=el.select('g.bars');if(g.empty())g=el.append('g').attr('class','bars');g.raise();
-  const r=g.selectAll('rect').data(bins,b=>b.key).join(en=>en.append('rect').attr('y',h-m.b).attr('height',0))
-    .attr('class',b=>'bar'+(b.sel?' sel':'')).attr('rx',4).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
-    .on('click',(e,b)=>setPeriod(b.a,b.b));
-  r.selectAll('title').data(b=>[b]).join('title').text(b=>`${b.lab}: ${t('vfmt')(b[key])}`);
-  (REDUCED?r:r.transition().duration(450)).attr('y',b=>y(b[key])).attr('height',b=>Math.max(0,y(0)-y(b[key])));
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove());
+  const every=Math.ceil(bins.length/8);
+  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>i%every===0).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em');
+  el.append('g').selectAll('rect').data(bins).join('rect').attr('class',b=>'bar'+(b.sel?' sel':'')).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
+    .attr('y',b=>y(b[key])).attr('height',b=>y(0)-y(b[key])).attr('rx',3)
+    .append('title').text(b=>`${b.lab}: ${t('vfmt')(b[key])}`);
 }
 
 /* ---------- compare with other countries ---------- */
-const REGION=new Set([268,31,792,364,398,860,417,112,498,804]);
-function renderCmp(fit,fresh){
-  history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}`);
-  const top=$('heroC'),blk=$('rankCard');
-  const head=`<div class="code">${t('hs')} ${rec.hs}</div><div class="pname">${prodName(rec)}</div>`;
-  if(!CMP||!CMP.f||!CMP.f[flow]){top.dataset.k='';top.innerHTML=head+`<div class="sub">${t('cmpwait')}</div>`;blk.classList.add('hide');clearCmpMap();return}
-  blk.classList.remove('hide');
-  const rows=CMP.f[flow], years=CMP.years;
-  if(!cyear||!years.includes(cyear))cyear=years[years.length-1];
-  const dests=[...new Set(rows.map(r=>r[2]))];
-  const dv=new Map();rows.forEach(r=>{if(r[1]===51&&r[0]===cyear)dv.set(r[2],(dv.get(r[2])||0)+r[3])});
-  const dlist=[0,...dests.filter(d=>d!==0).sort((a,b)=>(dv.get(b)||0)-(dv.get(a)||0))];
-  if(!dlist.includes(dest))dest=0;
-  const by=new Map();
-  rows.forEach(r=>{if(r[0]!==cyear||r[2]!==dest||r[1]===dest)return;let a=by.get(r[1]);if(!a){a={c:r[1],v:0,kg:0};by.set(r[1],a)}a.v+=r[3];a.kg+=r[4]});
-  let list=[...by.values()].filter(a=>a.kg>0&&a.v>0).map(a=>({...a,p:a.v/a.kg}));
-  const totv=d3.sum(list,a=>a.v)||1;
-  list=list.filter(a=>a.c===51||REGION.has(a.c)||a.v/totv>=0.002);
-  const arm=list.find(a=>a.c===51);
-  const others=list.filter(a=>a.c!==51);const avgO=d3.sum(others,a=>a.v)/(d3.sum(others,a=>a.kg)||1);
-  const byP=[...list].sort((a,b)=>b.p-a.p);const rank=arm?byP.findIndex(a=>a.c===51)+1:0;
-  let show=[...list].sort((a,b)=>b.v-a.v).slice(0,15);list.forEach(a=>{if((REGION.has(a.c)||a.c===51)&&!show.includes(a))show.push(a)});
-  show.sort(csort==='p'?(a,b)=>b.p-a.p:(a,b)=>b.v-a.v);
-  const dname=c=>c===0?t('world'):pname(c);
-  const key=rec.hs+flow+L;
-  if(top.dataset.k!==key){
-    top.dataset.k=key;
-    top.innerHTML=head+`<div class="cmpsel"><select id="cdest"></select><select id="cyear"></select></div>
-     <div class="vs"><div><div class="lab">${t('armprice')}</div><div class="big"><span id="cA">–</span><small>${t('perkg')}</small></div></div>
-       <div><div class="lab">${t('others')}</div><div class="mid"><span id="cO">–</span><small>${t('perkg')}</small></div></div></div>
-     <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div><b id="cR">–</b><span>${t('rank')}</span></div><div><b id="cV">–</b><span>${t('value_s')}</span></div><div><b id="cK">–</b><span>${t('weight_s')}</span></div></div>`;
-    $('cdest').onchange=e=>{dest=+e.target.value;render(true,true)};$('cyear').onchange=e=>{cyear=+e.target.value;render(false,true)};
-  }
-  $('cdest').innerHTML=dlist.map(d=>`<option value="${d}" ${d===dest?'selected':''}>${dname(d)}</option>`).join('');
-  $('cyear').innerHTML=years.slice().reverse().map(y=>`<option ${y===cyear?'selected':''}>${y}</option>`).join('');
-  countUp($('cA'),arm?arm.p:NaN,fmtP,fresh);countUp($('cO'),avgO,fmtP,fresh);
-  $('cR').textContent=rank?`${rank} / ${list.length}`:'–';
-  countUp($('cV'),arm?arm.v:NaN,fmtV,fresh);countUp($('cK'),arm?arm.kg:NaN,fmtV,fresh);
-  if(!blk.dataset.init){blk.dataset.init=1;
-    blk.innerHTML=`<div class="ch"><h2 id="rkt"></h2><div class="seg"><button id="csv"></button><button id="csp"></button></div></div><div class="rows fade" id="rk"></div>`;
-    $('csv').onclick=()=>{csort='v';render(false,false)};$('csp').onclick=()=>{csort='p';render(false,false)}}
-  $('rkt').textContent=t('rk_'+flow);$('csv').textContent=t('byv');$('csp').textContent=t('byp');
-  $('csv').classList.toggle('on',csort==='v');$('csp').classList.toggle('on',csort==='p');
-  const html=show.map(a=>`<div class="row nock ${a.c===51?'me':''}" data-c="${a.c}"><span class="rk">${byP.indexOf(a)+1}</span>
-      <span class="nm">${pname(a.c)}<small>${t('vfmt')(a.v)} $</small></span><span class="pv">${fmtP(a.p)}<small>${t('perkg')}</small></span></div>`).join('');
-  fadeSwap($('rk'),()=>{$('rk').innerHTML=html;$('rk').querySelectorAll('.row').forEach(el=>{el.onmouseenter=()=>hiRep(+el.dataset.c,true);el.onmouseleave=()=>hiRep(+el.dataset.c,+el.dataset.c===51)})});
-  drawCmpMap(list,dest,fit);
-}
-function clearCmpMap(){gArcs.selectAll('*').remove();gDots.selectAll('.dot').remove();$('legend').innerHTML='';gLand.selectAll('path').classed('has',false).classed('off',false).classed('dest',false).style('fill',null).each(d=>{d.__a=null;d.__r=null})}
-function hiRep(c,on){gArcs.selectAll('path.arc').filter(a=>a.c===c).classed('hi',on)}
-function rampOf(vals){
-  const s=vals.filter(v=>v>0).sort((x,y)=>x-y);const lo=s.length?d3.quantile(s,.05):1,hi_=s.length?d3.quantile(s,.95):2;
-  return {lo,hi:hi_,f:d3.scaleSequentialLog(d3.interpolateRgb(css('--ramp0'),css('--ramp1'))).domain([Math.max(lo,1e-6),Math.max(hi_,lo*1.01)]).clamp(true)};
-}
-function legend(rp){$('legend').innerHTML=`<div>${t('perkg')}</div><div class="ramp" style="background:linear-gradient(90deg,${css('--ramp0')},${css('--ramp1')})"></div><div class="ends"><span>${fmtP(rp.lo)}</span><span>${fmtP(rp.hi)}</span></div>`}
-function drawCmpMap(list,dest,fit){
-  const dp=dest===0?null:PART.get(dest);
-  const rp=rampOf(list.map(a=>a.p));
-  const byNum=new Map();list.forEach(a=>{const p=PART.get(a.c);if(p&&p.n)byNum.set(p.n,a)});
-  gLand.selectAll('path').each(function(d){const a=byNum.get(d.id);d.__a=null;d.__r=a||null;const s=d3.select(this);
-    const isDest=dp&&dp.n===d.id;s.classed('has',!!a).classed('off',false).classed('dest',!!isDest);
-    s.style('fill',isDest?null:(a?rp.f(a.p):null))});
-  gLand.selectAll('path').on('mousemove',(e,d)=>{if(d.__r)showCmpTip(e,d.__r);else hideTip()}).on('click',null);
-  const maxv=d3.max(list,a=>a.v)||1, w=d3.scaleSqrt().domain([0,maxv]).range([.8,9]), rr=d3.scaleSqrt().domain([0,maxv]).range([2,8]);
-  const pts=list.map(a=>{const p=PART.get(a.c);return p&&p.lat!=null?{a,c:a.c,xy:proj([p.lon,p.lat])}:null}).filter(Boolean);
-  const arcs=dp?pts:[];const [dx0,dy0]=dp?proj([dp.lon,dp.lat]):[0,0];
-  const arcD=o=>{const [x,y]=o.xy;const dx=dx0-x,dy=dy0-y,dist=Math.hypot(dx,dy)||1;const bend=Math.min(.32,.18+40/dist);return `M${x},${y}Q${(x+dx0)/2-dy*bend},${(y+dy0)/2+dx*bend} ${dx0},${dy0}`};
-  gArcs.selectAll('path.arc').data(arcs,d=>d.c).join('path').attr('class',o=>'arc'+(o.c===51?' hi':'')).attr('d',arcD).style('stroke-width',o=>w(o.a.v)+'px')
-    .on('mousemove',(e,o)=>{showCmpTip(e,o.a);d3.select(e.currentTarget).classed('hi',true)}).on('mouseleave',(e,o)=>{hideTip();d3.select(e.currentTarget).classed('hi',o.c===51)}).on('click',null);
-  gArcs.selectAll('path.flow').data(arcs,d=>d.c).join('path').attr('class','flow').attr('d',arcD).style('stroke-width',o=>Math.max(1.2,w(o.a.v)*.45)+'px');
-  gDots.selectAll('circle.dot').data(pts.map(o=>({x:o.xy[0],y:o.xy[1],r:rr(o.a.v)}))).join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
-  gDots.select('.home').raise();scaleDots();legend(rp);
-  $('empty').style.display='none';
-  if(fit){const P2=[...pts.sort((a,b)=>b.a.v-a.a.v).slice(0,10).map(o=>o.xy),proj(YEREVAN)];if(dp)P2.push([dx0,dy0]);fitPts(P2,true)}
-}
-function showCmpTip(e,a){
-  $('tip').innerHTML=`<h4>${pname(a.c)}</h4><div class="tp">${fmtP(a.p)} <small>${t('perkg')}</small></div><table><tr><td>${t('value_s')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('weight_s')}</td><td>${t('vfmt')(a.kg)}</td></tr></table>`;
-  placeTip(e);
-}
-
 /* ---------- map ---------- */
-let svg,gRoot,gLand,gArcs,gDots,proj,path,zoom,W=700,H=380,K=1;
+let svg,gRoot,gLand,gArcs,gDots,proj,path,zoom,W=900,H=520,K=1;
 function initMap(){
-  svg=d3.select('#map');const box=$('mapbox');W=box.clientWidth||700;H=box.clientHeight||380;
+  svg=d3.select('#map');const box=$('mapbox');W=box.clientWidth||900;H=box.clientHeight||520;
   svg.attr('viewBox',`0 0 ${W} ${H}`);
-  proj=d3.geoNaturalEarth1().fitExtent([[6,6],[W-6,H-6]],{type:'Sphere'});path=d3.geoPath(proj);
+  proj=d3.geoNaturalEarth1().fitExtent([[10,10],[W-10,H-10]],{type:'Sphere'});path=d3.geoPath(proj);
   gRoot=svg.append('g');gLand=gRoot.append('g');gArcs=gRoot.append('g');gDots=gRoot.append('g');
   gLand.selectAll('path').data(WORLD.features).join('path').attr('class','country').attr('d',path)
     .on('mousemove',(e,d)=>{const a=d.__a;if(a)showTip(e,a);else hideTip()}).on('mouseleave',hideTip)
     .on('click',(e,d)=>{if(d.__a)toggle(d.__a.c)});
   const [hx,hy]=proj(YEREVAN);
+  gDots.append('circle').attr('class','homepulse').attr('cx',hx).attr('cy',hy).attr('r',6);
   gDots.append('circle').attr('class','home').attr('cx',hx).attr('cy',hy).attr('r',4);
   zoom=d3.zoom().scaleExtent([1,40]).filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey||document.activeElement===svg.node()):!e.button).on('zoom',e=>{gRoot.attr('transform',e.transform);K=e.transform.k;scaleDots()});
   svg.attr('tabindex',0).call(zoom).on('dblclick.zoom',null);
   $('zin').onclick=()=>svg.transition().duration(350).call(zoom.scaleBy,1.6);
   $('zout').onclick=()=>svg.transition().duration(350).call(zoom.scaleBy,1/1.6);
-  $('zfit').onclick=()=>mode==='cmp'?render(true):fitView(true);
+  $('zfit').onclick=()=>fitView(true);
 }
 function resizeMap(){const box=$('mapbox');if(!svg||(box.clientWidth===W&&box.clientHeight===H))return;svg.selectAll('*').remove();initMap()}
-function scaleDots(){gDots.selectAll('.dot').attr('r',d=>d.r/K);gDots.select('.home').attr('r',4.5/K)}
+function scaleDots(){gDots.selectAll('.dot').attr('r',d=>d.r/K);gDots.select('.home').attr('r',4.5/K);gDots.select('.homepulse').attr('r',10/K)}
 function drawMap(fit){
   const [hx,hy]=proj(YEREVAN);
   gLand.selectAll('path').classed('dest',false).each(d=>{d.__r=null}).on('mousemove',(e,d)=>{const a=d.__a;if(a)showTip(e,a);else hideTip()}).on('click',(e,d)=>{if(d.__a)toggle(d.__a.c)});
+  gArcs.selectAll('path.arc').style('stroke',null).style('stroke-opacity',null);
   const parts=R.parts.filter(a=>PART.get(a.c)&&PART.get(a.c).lat!=null);
   const byNum=new Map();parts.forEach(a=>{const n=PART.get(a.c).n;if(n)byNum.set(n,a)});
-  const rp=rampOf(parts.filter(a=>!excluded.has(a.c)).map(a=>a.pkg||0));
+  const prices=parts.filter(a=>!excluded.has(a.c)&&a.pkg).map(a=>a.pkg).sort((x,y)=>x-y);
+  const lo=prices.length?d3.quantile(prices,.05):1, hi_=prices.length?d3.quantile(prices,.95):2;
+  const ramp=d3.scaleSequentialLog(d3.interpolateRgb(css('--ramp0'),css('--ramp1'))).domain([Math.max(lo,1e-6),Math.max(hi_,lo*1.01)]).clamp(true);
   gLand.selectAll('path').each(function(d){const a=byNum.get(d.id);d.__a=a||null;
-    const s=d3.select(this);s.classed('has',!!a).classed('off',!!a&&excluded.has(a.c));
-    s.style('fill',a&&!excluded.has(a.c)&&a.pkg?rp.f(a.pkg):null)});
-  const maxv=d3.max(parts,a=>a.v)||1, w=d3.scaleSqrt().domain([0,maxv]).range([.8,9]), rr=d3.scaleSqrt().domain([0,maxv]).range([2,7]);
+    const s=d3.select(this);s.classed('has',!!a).classed('off',!!a&&excluded.has(a.c)).classed('arm',d.id==='051');
+    s.style('fill',d.id==='051'?null:(a&&!excluded.has(a.c)&&a.pkg?ramp(a.pkg):null))});
+  const maxv=d3.max(parts,a=>a.v)||1, w=d3.scaleSqrt().domain([0,maxv]).range([.8,10]), rr=d3.scaleSqrt().domain([0,maxv]).range([2,8]);
   const vis=parts.filter(a=>!excluded.has(a.c)).sort((a,b)=>a.v-b.v);
   const arcD=a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);const dx=x-hx,dy=y-hy,dist=Math.hypot(dx,dy)||1;
-    const bend=Math.min(.32,.18+40/dist);return `M${hx},${hy}Q${(hx+x)/2-dy*bend},${(hy+y)/2+dx*bend} ${x},${y}`};
+    const bend=Math.min(.32,.18+40/dist);const cx=(hx+x)/2-dy*bend,cy=(hy+y)/2+dx*bend;return `M${hx},${hy}Q${cx},${cy} ${x},${y}`};
   gArcs.selectAll('path.arc').data(vis,a=>a.c).join('path').attr('class','arc').attr('d',arcD).style('stroke-width',a=>w(a.v)+'px')
     .on('mousemove',(e,a)=>{showTip(e,a);d3.select(e.currentTarget).classed('hi',true)}).on('mouseleave',e=>{hideTip();d3.select(e.currentTarget).classed('hi',false)})
     .on('click',(e,a)=>toggle(a.c));
   gArcs.selectAll('path.flow').data(vis,a=>a.c).join('path').attr('class','flow'+(flow==='M'?' rev':'')).attr('d',arcD).style('stroke-width',a=>Math.max(1.2,w(a.v)*.45)+'px');
   gDots.selectAll('circle.dot').data(vis.map(a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);return {x,y,r:rr(a.v)}}))
     .join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
-  gDots.select('.home').raise();scaleDots();
+  gDots.select('.homepulse').raise();gDots.select('.home').raise();scaleDots();
   $('empty').style.display=vis.length?'none':'flex';$('empty').textContent=t('nodata');
-  legend(rp);
+  $('legend').innerHTML=`<div><div>${t('price')}</div><div class="ramp" style="background:linear-gradient(90deg,${css('--ramp0')},${css('--ramp1')})"></div><div class="ends"><span>${fmtP(lo)}</span><span>${fmtP(hi_)}</span></div></div>
+    <div><div>${t('width')}</div><svg width="90" height="16"><line x1="2" x2="28" y1="12" y2="12" stroke-width="1"/><line x1="34" x2="60" y1="10" y2="10" stroke-width="4"/><line x1="66" x2="88" y1="9" y2="9" stroke-width="8"/></svg></div>`;
   if(fit)fitView(true);
 }
 function fitView(anim){
@@ -612,24 +517,23 @@ function fitView(anim){
 }
 function fitPts(pts,anim){
   const [x0,y0,x1,y1]=[d3.min(pts,p=>p[0]),d3.min(pts,p=>p[1]),d3.max(pts,p=>p[0]),d3.max(pts,p=>p[1])];
-  const pad=24, aw=W-2*pad, ah=H-2*pad-24;
+  const pad=30, aw=W-2*pad, ah=H-2*pad-30;
   let k=Math.min(aw/Math.max(x1-x0,80),ah/Math.max(y1-y0,60))*.85;k=Math.max(1,Math.min(k,12));
   const tr=d3.zoomIdentity.translate(pad+aw/2-k*(x0+x1)/2,pad+ah/2-k*(y0+y1)/2).scale(k);
-  (anim&&!REDUCED?svg.transition().duration(800):svg).call(zoom.transform,tr);
+  (anim?svg.transition().duration(800):svg).call(zoom.transform,tr);
 }
 function showTip(e,a){
   const off=excluded.has(a.c);
   const unit=R.unit&&T[L].units[R.unit]?T[L].units[R.unit]:R.unit;
   $('tip').innerHTML=`<h4>${pname(a.c)}</h4>${a.pkg?`<div class="tp">${fmtP(a.pkg)} <small>${t('perkg')}</small></div>`:`<div>${t('noprice')}</div>`}
-   <table>${a.pq?`<tr><td>${t('perunit')(unit)}</td><td>${fmtP(a.pq)}</td></tr>`:''}<tr><td>${t('value_s')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('weight_s')}</td><td>${t('vfmt')(a.kg)}</td></tr>
-   <tr><td>${t('months')}</td><td>${a.ms.size}</td></tr>${off?`<tr><td colspan="2">${t('excl')}</td></tr>`:''}</table>`;
+   <table>${a.pq?`<tr><td>${t('perunit')(unit)}</td><td>${fmtP(a.pq)}</td></tr>`:''}<tr><td>${t('value')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(a.kg)}</td></tr>
+   <tr><td>${t('share')}</td><td>${off?'–':pct(a.v/(R.tot.v||1))}</td></tr><tr><td>${t('months')}</td><td>${a.ms.size}</td></tr></table>
+   <div class="act">${off?t('click_on'):t('click_off')}</div>`;
   placeTip(e);
 }
-function placeTip(e){const tip=$('tip');let x=e.clientX+14,y=e.clientY+14;if(x+220>innerWidth)x=Math.max(8,e.clientX-230);if(y+190>innerHeight)y-=200;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
+function placeTip(e){const tip=$('tip');let x=e.clientX+16,y=e.clientY+16;if(x+250>innerWidth)x-=270;if(y+210>innerHeight)y-=220;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
 function hideTip(){$('tip').style.opacity=0}
-document.addEventListener('touchstart',e=>{if(!e.target.closest('#map'))hideTip()},{passive:true});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{resizeMap();if(rec)render(true)},250)});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(rec)render(false)});
 </script>
 </body>
 </html>
