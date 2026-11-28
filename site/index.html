@@ -197,7 +197,7 @@ const T={
   yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, $",
   ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",
   showall:n=>`Բոլորը (${n})`,showless:"Քիչ",nodata:"Տվյալներ չկան",noprice:"Քաշ չկա",excl:"Բացառված է",
-  method:"Մեթոդ՝ գին = արժեք ÷ քաշ։ Յուրաքանչյուր ապրանքի համար բացառվում են այն ամսական գրառումները, որոնց գինը միջնարժեքից 5 անգամ բարձր կամ ցածր է։",updated:"Թարմացվել է",src:"Աղբյուր՝ ՄԱԿ Comtrade, ՀՀ ՊԵԿ",
+  method:"Մեթոդ՝ գին = արժեք ÷ քաշ։ Յուրաքանչյուր ապրանքի համար բացառվում են այն ամսական գրառումները, որոնց գինը միջնարժեքից 5 անգամ բարձր կամ ցածր է։",updated:"Թարմացվել է",dl:{month:"Ամիս",country:"Երկիր",value:"Արժեք, ԱՄՆ դոլար",kg:"Զուտ քաշ, կգ",price:"Գին, $/կգ",qty:"Քանակ",unit:"Միավոր",code:"ԱՏԳ ԱԱ ծածկագիր",product:"Ապրանք",flow:"Ուղղություն",period:"Ժամանակահատված",avg:"Միջին գին, $/կգ",total:"Ընդամենը",summary:"Ամփոփում",data:"Ամսական տվյալներ",src:"Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվություն։ Գին = արժեք ÷ քաշ։ Բացառված են միջնարժեքից 5 անգամ բարձր կամ ցածր գներով ամսական գրառումները։"},src:"Աղբյուր՝ ՄԱԿ Comtrade, ՀՀ ՊԵԿ",
   vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":Math.round(x).toLocaleString('hy-AM'),
   kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
@@ -210,7 +210,7 @@ const T={
   yearly:"Yearly",monthly:"Monthly",tsval:"Value, $",
   ct_X:"Destinations",ct_M:"Origins",
   showall:n=>`All (${n})`,showless:"Fewer",nodata:"No data",noprice:"No weight",excl:"Excluded",
-  method:"Method: price = value ÷ weight. For each product, monthly records with a price more than 5 times above or below the median are left out.",updated:"Updated",src:"Source: UN Comtrade, State Revenue Committee of Armenia",
+  method:"Method: price = value ÷ weight. For each product, monthly records with a price more than 5 times above or below the median are left out.",updated:"Updated",dl:{month:"Month",country:"Country",value:"Value, USD",kg:"Net weight, kg",price:"Price, $/kg",qty:"Quantity",unit:"Unit",code:"HS code",product:"Product",flow:"Flow",period:"Period",avg:"Average price, $/kg",total:"Total",summary:"Summary",data:"Monthly data",src:"Source: UN Comtrade, reported by Armenia. Price = value ÷ weight. Monthly records with a price more than 5 times above or below the median are left out."},src:"Source: UN Comtrade, State Revenue Committee of Armenia",
   vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+" bn":x>=1e6?(x/1e6).toFixed(1)+" m":x>=1e3?(x/1e3).toFixed(0)+" k":String(Math.round(x)),
   kgfmt:x=>x>=1000?x/1000+" t":x+" kg",
   loc:"en-GB",units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
@@ -312,7 +312,8 @@ function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
   const b=META.built.split('-');
-  $('foot').innerHTML=`${t('updated')} ${b[2]}.${b[1]}.${b[0]} · ${t('src')} · <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a><div class="method">${t('method')}</div>`;
+  $('foot').innerHTML=`${t('updated')} ${b[2]}.${b[1]}.${b[0]} · ${t('src')} · <a href="#" id="dlx">Excel</a> · <a href="#" id="dlc">CSV</a><div class="method">${t('method')}</div>`;
+  $('dlx').onclick=e=>{e.preventDefault();download('xlsx')};$('dlc').onclick=e=>{e.preventDefault();download('csv')};
   history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}`);
   syncFilters();
   R=compute();if(!R)return;
@@ -394,6 +395,33 @@ function drawDetail(c){
     .on('mousemove',(e,b)=>{$('tip').innerHTML=`<h4>${b.lab}</h4><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.v/b.kg:null)}</td></tr></table>`;placeTip(e)})
     .on('mouseleave',hideTip);
 }
+
+/* ---------- download: only the product on screen, with the period and filters on screen ---------- */
+function ym(i){const k=mabs(i);return `${Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`}
+function download(kind){
+  if(!rec||!R)return;
+  const D=t('dl'),F=rec.f[flow],unit=F.u||'';
+  const rows=clean(F.r.filter(r=>r[0]>=from&&r[0]<=to)).sort((a,b)=>a[0]-b[0]||b[2]-a[2])
+    .map(r=>[ym(r[0]),pname(r[1]),Math.round(r[2]),r[3],r[3]>0?+(r[2]/r[3]).toFixed(4):'',r[4]||'',r[4]?unit:'']);
+  const head=[D.month,D.country,D.value,D.kg,D.price,D.qty,D.unit];
+  const name=`${rec.hs}_${flow==='X'?'export':'import'}_${ym(from)}_${ym(to)}`;
+  if(kind==='csv'){
+    const esc=v=>{v=String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    const txt='﻿'+[head,...rows].map(r=>r.map(esc).join(',')).join('\r\n');
+    save(new Blob([txt],{type:'text/csv;charset=utf-8'}),name+'.csv');return;
+  }
+  const go=()=>{
+    const wb=XLSX.utils.book_new();
+    const sum=[[D.code,rec.hs],[D.product,prodName(rec)],[D.flow,t(flow==='X'?'export':'import')],[D.period,`${ym(from)} – ${ym(to)}`],
+      [D.avg,R.tot.pkg!=null?+R.tot.pkg.toFixed(4):''],[D.value,Math.round(R.tot.v)],[D.kg,Math.round(R.tot.kg)],[],[D.src]];
+    const ws1=XLSX.utils.aoa_to_sheet(sum);ws1['!cols']=[{wch:24},{wch:80}];
+    const ws2=XLSX.utils.aoa_to_sheet([head,...rows]);ws2['!cols']=[{wch:10},{wch:28},{wch:16},{wch:16},{wch:14},{wch:12},{wch:8}];
+    XLSX.utils.book_append_sheet(wb,ws1,D.summary.slice(0,31));XLSX.utils.book_append_sheet(wb,ws2,D.data.slice(0,31));
+    XLSX.writeFile(wb,name+'.xlsx');
+  };
+  if(window.XLSX)go();else{const sc=document.createElement('script');sc.src='vendor/xlsx.mini.min.js';sc.onload=go;document.head.appendChild(sc)}
+}
+function save(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 /* ---------- map ---------- */
 let svg,gRoot,gLand,gArcs,gDots,proj,path,zoom,W=900,H=540,K=1;
