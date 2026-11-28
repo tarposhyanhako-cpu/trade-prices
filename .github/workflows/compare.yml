@@ -64,6 +64,9 @@ jobs:
           { cat data/qc/report.md; echo; echo "---"; echo "The live page was not changed. The next run tries again. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
           if [ -n "$n" ]; then gh issue comment "$n" -F body.md
           else gh issue create --title "Trade prices: automatic check found a problem" --label quality-check -F body.md; fi
+      - name: Add the city prices page (last checked month)
+        if: steps.qc.outcome == 'success'
+        run: Rscript R/city_site.R
       - uses: actions/configure-pages@v5
         if: steps.qc.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3

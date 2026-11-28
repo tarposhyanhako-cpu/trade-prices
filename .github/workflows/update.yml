@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["R/build.R", "R/fetch.R", "R/check.R", ".github/workflows/update.yml", "site/**", "data/ref/**"]
+    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_build.R", "R/city_site.R", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**"]
 
 permissions:
   contents: write
@@ -46,6 +46,16 @@ jobs:
       - name: Calculate average prices
         run: Rscript R/build.R
 
+      - name: City prices (monthly; only with a Numbeo API key)
+        id: city
+        continue-on-error: true   # a problem here never stops the trade prices page
+        env:
+          NUMBEO_API_KEY: ${{ secrets.NUMBEO_API_KEY }}
+        run: |
+          if [ -z "$NUMBEO_API_KEY" ]; then echo "No NUMBEO_API_KEY secret: city prices skipped."; exit 0; fi
+          Rscript R/city_fetch.R
+          Rscript R/city_build.R
+
       - name: Quality checks
         id: qc
         continue-on-error: true
@@ -63,7 +73,7 @@ jobs:
             msg="Weekly update $(date -u +%Y-%m-%d): checks passed"
           else
             git checkout -- data/raw data/fetch_log.json 2>/dev/null || true
-            git add data/qc/last_run.json data/qc/report.md
+            git add data/qc/last_run.json data/qc/report.md data/city
             msg="Weekly update $(date -u +%Y-%m-%d): checks failed, page not changed"
           fi
           git commit -m "$msg" || echo "Nothing to save"
@@ -76,14 +86,17 @@ jobs:
         run: |
           gh label create quality-check --color B8264A --description "Automatic data checks" 2>/dev/null || true
           n=$(gh issue list --state open --label quality-check --json number -q '.[0].number')
-          if [ "${{ steps.qc.outcome }}" != "success" ] || [ "${{ steps.fetch.outcome }}" != "success" ]; then
-            { cat data/qc/report.md; echo; echo "---"; echo "The live page was not changed if a check failed. Nothing to do in most cases: the next weekly run tries again and closes this issue when everything passes. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+          if [ "${{ steps.qc.outcome }}" != "success" ] || [ "${{ steps.fetch.outcome }}" != "success" ] || [ "${{ steps.city.outcome }}" = "failure" ]; then
+            { cat data/qc/report.md; [ -f data/city/report.md ] && { echo; cat data/city/report.md; }; echo; echo "---"; echo "The live page was not changed if a check failed. Nothing to do in most cases: the next weekly run tries again and closes this issue when everything passes. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
             if [ -n "$n" ]; then gh issue comment "$n" -F body.md
             else gh issue create --title "Trade prices: automatic check found a problem" --label quality-check -F body.md; fi
           elif [ -n "$n" ]; then
             gh issue close "$n" -c "Checks passed and the download worked on $(date -u +%Y-%m-%d). The page is up to date."
           fi
 
+      - name: Add the city prices page (last checked month)
+        if: steps.qc.outcome == 'success'
+        run: Rscript R/city_site.R
       - uses: actions/configure-pages@v5
         if: steps.qc.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3

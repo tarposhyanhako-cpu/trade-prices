@@ -1,0 +1,171 @@
+{
+"name": "Yerevan, Armenia",
+"currency": "AMD",
+"contributors12months": 100,
+"monthLastUpdate": 11,
+"yearLastUpdate": 2026,
+"city_id": 1,
+"prices": [
+{
+"item_id": 1,
+"item_name": "Cappuccino (regular), Restaurants",
+"average_price": 705.12,
+"lowest_price": 493.59,
+"highest_price": 987.17,
+"data_points": 11
+},
+{
+"item_id": 2,
+"item_name": "Meal, Inexpensive Restaurant, Restaurants",
+"average_price": 3669.02,
+"lowest_price": 2568.32,
+"highest_price": 5136.63,
+"data_points": 66
+},
+{
+"item_id": 3,
+"item_name": "Domestic Beer (0.5 liter draught), Restaurants",
+"average_price": 1423.34,
+"lowest_price": 996.34,
+"highest_price": 1992.68,
+"data_points": 63
+},
+{
+"item_id": 4,
+"item_name": "Water (0.33 liter bottle), Restaurants",
+"average_price": 496.81,
+"lowest_price": 347.77,
+"highest_price": 695.54,
+"data_points": 29
+},
+{
+"item_id": 5,
+"item_name": "Loaf of Fresh White Bread (500g), Markets",
+"average_price": 417.3,
+"lowest_price": 292.11,
+"highest_price": 584.22,
+"data_points": 6
+},
+{
+"item_id": 6,
+"item_name": "Milk (regular), (1 liter), Markets",
+"average_price": 354.18,
+"lowest_price": 247.93,
+"highest_price": 495.85,
+"data_points": 52
+},
+{
+"item_id": 7,
+"item_name": "Eggs (regular) (12), Markets",
+"average_price": 905.36,
+"lowest_price": 633.75,
+"highest_price": 1267.51,
+"data_points": 3
+},
+{
+"item_id": 8,
+"item_name": "Chicken Fillets (1kg), Markets",
+"average_price": 2795.1,
+"lowest_price": 1956.57,
+"highest_price": 3913.14,
+"data_points": 37
+},
+{
+"item_id": 9,
+"item_name": "Apples (1kg), Markets",
+"average_price": 703.86,
+"lowest_price": 492.71,
+"highest_price": 985.41,
+"data_points": 32
+},
+{
+"item_id": 10,
+"item_name": "Tomato (1kg), Markets",
+"average_price": 813.66,
+"lowest_price": 569.56,
+"highest_price": 1139.12,
+"data_points": 16
+},
+{
+"item_id": 11,
+"item_name": "Cigarettes 20 Pack (Marlboro), Markets",
+"average_price": 2070.55,
+"lowest_price": 1449.39,
+"highest_price": 2898.77,
+"data_points": 6
+},
+{
+"item_id": 12,
+"item_name": "One-way Ticket (Local Transport), Transportation",
+"average_price": 452.34,
+"lowest_price": 316.64,
+"highest_price": 633.27,
+"data_points": 72
+},
+{
+"item_id": 13,
+"item_name": "Taxi 1km (Normal Tariff), Transportation",
+"average_price": 337.69,
+"lowest_price": 236.39,
+"highest_price": 472.77,
+"data_points": 51
+},
+{
+"item_id": 14,
+"item_name": "Gasoline (1 liter), Transportation",
+"average_price": 501.79,
+"lowest_price": 351.25,
+"highest_price": 702.5,
+"data_points": 57
+},
+{
+"item_id": 15,
+"item_name": "Apartment (1 bedroom) in City Centre, Rent Per Month",
+"average_price": 338265.03,
+"lowest_price": 236785.52,
+"highest_price": 473571.04,
+"data_points": 70
+},
+{
+"item_id": 16,
+"item_name": "Basic (Electricity, Heating, Cooling, Water, Garbage) for 85m2 Apartment, Utilities (Monthly)",
+"average_price": 53230.76,
+"lowest_price": 37261.53,
+"highest_price": 74523.06,
+"data_points": 59
+},
+{
+"item_id": 17,
+"item_name": "Internet (60 Mbps or More, Unlimited Data, Cable/ADSL), Utilities (Monthly)",
+"average_price": 10457.37,
+"lowest_price": 7320.16,
+"highest_price": 14640.32,
+"data_points": 73
+},
+{
+"item_id": 18,
+"item_name": "Fitness Club, Monthly Fee for 1 Adult, Sports And Leisure",
+"average_price": 10928.71,
+"lowest_price": 7650.1,
+"highest_price": 15300.2,
+"data_points": 32
+},
+{
+"item_id": 19,
+"item_name": "Cinema, International Release, 1 Seat, Sports And Leisure",
+"average_price": 3336.08,
+"lowest_price": 2335.25,
+"highest_price": 4670.51,
+"data_points": 61
+},
+{
+"item_id": 20,
+"item_name": "Average Monthly Net Salary (After Tax), Salaries And Financing",
+"average_price": 719562.63,
+"lowest_price": 503693.84,
+"highest_price": 1007387.68,
+"data_points": 5
+}
+],
+"_note": "TEST DATA - not real prices"
+}

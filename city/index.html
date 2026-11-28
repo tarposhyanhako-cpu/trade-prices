@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Գները Երևանում և այլ քաղաքներում</title>
+<style>
+@font-face{font-family:Inter;src:url(VENDOR/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(VENDOR/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Inter;src:url(VENDOR/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+/* Colours from Armenian nature: apricot (Yerevan), Lake Sevan blue (the other city), tuff stone (page) */
+:root{
+  --bg:#F3EFE7;--card:#FFFFFF;--text:#1A2B33;--line:#E2DDD2;
+  --home:#D9772B;--home-l:#F6DCC4;--city:#1E6F8C;--city-l:#CFE6EE;
+  --land:#E9E4DA;--sea:#FFFFFF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 40px}
+.top{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--home);display:block;flex:none;box-shadow:16px 0 0 var(--city)}
+.brand span{margin-left:18px}
+.lang{margin-left:auto;display:flex;background:var(--card);border-radius:10px;padding:3px;border:1px solid var(--line)}
+.lang button{border:0;background:none;padding:6px 12px;font-size:16px;font-weight:700;border-radius:7px;cursor:pointer}
+.lang button.on{background:var(--text);color:#fff}
+
+/* product picker */
+.groups{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.groups button{flex:none;border:1.5px solid var(--text);background:transparent;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;cursor:pointer}
+.groups button.on{background:var(--text);color:#fff}
+.prods{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.prods::-webkit-scrollbar{display:none}
+.prods button{flex:none;border:0;background:var(--card);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.prods button.on{background:var(--home);color:#fff}
+
+/* the comparison */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:10px}
+.side{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05);min-width:0}
+.side .who{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.side .who i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
+.side.h .who i{background:var(--home)}.side.c .who i{background:var(--city)}
+.side .p{font-size:48px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:8px;white-space:nowrap}
+.side.h .p{color:var(--home)}.side.c .p{color:var(--city)}
+.side .p small{font-size:22px;margin-left:4px}
+.side select{margin-top:2px;border:0;background:transparent;font-size:18px;font-weight:700;padding:0;cursor:pointer;max-width:100%}
+.side .unc{font-size:15px;margin-top:6px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px;text-align:center}
+.mid .pct{font-size:40px;font-weight:700;line-height:1}
+.mid .lab{font-size:16px;margin-top:6px;font-weight:600}
+
+/* map and list */
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden}
+.mapbox{position:relative;height:520px}
+#map{width:100%;height:100%;display:block;touch-action:none}
+.country{fill:var(--land);stroke:#fff;stroke-width:.6px;vector-effect:non-scaling-stroke}
+.pin{cursor:pointer}
+.pin circle{vector-effect:non-scaling-stroke;transition:r .25s}
+.pin text{font-size:14px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.key{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;font-size:15px;font-weight:600;background:rgba(255,255,255,.9);padding:8px 12px;border-radius:12px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:50%;display:block}
+.list{padding:8px 0}
+.row{display:grid;grid-template-columns:1fr 1.1fr auto;gap:10px;align-items:center;padding:9px 18px;cursor:pointer}
+.row:hover{background:#FAF8F4}
+.row.sel{background:var(--city-l)}
+.row.home{background:var(--home-l);font-weight:700}
+.row .nm{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bar{height:10px;border-radius:5px;background:var(--city);opacity:.85}
+.row.more .bar{background:transparent;border:2px solid var(--city);opacity:1}
+.row.home .bar{background:var(--home);opacity:1}
+.row .v{font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
+.sep{font-size:15px;font-weight:700;padding:10px 18px 4px}
+.tip{position:fixed;pointer-events:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:10px 14px;font-size:16px;opacity:0;transition:opacity .12s;z-index:9}
+.tip b{display:block;font-size:20px}
+footer{margin-top:18px;font-size:15px;line-height:1.55}
+footer a{color:var(--city);font-weight:600}
+.note{font-size:14px;margin-top:4px}
+.fade{transition:opacity .2s}.fade.out{opacity:0}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.mapbox{height:400px}}
+@media(max-width:560px){.vs{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3;flex-direction:row;gap:12px;min-width:0;padding:4px 0}.mid .pct{font-size:34px}.side{padding:14px 14px}.side .p{font-size:34px}.side .p small{font-size:17px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><i></i><span data-t="brand"></span></div>
+    <div class="lang"><button id="lhy">ՀԱՅ</button><button id="len">ENG</button></div>
+  </div>
+
+  <div class="groups" id="groups"></div>
+  <div class="prods" id="prods"></div>
+
+  <div class="vs">
+    <div class="side h"><div class="who"><i></i><span id="hname"></span></div><div class="p"><span id="hp">–</span><small>֏</small></div><div class="unc" id="hunc"></div></div>
+    <div class="mid"><div class="pct" id="pct">–</div><div class="lab" id="plab"></div></div>
+    <div class="side c"><div class="who"><i></i><select id="csel"></select></div><div class="p"><span id="cp">–</span><small>֏</small></div><div class="unc" id="cunc"></div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card mapbox"><svg id="map"></svg><div class="key" id="key"></div></div>
+    <div class="card"><div class="list fade" id="list"></div></div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const V=document.currentScript.dataset.vendor||(location.pathname.includes('/city/')?'../vendor/':'vendor/');
+document.querySelectorAll('style').forEach(s=>s.textContent=s.textContent.replaceAll('VENDOR/',V));
+const T={
+ hy:{brand:"Գները Երևանում և այլ քաղաքներում",groups:{cafe:"Սրճարան",food:"Խանութ",transport:"Տրանսպորտ",home:"Բնակարան",leisure:"Ժամանց",salary:"Աշխատավարձ"},
+  dearer:"թանկ է Երևանում",cheaper:"էժան է Երևանում",same:"նույնն է",
+  cheaperT:"Երևանից էժան",dearerT:"Երևանից թանկ",unc:"Քիչ տվյալ",
+  keyC:"Էժան է, քան Երևանում",keyD:"Թանկ է, քան Երևանում",
+  foot:(m,b)=>`Թարմացվել է ${b} · Գները՝ <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · Փոխարժեքները՝ ՀՀ Կենտրոնական բանկ`,
+  method:n=>`Մեթոդ՝ Numbeo-ի միջին գինը քաղաքում, վերահաշվարկված դրամի ՀՀ ԿԲ փոխարժեքով։ «Քիչ տվյալ»՝ ${n}-ից պակաս մուտքագրում։`,
+  loc:"hy-AM",mon:['հունվար','փետրվար','մարտ','ապրիլ','մայիս','հունիս','հուլիս','օգոստոս','սեպտեմբեր','հոկտեմբեր','նոյեմբեր','դեկտեմբեր']},
+ en:{brand:"Prices in Yerevan and other cities",groups:{cafe:"Café",food:"Shop",transport:"Transport",home:"Home",leisure:"Leisure",salary:"Salary"},
+  dearer:"dearer in Yerevan",cheaper:"cheaper in Yerevan",same:"the same",
+  cheaperT:"Cheaper than Yerevan",dearerT:"Dearer than Yerevan",unc:"Few reports",
+  keyC:"Cheaper than in Yerevan",keyD:"Dearer than in Yerevan",
+  foot:(m,b)=>`Updated ${b} · Prices: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · Exchange rates: Central Bank of Armenia`,
+  method:n=>`Method: Numbeo average price in the city, converted to drams at the Central Bank of Armenia rate. "Few reports": fewer than ${n} entries.`,
+  loc:"en-GB",mon:['January','February','March','April','May','June','July','August','September','October','November','December']}
+};
+const STILL=new URLSearchParams(location.search).has('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L=(()=>{try{return localStorage.getItem('cp_lang')||'hy'}catch(e){return 'hy'}})();
+let D=null,prod='cappuccino',group='cafe',cmp='Rome',WORLD=null;
+const $=id=>document.getElementById(id), t=k=>T[L][k];
+const amd=x=>x==null?'–':Math.round(x).toLocaleString(t('loc'));
+const cname=id=>{const c=D.cities.find(c=>c.id===id);return c?c[L]:id};
+const price=(p,c)=>{const v=(D.prices[p]||{})[c];return v?{v:v[0],n:v[1]}:null};
+function load(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+
+Promise.all([load(V+'d3.min.js').then(()=>load(V+'topojson-client.min.js')),fetch('data.json',{cache:'no-cache'}).then(r=>r.json())])
+.then(([_,d])=>{D=d;return fetch(V+'countries-50m.json').then(r=>r.json())}).then(w=>{
+  WORLD=topojson.feature(w,w.objects.countries);
+  const h=decodeURIComponent(location.hash.slice(1)).split('/');
+  if(h[0]&&D.prices[h[0]])prod=h[0];if(h[1]&&D.cities.some(c=>c.id===h[1]))cmp=h[1];
+  group=(D.products.find(p=>p.id===prod)||{}).group||'cafe';
+  initMap();setLang(L);
+});
+
+function setLang(l){
+  L=l;try{localStorage.setItem('cp_lang',l)}catch(e){}
+  document.documentElement.lang=l==='hy'?'hy':'en';document.title=t('brand');
+  $('lhy').classList.toggle('on',l==='hy');$('len').classList.toggle('on',l==='en');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('csel').innerHTML=D.cities.filter(c=>c.id!==D.meta.home).map(c=>`<option value="${c.id}">${c[L]}</option>`).join('');
+  $('key').innerHTML=`<span><i style="background:var(--city)"></i>${t('keyC')}</span><span><i style="border:2.5px solid var(--city)"></i>${t('keyD')}</span>`;
+  const [y,m]=D.meta.month.split('-'),b=D.meta.built.split('-');
+  $('foot').innerHTML=t('foot')(`${t('mon')[+m-1]} ${y}`,`${b[2]}.${b[1]}.${b[0]}`)+`<div class="note">${t('method')(D.meta.min_points)}</div>`;
+  drawPicker();render(true);
+}
+$('lhy').onclick=()=>setLang('hy');$('len').onclick=()=>setLang('en');
+$('csel').onchange=e=>{cmp=e.target.value;render(false)};
+
+function drawPicker(){
+  const groups=[...new Set(D.products.map(p=>p.group))];
+  $('groups').innerHTML=groups.map(g=>`<button data-g="${g}" class="${g===group?'on':''}">${t('groups')[g]}</button>`).join('');
+  $('groups').querySelectorAll('button').forEach(b=>b.onclick=()=>{group=b.dataset.g;const first=D.products.find(p=>p.group===group);prod=first.id;drawPicker();render(true)});
+  $('prods').innerHTML=D.products.filter(p=>p.group===group).map(p=>`<button data-p="${p.id}" class="${p.id===prod?'on':''}">${p[L]}</button>`).join('');
+  $('prods').querySelectorAll('button').forEach(b=>b.onclick=()=>{prod=b.dataset.p;drawPicker();render(true)});
+}
+
+/* numbers count up from zero when a product opens */
+function countUp(el,to,fresh){
+  cancelAnimationFrame(el._r);if(to==null){el.textContent='–';el.dataset.v=0;return}
+  if(STILL){el.textContent=amd(to);el.dataset.v=to;return}
+  const from=fresh?0:(+el.dataset.v||0);el.dataset.v=to;const t0=performance.now();
+  const step=n=>{const k=Math.min(1,(n-t0)/650),e=1-Math.pow(1-k,3);el.textContent=amd(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)};
+  el._r=requestAnimationFrame(step);
+}
+function render(fresh){
+  history.replaceState(null,'',location.pathname+location.search+`#${prod}/${cmp}`);
+  $('csel').value=cmp;$('hname').textContent=cname(D.meta.home);
+  const H=price(prod,D.meta.home),C=price(prod,cmp);
+  countUp($('hp'),H&&H.v,fresh);countUp($('cp'),C&&C.v,fresh);
+  $('hunc').textContent=H&&H.n<D.meta.min_points?t('unc'):'';$('cunc').textContent=C&&C.n<D.meta.min_points?t('unc'):'';
+  if(H&&C){const d=H.v/C.v-1,r=Math.round(d*100);
+    $('pct').textContent=r===0?'0%':(r>0?'+':'−')+Math.abs(r)+'%';$('pct').style.color=r>0?'var(--home)':r<0?'var(--city)':'var(--text)';
+    $('plab').textContent=r===0?t('same'):r>0?t('dearer'):t('cheaper');}
+  else{$('pct').textContent='–';$('plab').textContent=''}
+  drawList();drawPins();
+}
+
+function drawList(){
+  const home=D.meta.home,H=price(prod,home);
+  const rows=D.cities.map(c=>({id:c.id,p:price(prod,c.id)})).filter(r=>r.p).sort((a,b)=>a.p.v-b.p.v);
+  const max=d3.max(rows,r=>r.p.v)||1;
+  const row=r=>`<div class="row ${r.id===home?'home':''} ${r.id===cmp?'sel':''} ${H&&r.p.v>H.v?'more':''}" data-c="${r.id}"><span class="nm">${cname(r.id)}</span><span><div class="bar" style="width:${Math.max(4,100*r.p.v/max)}%"></div></span><span class="v">${amd(r.p.v)} ֏${r.p.n<D.meta.min_points?' ~':''}</span></div>`;
+  const cheap=rows.filter(r=>H&&r.p.v<H.v),dear=rows.filter(r=>H&&r.p.v>H.v);
+  const html=(cheap.length?`<div class="sep">${t('cheaperT')}</div>`+cheap.map(row).join(''):'')+(H?row({id:home,p:H}):'')+(dear.length?`<div class="sep">${t('dearerT')}</div>`+dear.map(row).join(''):'');
+  const el=$('list');el.classList.add('out');setTimeout(()=>{el.innerHTML=html;el.classList.remove('out');
+    el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{if(r.dataset.c!==home){cmp=r.dataset.c;render(false)}})},150);
+}
+
+/* map: Europe and the region; filled circle = cheaper than Yerevan, ring = dearer */
+let svg,g,proj,zoom,K=1;
+function initMap(){
+  svg=d3.select('#map');const box=svg.node().getBoundingClientRect(),W=box.width||600,H=box.height||500;
+  svg.attr('viewBox',`0 0 ${W} ${H}`);
+  proj=d3.geoConicConformal().rotate([-22,0]).center([0,48]).parallels([35,65]);
+  const pts={type:'MultiPoint',coordinates:D.cities.map(c=>[c.lon,c.lat])};
+  proj.fitExtent([[30,40],[W-(W<500?70:100),H-70]],pts);
+  const path=d3.geoPath(proj);
+  svg.append('rect').attr('width',W).attr('height',H).attr('fill','var(--sea)');
+  g=svg.append('g');
+  g.append('g').selectAll('path').data(WORLD.features).join('path').attr('class','country').attr('d',path);
+  g.append('g').attr('id','pins');
+  zoom=d3.zoom().scaleExtent([1,8]).filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey):!e.button).on('zoom',e=>{g.attr('transform',e.transform);K=e.transform.k;g.selectAll('.pin').attr('transform',d=>`translate(${d.x},${d.y}) scale(${1/K})`)});
+  svg.call(zoom).on('dblclick.zoom',null);
+}
+function drawPins(){
+  const home=D.meta.home,H=price(prod,home);
+  const data=D.cities.map(c=>{const [x,y]=proj([c.lon,c.lat]);return {id:c.id,x,y,p:price(prod,c.id)}}).filter(d=>d.p);
+  const vals=data.map(d=>d.p.v),small=svg.node().getBoundingClientRect().width<500,r=d3.scaleSqrt().domain([0,d3.max(vals)||1]).range(small?[3,12]:[5,20]);
+  const pin=d3.select('#pins').selectAll('g.pin').data(data,d=>d.id).join(en=>{const e=en.append('g').attr('class','pin');e.append('circle').attr('r',4);e.append('text').attr('dy','.35em');return e})
+    .attr('transform',d=>`translate(${d.x},${d.y}) scale(${1/K})`)
+    .on('mousemove',(e,d)=>{$('tip').innerHTML=`${cname(d.id)}<b>${amd(d.p.v)} ֏</b>`;const tp=$('tip');tp.style.left=(e.clientX+14)+'px';tp.style.top=(e.clientY+14)+'px';tp.style.opacity=1})
+    .on('mouseleave',()=>$('tip').style.opacity=0)
+    .on('click',(e,d)=>{if(d.id!==home){cmp=d.id;render(false)}});
+  const cs=pin.select('circle');(STILL?cs:cs.transition().duration(400)).attr('r',d=>r(d.p.v))
+    .attr('fill',d=>d.id===home?'var(--home)':(H&&d.p.v<H.v?'var(--city)':'#fff'))
+    .attr('stroke',d=>d.id===home?'#fff':'var(--city)').attr('stroke-width',d=>d.id===cmp?4:2.5);
+  pin.select('text').attr('x',d=>r(d.p.v)+5).text(d=>d.id===home||d.id===cmp?cname(d.id):'');
+  pin.filter(d=>d.id===home||d.id===cmp).raise();
+}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{svg.selectAll('*').remove();initMap();drawPins()},250)});
+</script>
+</body>
+</html>

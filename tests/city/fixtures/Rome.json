@@ -1,0 +1,171 @@
+{
+"name": "Rome, Italy",
+"currency": "EUR",
+"contributors12months": 100,
+"monthLastUpdate": 11,
+"yearLastUpdate": 2026,
+"city_id": 1,
+"prices": [
+{
+"item_id": 1,
+"item_name": "Cappuccino (regular), Restaurants",
+"average_price": 2.79,
+"lowest_price": 1.96,
+"highest_price": 3.91,
+"data_points": 35
+},
+{
+"item_id": 2,
+"item_name": "Meal, Inexpensive Restaurant, Restaurants",
+"average_price": 16.35,
+"lowest_price": 11.45,
+"highest_price": 22.89,
+"data_points": 13
+},
+{
+"item_id": 3,
+"item_name": "Domestic Beer (0.5 liter draught), Restaurants",
+"average_price": 4.7,
+"lowest_price": 3.29,
+"highest_price": 6.58,
+"data_points": 52
+},
+{
+"item_id": 4,
+"item_name": "Water (0.33 liter bottle), Restaurants",
+"average_price": 1.56,
+"lowest_price": 1.09,
+"highest_price": 2.19,
+"data_points": 36
+},
+{
+"item_id": 5,
+"item_name": "Loaf of Fresh White Bread (500g), Markets",
+"average_price": 1.7,
+"lowest_price": 1.19,
+"highest_price": 2.38,
+"data_points": 19
+},
+{
+"item_id": 6,
+"item_name": "Milk (regular), (1 liter), Markets",
+"average_price": 1.11,
+"lowest_price": 0.78,
+"highest_price": 1.56,
+"data_points": 51
+},
+{
+"item_id": 7,
+"item_name": "Eggs (regular) (12), Markets",
+"average_price": 3.82,
+"lowest_price": 2.68,
+"highest_price": 5.35,
+"data_points": 41
+},
+{
+"item_id": 8,
+"item_name": "Chicken Fillets (1kg), Markets",
+"average_price": 8.78,
+"lowest_price": 6.15,
+"highest_price": 12.3,
+"data_points": 34
+},
+{
+"item_id": 9,
+"item_name": "Apples (1kg), Markets",
+"average_price": 2.5,
+"lowest_price": 1.75,
+"highest_price": 3.5,
+"data_points": 29
+},
+{
+"item_id": 10,
+"item_name": "Tomato (1kg), Markets",
+"average_price": 2.85,
+"lowest_price": 1.99,
+"highest_price": 3.99,
+"data_points": 46
+},
+{
+"item_id": 11,
+"item_name": "Cigarettes 20 Pack (Marlboro), Markets",
+"average_price": 7.02,
+"lowest_price": 4.91,
+"highest_price": 9.83,
+"data_points": 53
+},
+{
+"item_id": 12,
+"item_name": "One-way Ticket (Local Transport), Transportation",
+"average_price": 2.27,
+"lowest_price": 1.59,
+"highest_price": 3.18,
+"data_points": 77
+},
+{
+"item_id": 13,
+"item_name": "Taxi 1km (Normal Tariff), Transportation",
+"average_price": 1.49,
+"lowest_price": 1.04,
+"highest_price": 2.09,
+"data_points": 19
+},
+{
+"item_id": 14,
+"item_name": "Gasoline (1 liter), Transportation",
+"average_price": 1.88,
+"lowest_price": 1.32,
+"highest_price": 2.64,
+"data_points": 60
+},
+{
+"item_id": 15,
+"item_name": "Apartment (1 bedroom) in City Centre, Rent Per Month",
+"average_price": 1208.55,
+"lowest_price": 845.98,
+"highest_price": 1691.97,
+"data_points": 74
+},
+{
+"item_id": 16,
+"item_name": "Basic (Electricity, Heating, Cooling, Water, Garbage) for 85m2 Apartment, Utilities (Monthly)",
+"average_price": 234.48,
+"lowest_price": 164.14,
+"highest_price": 328.27,
+"data_points": 77
+},
+{
+"item_id": 17,
+"item_name": "Internet (60 Mbps or More, Unlimited Data, Cable/ADSL), Utilities (Monthly)",
+"average_price": 37.11,
+"lowest_price": 25.98,
+"highest_price": 51.96,
+"data_points": 71
+},
+{
+"item_id": 18,
+"item_name": "Fitness Club, Monthly Fee for 1 Adult, Sports And Leisure",
+"average_price": 38.66,
+"lowest_price": 27.06,
+"highest_price": 54.12,
+"data_points": 40
+},
+{
+"item_id": 19,
+"item_name": "Cinema, International Release, 1 Seat, Sports And Leisure",
+"average_price": 12.88,
+"lowest_price": 9.01,
+"highest_price": 18.03,
+"data_points": 28
+},
+{
+"item_id": 20,
+"item_name": "Average Monthly Net Salary (After Tax), Salaries And Financing",
+"average_price": 2306.65,
+"lowest_price": 1614.66,
+"highest_price": 3229.31,
+"data_points": 69
+}
+],
+"_note": "TEST DATA - not real prices"
+}
