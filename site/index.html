@@ -8,152 +8,121 @@
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+/* Colours from Armenian nature: tuff stone (background), Lake Sevan (accent), deep lake water (text) */
 :root{
-  --bg:#FFFFFF;--text:#0D2B33;--line:#D7E2E3;--pale:#F0F7F7;
-  --accent:#0FA3A3;--accent-d:#0B7F80;--accent-l:#BDE5E2;--accent2:#B8264A;
-  --land:#E8EEEF;--edge:#FFFFFF;--arm:#0D2B33;--ramp0:#CFEEEB;--ramp1:#0A6E70;
-  --arc:#0A6E70;--arc-op:.45;
+  --bg:#FAF8F4;--card:#FFFFFF;--text:#0F2B36;--line:#DCE4E6;--pale:#EEF4F6;
+  --accent:#1E6A88;--accent-d:#174F66;--accent-l:#C9E0EA;
+  --land:#E7ECEC;--edge:#FFFFFF;--ramp0:#CFE3EB;--ramp1:#0F3E52;--arc:#0F3E52;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.45}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
-h2{font-size:18px;font-weight:700;margin:0}
+h2{font-size:21px;font-weight:700;margin:0}
 
-/* top bar */
-.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
-.top .in{max-width:1240px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.brand .mark{width:24px;height:24px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center}
-.brand .mark i{width:8px;height:8px;border-radius:50%;background:#fff;display:block}
-.lang{margin-left:auto;display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px}
-.lang button{border:0;background:none;padding:5px 10px;cursor:pointer;font-size:13px;font-weight:700;border-radius:7px}
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.top .in{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.brand .mark i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
+.lang{margin-left:auto;display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card)}
+.lang button{border:0;background:none;padding:6px 12px;cursor:pointer;font-size:16px;font-weight:700;border-radius:7px}
 .lang button.on{background:var(--text);color:#fff}
 
-.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 50px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 24px 50px}
 
-/* search */
 .find{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .q{position:relative}
-.q input{width:100%;height:52px;border:1.5px solid var(--text);border-radius:12px;padding:0 16px 0 46px;font-size:16px;outline:none;background:#fff}
-.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(15,163,163,.15)}
-.q svg{position:absolute;left:16px;top:16px}
+.q input{width:100%;height:56px;border:1.5px solid var(--text);border-radius:14px;padding:0 16px 0 48px;font-size:18px;outline:none;background:var(--card);text-overflow:ellipsis}
+.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(30,106,136,.15)}
+.q svg{position:absolute;left:17px;top:18px}
 .q svg *{stroke:var(--text)}
-.list{position:absolute;left:0;right:0;top:58px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(13,43,51,.14);max-height:420px;overflow:auto;z-index:30;display:none}
-.list div{padding:10px 16px;cursor:pointer;display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line)}
+.list{position:absolute;left:0;right:0;top:62px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,43,54,.14);max-height:460px;overflow:auto;z-index:30;display:none}
+.list div{padding:12px 16px;cursor:pointer;display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line)}
 .list div:hover,.list div.on{background:var(--pale)}
-.list b{min-width:60px;font-weight:700;font-variant-numeric:tabular-nums}
+.list b{min-width:66px;font-weight:700}
 .list span{flex:1}
-.list em{font-style:normal;font-size:13px;white-space:nowrap}
+.list em{font-style:normal;white-space:nowrap}
 .seg{display:flex;background:var(--pale);border-radius:12px;padding:4px}
-.seg button{border:0;background:none;height:44px;padding:0 22px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:600}
+.seg button{border:0;background:none;height:46px;padding:0 20px;border-radius:9px;cursor:pointer;font-size:17px;font-weight:600}
 .seg button.on{background:var(--accent);color:#fff}
-.seg button:disabled{opacity:.3;cursor:not-allowed}
-.seg.sm{display:inline-flex;padding:3px}.seg.sm button{height:30px;padding:0 14px;font-size:13px}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
 
-/* answer */
-.answer{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin:24px 0 18px}
-.pname{font-size:20px;font-weight:700;margin-bottom:8px;max-width:760px}
-.pname .code{display:inline-block;background:var(--pale);border-radius:6px;padding:1px 8px;margin-right:8px;font-size:15px;font-variant-numeric:tabular-nums;vertical-align:2px}
-.price{font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--accent-d);font-variant-numeric:tabular-nums}
-.price small{font-size:18px;font-weight:600;color:var(--text);margin-left:8px;letter-spacing:0}
-.plabel{font-size:14px;margin-top:8px}
-.facts{display:flex;gap:30px}
-.facts div{font-size:13px}
-.facts b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.answer{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin:28px 0 22px}
+.pname{font-size:22px;font-weight:700;margin-bottom:10px;max-width:780px;line-height:1.3}
+.pname .code{display:inline-block;background:var(--pale);border-radius:7px;padding:1px 9px;margin-right:8px;font-size:18px;vertical-align:2px}
+.price{font-size:68px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--accent)}
+.price small{font-size:22px;font-weight:600;color:var(--text);margin-left:8px;letter-spacing:0}
+.plabel{font-size:17px;margin-top:10px}
+.facts{display:flex;gap:40px}
+.facts div{font-size:16px}
+.facts b{display:block;font-size:28px;font-weight:700}
 
-/* board */
-.board{display:grid;grid-template-columns:1fr 290px;gap:18px}
-.board.full{grid-template-columns:1fr}
-.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FAFCFC;height:520px}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.sw{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;cursor:pointer;margin-left:auto}
+.sw input{display:none}
+.sw i{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i:after{left:21px}
+.btn{border:1.5px solid var(--text);background:var(--card);border-radius:10px;height:46px;padding:0 16px;cursor:pointer;font-size:17px;font-weight:600}
+.btn.on{background:var(--text);color:#fff}
+.morepanel{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.morepanel.open{display:grid}
+.morepanel label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
+select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;padding:0 10px;background:var(--card);font-size:16px}
+
+.mapbox{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);height:540px}
 #map{width:100%;height:100%;display:block;cursor:grab;outline:none}
 #map:active{cursor:grabbing}
 .country{fill:var(--land);stroke:var(--edge);stroke-width:.7px;vector-effect:non-scaling-stroke}
 .country.has{cursor:pointer}
 .country.has:hover{stroke:var(--text);stroke-width:1.2px}
-.country.arm{fill:var(--arm)}
-.country.off{fill:#F7F9F9;stroke:var(--line);stroke-dasharray:3 2}
-.country.dest{fill:var(--accent2)!important}
-.arc{fill:none;stroke:var(--arc);stroke-opacity:var(--arc-op);stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.country.off{fill:#F6F8F8;stroke:var(--line);stroke-dasharray:3 2}
+.arc{fill:none;stroke:var(--arc);stroke-opacity:.4;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
 .arc:hover,.arc.hi{stroke:var(--accent);stroke-opacity:1}
-.flow{fill:none;stroke:#fff;stroke-opacity:.95;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 7s linear infinite;pointer-events:none}
-.flow.rev{animation-direction:reverse}
-@keyframes flow{to{stroke-dashoffset:-150}}
 .dot{fill:var(--accent);stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
-.home{fill:#fff;stroke:var(--arm);stroke-width:3px;vector-effect:non-scaling-stroke}
-.homepulse{fill:none;stroke:var(--arm);stroke-width:1.5px;vector-effect:non-scaling-stroke;animation:pulse 2.6s ease-out infinite;pointer-events:none}
-@keyframes pulse{from{opacity:.8}to{opacity:0}}
-.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;font-size:17px;line-height:1}
-.zoom button:hover{border-color:var(--text)}
-.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;display:flex;gap:18px;align-items:flex-end}
-.legend .ramp{width:120px;height:8px;border-radius:4px;margin:5px 0 3px}
-.legend .ends{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
-.legend svg{display:block;margin-top:5px}
-.legend line{stroke:var(--arc);stroke-opacity:.5}
-.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.75)}
-.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(13,43,51,.16);padding:12px 14px;font-size:13px;min-width:210px;opacity:0;transition:opacity .12s;z-index:40}
-.tip h4{margin:0 0 6px;font-size:15px}
-.tip .tp{font-size:26px;font-weight:700;color:var(--accent-d);line-height:1.1;font-variant-numeric:tabular-nums}
-.tip .tp small{font-size:12px;color:var(--text);font-weight:600}
-.tip table{border-collapse:collapse;margin-top:6px;width:100%}
-.tip td{padding:2px 0;font-variant-numeric:tabular-nums}
-.tip td+td{text-align:right;padding-left:14px;font-weight:600}
-.tip .act{margin-top:7px;font-size:12px;color:var(--accent-d);font-weight:600}
+.home{fill:#fff;stroke:var(--text);stroke-width:3px;vector-effect:non-scaling-stroke}
+.zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
+.legend{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.legend .ramp{width:150px;height:10px;border-radius:5px;margin:6px 0 4px}
+.legend .ends{display:flex;justify-content:space-between}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:18px;background:rgba(255,255,255,.8)}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(15,43,54,.16);padding:14px 16px;font-size:16px;min-width:230px;opacity:0;transition:opacity .12s;z-index:40;color:var(--text)}
+.tip h4{margin:0 0 6px;font-size:18px}
+.tip .tp{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1}
+.tip .tp small{font-size:16px;color:var(--text);font-weight:600}
+.tip table{border-collapse:collapse;margin-top:8px;width:100%}
+.tip td{padding:3px 0}
+.tip td+td{text-align:right;padding-left:16px;font-weight:700}
 
-/* filters */
-.filters{border:1px solid var(--line);border-radius:16px;padding:14px 16px;height:520px;overflow:auto}
-.filters h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.filters h3 button{border:0;background:none;color:var(--accent-d);cursor:pointer;font-size:13px;font-weight:700;padding:0}
-.fg{border-top:1px solid var(--line);padding:12px 0 12px}
-.fg:first-of-type{border-top:0}
-.fg label.t{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.chips button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
-.chips button.on{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#fff;font-size:14px}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:8px;cursor:pointer}
-.sw input{display:none}
-.sw i{width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none;transition:background .2s}
-.sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
-.sw input:checked+i{background:var(--accent)}
-.sw input:checked+i:after{left:19px}
-.note{font-size:13px;line-height:1.45}
-
-/* sections below */
-.block{margin-top:26px;border-top:2px solid var(--text);padding-top:14px}
-.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.bh .sub{font-size:13px;margin-top:2px}
-.tsgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.tsgrid h4{margin:4px 0 2px;font-size:14px;font-weight:700}
-.tsgrid svg{display:block;width:100%;height:220px}
-.tsgrid .bar{fill:var(--accent-l)}.tsgrid .bar.sel{fill:var(--accent)}.tsgrid .bar:hover{fill:var(--accent-d)}
-.tsgrid .ax text{font-size:12px;fill:var(--text)}.tsgrid .ax line{stroke:var(--line)}
-table.ct{width:100%;border-collapse:collapse;font-size:14px}
-.ct th{text-align:left;font-weight:700;border-bottom:1.5px solid var(--text);padding:8px 8px;white-space:nowrap}
+.block{margin-top:34px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.chart svg{display:block;width:100%;height:260px}
+.chart .bar{fill:var(--accent-l);cursor:pointer}
+.chart .bar.sel{fill:var(--accent)}
+.chart .bar:hover{fill:var(--accent-d)}
+.chart .ax text{font-size:15px;fill:var(--text)}
+.chart .ax line{stroke:var(--line)}
+table.ct{width:100%;border-collapse:collapse;font-size:17px}
+.ct th{text-align:left;font-weight:700;border-bottom:2px solid var(--text);padding:10px 8px;white-space:nowrap}
 .ct th[data-s]{cursor:pointer}
-.ct th[data-s].on{color:var(--accent-d)}
-.ct td{border-bottom:1px solid var(--line);padding:8px 8px;font-variant-numeric:tabular-nums;cursor:pointer}
+.ct th[data-s].on{color:var(--accent)}
+.ct td{border-bottom:1px solid var(--line);padding:12px 8px;cursor:pointer}
 .ct td.n,.ct th.n{text-align:right}
 .ct tr:hover td{background:var(--pale)}
 .ct tr.off td{opacity:.4;text-decoration:line-through}
-.ct td:first-child,.ct th:first-child{width:28px;padding-right:0}
-.ct .ck{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--text);display:inline-block;vertical-align:-2px;position:relative}
+.ct td:first-child,.ct th:first-child{width:34px;padding-right:0}
+.ct .ck{width:20px;height:20px;border-radius:5px;border:2px solid var(--text);display:inline-block;vertical-align:-3px;position:relative}
 .ct tr:not(.off) .ck{background:var(--accent);border-color:var(--accent)}
-.ct tr:not(.off) .ck:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.ct td.pb{width:34%}
-.ct .bar{display:inline-block;height:9px;background:var(--accent-l);border-radius:5px;vertical-align:middle}
-.ct tr.arm td{font-weight:700;color:var(--accent-d)}
-.ct tr.arm .bar{background:var(--accent)}
-.ct tr.reg td.nm:after{content:" ●";color:var(--accent2);font-size:10px;vertical-align:2px}
-.more{margin-top:10px;border:1.5px solid var(--text);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.ct tr:not(.off) .ck:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.more{margin-top:14px;border:1.5px solid var(--text);background:var(--card);border-radius:10px;height:46px;padding:0 18px;cursor:pointer;font-size:17px;font-weight:600}
 
-
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.6}
-footer a{color:var(--accent-d);font-weight:600}
-.hide{display:none!important}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:16px}
+footer a{color:var(--accent);font-weight:600}
 .noanim *{transition:none!important}
-@media(max-width:960px){.board{grid-template-columns:1fr}.filters{height:auto}.mapbox{height:420px}.find{grid-template-columns:1fr}.tsgrid{grid-template-columns:1fr}.price{font-size:44px}.top .in{gap:14px}.brand span+span{display:none}}
+@media(max-width:900px){.find{grid-template-columns:1fr}.morepanel{grid-template-columns:1fr 1fr}.mapbox{height:420px}.price{font-size:56px}.sw{margin-left:0}}
+@media(max-width:520px){.wrap{padding:16px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct td:nth-child(5),.ct th:nth-child(5){display:none}}
 </style>
 </head>
 <body>
@@ -174,45 +143,36 @@ footer a{color:var(--accent-d);font-weight:600}
 
   <section class="answer" id="answer"></section>
 
-  <div class="board" id="board">
-    <div class="mapbox" id="mapbox">
-      <svg id="map"></svg>
-      <div class="zoom"><button id="zin">+</button><button id="zout">−</button><button id="zfit">⤢</button></div>
-      <div class="legend" id="legend"></div>
-      <div class="empty" id="empty"></div>
-    </div>
-    <aside class="filters" id="filters">
-      <h3><span data-t="filters"></span><button id="reset" data-t="reset"></button></h3>
-      <div class="fg">
-        <label class="t" data-t="period"></label>
-        <div class="chips" id="pchips"></div>
-        <div class="two"><select id="from"></select><select id="to"></select></div>
-      </div>
-      <div class="fg">
-        <label class="sw"><span data-t="outliers"></span><input type="checkbox" id="out" checked><i></i></label>
-        <select id="outk"></select>
-        <div class="note" id="outnote" style="margin-top:6px"></div>
-      </div>
-      <div class="fg">
-        <label class="t" data-t="small"></label>
-        <select id="minkg"></select>
-      </div>
-      <div class="fg note" data-t="exclnote"></div>
-    </aside>
+  <div class="ctl">
+    <div class="seg" id="pchips"></div>
+    <label class="sw"><span data-t="outliers"></span><input type="checkbox" id="out" checked><i></i></label>
+    <button class="btn" id="mbtn" data-t="more_f"></button>
+  </div>
+  <div class="morepanel" id="mpanel">
+    <div><label data-t="from"></label><select id="from"></select></div>
+    <div><label data-t="to"></label><select id="to"></select></div>
+    <div><label data-t="strict"></label><select id="outk"></select></div>
+    <div><label data-t="small"></label><select id="minkg"></select></div>
   </div>
 
-  <section class="block" id="tsblock">
-    <div class="bh"><div><h2 id="tstitle"></h2><div class="sub" data-t="tsnote"></div></div>
-      <div class="seg sm"><button id="tsY" class="on" data-t="yearly"></button><button id="tsM" data-t="monthly"></button></div></div>
-    <div class="tsgrid"><div><h4 data-t="tsval"></h4><svg id="tsv"></svg></div><div><h4 data-t="tsvol"></h4><svg id="tsq"></svg></div></div>
+  <div class="mapbox" id="mapbox">
+    <svg id="map"></svg>
+    <div class="zoom"><button id="zin" aria-label="+">+</button><button id="zout" aria-label="−">−</button><button id="zfit" aria-label="fit">⤢</button></div>
+    <div class="legend" id="legend"></div>
+    <div class="empty" id="empty"></div>
+  </div>
+
+  <section class="block chart">
+    <div class="bh"><h2 data-t="tsval"></h2>
+      <div class="seg"><button id="tsY" class="on" data-t="yearly"></button><button id="tsM" data-t="monthly"></button></div></div>
+    <svg id="tsv"></svg>
   </section>
 
-  <section class="block" id="ctblock">
-    <div class="bh"><div><h2 id="cttitle"></h2><div class="sub" data-t="click_hint"></div></div></div>
+  <section class="block">
+    <div class="bh"><h2 id="cttitle"></h2></div>
     <table class="ct" id="ct"></table>
     <button class="more" id="more"></button>
   </section>
-
 
   <footer id="foot"></footer>
 </main>
@@ -222,78 +182,50 @@ footer a{color:var(--accent-d);font-weight:600}
 <script src="vendor/topojson-client.min.js"></script>
 <script>
 const T={
- hy:{brand:"Արտահանման և ներմուծման գներ · Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր (օր. 070200)",export:"Արտահանում",import:"Ներմուծում",
-  m_price:"Գին",m_cmp:"Համեմատություն այլ երկրների հետ",
-  dest_X:"Նշանակման երկիր",dest_M:"Ծագման երկիր",world:"Ամբողջ աշխարհ",year:"Տարի",
-  armprice_X:"Հայաստանի արտահանման գինը",armprice_M:"Հայաստանի ներմուծման գինը",others:"Այլ երկրների միջինը",
-  rankof:(r,n)=>r?`Հայաստանը ${r}-րդն է ${n} երկրից՝ ըստ գնի`:"Հայաստանը այս ուղղությամբ առևտուր չունի",noarm:"Հայաստան՝ առևտուր չկա",
-  cmploading:"Այս ապրանքի համեմատության տվյալները դեռ ներբեռնվում են։ Ամեն գիշեր ավելանում են նոր տարիներ։",
-  cmptitle_X:"Արտահանողները՝ ըստ գնի",cmptitle_M:"Ներմուծողները՝ ըստ գնի",
-  regnote:"● Տարածաշրջանի երկիր։ Ցույց են տրված խոշորագույն արտահանողները և տարածաշրջանը։",regnoteM:"● Տարածաշրջանի երկիր։ Ցույց են տրված խոշորագույն ներմուծողները և տարածաշրջանը։",
-  cmpsrc:y=>`Աղբյուր՝ ՄԱԿ Comtrade, տարեկան տվյալներ, ${y}։ Գին = արժեք ÷ քաշ։`,
-  yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, ԱՄՆ դոլար",tsvol:"Ծավալ, կգ",tstitle:"Արժեքը և ծավալը վերջին 5 տարում",
-  tsnote:"Մուգ գույնով՝ գնի համար ընտրված ժամանակահատվածը։ * Տարին դեռ ամբողջական չէ։",
+ hy:{brand:"Արտահանման և ներմուծման գներ · Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
   avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
-  value:"Արժեք, $",qty:"Քաշ, կգ",ncountries:"Երկրներ",months:"Ամիսներ",
-  filters:"Ֆիլտրեր",reset:"Վերականգնել",period:"Ժամանակահատված",
-  p3:"3 ամիս",p12:"12 ամիս",p36:"3 տարի",pall:"Ամբողջը",outliers:"Բացառել ծայրահեղ գները",
-  k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` (միջնարժեքից ×${k})`,outnote:n=>n?`Բացառվել է ${n} ամսական գրառում։`:"Ծայրահեղ գներ չկան։",
-  small:"Անտեսել փոքր առաքումները",none:"Չանտեսել",below:x=>`Ամսական ${x}-ից պակաս`,
-  exclnote:"Երկիրը բացառելու համար սեղմեք այն քարտեզի վրա կամ աղյուսակում։",
-  ct_X:"Նշանակման երկրները",ct_M:"Ծագման երկրները",click_hint:"Սեղմեք տողը՝ երկիրը հաշվարկից բացառելու կամ վերադարձնելու համար։",
-  country:"Երկիր",price:"$/կգ",share:"Բաժին",
-  showall:n=>`Ցույց տալ բոլորը (${n})`,showless:"Ցույց տալ քիչ",
-  click_off:"Սեղմեք՝ բացառելու համար",click_on:"Բացառված է։ Սեղմեք՝ վերադարձնելու համար",nodata:"Այս ֆիլտրերով տվյալներ չկան",
-  noprice:"Քաշի տվյալներ չկան",width:"Գծի հաստությունը՝ արժեք",
-  per:(a,b)=>`${a} – ${b}`,
-  qc:d=>` Տվյալներն անցել են ավտոմատ որակի ստուգում (${d})։`,
-  foot:(f,l,b)=>`Միջին գին = ընդհանուր արժեք ÷ ընդհանուր քաշ։ Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվությամբ ամսական տվյալներ (${f} – ${l})։ Նոր տվյալներ ստուգվում են ամեն շաբաթ, վերջին թարմացումը՝ ${b}։ Ապրանքների անվանումները՝ ՀՀ ՊԵԿ, ԱՏԳ ԱԱ։ Երկրների անվանումները՝ Արմստատ և Unicode CLDR։ Ներբեռնել՝ <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
-  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":String(Math.round(x)),
+  value:"Արժեք, $",qty:"Քաշ, կգ",country:"Երկիր",price:"$/կգ",share:"Բաժին",
+  p3:"3 ամիս",p12:"12 ամիս",p36:"3 տարի",pall:"Բոլորը",outliers:"Առանց ծայրահեղ գների",more_f:"Ավելին",
+  from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
+  k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` · ×${k}`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
+  yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, $",
+  ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",
+  showall:n=>`Բոլորը (${n})`,showless:"Քիչ",nodata:"Տվյալներ չկան",noprice:"Քաշ չկա",excl:"Բացառված է",
+  updated:"Թարմացվել է",src:"Աղբյուր՝ ՄԱԿ Comtrade, ՀՀ ՊԵԿ",
+  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":Math.round(x).toLocaleString('hy-AM'),
+  kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
- en:{brand:"Export and import prices · Armenia",ph:"Product or HS code (e.g. 070200 or tomatoes)",export:"Export",import:"Import",
-  m_price:"Price",m_cmp:"Compare with other countries",
-  dest_X:"Destination",dest_M:"Origin",world:"Whole world",year:"Year",
-  armprice_X:"Armenia’s export price",armprice_M:"Armenia’s import price",others:"Average of other countries",
-  rankof:(r,n)=>r?`Armenia ranks ${r} of ${n} by price`:"Armenia has no trade on this route",noarm:"Armenia: no trade",
-  cmploading:"Comparison data for this product is still downloading. New years are added every night.",
-  cmptitle_X:"Exporters by price",cmptitle_M:"Importers by price",
-  regnote:"● Country in the region. Showing the largest exporters and the region.",regnoteM:"● Country in the region. Showing the largest importers and the region.",
-  cmpsrc:y=>`Source: UN Comtrade, yearly data, ${y}. Price = value ÷ weight.`,
-  yearly:"Yearly",monthly:"Monthly",tsval:"Value, USD",tsvol:"Volume, kg",tstitle:"Value and volume over the last 5 years",
-  tsnote:"Dark colour: the period chosen for the price. * Year not complete yet.",
+ en:{brand:"Export and import prices · Armenia",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
-  value:"Value, $",qty:"Weight, kg",ncountries:"Countries",months:"Months",
-  filters:"Filters",reset:"Reset",period:"Period",
-  p3:"3 months",p12:"12 months",p36:"3 years",pall:"All",outliers:"Remove extreme prices",
-  k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` (×${k} from median)`,outnote:n=>n?`${n} monthly records removed.`:"No extreme prices.",
-  small:"Ignore small shipments",none:"Keep all",below:x=>`Below ${x} a month`,
-  exclnote:"To exclude a country, click it on the map or in the table.",
-  ct_X:"Destination countries",ct_M:"Countries of origin",click_hint:"Click a row to exclude the country from the price, or to add it back.",
-  country:"Country",price:"$/kg",share:"Share",
-  showall:n=>`Show all (${n})`,showless:"Show fewer",
-  click_off:"Click to exclude",click_on:"Excluded. Click to add back",nodata:"No data with these filters",
-  noprice:"No weight reported",width:"Line width: value",
-  per:(a,b)=>`${a} – ${b}`,
-  qc:d=>` The data passed automatic quality checks (${d}).`,
-  foot:(f,l,b)=>`Average price = total value ÷ total weight. Source: UN Comtrade, monthly data reported by Armenia (${f} – ${l}). New data are looked for every week, last update on ${b}. Armenian product names: State Revenue Committee of Armenia (HS nomenclature). Country names: Armstat and Unicode CLDR. Download: <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
+  value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
+  p3:"3 months",p12:"12 months",p36:"3 years",pall:"All",outliers:"Without extreme prices",more_f:"More",
+  from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
+  k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` · ×${k}`,none:"All",below:x=>`Without < ${x}/month`,
+  yearly:"Yearly",monthly:"Monthly",tsval:"Value, $",
+  ct_X:"Destinations",ct_M:"Origins",
+  showall:n=>`All (${n})`,showless:"Fewer",nodata:"No data",noprice:"No weight",excl:"Excluded",
+  updated:"Updated",src:"Source: UN Comtrade, State Revenue Committee of Armenia",
   vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+" bn":x>=1e6?(x/1e6).toFixed(1)+" m":x>=1e3?(x/1e3).toFixed(0)+" k":String(Math.round(x)),
+  kgfmt:x=>x>=1000?x/1000+" t":x+" kg",
   loc:"en-GB",units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
 };
 if((new URLSearchParams(location.search)).get('shot'))document.documentElement.classList.add('noanim');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const YEREVAN=[44.51,40.18];
 let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
-let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v';
-let QCI=null;fetch('data/qc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(q=>{QCI=q;if(rec)render()}).catch(()=>{});
-let tsMode='Y',R=null;
+let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
 const fmtP=x=>x==null||!isFinite(x)?'–':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
+const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const MHY=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սեպ','հոկ','նոյ','դեկ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const mname=i=>{const k=(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;return (L==='hy'?MHY:MEN)[k%12]+' '+Math.floor(k/12)};
+const mabs=i=>(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;
+const mname=i=>{const k=mabs(i);return (L==='hy'?MHY:MEN)[k%12]+' '+Math.floor(k/12)};
+const yearOf=i=>Math.floor(mabs(i)/12);
 const pname=c=>{const p=PART.get(c);return p?(L==='hy'?p.hy:p.en):String(c)};
 const prodName=p=>L==='hy'?(p.hy||`ԱՏԳ ԱԱ ${p.hs}`):p.en;
-const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const maxM=()=>monthIdx(META.latest);
+function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(4))-(+META.first.slice(4))}
 
 /* ---------- load ---------- */
 Promise.all([fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/partners.json',{cache:'no-cache'}).then(r=>r.json()),fetch('vendor/countries-50m.json').then(r=>r.json())])
@@ -308,8 +240,6 @@ Promise.all([fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()),fe
   if(h[2]&&/^\d+-\d+$/.test(h[2])){[from,to]=h[2].split('-').map(Number)}else{to=maxM();from=Math.max(0,to-11)}
   load(start.hs);
 });
-const maxM=()=>monthIdx(META.latest);
-function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(4))-(+META.first.slice(4))}
 
 /* ---------- language ---------- */
 function setLang(l){
@@ -331,7 +261,7 @@ function search(s){
   const res=P.filter(p=>p.hs.startsWith(s.replace(/\s/g,''))||words.every(w=>(p.en+' '+(p.hy||'')).toLowerCase().includes(w)))
     .sort((a,b)=>((b.v[flow]||0)-(a.v[flow]||0))).slice(0,60);
   hi=0;
-  $('list').innerHTML=res.length?res.map((p,i)=>`<div data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${prodName(p)}</span><em>${p.v[flow]?t('vfmt')(p.v[flow])+' $':''}</em></div>`).join(''):`<div>—</div>`;
+  $('list').innerHTML=res.length?res.map((p,i)=>`<div data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${prodName(p)}</span><em>${p.v[flow]?t('vfmt')(p.v[flow])+' $':''}</em></div>`).join(''):`<div>${t('nodata')}</div>`;
   $('list').style.display='block';
 }
 $('q').addEventListener('input',e=>search(e.target.value));
@@ -353,61 +283,61 @@ function load(hs){
 /* ---------- calculation ---------- */
 function median(a){if(!a.length)return NaN;a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function clean(rows){
-  let small=0;if(minKg>0){const n=rows.length;rows=rows.filter(r=>r[3]>=minKg);small=n-rows.length}
-  let removed=0;
+  if(minKg>0)rows=rows.filter(r=>r[3]>=minKg);
   if(outOn){const uv=rows.filter(r=>r[3]>0).map(r=>r[2]/r[3]);const med=median(uv);
-    if(isFinite(med)){const n=rows.length;rows=rows.filter(r=>!(r[3]>0)||((r[2]/r[3])<=med*outK&&(r[2]/r[3])>=med/outK));removed=n-rows.length}}
-  return {rows,small,removed};
+    if(isFinite(med))rows=rows.filter(r=>!(r[3]>0)||((r[2]/r[3])<=med*outK&&(r[2]/r[3])>=med/outK))}
+  return rows;
 }
 function compute(){
   const F=rec.f[flow];if(!F)return null;
-  const c=clean(F.r.filter(r=>r[0]>=from&&r[0]<=to));
+  const rows=clean(F.r.filter(r=>r[0]>=from&&r[0]<=to));
   const parts=new Map();
-  for(const r of c.rows){let a=parts.get(r[1]);if(!a){a={c:r[1],v:0,vw:0,kg:0,vq:0,q:0,ms:new Set()};parts.set(r[1],a)}
+  for(const r of rows){let a=parts.get(r[1]);if(!a){a={c:r[1],v:0,vw:0,kg:0,vq:0,q:0,ms:new Set()};parts.set(r[1],a)}
     a.v+=r[2];if(r[3]>0){a.vw+=r[2];a.kg+=r[3]}if(r[4]>0){a.vq+=r[2];a.q+=r[4]}a.ms.add(r[0])}
-  const tot={v:0,vw:0,kg:0,vq:0,q:0,ms:new Set(),n:0};
+  const tot={v:0,vw:0,kg:0,vq:0,q:0};
   for(const a of parts.values()){a.pkg=a.kg>0?a.vw/a.kg:null;a.pq=a.q>0?a.vq/a.q:null;
-    if(excluded.has(a.c))continue;tot.v+=a.v;tot.vw+=a.vw;tot.kg+=a.kg;tot.vq+=a.vq;tot.q+=a.q;a.ms.forEach(m=>tot.ms.add(m));tot.n++}
+    if(excluded.has(a.c))continue;tot.v+=a.v;tot.vw+=a.vw;tot.kg+=a.kg;tot.vq+=a.vq;tot.q+=a.q}
   tot.pkg=tot.kg>0?tot.vw/tot.kg:null;tot.pq=tot.q>0?tot.vq/tot.q:null;
-  return {tot,parts:[...parts.values()].sort((a,b)=>b.v-a.v),removed:c.removed,small:c.small,unit:F.u};
+  return {tot,parts:[...parts.values()].sort((a,b)=>b.v-a.v),unit:F.u};
 }
 
-/* ---------- mode and render ---------- */
+/* ---------- render ---------- */
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
-  $('foot').innerHTML=t('foot')(mname(0),mname(maxM()),META.built)+(QCI&&QCI.passed?t('qc')(QCI.checked):'');
-  history.replaceState(null,'',location.pathname+`#${rec.hs}/${flow}/${from}-${to}`);
+  const b=META.built.split('-');
+  $('foot').innerHTML=`${t('updated')} ${b[2]}.${b[1]}.${b[0]} · ${t('src')} · <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`;
+  history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}`);
   syncFilters();
   R=compute();if(!R)return;
   const {tot,unit}=R, uname=unit&&T[L].units[unit]?T[L].units[unit]:unit;
   $('answer').innerHTML=`<div>
       <div class="pname"><span class="code">${rec.hs}</span>${prodName(rec)}</div>
       <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small></div>
-      <div class="plabel">${t('avg_'+flow)} · ${t('per')(mname(from),mname(to))}${tot.pq?` · <b>${fmtP(tot.pq)}</b> ${t('perunit')(uname)}`:''}</div></div>
-      <div class="facts"><div><b>${t('vfmt')(tot.v)}</b>${t('value')}</div><div><b>${t('vfmt')(tot.kg)}</b>${t('qty')}</div><div><b>${tot.n}</b>${t('ncountries')}</div><div><b>${tot.ms.size}</b>${t('months')}</div></div>`;
-  $('outnote').textContent=outOn?t('outnote')(R.removed):'';
+      <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div></div>
+      <div class="facts"><div><b>${t('vfmt')(tot.v)}</b>${t('value')}</div><div><b>${t('vfmt')(tot.kg)}</b>${t('qty')}</div></div>`;
   $('cttitle').textContent=t('ct_'+flow);
   drawMap(fit);drawTable();drawTS();
 }
 
 /* ---------- filters ---------- */
+function setPeriod(a,b){from=a;to=b;render()}
 function initFilters(){
-  ['from','to'].forEach(id=>$(id).onchange=e=>{const v=+e.target.value;if(id==='from'){from=Math.min(v,to)}else{to=Math.max(v,from)}render()});
+  ['from','to'].forEach(id=>$(id).onchange=e=>{const v=+e.target.value;if(id==='from')setPeriod(Math.min(v,to),to);else setPeriod(from,Math.max(v,from))});
   $('out').onchange=e=>{outOn=e.target.checked;render()};
   $('outk').onchange=e=>{outK=+e.target.value;render()};
   $('minkg').onchange=e=>{minKg=+e.target.value;render()};
-  $('reset').onclick=()=>{excluded.clear();outOn=true;outK=5;minKg=0;to=maxM();from=Math.max(0,to-11);render(true)};
+  $('mbtn').onclick=()=>{$('mpanel').classList.toggle('open');$('mbtn').classList.toggle('on')};
   $('more').onclick=()=>{showAll=!showAll;drawTable()};
+  $('tsY').onclick=()=>{tsMode='Y';drawTS()};$('tsM').onclick=()=>{tsMode='M';drawTS()};
 }
 function fillFilterLabels(){
   const n=maxM()+1, mopts=[...Array(n).keys()].map(i=>`<option value="${i}">${mname(i)}</option>`).join('');
   $('from').innerHTML=mopts;$('to').innerHTML=mopts;
   $('outk').innerHTML=[3,5,10].map(k=>`<option value="${k}">${t('k')(k)}</option>`).join('');
-  const kg=x=>L==='hy'?(x>=1000?x/1000+' տ':x+' կգ'):(x>=1000?x/1000+' t':x+' kg');
-  $('minkg').innerHTML=[0,100,1000,10000].map(x=>`<option value="${x}">${x?t('below')(kg(x)):t('none')}</option>`).join('');
+  $('minkg').innerHTML=[0,100,1000,10000].map(x=>`<option value="${x}">${x?t('below')(t('kgfmt')(x)):t('none')}</option>`).join('');
   $('pchips').innerHTML=[['p3',3],['p12',12],['p36',36],['pall',0]].map(([k,n])=>`<button data-n="${n}">${t(k)}</button>`).join('');
-  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;to=maxM();from=n?Math.max(0,to-n+1):0;render()});
+  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,e=maxM();setPeriod(n?Math.max(0,e-n+1):0,e)});
 }
 function syncFilters(){
   $('from').value=from;$('to').value=to;$('out').checked=outOn;$('outk').value=outK;$('outk').disabled=!outOn;$('minkg').value=minKg;
@@ -419,52 +349,45 @@ function toggle(c){excluded.has(c)?excluded.delete(c):excluded.add(c);render()}
 function drawTable(){
   const tot=R.tot.v||1;
   const rows=[...R.parts].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(b.v-a.v));
-  const show=showAll?rows:rows.slice(0,15);
-  const maxp=d3.max(rows.filter(a=>!excluded.has(a.c)),a=>a.pkg||0)||1;
-  $('ct').innerHTML=`<tr><th></th><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th></th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('qty')}</th><th class="n">${t('share')}</th></tr>`+
-    show.map(a=>`<tr class="${excluded.has(a.c)?'off':''}" data-c="${a.c}"><td><span class="ck"></span></td><td>${pname(a.c)}</td><td class="n"><b>${fmtP(a.pkg)}</b></td><td class="pb"><span class="bar" style="width:${a.pkg?Math.max(1,100*Math.min(a.pkg,maxp)/maxp).toFixed(1):0}%"></span></td><td class="n">${t('vfmt')(a.v)}</td><td class="n">${t('vfmt')(a.kg)}</td><td class="n">${excluded.has(a.c)?'–':pct(a.v/tot)}</td></tr>`).join('');
+  const show=showAll?rows:rows.slice(0,8);
+  $('ct').innerHTML=`<tr><th></th><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th></tr>`+
+    show.map(a=>`<tr class="${excluded.has(a.c)?'off':''}" data-c="${a.c}"><td><span class="ck"></span></td><td>${pname(a.c)}</td><td class="n"><b>${fmtP(a.pkg)}</b></td><td class="n">${t('vfmt')(a.v)}</td><td class="n">${excluded.has(a.c)?'–':pct(a.v/tot)}</td></tr>`).join('');
   $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>toggle(+tr.dataset.c));
-  $('more').style.display=rows.length>15?'inline-block':'none';$('more').textContent=showAll?t('showless'):t('showall')(rows.length);
+  $('more').style.display=rows.length>8?'inline-block':'none';$('more').textContent=showAll?t('showless'):t('showall')(rows.length);
 }
 
-/* ---------- value and volume over time ---------- */
-$('tsY').onclick=()=>{tsMode='Y';drawTS()};$('tsM').onclick=()=>{tsMode='M';drawTS()};
+/* ---------- value over time: one chart, weight in the tooltip, click a bar to choose that period ---------- */
 function drawTS(){
-  $('tsY').classList.toggle('on',tsMode==='Y');$('tsM').classList.toggle('on',tsMode==='M');$('tstitle').textContent=t('tstitle');
+  $('tsY').classList.toggle('on',tsMode==='Y');$('tsM').classList.toggle('on',tsMode==='M');
   const F=rec.f[flow];if(!F)return;
   const end=maxM();
-  const y0=+META.first.slice(0,4),m0=+META.first.slice(4)-1;
-  const yearOf=i=>Math.floor((y0*12+m0+i)/12);
-  const start=tsMode==='M'?Math.max(0,end-59):Math.max(0,(yearOf(end)-4)*12-(y0*12+m0));
-  const rows=clean(F.r.filter(r=>r[0]>=start&&r[0]<=end&&!excluded.has(r[1]))).rows;
+  const start=tsMode==='M'?Math.max(0,end-35):Math.max(0,(yearOf(end)-4)*12-mabs(0));
+  const rows=clean(F.r.filter(r=>r[0]>=start&&r[0]<=end&&!excluded.has(r[1])));
   let bins;
-  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,lab:mname(start+k),v:0,kg:0,sel:start+k>=from&&start+k<=to}));
+  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,a:start+k,b:start+k,lab:mname(start+k),v:0,kg:0}));
     rows.forEach(r=>{const b=bins[r[0]-start];b.v+=r[2];b.kg+=r[3]})}
   else{const ys=[];for(let y=yearOf(start);y<=yearOf(end);y++)ys.push(y);
-    bins=ys.map(y=>{const full=(y*12+11)<=(y0*12+m0+end);return {key:y,lab:full?String(y):`${y}*`,v:0,kg:0,sel:false}});
-    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}});
-    bins.forEach(b=>{b.sel=yearOf(from)<=b.key&&yearOf(to)>=b.key})}
-  bars('#tsv',bins,'v');bars('#tsq',bins,'kg');
-}
-function bars(sel,bins,key){
-  const el=d3.select(sel),w=el.node().getBoundingClientRect().width||500,h=220,m={l:58,r:6,t:8,b:26};
+    bins=ys.map(y=>{const a=Math.max(0,y*12-mabs(0)),b=Math.min(end,y*12+11-mabs(0));return {key:y,a,b,lab:b-a<11?`${y}*`:String(y),v:0,kg:0}});
+    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}})}
+  bins.forEach(b=>b.sel=(b.a>=from&&b.b<=to)||(b.a<=from&&b.b>=to));
+  const el=d3.select('#tsv'),w=el.node().getBoundingClientRect().width||900,h=260,m={l:70,r:4,t:10,b:32};
   el.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
-  const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>20?.18:.32);
-  const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b[key])||1]).nice().range([h-m.b,m.t]);
-  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove());
-  const every=Math.ceil(bins.length/8);
+  const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>12?.2:.35);
+  const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.v)||1]).nice().range([h-m.b,m.t]);
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
+  const every=Math.ceil(bins.length/(w<600?4:8));
   el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>i%every===0).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em');
   el.append('g').selectAll('rect').data(bins).join('rect').attr('class',b=>'bar'+(b.sel?' sel':'')).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
-    .attr('y',b=>y(b[key])).attr('height',b=>y(0)-y(b[key])).attr('rx',3)
-    .append('title').text(b=>`${b.lab}: ${t('vfmt')(b[key])}`);
+    .attr('y',b=>y(b.v)).attr('height',b=>y(0)-y(b.v)).attr('rx',4)
+    .on('mousemove',(e,b)=>{$('tip').innerHTML=`<h4>${b.lab}</h4><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.v/b.kg:null)}</td></tr></table>`;placeTip(e)})
+    .on('mouseleave',hideTip).on('click',(e,b)=>setPeriod(b.a,b.b));
 }
 
-/* ---------- compare with other countries ---------- */
 /* ---------- map ---------- */
-let svg,gRoot,gLand,gArcs,gDots,proj,path,zoom,W=900,H=520,K=1;
+let svg,gRoot,gLand,gArcs,gDots,proj,path,zoom,W=900,H=540,K=1;
 function initMap(){
-  svg=d3.select('#map');const box=$('mapbox');W=box.clientWidth||900;H=box.clientHeight||520;
+  svg=d3.select('#map');const box=$('mapbox');W=box.clientWidth||900;H=box.clientHeight||540;
   svg.attr('viewBox',`0 0 ${W} ${H}`);
   proj=d3.geoNaturalEarth1().fitExtent([[10,10],[W-10,H-10]],{type:'Sphere'});path=d3.geoPath(proj);
   gRoot=svg.append('g');gLand=gRoot.append('g');gArcs=gRoot.append('g');gDots=gRoot.append('g');
@@ -472,7 +395,6 @@ function initMap(){
     .on('mousemove',(e,d)=>{const a=d.__a;if(a)showTip(e,a);else hideTip()}).on('mouseleave',hideTip)
     .on('click',(e,d)=>{if(d.__a)toggle(d.__a.c)});
   const [hx,hy]=proj(YEREVAN);
-  gDots.append('circle').attr('class','homepulse').attr('cx',hx).attr('cy',hy).attr('r',6);
   gDots.append('circle').attr('class','home').attr('cx',hx).attr('cy',hy).attr('r',4);
   zoom=d3.zoom().scaleExtent([1,40]).filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey||document.activeElement===svg.node()):!e.button).on('zoom',e=>{gRoot.attr('transform',e.transform);K=e.transform.k;scaleDots()});
   svg.attr('tabindex',0).call(zoom).on('dblclick.zoom',null);
@@ -481,43 +403,37 @@ function initMap(){
   $('zfit').onclick=()=>fitView(true);
 }
 function resizeMap(){const box=$('mapbox');if(!svg||(box.clientWidth===W&&box.clientHeight===H))return;svg.selectAll('*').remove();initMap()}
-function scaleDots(){gDots.selectAll('.dot').attr('r',d=>d.r/K);gDots.select('.home').attr('r',4.5/K);gDots.select('.homepulse').attr('r',10/K)}
+function scaleDots(){gDots.selectAll('.dot').attr('r',d=>d.r/K);gDots.select('.home').attr('r',5/K)}
 function drawMap(fit){
   const [hx,hy]=proj(YEREVAN);
-  gLand.selectAll('path').classed('dest',false).each(d=>{d.__r=null}).on('mousemove',(e,d)=>{const a=d.__a;if(a)showTip(e,a);else hideTip()}).on('click',(e,d)=>{if(d.__a)toggle(d.__a.c)});
-  gArcs.selectAll('path.arc').style('stroke',null).style('stroke-opacity',null);
   const parts=R.parts.filter(a=>PART.get(a.c)&&PART.get(a.c).lat!=null);
   const byNum=new Map();parts.forEach(a=>{const n=PART.get(a.c).n;if(n)byNum.set(n,a)});
   const prices=parts.filter(a=>!excluded.has(a.c)&&a.pkg).map(a=>a.pkg).sort((x,y)=>x-y);
   const lo=prices.length?d3.quantile(prices,.05):1, hi_=prices.length?d3.quantile(prices,.95):2;
   const ramp=d3.scaleSequentialLog(d3.interpolateRgb(css('--ramp0'),css('--ramp1'))).domain([Math.max(lo,1e-6),Math.max(hi_,lo*1.01)]).clamp(true);
   gLand.selectAll('path').each(function(d){const a=byNum.get(d.id);d.__a=a||null;
-    const s=d3.select(this);s.classed('has',!!a).classed('off',!!a&&excluded.has(a.c)).classed('arm',d.id==='051');
-    s.style('fill',d.id==='051'?null:(a&&!excluded.has(a.c)&&a.pkg?ramp(a.pkg):null))});
+    const s=d3.select(this);s.classed('has',!!a).classed('off',!!a&&excluded.has(a.c));
+    s.style('fill',a&&!excluded.has(a.c)&&a.pkg?ramp(a.pkg):null)});
   const maxv=d3.max(parts,a=>a.v)||1, w=d3.scaleSqrt().domain([0,maxv]).range([.8,10]), rr=d3.scaleSqrt().domain([0,maxv]).range([2,8]);
   const vis=parts.filter(a=>!excluded.has(a.c)).sort((a,b)=>a.v-b.v);
   const arcD=a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);const dx=x-hx,dy=y-hy,dist=Math.hypot(dx,dy)||1;
-    const bend=Math.min(.32,.18+40/dist);const cx=(hx+x)/2-dy*bend,cy=(hy+y)/2+dx*bend;return `M${hx},${hy}Q${cx},${cy} ${x},${y}`};
+    const bend=Math.min(.32,.18+40/dist);return `M${hx},${hy}Q${(hx+x)/2-dy*bend},${(hy+y)/2+dx*bend} ${x},${y}`};
   gArcs.selectAll('path.arc').data(vis,a=>a.c).join('path').attr('class','arc').attr('d',arcD).style('stroke-width',a=>w(a.v)+'px')
     .on('mousemove',(e,a)=>{showTip(e,a);d3.select(e.currentTarget).classed('hi',true)}).on('mouseleave',e=>{hideTip();d3.select(e.currentTarget).classed('hi',false)})
     .on('click',(e,a)=>toggle(a.c));
-  gArcs.selectAll('path.flow').data(vis,a=>a.c).join('path').attr('class','flow'+(flow==='M'?' rev':'')).attr('d',arcD).style('stroke-width',a=>Math.max(1.2,w(a.v)*.45)+'px');
   gDots.selectAll('circle.dot').data(vis.map(a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);return {x,y,r:rr(a.v)}}))
     .join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
-  gDots.select('.homepulse').raise();gDots.select('.home').raise();scaleDots();
+  gDots.select('.home').raise();scaleDots();
   $('empty').style.display=vis.length?'none':'flex';$('empty').textContent=t('nodata');
-  $('legend').innerHTML=`<div><div>${t('price')}</div><div class="ramp" style="background:linear-gradient(90deg,${css('--ramp0')},${css('--ramp1')})"></div><div class="ends"><span>${fmtP(lo)}</span><span>${fmtP(hi_)}</span></div></div>
-    <div><div>${t('width')}</div><svg width="90" height="16"><line x1="2" x2="28" y1="12" y2="12" stroke-width="1"/><line x1="34" x2="60" y1="10" y2="10" stroke-width="4"/><line x1="66" x2="88" y1="9" y2="9" stroke-width="8"/></svg></div>`;
+  $('legend').innerHTML=`<div>${t('price')}</div><div class="ramp" style="background:linear-gradient(90deg,${css('--ramp0')},${css('--ramp1')})"></div><div class="ends"><span>${fmtP(lo)}</span><span>${fmtP(hi_)}</span></div>`;
   if(fit)fitView(true);
 }
 function fitView(anim){
   const vis=R.parts.filter(a=>!excluded.has(a.c)&&PART.get(a.c)&&PART.get(a.c).lat!=null);
   let cum=0;const sum=d3.sum(vis,a=>a.v)||1;const core=vis.filter((a,i)=>{const take=i<4||cum/sum<.9;cum+=a.v;return take});
-  fitPts([YEREVAN,...core.map(a=>[PART.get(a.c).lon,PART.get(a.c).lat])].map(p=>proj(p)),anim);
-}
-function fitPts(pts,anim){
+  const pts=[YEREVAN,...core.map(a=>[PART.get(a.c).lon,PART.get(a.c).lat])].map(p=>proj(p));
   const [x0,y0,x1,y1]=[d3.min(pts,p=>p[0]),d3.min(pts,p=>p[1]),d3.max(pts,p=>p[0]),d3.max(pts,p=>p[1])];
-  const pad=30, aw=W-2*pad, ah=H-2*pad-30;
+  const pad=30, aw=W-2*pad, ah=H-2*pad-40;
   let k=Math.min(aw/Math.max(x1-x0,80),ah/Math.max(y1-y0,60))*.85;k=Math.max(1,Math.min(k,12));
   const tr=d3.zoomIdentity.translate(pad+aw/2-k*(x0+x1)/2,pad+ah/2-k*(y0+y1)/2).scale(k);
   (anim?svg.transition().duration(800):svg).call(zoom.transform,tr);
@@ -527,11 +443,10 @@ function showTip(e,a){
   const unit=R.unit&&T[L].units[R.unit]?T[L].units[R.unit]:R.unit;
   $('tip').innerHTML=`<h4>${pname(a.c)}</h4>${a.pkg?`<div class="tp">${fmtP(a.pkg)} <small>${t('perkg')}</small></div>`:`<div>${t('noprice')}</div>`}
    <table>${a.pq?`<tr><td>${t('perunit')(unit)}</td><td>${fmtP(a.pq)}</td></tr>`:''}<tr><td>${t('value')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(a.kg)}</td></tr>
-   <tr><td>${t('share')}</td><td>${off?'–':pct(a.v/(R.tot.v||1))}</td></tr><tr><td>${t('months')}</td><td>${a.ms.size}</td></tr></table>
-   <div class="act">${off?t('click_on'):t('click_off')}</div>`;
+   ${off?`<tr><td colspan="2">${t('excl')}</td></tr>`:`<tr><td>${t('share')}</td><td>${pct(a.v/(R.tot.v||1))}</td></tr>`}</table>`;
   placeTip(e);
 }
-function placeTip(e){const tip=$('tip');let x=e.clientX+16,y=e.clientY+16;if(x+250>innerWidth)x-=270;if(y+210>innerHeight)y-=220;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
+function placeTip(e){const tip=$('tip');let x=e.clientX+16,y=e.clientY+16;if(x+260>innerWidth)x=Math.max(8,e.clientX-276);if(y+220>innerHeight)y-=230;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
 function hideTip(){$('tip').style.opacity=0}
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{resizeMap();if(rec)render(true)},250)});
 </script>
