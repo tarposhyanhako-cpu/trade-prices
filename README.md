@@ -40,16 +40,16 @@ source("R/fetch.R"); source("R/fetch_compare.R"); source("R/build.R")
 - Product names in Armenian: the official EAEU HS nomenclature (ԱՏԳ ԱԱ) published by the State Revenue Committee on exim.src.am, saved in `data/ref/hs6_hy.json` (source details in `data/ref/hs6_hy_source.json`). Codes from older HS versions that no longer exist use the name of their 4-digit heading.
 
 ## City prices (Yerevan against other cities)
-A second page, published at `/city/` once it has checked data. It compares the price of everyday products in Yerevan with about 20 cities in Europe and the region, in drams.
+A second page, published at `/city/` once it has checked data. It compares the price of 54 everyday products and services in Yerevan with any city in the Numbeo database, in drams. The visitor picks one product and up to 4 cities. Rome, Vienna and Paris are shown first. On the map each city has a pill with its price: green when it is cheaper than in Yerevan, red when it is dearer (for the salary, green means higher).
 
 | File | What it does |
 |---|---|
-| `data/city/config.json` | The cities (with map position) and the products (Armenian and English names, and the Numbeo item they match). |
-| `R/city_fetch.R` | Once a month: city prices from the Numbeo API, and the official exchange rates of the Central Bank of Armenia (SOAP service `api.cba.am/exchangerates.asmx`). Numbeo's own rate is used only for a currency the CBA does not publish, and is marked. |
-| `R/city_build.R` | Converts prices to drams, runs the checks, writes `data/city/published.json` only when no check fails. |
+| `data/city/config.json` | The 54 products in 8 groups (Armenian and English names, and the Numbeo item each one matches), the first cities shown, the most cities to compare (4) and Armenian names for about 115 cities. |
+| `R/city_fetch.R` | Once a month: the list of all Numbeo cities, then each city's prices in euros from the Numbeo API, and the official euro rate of the Central Bank of Armenia (SOAP service `api.cba.am/exchangerates.asmx`). Raw data goes to `data/city/raw/` and `data/city/fx/`. |
+| `R/city_build.R` | Converts euros to drams at the CBA rate, runs the checks, writes `data/city/candidate/` and copies it to `data/city/published/` only when no check fails. One small file per product (`p/<product>.json`), so the page loads only what it shows. |
 | `R/city_site.R` | Copies the page (`city/index.html`) and the last checked data into `site/city/`. |
-| `tests/city/` | Invented numbers, used only to test the scripts (`CITY_FIXTURES=tests/city/fixtures`). |
+| `tests/city/make_fixtures.py` | Makes invented test data for about 360 cities, used only to test the scripts (`CITY_FIXTURES=tests/city/fixtures`). |
 
-Checks: a missing Yerevan or more than 3 missing cities; more than 4 Yerevan products missing; a currency without an exchange rate; zero or negative prices; more than 10% of prices moving more than ×2 since last month. Prices with fewer than 5 Numbeo entries are shown with "~".
+Checks (the report is in `data/city/report.md`): fewer than 50 cities, or fewer than 80% of last month's cities; Yerevan missing more than 40% of products; more than 10 products not found in Numbeo; a euro rate outside 100 to 1,000 drams; more than 10% of prices (with at least 5 Numbeo entries) moving more than ×2 since last month. Prices with fewer than 5 Numbeo entries are shown with "~".
 
 It switches on by itself when the repository secret `NUMBEO_API_KEY` exists (Numbeo API subscription, or a key Numbeo gives with written permission). Numbeo's terms forbid scraping, and public use of its data needs its licence, so nothing runs and nothing is published without the key.

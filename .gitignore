@@ -3,3 +3,5 @@ __pycache__/
 site/data/
 data/qc/new_summary.json
 data/city/candidate.json
+tests/city/fixtures/
+data/city/candidate/

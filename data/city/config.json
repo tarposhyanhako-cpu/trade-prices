@@ -1,354 +1,546 @@
 {
  "home": "Yerevan",
- "cities": [
+ "defaults": ["Rome, Italy", "Vienna, Austria", "Paris, France"],
+ "max_compare": 4,
+ "min_points": 5,
+ "exclude": "Interest Rate",
+ "groups": [
   {
-   "city": "Yerevan",
-   "country": "Armenia",
-   "hy": "Երևան",
-   "en": "Yerevan",
-   "cur": "AMD",
-   "lat": 40.18,
-   "lon": 44.51
+   "id": "cafe",
+   "hy": "Ռեստորան",
+   "en": "Restaurants"
   },
   {
-   "city": "Tbilisi",
-   "country": "Georgia",
-   "hy": "Թբիլիսի",
-   "en": "Tbilisi",
-   "cur": "GEL",
-   "lat": 41.72,
-   "lon": 44.79
+   "id": "food",
+   "hy": "Խանութ",
+   "en": "Shop"
   },
   {
-   "city": "Baku",
-   "country": "Azerbaijan",
-   "hy": "Բաքու",
-   "en": "Baku",
-   "cur": "AZN",
-   "lat": 40.41,
-   "lon": 49.87
+   "id": "transport",
+   "hy": "Տրանսպորտ",
+   "en": "Transport"
   },
   {
-   "city": "Istanbul",
-   "country": "Turkey",
-   "hy": "Ստամբուլ",
-   "en": "Istanbul",
-   "cur": "TRY",
-   "lat": 41.01,
-   "lon": 28.98
+   "id": "home",
+   "hy": "Բնակարան և ծառայություններ",
+   "en": "Home and bills"
   },
   {
-   "city": "Moscow",
-   "country": "Russia",
-   "hy": "Մոսկվա",
-   "en": "Moscow",
-   "cur": "RUB",
-   "lat": 55.76,
-   "lon": 37.62
+   "id": "leisure",
+   "hy": "Սպորտ և ժամանց",
+   "en": "Sport and leisure"
   },
   {
-   "city": "Athens",
-   "country": "Greece",
-   "hy": "Աթենք",
-   "en": "Athens",
-   "cur": "EUR",
-   "lat": 37.98,
-   "lon": 23.73
+   "id": "kids",
+   "hy": "Երեխաներ",
+   "en": "Children"
   },
   {
-   "city": "Sofia",
-   "country": "Bulgaria",
-   "hy": "Սոֆիա",
-   "en": "Sofia",
-   "cur": "EUR",
-   "lat": 42.7,
-   "lon": 23.32
-  },
-  {
-   "city": "Bucharest",
-   "country": "Romania",
-   "hy": "Բուխարեստ",
-   "en": "Bucharest",
-   "cur": "RON",
-   "lat": 44.43,
-   "lon": 26.1
-  },
-  {
-   "city": "Belgrade",
-   "country": "Serbia",
-   "hy": "Բելգրադ",
-   "en": "Belgrade",
-   "cur": "RSD",
-   "lat": 44.79,
-   "lon": 20.45
-  },
-  {
-   "city": "Budapest",
-   "country": "Hungary",
-   "hy": "Բուդապեշտ",
-   "en": "Budapest",
-   "cur": "HUF",
-   "lat": 47.5,
-   "lon": 19.04
-  },
-  {
-   "city": "Warsaw",
-   "country": "Poland",
-   "hy": "Վարշավա",
-   "en": "Warsaw",
-   "cur": "PLN",
-   "lat": 52.23,
-   "lon": 21.01
-  },
-  {
-   "city": "Prague",
-   "country": "Czech Republic",
-   "hy": "Պրահա",
-   "en": "Prague",
-   "cur": "CZK",
-   "lat": 50.08,
-   "lon": 14.44
-  },
-  {
-   "city": "Vienna",
-   "country": "Austria",
-   "hy": "Վիեննա",
-   "en": "Vienna",
-   "cur": "EUR",
-   "lat": 48.21,
-   "lon": 16.37
-  },
-  {
-   "city": "Berlin",
-   "country": "Germany",
-   "hy": "Բեռլին",
-   "en": "Berlin",
-   "cur": "EUR",
-   "lat": 52.52,
-   "lon": 13.4
-  },
-  {
-   "city": "Munich",
-   "country": "Germany",
-   "hy": "Մյունխեն",
-   "en": "Munich",
-   "cur": "EUR",
-   "lat": 48.14,
-   "lon": 11.58
-  },
-  {
-   "city": "Amsterdam",
-   "country": "Netherlands",
-   "hy": "Ամստերդամ",
-   "en": "Amsterdam",
-   "cur": "EUR",
-   "lat": 52.37,
-   "lon": 4.9
-  },
-  {
-   "city": "Paris",
-   "country": "France",
-   "hy": "Փարիզ",
-   "en": "Paris",
-   "cur": "EUR",
-   "lat": 48.86,
-   "lon": 2.35
-  },
-  {
-   "city": "London",
-   "country": "United Kingdom",
-   "hy": "Լոնդոն",
-   "en": "London",
-   "cur": "GBP",
-   "lat": 51.51,
-   "lon": -0.13
-  },
-  {
-   "city": "Madrid",
-   "country": "Spain",
-   "hy": "Մադրիդ",
-   "en": "Madrid",
-   "cur": "EUR",
-   "lat": 40.42,
-   "lon": -3.7
-  },
-  {
-   "city": "Lisbon",
-   "country": "Portugal",
-   "hy": "Լիսաբոն",
-   "en": "Lisbon",
-   "cur": "EUR",
-   "lat": 38.72,
-   "lon": -9.14
-  },
-  {
-   "city": "Rome",
-   "country": "Italy",
-   "hy": "Հռոմ",
-   "en": "Rome",
-   "cur": "EUR",
-   "lat": 41.9,
-   "lon": 12.5
-  },
-  {
-   "city": "Milan",
-   "country": "Italy",
-   "hy": "Միլան",
-   "en": "Milan",
-   "cur": "EUR",
-   "lat": 45.46,
-   "lon": 9.19
-  },
-  {
-   "city": "Zurich",
-   "country": "Switzerland",
-   "hy": "Ցյուրիխ",
-   "en": "Zurich",
-   "cur": "CHF",
-   "lat": 47.38,
-   "lon": 8.54
-  }
- ],
- "products": [
-  {
-   "id": "cappuccino",
-   "match": "^Cappuccino \\(regular\\)",
-   "hy": "Կապուչինո",
-   "en": "Cappuccino",
-   "group": "cafe"
-  },
-  {
-   "id": "meal",
-   "match": "^Meal,? (at an )?Inexpensive Restaurant",
-   "hy": "Ճաշ էժան ռեստորանում",
-   "en": "Meal, inexpensive restaurant",
-   "group": "cafe"
-  },
-  {
-   "id": "beer",
-   "match": "^Domestic (Draft )?Beer \\(0\\.5 liter( draught)?\\), Restaurants|^Domestic Beer \\(0\\.5 liter draught\\)",
-   "hy": "Գարեջուր ռեստորանում, 0,5 լ",
-   "en": "Beer in a restaurant, 0.5 l",
-   "group": "cafe"
-  },
-  {
-   "id": "water",
-   "match": "^Water \\(0\\.33 liter bottle\\)",
-   "hy": "Ջուր ռեստորանում, 0,33 լ",
-   "en": "Water in a restaurant, 0.33 l",
-   "group": "cafe"
-  },
-  {
-   "id": "bread",
-   "match": "^Loaf of Fresh White Bread \\(500g\\)",
-   "hy": "Հաց, 500 գ",
-   "en": "Bread, 500 g",
-   "group": "food"
-  },
-  {
-   "id": "milk",
-   "match": "^Milk \\(regular\\),? \\(1 liter\\)",
-   "hy": "Կաթ, 1 լ",
-   "en": "Milk, 1 l",
-   "group": "food"
-  },
-  {
-   "id": "eggs",
-   "match": "^Eggs \\(regular\\) \\(12\\)",
-   "hy": "Ձու, 12 հատ",
-   "en": "Eggs, 12",
-   "group": "food"
-  },
-  {
-   "id": "chicken",
-   "match": "^Chicken Fillets \\(1kg\\)",
-   "hy": "Հավի ֆիլե, 1 կգ",
-   "en": "Chicken fillet, 1 kg",
-   "group": "food"
-  },
-  {
-   "id": "apples",
-   "match": "^Apples \\(1kg\\)",
-   "hy": "Խնձոր, 1 կգ",
-   "en": "Apples, 1 kg",
-   "group": "food"
-  },
-  {
-   "id": "tomato",
-   "match": "^Tomato(es)? \\(1kg\\)",
-   "hy": "Լոլիկ, 1 կգ",
-   "en": "Tomatoes, 1 kg",
-   "group": "food"
-  },
-  {
-   "id": "cigarettes",
-   "match": "^Cigarettes 20 Pack \\(Marlboro\\)",
-   "hy": "Ծխախոտ, Marlboro 20 հատ",
-   "en": "Cigarettes, Marlboro 20",
-   "group": "food"
-  },
-  {
-   "id": "ticket",
-   "match": "^One-way Ticket \\(Local Transport\\)",
-   "hy": "Տրանսպորտի տոմս",
-   "en": "Public transport ticket",
-   "group": "transport"
-  },
-  {
-   "id": "taxi",
-   "match": "^Taxi 1 ?km \\(Normal Tariff\\)",
-   "hy": "Տաքսի, 1 կմ",
-   "en": "Taxi, 1 km",
-   "group": "transport"
-  },
-  {
-   "id": "gasoline",
-   "match": "^Gasoline \\(1 liter\\)",
-   "hy": "Բենզին, 1 լ",
-   "en": "Petrol, 1 l",
-   "group": "transport"
-  },
-  {
-   "id": "rent",
-   "match": "^Apartment \\(1 bedroom\\) in City Cent(re|er)",
-   "hy": "Վարձ՝ 1 սենյականոց կենտրոնում",
-   "en": "Rent, 1-bedroom, centre",
-   "group": "home"
-  },
-  {
-   "id": "utilities",
-   "match": "^Basic \\(Electricity, Heating, Cooling, Water, Garbage\\)",
-   "hy": "Կոմունալ վճարներ, 85 մ²",
-   "en": "Utilities, 85 m²",
-   "group": "home"
-  },
-  {
-   "id": "internet",
-   "match": "^Internet \\(",
-   "hy": "Ինտերնետ, ամսական",
-   "en": "Internet, monthly",
-   "group": "home"
-  },
-  {
-   "id": "gym",
-   "match": "^Fitness Club, Monthly Fee",
-   "hy": "Մարզասրահ, ամսական",
-   "en": "Gym, monthly",
-   "group": "leisure"
-  },
-  {
-   "id": "cinema",
-   "match": "^Cinema, International Release",
-   "hy": "Կինո, 1 տոմս",
-   "en": "Cinema, 1 ticket",
-   "group": "leisure"
+   "id": "clothes",
+   "hy": "Հագուստ",
+   "en": "Clothes"
   },
   {
    "id": "salary",
+   "hy": "Աշխատավարձ",
+   "en": "Salary"
+  }
+ ],
+ "items": [
+  {
+   "group": "cafe",
+   "id": "meal",
+   "match": "^Meal,? (at an )?Inexpensive Restaurant",
+   "hy": "Ճաշ էժան ռեստորանում",
+   "en": "Meal, inexpensive restaurant"
+  },
+  {
+   "group": "cafe",
+   "id": "meal2",
+   "match": "^Meal for 2 People",
+   "hy": "Ճաշ 2 հոգու համար, միջին ռեստորան",
+   "en": "Meal for 2, mid-range restaurant"
+  },
+  {
+   "group": "cafe",
+   "id": "mcmeal",
+   "match": "^McMeal",
+   "hy": "McMeal՝ McDonald's-ում",
+   "en": "McMeal at McDonald's"
+  },
+  {
+   "group": "cafe",
+   "id": "cappuccino",
+   "match": "^Cappuccino",
+   "hy": "Կապուչինո",
+   "en": "Cappuccino"
+  },
+  {
+   "group": "cafe",
+   "id": "beer_r",
+   "match": "^Domestic (Draft )?Beer \\(0\\.5 liter.*Restaurants",
+   "hy": "Տեղական գարեջուր ռեստորանում, 0,5 լ",
+   "en": "Local beer in a restaurant, 0.5 l"
+  },
+  {
+   "group": "cafe",
+   "id": "impbeer_r",
+   "match": "^Imported Beer \\(0\\.33 liter bottle\\), Restaurants",
+   "hy": "Ներմուծված գարեջուր ռեստորանում, 0,33 լ",
+   "en": "Imported beer in a restaurant, 0.33 l"
+  },
+  {
+   "group": "cafe",
+   "id": "coke",
+   "match": "^Coke/Pepsi",
+   "hy": "Coca-Cola կամ Pepsi, 0,33 լ",
+   "en": "Coke or Pepsi, 0.33 l"
+  },
+  {
+   "group": "cafe",
+   "id": "water_r",
+   "match": "^Water \\(0\\.33 liter bottle\\)",
+   "hy": "Ջուր ռեստորանում, 0,33 լ",
+   "en": "Water in a restaurant, 0.33 l"
+  },
+  {
+   "group": "food",
+   "id": "bread",
+   "match": "^Loaf of Fresh White Bread",
+   "hy": "Սպիտակ հաց, 500 գ",
+   "en": "White bread, 500 g"
+  },
+  {
+   "group": "food",
+   "id": "milk",
+   "match": "^Milk",
+   "hy": "Կաթ, 1 լ",
+   "en": "Milk, 1 l"
+  },
+  {
+   "group": "food",
+   "id": "eggs",
+   "match": "^Eggs",
+   "hy": "Ձու, 12 հատ",
+   "en": "Eggs, 12"
+  },
+  {
+   "group": "food",
+   "id": "cheese",
+   "match": "^Local Cheese",
+   "hy": "Տեղական պանիր, 1 կգ",
+   "en": "Local cheese, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "chicken",
+   "match": "^Chicken Fillets",
+   "hy": "Հավի ֆիլե, 1 կգ",
+   "en": "Chicken fillet, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "beef",
+   "match": "^Beef Round",
+   "hy": "Տավարի միս, 1 կգ",
+   "en": "Beef, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "rice",
+   "match": "^Rice",
+   "hy": "Բրինձ, 1 կգ",
+   "en": "Rice, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "apples",
+   "match": "^Apples",
+   "hy": "Խնձոր, 1 կգ",
+   "en": "Apples, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "banana",
+   "match": "^Banana",
+   "hy": "Բանան, 1 կգ",
+   "en": "Bananas, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "oranges",
+   "match": "^Oranges",
+   "hy": "Նարինջ, 1 կգ",
+   "en": "Oranges, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "tomato",
+   "match": "^Tomato",
+   "hy": "Լոլիկ, 1 կգ",
+   "en": "Tomatoes, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "potato",
+   "match": "^Potato",
+   "hy": "Կարտոֆիլ, 1 կգ",
+   "en": "Potatoes, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "onion",
+   "match": "^Onion",
+   "hy": "Սոխ, 1 կգ",
+   "en": "Onions, 1 kg"
+  },
+  {
+   "group": "food",
+   "id": "lettuce",
+   "match": "^Lettuce",
+   "hy": "Հազար, 1 գլուխ",
+   "en": "Lettuce, 1 head"
+  },
+  {
+   "group": "food",
+   "id": "water_m",
+   "match": "^Water \\(1\\.5 liter bottle\\)",
+   "hy": "Ջուր խանութում, 1,5 լ",
+   "en": "Water in a shop, 1.5 l"
+  },
+  {
+   "group": "food",
+   "id": "wine",
+   "match": "^Bottle of Wine",
+   "hy": "Գինի, միջին գնի շիշ",
+   "en": "Wine, mid-range bottle"
+  },
+  {
+   "group": "food",
+   "id": "beer_m",
+   "match": "^Domestic Beer \\(0\\.5 liter bottle\\)",
+   "hy": "Տեղական գարեջուր խանութում, 0,5 լ",
+   "en": "Local beer in a shop, 0.5 l"
+  },
+  {
+   "group": "food",
+   "id": "impbeer_m",
+   "match": "^Imported Beer \\(0\\.33 liter bottle\\), Markets",
+   "hy": "Ներմուծված գարեջուր խանութում, 0,33 լ",
+   "en": "Imported beer in a shop, 0.33 l"
+  },
+  {
+   "group": "food",
+   "id": "cigarettes",
+   "match": "^Cigarettes",
+   "hy": "Ծխախոտ, Marlboro 20 հատ",
+   "en": "Cigarettes, Marlboro 20"
+  },
+  {
+   "group": "transport",
+   "id": "ticket",
+   "match": "^One-way Ticket",
+   "hy": "Տրանսպորտի տոմս",
+   "en": "Public transport ticket"
+  },
+  {
+   "group": "transport",
+   "id": "pass",
+   "match": "^Monthly Pass",
+   "hy": "Տրանսպորտի ամսական քարտ",
+   "en": "Monthly transport pass"
+  },
+  {
+   "group": "transport",
+   "id": "taxi_start",
+   "match": "^Taxi Start",
+   "hy": "Տաքսի, նստելու գին",
+   "en": "Taxi, start fare"
+  },
+  {
+   "group": "transport",
+   "id": "taxi_km",
+   "match": "^Taxi 1 ?km",
+   "hy": "Տաքսի, 1 կմ",
+   "en": "Taxi, 1 km"
+  },
+  {
+   "group": "transport",
+   "id": "taxi_wait",
+   "match": "^Taxi 1 ?hour",
+   "hy": "Տաքսի, 1 ժամ սպասում",
+   "en": "Taxi, 1 hour waiting"
+  },
+  {
+   "group": "transport",
+   "id": "gasoline",
+   "match": "^Gasoline",
+   "hy": "Բենզին, 1 լ",
+   "en": "Petrol, 1 l"
+  },
+  {
+   "group": "transport",
+   "id": "golf",
+   "match": "^Volkswagen Golf",
+   "hy": "Volkswagen Golf, նոր",
+   "en": "Volkswagen Golf, new"
+  },
+  {
+   "group": "transport",
+   "id": "corolla",
+   "match": "^Toyota Corolla",
+   "hy": "Toyota Corolla, նոր",
+   "en": "Toyota Corolla, new"
+  },
+  {
+   "group": "home",
+   "id": "rent1c",
+   "match": "^Apartment \\(1 bedroom\\) in City Cent",
+   "hy": "Վարձ՝ 1 սենյականոց, կենտրոնում",
+   "en": "Rent, 1 bedroom, centre"
+  },
+  {
+   "group": "home",
+   "id": "rent1o",
+   "match": "^Apartment \\(1 bedroom\\) Outside",
+   "hy": "Վարձ՝ 1 սենյականոց, կենտրոնից դուրս",
+   "en": "Rent, 1 bedroom, outside centre"
+  },
+  {
+   "group": "home",
+   "id": "rent3c",
+   "match": "^Apartment \\(3 bedrooms\\) in City Cent",
+   "hy": "Վարձ՝ 3 սենյականոց, կենտրոնում",
+   "en": "Rent, 3 bedrooms, centre"
+  },
+  {
+   "group": "home",
+   "id": "rent3o",
+   "match": "^Apartment \\(3 bedrooms\\) Outside",
+   "hy": "Վարձ՝ 3 սենյականոց, կենտրոնից դուրս",
+   "en": "Rent, 3 bedrooms, outside centre"
+  },
+  {
+   "group": "home",
+   "id": "buyc",
+   "match": "^Price per Square Meter to Buy Apartment in City Cent",
+   "hy": "Բնակարան գնել, 1 մ², կենտրոնում",
+   "en": "Buy a flat, per m², centre"
+  },
+  {
+   "group": "home",
+   "id": "buyo",
+   "match": "^Price per Square Meter to Buy Apartment Outside",
+   "hy": "Բնակարան գնել, 1 մ², կենտրոնից դուրս",
+   "en": "Buy a flat, per m², outside centre"
+  },
+  {
+   "group": "home",
+   "id": "utilities",
+   "match": "^Basic \\(Electricity",
+   "hy": "Կոմունալ վճարներ, 85 մ²",
+   "en": "Utilities, 85 m² flat"
+  },
+  {
+   "group": "home",
+   "id": "mobile",
+   "match": "^Mobile Phone",
+   "hy": "Բջջային կապ, ամսական",
+   "en": "Mobile phone plan, monthly"
+  },
+  {
+   "group": "home",
+   "id": "internet",
+   "match": "^Internet",
+   "hy": "Ինտերնետ, ամսական",
+   "en": "Internet, monthly"
+  },
+  {
+   "group": "leisure",
+   "id": "gym",
+   "match": "^Fitness Club",
+   "hy": "Մարզասրահ, ամսական",
+   "en": "Gym, monthly"
+  },
+  {
+   "group": "leisure",
+   "id": "tennis",
+   "match": "^Tennis Court",
+   "hy": "Թենիսի կորտ, 1 ժամ",
+   "en": "Tennis court, 1 hour"
+  },
+  {
+   "group": "leisure",
+   "id": "cinema",
+   "match": "^Cinema",
+   "hy": "Կինո, 1 տոմս",
+   "en": "Cinema, 1 ticket"
+  },
+  {
+   "group": "kids",
+   "id": "preschool",
+   "match": "^Preschool",
+   "hy": "Մանկապարտեզ, ամսական",
+   "en": "Preschool, monthly"
+  },
+  {
+   "group": "kids",
+   "id": "school",
+   "match": "^International Primary School",
+   "hy": "Միջազգային դպրոց, տարեկան",
+   "en": "International primary school, yearly"
+  },
+  {
+   "group": "clothes",
+   "id": "jeans",
+   "match": "Jeans",
+   "hy": "Ջինս, Levi's 501",
+   "en": "Jeans, Levi's 501"
+  },
+  {
+   "group": "clothes",
+   "id": "dress",
+   "match": "Summer Dress",
+   "hy": "Ամառային զգեստ",
+   "en": "Summer dress"
+  },
+  {
+   "group": "clothes",
+   "id": "nike",
+   "match": "Nike Running Shoes",
+   "hy": "Nike վազքի կոշիկ",
+   "en": "Nike running shoes"
+  },
+  {
+   "group": "clothes",
+   "id": "shoes",
+   "match": "Leather Business Shoes",
+   "hy": "Տղամարդու կաշվե կոշիկ",
+   "en": "Men's leather shoes"
+  },
+  {
+   "group": "salary",
+   "id": "salary",
    "match": "^Average Monthly Net Salary",
    "hy": "Միջին զուտ աշխատավարձ",
-   "en": "Average net salary",
-   "group": "salary"
+   "en": "Average net salary"
   }
- ]
+ ],
+ "city_hy": {
+  "Yerevan": "Երևան",
+  "Gyumri": "Գյումրի",
+  "Vanadzor": "Վանաձոր",
+  "Tbilisi": "Թբիլիսի",
+  "Batumi": "Բաթում",
+  "Baku": "Բաքու",
+  "Istanbul": "Ստամբուլ",
+  "Ankara": "Անկարա",
+  "Antalya": "Անթալիա",
+  "Izmir": "Իզմիր",
+  "Moscow": "Մոսկվա",
+  "Saint Petersburg": "Սանկտ Պետերբուրգ",
+  "Krasnodar": "Կրասնոդար",
+  "Sochi": "Սոչի",
+  "Kyiv": "Կիև",
+  "Kiev": "Կիև",
+  "Minsk": "Մինսկ",
+  "Chisinau": "Քիշնև",
+  "Almaty": "Ալմաթի",
+  "Astana": "Աստանա",
+  "Tashkent": "Տաշքենդ",
+  "Bishkek": "Բիշքեկ",
+  "Tehran": "Թեհրան",
+  "Tabriz": "Թավրիզ",
+  "Dubai": "Դուբայ",
+  "Abu Dhabi": "Աբու Դաբի",
+  "Doha": "Դոհա",
+  "Riyadh": "Էր Ռիադ",
+  "Tel Aviv-Yafo": "Թել Ավիվ",
+  "Tel Aviv": "Թել Ավիվ",
+  "Jerusalem": "Երուսաղեմ",
+  "Beirut": "Բեյրութ",
+  "Cairo": "Կահիրե",
+  "Nicosia": "Նիկոսիա",
+  "Limassol": "Լիմասոլ",
+  "Larnaca": "Լառնակա",
+  "Athens": "Աթենք",
+  "Thessaloniki": "Սալոնիկ",
+  "Sofia": "Սոֆիա",
+  "Bucharest": "Բուխարեստ",
+  "Belgrade": "Բելգրադ",
+  "Budapest": "Բուդապեշտ",
+  "Warsaw": "Վարշավա",
+  "Krakow": "Կրակով",
+  "Prague": "Պրահա",
+  "Bratislava": "Բրատիսլավա",
+  "Vienna": "Վիեննա",
+  "Ljubljana": "Լյուբլյանա",
+  "Zagreb": "Զագրեբ",
+  "Berlin": "Բեռլին",
+  "Munich": "Մյունխեն",
+  "Frankfurt": "Ֆրանկֆուրտ",
+  "Hamburg": "Համբուրգ",
+  "Cologne": "Քյոլն",
+  "Dusseldorf": "Դյուսելդորֆ",
+  "Stuttgart": "Շտուտգարտ",
+  "Zurich": "Ցյուրիխ",
+  "Geneva": "Ժնև",
+  "Bern": "Բեռն",
+  "Lausanne": "Լոզան",
+  "Amsterdam": "Ամստերդամ",
+  "Rotterdam": "Ռոտերդամ",
+  "The Hague": "Հաագա",
+  "Brussels": "Բրյուսել",
+  "Antwerp": "Անտվերպեն",
+  "Luxembourg": "Լյուքսեմբուրգ",
+  "Paris": "Փարիզ",
+  "Lyon": "Լիոն",
+  "Marseille": "Մարսել",
+  "Nice": "Նիցցա",
+  "London": "Լոնդոն",
+  "Manchester": "Մանչեսթեր",
+  "Edinburgh": "Էդինբուրգ",
+  "Dublin": "Դուբլին",
+  "Madrid": "Մադրիդ",
+  "Barcelona": "Բարսելոնա",
+  "Valencia": "Վալենսիա",
+  "Lisbon": "Լիսաբոն",
+  "Porto": "Պորտու",
+  "Rome": "Հռոմ",
+  "Milan": "Միլան",
+  "Florence": "Ֆլորենցիա",
+  "Naples": "Նեապոլ",
+  "Venice": "Վենետիկ",
+  "Turin": "Թուրին",
+  "Valletta": "Վալետա",
+  "Copenhagen": "Կոպենհագեն",
+  "Stockholm": "Ստոկհոլմ",
+  "Oslo": "Օսլո",
+  "Helsinki": "Հելսինկի",
+  "Tallinn": "Տալլին",
+  "Riga": "Ռիգա",
+  "Vilnius": "Վիլնյուս",
+  "Reykjavik": "Ռեյկյավիկ",
+  "New York": "Նյու Յորք",
+  "Los Angeles": "Լոս Անջելես",
+  "San Francisco": "Սան Ֆրանցիսկո",
+  "Boston": "Բոստոն",
+  "Chicago": "Չիկագո",
+  "Washington": "Վաշինգտոն",
+  "Miami": "Մայամի",
+  "Toronto": "Տորոնտո",
+  "Montreal": "Մոնրեալ",
+  "Vancouver": "Վանկուվեր",
+  "Beijing": "Պեկին",
+  "Shanghai": "Շանհայ",
+  "Hong Kong": "Հոնկոնգ",
+  "Tokyo": "Տոկիո",
+  "Seoul": "Սեուլ",
+  "Singapore": "Սինգապուր",
+  "Bangkok": "Բանգկոկ",
+  "Delhi": "Դելի",
+  "Mumbai": "Մումբայ",
+  "Sydney": "Սիդնեյ",
+  "Melbourne": "Մելբուրն"
+ }
 }

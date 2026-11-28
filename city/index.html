@@ -2,149 +2,148 @@
 <html lang="hy">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Գները Երևանում և այլ քաղաքներում</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Գները Երևանում և աշխարհում</title>
 <style>
-@font-face{font-family:Inter;src:url(VENDOR/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
-@font-face{font-family:Inter;src:url(VENDOR/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
-@font-face{font-family:Inter;src:url(VENDOR/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
-/* Colours from Armenian nature: apricot (Yerevan), Lake Sevan blue (the other city), tuff stone (page) */
+/* Colours from nature: apricot (Yerevan), leaf green (cheaper), pomegranate red (dearer), tuff stone (page) */
 :root{
-  --bg:#F3EFE7;--card:#FFFFFF;--text:#1A2B33;--line:#E2DDD2;
-  --home:#D9772B;--home-l:#F6DCC4;--city:#1E6F8C;--city-l:#CFE6EE;
-  --land:#E9E4DA;--sea:#FFFFFF;
+  --bg:#F3EFE7;--card:#FFFFFF;--text:#1A2B33;--line:#E2DDD2;--fill:#ECE7DD;
+  --home:#D9772B;--home-l:#F6DCC4;--good:#2F8A4E;--good-l:#DDF0E3;--bad:#C2362B;--bad-l:#F8DEDB;
+  --land:#E6E1D6;--sea:#FFFFFF;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
-button,select{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px 40px}
 .top{display:flex;align-items:center;gap:14px;padding:14px 0}
-.brand{font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px}
-.brand i{width:14px;height:14px;border-radius:50%;background:var(--home);display:block;flex:none;box-shadow:16px 0 0 var(--city)}
-.brand span{margin-left:18px}
+.brand{font-weight:700;font-size:19px}
 .lang{margin-left:auto;display:flex;background:var(--card);border-radius:10px;padding:3px;border:1px solid var(--line)}
 .lang button{border:0;background:none;padding:6px 12px;font-size:16px;font-weight:700;border-radius:7px;cursor:pointer}
 .lang button.on{background:var(--text);color:#fff}
+.sample{background:var(--home-l);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;margin-bottom:12px}
 
-/* product picker */
-.groups{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
-.groups::-webkit-scrollbar{display:none}
-.groups button{flex:none;border:1.5px solid var(--text);background:transparent;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;cursor:pointer}
-.groups button.on{background:var(--text);color:#fff}
-.prods{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
-.prods::-webkit-scrollbar{display:none}
-.prods button{flex:none;border:0;background:var(--card);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.prods button.on{background:var(--home);color:#fff}
+/* product button */
+.pick{width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--text);border-radius:16px;padding:14px 18px;cursor:pointer;text-align:left}
+.pick .g{font-size:15px;font-weight:600}
+.pick .n{font-size:22px;font-weight:700;line-height:1.2}
+.pick .ar{margin-left:auto;font-size:22px}
 
-/* the comparison */
-.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:10px}
-.side{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05);min-width:0}
-.side .who{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
-.side .who i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
-.side.h .who i{background:var(--home)}.side.c .who i{background:var(--city)}
-.side .p{font-size:clamp(24px,7vw,48px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:8px;white-space:nowrap}
-.side.h .p{color:var(--home)}.side.c .p{color:var(--city)}
-.side .p small{font-size:22px;margin-left:4px}
-.side select{margin-top:2px;border:0;background:transparent;font-size:18px;font-weight:700;padding:0;cursor:pointer;max-width:100%}
-.side .unc{font-size:15px;margin-top:6px}
-.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px;text-align:center}
-.mid .pct{font-size:40px;font-weight:700;line-height:1}
-.mid .lab{font-size:16px;margin-top:6px;font-weight:600}
+/* cities row */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:8px 10px 8px 16px;font-size:17px;font-weight:600;border:1px solid var(--line)}
+.chip.home{background:var(--home);color:#fff;border-color:var(--home);padding-right:16px}
+.chip button{border:0;background:var(--fill);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.add{border:2px dashed var(--text);background:transparent;border-radius:999px;padding:7px 16px;font-size:17px;font-weight:600;cursor:pointer}
 
-/* map and list */
-.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
-.card{background:var(--card);border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden}
-.mapbox{position:relative;height:520px}
+
+/* compare cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cd{background:var(--card);border-radius:18px;padding:16px 18px}
+.cd .nm{font-size:18px;font-weight:700}
+.cd .cn{font-size:15px}
+.cd .p{font-size:clamp(28px,6vw,40px);font-weight:700;letter-spacing:-.02em;margin-top:8px;white-space:nowrap}
+.cd .p small{font-size:.5em;margin-left:4px}
+.cd.home{background:var(--home-l)}
+.cd.home .p{color:var(--home)}
+.badge{display:inline-block;white-space:nowrap;margin-top:8px;border-radius:9px;padding:4px 10px;font-size:17px;font-weight:700;color:#fff}
+.badge.good{background:var(--good)}.badge.bad{background:var(--bad)}.badge.same{background:var(--text)}
+.few{font-size:15px;margin-top:6px}
+
+/* map */
+.mapcard{background:var(--card);border-radius:20px;overflow:hidden;margin-top:14px;position:relative;height:460px}
 #map{width:100%;height:100%;display:block;touch-action:none}
 .country{fill:var(--land);stroke:#fff;stroke-width:.6px;vector-effect:non-scaling-stroke}
-.pin{cursor:pointer}
-.pin circle{vector-effect:non-scaling-stroke;transition:r .25s}
-.pin text{font-size:14px;font-weight:700;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.key{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;font-size:15px;font-weight:600;background:rgba(255,255,255,.9);padding:8px 12px;border-radius:12px}
+.link{fill:none;stroke:var(--text);stroke-opacity:.35;stroke-width:1.5px;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.key{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px;font-weight:600}
 .key span{display:flex;align-items:center;gap:6px}
-.key i{width:14px;height:14px;border-radius:50%;display:block}
-.list{padding:8px 0}
-.row{display:grid;grid-template-columns:1fr 1.1fr auto;gap:10px;align-items:center;padding:9px 18px;cursor:pointer}
-.row:hover{background:#FAF8F4}
-.row.sel{background:var(--city-l)}
-.row.home{background:var(--home-l);font-weight:700}
-.row .nm{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .bar{height:10px;border-radius:5px;background:var(--city);opacity:.85}
-.row.more .bar{background:transparent;border:2px solid var(--city);opacity:1}
-.row.home .bar{background:var(--home);opacity:1}
-.row .v{font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
-.sep{font-size:15px;font-weight:700;padding:10px 18px 4px}
-.tip{position:fixed;pointer-events:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:10px 14px;font-size:16px;opacity:0;transition:opacity .12s;z-index:9}
-.tip b{display:block;font-size:20px}
+.key i{width:14px;height:14px;border-radius:4px;display:block}
+
+/* sheets: product and city choice */
+.sheet{position:fixed;inset:0;background:rgba(26,43,51,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:min(640px,100%);max-height:86vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
+.ph{display:flex;align-items:center;gap:10px;padding:16px 18px 10px}
+.ph input{flex:1;height:48px;border:2px solid var(--text);border-radius:12px;padding:0 14px;font-size:17px;outline:none}
+.ph button{border:0;background:var(--fill);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.pl{overflow:auto;padding:0 8px 16px}
+.pl h4{margin:14px 10px 6px;font-size:16px}
+.pl .it{display:flex;justify-content:space-between;gap:10px;padding:12px;border-radius:10px;cursor:pointer;font-size:17px}
+.pl .it:hover,.pl .it.on{background:var(--fill)}
+.pl .it b{font-weight:700}
+.pl .it span{font-size:15px;white-space:nowrap}
+.empty{padding:16px 12px;font-size:17px}
+
 footer{margin-top:18px;font-size:15px;line-height:1.55}
-footer a{color:var(--city);font-weight:600}
+footer a{color:var(--text);font-weight:600}
 .note{font-size:14px;margin-top:4px}
-.sample{background:var(--home-l);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;margin-bottom:10px}
-.fade{transition:opacity .2s}.fade.out{opacity:0}
-@media(max-width:860px){.grid{grid-template-columns:1fr}.mapbox{height:400px}}
-@media(max-width:560px){.vs{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3;flex-direction:row;gap:12px;min-width:0;padding:4px 0}.mid .pct{font-size:34px}.side{padding:14px 14px}.side .p{font-size:clamp(22px,7.4vw,34px)}.side .p small{font-size:17px}.brand{font-size:17px}}
+@media(max-width:560px){.mapcard{height:380px}.pick .n{font-size:19px}.cards{grid-template-columns:1fr 1fr}.cd{padding:12px 14px}.badge{font-size:15px;padding:4px 8px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><i></i><span data-t="brand"></span></div>
+    <div class="brand" data-t="brand"></div>
     <div class="lang"><button id="lhy">ՀԱՅ</button><button id="len">ENG</button></div>
   </div>
-
   <div class="sample" id="sample" hidden></div>
-  <div class="groups" id="groups"></div>
-  <div class="prods" id="prods"></div>
 
-  <div class="vs">
-    <div class="side h"><div class="who"><i></i><span id="hname"></span></div><div class="p"><span id="hp">–</span><small>֏</small></div><div class="unc" id="hunc"></div></div>
-    <div class="mid"><div class="pct" id="pct">–</div><div class="lab" id="plab"></div></div>
-    <div class="side c"><div class="who"><i></i><select id="csel"></select></div><div class="p"><span id="cp">–</span><small>֏</small></div><div class="unc" id="cunc"></div></div>
-  </div>
-
-  <div class="grid">
-    <div class="card mapbox"><svg id="map"></svg><div class="key" id="key"></div></div>
-    <div class="card"><div class="list fade" id="list"></div></div>
-  </div>
-
+  <button class="pick" id="pick"><div><div class="g" id="pg"></div><div class="n" id="pn"></div></div><span class="ar">▾</span></button>
+  <div class="chips" id="chips"></div>
+  <div class="cards" id="cards"></div>
+  <div class="mapcard"><svg id="map"></svg><div class="key" id="key"></div></div>
   <footer id="foot"></footer>
 </div>
-<div class="tip" id="tip"></div>
+
+<div class="sheet" id="sheet"><div class="panel">
+  <div class="ph"><input id="sq" autocomplete="off"><button id="sx" aria-label="close">×</button></div>
+  <div class="pl" id="sl"></div>
+</div></div>
 
 <script>
-const V=document.currentScript.dataset.vendor||(location.pathname.includes('/city/')?'../vendor/':'vendor/');
-document.querySelectorAll('style').forEach(s=>s.textContent=s.textContent.replaceAll('VENDOR/',V));
+{
+const V=location.pathname.includes('/city/')?'../vendor/':'vendor/';
+const st=document.createElement('style');
+st.textContent=['400','600','700'].map(w=>`@font-face{font-family:Inter;src:url(${V}fonts/inter-latin-${w}-normal.woff2) format('woff2');font-weight:${w}}`).join('');
+document.head.appendChild(st);
 const T={
- hy:{brand:"Գները Երևանում և այլ քաղաքներում",groups:{cafe:"Սրճարան",food:"Խանութ",transport:"Տրանսպորտ",home:"Բնակարան",leisure:"Ժամանց",salary:"Աշխատավարձ"},
-  dearer:"թանկ է Երևանում",cheaper:"էժան է Երևանում",same:"նույնն է",higher:"բարձր է Երևանում",lower:"ցածր է Երևանում",higherT:"Երևանից բարձր",lowerT:"Երևանից ցածր",keyL:"Ցածր է, քան Երևանում",keyH:"Բարձր է, քան Երևանում",
-  cheaperT:"Երևանից էժան",dearerT:"Երևանից թանկ",unc:"Քիչ տվյալ",
-  keyC:"Էժան է, քան Երևանում",keyD:"Թանկ է, քան Երևանում",
-  foot:(m,b)=>`Թարմացվել է ${b} · Գները՝ <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · Փոխարժեքները՝ ՀՀ Կենտրոնական բանկ`,
-  method:n=>`Մեթոդ՝ Numbeo-ի միջին գինը քաղաքում, վերահաշվարկված դրամի ՀՀ ԿԲ փոխարժեքով։ «Քիչ տվյալ»՝ ${n}-ից պակաս մուտքագրում։`,
+ hy:{brand:"Գները Երևանում և աշխարհում",findP:"Գտնել ապրանք",findC:"Գտնել քաղաք",add:"+ Քաղաք",
+  cheaper:"էժան",dearer:"թանկ",higher:"բարձր",lower:"ցածր",same:"նույնն է",few:"Քիչ տվյալ",none:"Գին չկա",
+  keyGood:"Էժան է, քան Երևանում",keyBad:"Թանկ է, քան Երևանում",keyGoodS:"Բարձր է, քան Երևանում",keyBadS:"Ցածր է, քան Երևանում",
+  nothing:"Ոչինչ չի գտնվել",sample:"Նմուշ․ թվերը հորինված են դիզայնը ստուգելու համար, իրական գներ չեն։",
+  foot:(m,b,e)=>`Թարմացվել է ${b} · Գները՝ <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · 1 եվրո = ${e} դրամ (ՀՀ Կենտրոնական բանկ)`,
+  method:n=>`Մեթոդ՝ Numbeo-ի միջին գինը քաղաքում՝ եվրոյով, վերահաշվարկված դրամի ՀՀ ԿԲ փոխարժեքով։ «~»՝ ${n}-ից պակաս մուտքագրում։`,
   loc:"hy-AM",mon:['հունվար','փետրվար','մարտ','ապրիլ','մայիս','հունիս','հուլիս','օգոստոս','սեպտեմբեր','հոկտեմբեր','նոյեմբեր','դեկտեմբեր']},
- en:{brand:"Prices in Yerevan and other cities",groups:{cafe:"Café",food:"Shop",transport:"Transport",home:"Home",leisure:"Leisure",salary:"Salary"},
-  dearer:"dearer in Yerevan",cheaper:"cheaper in Yerevan",same:"the same",higher:"higher in Yerevan",lower:"lower in Yerevan",higherT:"Higher than Yerevan",lowerT:"Lower than Yerevan",keyL:"Lower than in Yerevan",keyH:"Higher than in Yerevan",
-  cheaperT:"Cheaper than Yerevan",dearerT:"Dearer than Yerevan",unc:"Few reports",
-  keyC:"Cheaper than in Yerevan",keyD:"Dearer than in Yerevan",
-  foot:(m,b)=>`Updated ${b} · Prices: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · Exchange rates: Central Bank of Armenia`,
-  method:n=>`Method: Numbeo average price in the city, converted to drams at the Central Bank of Armenia rate. "Few reports": fewer than ${n} entries.`,
+ en:{brand:"Prices in Yerevan and the world",findP:"Find a product",findC:"Find a city",add:"+ City",
+  cheaper:"cheaper",dearer:"dearer",higher:"higher",lower:"lower",same:"the same",few:"Few reports",none:"No price",
+  keyGood:"Cheaper than Yerevan",keyBad:"Dearer than Yerevan",keyGoodS:"Higher than Yerevan",keyBadS:"Lower than Yerevan",
+  nothing:"Nothing found",sample:"Sample: invented numbers for checking the design, not real prices.",
+  foot:(m,b,e)=>`Updated ${b} · Prices: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · 1 euro = ${e} drams (Central Bank of Armenia)`,
+  method:n=>`Method: Numbeo average price in the city, in euros, converted to drams at the Central Bank of Armenia rate. "~": fewer than ${n} entries.`,
   loc:"en-GB",mon:['January','February','March','April','May','June','July','August','September','October','November','December']}
 };
-const STILL=new URLSearchParams(location.search).has('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),t=k=>T[L][k];
 let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='hy')return q;try{return localStorage.getItem('cp_lang')||'hy'}catch(e){return 'hy'}})();
-let D=null,prod='cappuccino',group='cafe',cmp='Rome',WORLD=null;
-const $=id=>document.getElementById(id), t=k=>T[L][k];
-const amd=x=>x==null?'–':Math.round(x).toLocaleString(t('loc'));
-const cname=id=>{const c=D.cities.find(c=>c.id===id);return c?c[L]:id};
-const price=(p,c)=>{const v=(D.prices[p]||{})[c];return v?{v:v[0],n:v[1]}:null};
+const STILL=new URLSearchParams(location.search).has('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let M=null,C=[],CI=new Map(),P={},item='cappuccino',sel=[],WORLD=null,sheetMode=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const amd=x=>x==null?'–':(x<100?x.toLocaleString(t('loc'),{maximumFractionDigits:1}):Math.round(x).toLocaleString(t('loc')));
+const cname=id=>{const c=CI.get(id);return c?(L==='hy'?c[2]:c[1]):''};
+const ccountry=id=>{const c=CI.get(id);return c?(L==='hy'?c[4]:c[3]):''};
+const itemOf=id=>M.items.find(i=>i.id===id);
+const isPay=()=>(itemOf(item)||{}).group==='salary';
 function load(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function getItem(id){return P[id]?Promise.resolve(P[id]):fetch(`data/p/${id}.json?v=${M.built}`).then(r=>r.json()).then(d=>P[id]=d)}
 
-Promise.all([load(V+'d3.min.js').then(()=>load(V+'topojson-client.min.js')),fetch('data.json',{cache:'no-cache'}).then(r=>r.json())])
-.then(([_,d])=>{D=d;return fetch(V+'countries-50m.json').then(r=>r.json())}).then(w=>{
-  WORLD=topojson.feature(w,w.objects.countries);
+Promise.all([load(V+'d3.min.js').then(()=>load(V+'topojson-client.min.js')),
+  fetch('data/meta.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/cities.json',{cache:'no-cache'}).then(r=>r.json()),
+  fetch(V+'countries-50m.json').then(r=>r.json())])
+.then(([_,m,c,w])=>{
+  M=m;C=c;C.forEach(x=>CI.set(x[0],x));WORLD=topojson.feature(w,w.objects.countries);
   const h=decodeURIComponent(location.hash.slice(1)).split('/');
-  if(h[0]&&D.prices[h[0]])prod=h[0];if(h[1]&&D.cities.some(c=>c.id===h[1]))cmp=h[1];
-  group=(D.products.find(p=>p.id===prod)||{}).group||'cafe';
+  if(h[0]&&itemOf(h[0]))item=h[0];else if(!itemOf(item))item=M.items[0].id;
+  sel=(h[1]?h[1].split(',').map(Number):M.defaults).filter(id=>CI.has(id)&&id!==M.home).slice(0,M.max_compare);
+  if(!sel.length)sel=M.defaults.slice(0,3);
   initMap();setLang(L);
 });
 
@@ -153,89 +152,133 @@ function setLang(l){
   document.documentElement.lang=l==='hy'?'hy':'en';document.title=t('brand');
   $('lhy').classList.toggle('on',l==='hy');$('len').classList.toggle('on',l==='en');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  $('csel').innerHTML=D.cities.filter(c=>c.id!==D.meta.home).map(c=>`<option value="${c.id}">${c[L]}</option>`).join('');
-  const [y,m]=D.meta.month.split('-'),b=D.meta.built.split('-');
-  $('foot').innerHTML=t('foot')(`${t('mon')[+m-1]} ${y}`,`${b[2]}.${b[1]}.${b[0]}`)+`<div class="note">${t('method')(D.meta.min_points)}</div>`;
-  if(D.meta.sample){$('sample').hidden=false;$('sample').textContent=L==='hy'?'Նմուշ․ թվերը հորինված են դիզայնը ստուգելու համար, իրական գներ չեն։':'Sample: invented numbers for checking the design, not real prices.'}
-  drawPicker();render(true);
+  if(M.sample){$('sample').hidden=false;$('sample').textContent=t('sample')}
+  const [y,mo]=M.month.split('-'),b=M.built.split('-');
+  $('foot').innerHTML=t('foot')(`${t('mon')[+mo-1]} ${y}`,`${b[2]}.${b[1]}.${b[0]}`,M.eur.toLocaleString(t('loc')))+`<div class="note">${t('method')(M.min_points)}</div>`;
+  render();
 }
 $('lhy').onclick=()=>setLang('hy');$('len').onclick=()=>setLang('en');
-$('csel').onchange=e=>{cmp=e.target.value;render(false)};
 
-function drawPicker(){
-  const groups=[...new Set(D.products.map(p=>p.group))];
-  $('groups').innerHTML=groups.map(g=>`<button data-g="${g}" class="${g===group?'on':''}">${t('groups')[g]}</button>`).join('');
-  $('groups').querySelectorAll('button').forEach(b=>b.onclick=()=>{group=b.dataset.g;const first=D.products.find(p=>p.group===group);prod=first.id;drawPicker();render(true)});
-  $('prods').innerHTML=D.products.filter(p=>p.group===group).map(p=>`<button data-p="${p.id}" class="${p.id===prod?'on':''}">${p[L]}</button>`).join('');
-  $('prods').querySelectorAll('button').forEach(b=>b.onclick=()=>{prod=b.dataset.p;drawPicker();render(true)});
+/* ---------- render: product, cities, cards, map ---------- */
+function render(){
+  history.replaceState(null,'',location.pathname+location.search+`#${item}/${sel.join(',')}`);
+  const it=itemOf(item),g=M.groups.find(g=>g.id===it.group);
+  $('pg').textContent=g?g[L]:'';$('pn').textContent=it[L];
+  $('chips').innerHTML=`<span class="chip home">${esc(cname(M.home))}</span>`+
+    sel.map(id=>`<span class="chip">${esc(cname(id))}<button data-r="${id}" aria-label="remove">×</button></span>`).join('')+
+    (sel.length<M.max_compare?`<button class="add" id="addc">${t('add')}</button>`:'');
+  $('chips').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{sel=sel.filter(x=>x!==+b.dataset.r);render()});
+  if($('addc'))$('addc').onclick=()=>openSheet('city');
+  $('key').innerHTML=`<span><i style="background:var(--good)"></i>${t(isPay()?'keyGoodS':'keyGood')}</span><span><i style="background:var(--bad)"></i>${t(isPay()?'keyBadS':'keyBad')}</span>`;
+  getItem(item).then(d=>{drawCards(d);drawMap(d)});
+}
+function diff(v,h){
+  if(v==null||h==null)return null;
+  const r=Math.round((v/h-1)*100);const better=isPay()?r>0:r<0;
+  return {r,cls:r===0?'same':better?'good':'bad',word:r===0?t('same'):isPay()?(r>0?t('higher'):t('lower')):(r<0?t('cheaper'):t('dearer'))};
+}
+function countUp(el,to){
+  if(to==null||STILL){el.textContent=amd(to);return}
+  const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/600),e=1-Math.pow(1-k,3);el.textContent=amd(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+function drawCards(d){
+  const hv=d[M.home];const H=hv?hv[0]:null;
+  const card=(id,home)=>{const v=d[id],p=v?v[0]:null,dd=home?null:diff(p,H);
+    return `<div class="cd ${home?'home':''}"><div class="nm">${esc(cname(id))}</div><div class="cn">${esc(ccountry(id))}</div>
+      <div class="p"><span data-v="${p==null?'':p}">–</span><small>֏</small></div>
+      ${dd?`<span class="badge ${dd.cls}">${dd.r>0?'+':dd.r<0?'−':''}${Math.abs(dd.r)}% · ${dd.word}</span>`:''}
+      ${p==null?`<div class="few">${t('none')}</div>`:v[1]<M.min_points?`<div class="few">~ ${t('few')}</div>`:''}</div>`};
+  $('cards').innerHTML=card(M.home,true)+sel.map(id=>card(id,false)).join('');
+  $('cards').querySelectorAll('[data-v]').forEach(s=>countUp(s,s.dataset.v===''?null:+s.dataset.v));
 }
 
-/* numbers count up from zero when a product opens */
-function countUp(el,to,fresh){
-  cancelAnimationFrame(el._r);if(to==null){el.textContent='–';el.dataset.v=0;return}
-  if(STILL){el.textContent=amd(to);el.dataset.v=to;return}
-  const from=fresh?0:(+el.dataset.v||0);el.dataset.v=to;const t0=performance.now();
-  const step=n=>{const k=Math.min(1,(n-t0)/650),e=1-Math.pow(1-k,3);el.textContent=amd(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)};
-  el._r=requestAnimationFrame(step);
-}
-function render(fresh){
-  history.replaceState(null,'',location.pathname+location.search+`#${prod}/${cmp}`);
-  $('csel').value=cmp;$('hname').textContent=cname(D.meta.home);
-  const H=price(prod,D.meta.home),C=price(prod,cmp);
-  countUp($('hp'),H&&H.v,fresh);countUp($('cp'),C&&C.v,fresh);
-  $('hunc').textContent=H&&H.n<D.meta.min_points?t('unc'):'';$('cunc').textContent=C&&C.n<D.meta.min_points?t('unc'):'';
-  if(H&&C){const d=H.v/C.v-1,r=Math.round(d*100);
-    $('pct').textContent=r===0?'0%':(r>0?'+':'−')+Math.abs(r)+'%';$('pct').style.color=r>0?'var(--home)':r<0?'var(--city)':'var(--text)';
-    $('plab').textContent=r===0?t('same'):r>0?t(isPay()?'higher':'dearer'):t(isPay()?'lower':'cheaper');}
-  else{$('pct').textContent='–';$('plab').textContent=''}
-  $('key').innerHTML=`<span><i style="background:var(--city)"></i>${t(isPay()?'keyL':'keyC')}</span><span><i style="border:2.5px solid var(--city)"></i>${t(isPay()?'keyH':'keyD')}</span>`;
-  drawList();drawPins();
-}
-function isPay(){return (D.products.find(p=>p.id===prod)||{}).group==='salary'}
-
-function drawList(){
-  const home=D.meta.home,H=price(prod,home);
-  const rows=D.cities.map(c=>({id:c.id,p:price(prod,c.id)})).filter(r=>r.p).sort((a,b)=>a.p.v-b.p.v);
-  const max=d3.max(rows,r=>r.p.v)||1;
-  const row=r=>`<div class="row ${r.id===home?'home':''} ${r.id===cmp?'sel':''} ${H&&r.p.v>H.v?'more':''}" data-c="${r.id}"><span class="nm">${cname(r.id)}</span><span><div class="bar" style="width:${Math.max(4,100*r.p.v/max)}%"></div></span><span class="v">${amd(r.p.v)} ֏${r.p.n<D.meta.min_points?' ~':''}</span></div>`;
-  const cheap=rows.filter(r=>H&&r.p.v<H.v),dear=rows.filter(r=>H&&r.p.v>H.v);
-  const html=(cheap.length?`<div class="sep">${t(isPay()?'lowerT':'cheaperT')}</div>`+cheap.map(row).join(''):'')+(H?row({id:home,p:H}):'')+(dear.length?`<div class="sep">${t(isPay()?'higherT':'dearerT')}</div>`+dear.map(row).join(''):'');
-  const el=$('list');el.classList.add('out');setTimeout(()=>{el.innerHTML=html;el.classList.remove('out');
-    el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{if(r.dataset.c!==home){cmp=r.dataset.c;render(false)}})},150);
-}
-
-/* map: Europe and the region; filled circle = cheaper than Yerevan, ring = dearer */
-let svg,g,proj,zoom,K=1;
+/* ---------- map: Yerevan and the chosen cities, labels in green (cheaper) or red (dearer) ---------- */
+let svg,gm,proj,path,zoom,W=800,H=460;
 function initMap(){
-  svg=d3.select('#map');const box=svg.node().getBoundingClientRect(),W=box.width||600,H=box.height||500;
-  svg.attr('viewBox',`0 0 ${W} ${H}`);
-  proj=d3.geoConicConformal().rotate([-22,0]).center([0,48]).parallels([35,65]);
-  const pts={type:'MultiPoint',coordinates:D.cities.map(c=>[c.lon,c.lat])};
-  proj.fitExtent([[30,40],[W-(W<500?70:100),H-70]],pts);
-  const path=d3.geoPath(proj);
+  svg=d3.select('#map');const b=svg.node().getBoundingClientRect();W=b.width||800;H=b.height||460;
+  svg.attr('viewBox',`0 0 ${W} ${H}`);svg.selectAll('*').remove();
   svg.append('rect').attr('width',W).attr('height',H).attr('fill','var(--sea)');
-  g=svg.append('g');
-  g.append('g').selectAll('path').data(WORLD.features).join('path').attr('class','country').attr('d',path);
-  g.append('g').attr('id','pins');
-  zoom=d3.zoom().scaleExtent([1,8]).filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey):!e.button).on('zoom',e=>{g.attr('transform',e.transform);K=e.transform.k;g.selectAll('.pin').attr('transform',d=>`translate(${d.x},${d.y}) scale(${1/K})`)});
+  proj=d3.geoNaturalEarth1();path=d3.geoPath(proj);
+  gm=svg.append('g');gm.append('g').attr('class','land');gm.append('g').attr('class','links');gm.append('g').attr('class','labels');
+  zoom=d3.zoom().scaleExtent([.5,8]).filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey):!e.button).on('zoom',e=>gm.attr('transform',e.transform));
   svg.call(zoom).on('dblclick.zoom',null);
 }
-function drawPins(){
-  const home=D.meta.home,H=price(prod,home);
-  const data=D.cities.map(c=>{const [x,y]=proj([c.lon,c.lat]);return {id:c.id,x,y,p:price(prod,c.id)}}).filter(d=>d.p);
-  const vals=data.map(d=>d.p.v),small=svg.node().getBoundingClientRect().width<500,r=d3.scaleSqrt().domain([0,d3.max(vals)||1]).range(small?[3,12]:[5,20]);
-  const pin=d3.select('#pins').selectAll('g.pin').data(data,d=>d.id).join(en=>{const e=en.append('g').attr('class','pin');e.append('circle').attr('r',4);e.append('text').attr('dy','.35em');return e})
-    .attr('transform',d=>`translate(${d.x},${d.y}) scale(${1/K})`)
-    .on('mousemove',(e,d)=>{$('tip').innerHTML=`${cname(d.id)}<b>${amd(d.p.v)} ֏</b>`;const tp=$('tip');tp.style.left=(e.clientX+14)+'px';tp.style.top=(e.clientY+14)+'px';tp.style.opacity=1})
-    .on('mouseleave',()=>$('tip').style.opacity=0)
-    .on('click',(e,d)=>{if(d.id!==home){cmp=d.id;render(false)}});
-  const cs=pin.select('circle');(STILL?cs:cs.transition().duration(400)).attr('r',d=>r(d.p.v))
-    .attr('fill',d=>d.id===home?'var(--home)':(H&&d.p.v<H.v?'var(--city)':'#fff'))
-    .attr('stroke',d=>d.id===home?'#fff':'var(--city)').attr('stroke-width',d=>d.id===cmp?4:2.5);
-  pin.select('text').attr('x',d=>r(d.p.v)+5).text(d=>d.id===home||d.id===cmp?cname(d.id):'');
-  pin.filter(d=>d.id===home||d.id===cmp).raise();
+function drawMap(d){
+  const ids=[M.home,...sel],pts=ids.map(id=>{const c=CI.get(id);return [c[6],c[5]]});
+  // frame the chosen cities, with room for the labels
+  const lon=d3.extent(pts,p=>p[0]),lat=d3.extent(pts,p=>p[1]),pad=Math.max(4,(lon[1]-lon[0])*.12);
+  const box={type:'MultiPoint',coordinates:[[lon[0]-pad,lat[0]-pad*.6],[lon[1]+pad,lat[1]+pad*.6],[lon[0]-pad,lat[1]+pad*.6],[lon[1]+pad,lat[0]-pad*.6]]};
+  proj.fitExtent([[60,70],[W-60,H-60]],box);
+  // fill the height with the world where possible, but keep every chosen city inside the frame
+  const sb=path.bounds({type:'Sphere'}),sh=sb[1][1]-sb[0][1];
+  if(sh<H){const xs=pts.map(p=>proj(p)[0]),span=Math.max(1,d3.max(xs)-d3.min(xs));
+    const k=Math.max(1,Math.min(H/sh,(W-160)/span)),c=proj.invert([W/2,H/2]);
+    proj.scale(proj.scale()*k);const[cx,cy]=proj(c),t0=proj.translate();proj.translate([t0[0]+W/2-cx,t0[1]+H/2-cy]);
+    const b2=path.bounds({type:'Sphere'});let ty=proj.translate()[1];
+    if(b2[1][1]-b2[0][1]>=H){if(b2[0][1]>0)ty-=b2[0][1];else if(b2[1][1]<H)ty+=H-b2[1][1]}else ty-=b2[0][1];
+    proj.translate([proj.translate()[0],ty])}
+  svg.call(zoom.transform,d3.zoomIdentity);
+  gm.select('.land').selectAll('path').data(WORLD.features).join('path').attr('class','country').attr('d',path);
+  const hv=d[M.home],H0=hv?hv[0]:null,[hx,hy]=proj(pts[0]);
+  gm.select('.links').selectAll('path').data(sel,id=>id).join('path').attr('class','link').attr('d',id=>{const c=CI.get(id),[x,y]=proj([c[6],c[5]]);const dx=x-hx,dy=y-hy;return `M${hx},${hy}Q${(hx+x)/2-dy*.2},${(hy+y)/2+dx*.2} ${x},${y}`});
+  // labels: dot at the city and a price pill next to it; if pills would overlap, move them further out with a line back to the dot
+  const narrow=W<600,used=[],dots=ids.map(id=>{const c=CI.get(id);return proj([c[6],c[5]])});
+  const segs=[];
+  // does the line from (ax,ay) to (bx,by) pass through rectangle r?
+  const segRect=(ax,ay,bx,by,r)=>{for(let t=0;t<=1;t+=.05){const px=ax+(bx-ax)*t,py=ay+(by-ay)*t;if(px>r.x&&px<r.x+r.w&&py>r.y&&py<r.y+r.h)return true}return false};
+  const cross=(a,b)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a[0],a[1],b[0])!==o(a[0],a[1],b[1])&&o(b[0],b[1],a[0])!==o(b[0],b[1],a[1])};
+  const ov=(r,u)=>!(r.x+r.w+4<u.x||u.x+u.w+4<r.x||r.y+r.h+4<u.y||u.y+u.h+4<r.y);
+  const cost=(r,x,y,dist)=>{const e=[x,y],m=[r.x+r.w/2,r.y+r.h/2];let c=dist;
+    used.forEach(u=>{if(ov(r,u))c+=10000;if(segRect(x,y,m[0],m[1],u))c+=800});
+    dots.forEach(([px,py])=>{if(px>r.x-8&&px<r.x+r.w+8&&py>r.y-8&&py<r.y+r.h+8)c+=3000});
+    segs.forEach(([a,b])=>{if(segRect(a[0],a[1],b[0],b[1],r))c+=800;if(cross([a,b],[e,m]))c+=300});return c};
+  const lab=ids.map((id,k)=>{const[x,y]=dots[k],v=d[id],p=v?v[0]:null;
+    const dd=id===M.home?null:diff(p,H0),pc=dd?`${dd.r>0?'+':dd.r<0?'−':''}${Math.abs(dd.r)}%`:'';
+    const text=narrow?(id===M.home?cname(id):`${cname(id)}  ${pc}`):`${cname(id)}  ${amd(p)} ֏${pc?'  '+pc:''}`;
+    const w=measure(text)+28,h=34,fit=r=>r.x>=4&&r.x+r.w<=W-4&&r.y>=4&&r.y+r.h<=H-48;
+    let best=null,bc=1e9;
+    for(const dist of [14,30,50,75,105,140,180,230])for(const a of [-90,90,-30,-150,30,150,0,180,-60,-120,60,120]){
+      const ra=a*Math.PI/180,cx=x+Math.cos(ra)*(dist+w/2*Math.abs(Math.cos(ra))),cy=y+Math.sin(ra)*(dist+h/2*Math.abs(Math.sin(ra)));
+      const r={x:cx-w/2,y:cy-h/2,w,h};if(!fit(r))continue;const c=cost(r,x,y,dist);if(c<bc){bc=c;best=r}}
+    if(!best)best={x:Math.max(4,Math.min(W-w-4,x-w/2)),y:Math.max(4,Math.min(H-h-48,y-h-14)),w,h};
+    used.push(best);segs.push([[x,y],[best.x+best.w/2,best.y+best.h/2]]);
+    return {id,x,y,r:best,text,cls:id===M.home?'home':dd?dd.cls:'same'}});
+  const fill={home:'var(--home)',good:'var(--good)',bad:'var(--bad)',same:'var(--text)'};
+  if(gm.select('.leaders').empty())gm.insert('g','.labels').attr('class','leaders');
+  gm.select('.leaders').selectAll('line').data(lab,d=>d.id).join('line').attr('x1',d=>d.x).attr('y1',d=>d.y).attr('x2',d=>d.r.x+d.r.w/2).attr('y2',d=>d.r.y+d.r.h/2).attr('stroke',d=>fill[d.cls]).attr('stroke-width',2);
+  const g=gm.select('.labels').selectAll('g.lb').data(lab,d=>d.id).join(en=>{const e=en.append('g').attr('class','lb');e.append('circle');e.append('rect');e.append('text');return e});
+  g.select('circle').attr('cx',d=>d.x).attr('cy',d=>d.y).attr('r',6).attr('fill',d=>fill[d.cls]).attr('stroke','#fff').attr('stroke-width',2);
+  g.select('rect').attr('x',d=>d.r.x).attr('y',d=>d.r.y).attr('width',d=>d.r.w).attr('height',d=>d.r.h).attr('rx',17).attr('fill',d=>fill[d.cls]);
+  g.select('text').attr('x',d=>d.r.x+d.r.w/2).attr('y',d=>d.r.y+d.r.h/2+6).attr('text-anchor','middle').attr('fill','#fff').attr('font-size',16).attr('font-weight',700).text(d=>d.text);
+  g.raise();
 }
-let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{svg.selectAll('*').remove();initMap();drawPins()},250)});
+
+const MC=document.createElement('canvas').getContext('2d');
+function measure(s){MC.font='700 16px Inter,"Noto Sans Armenian",Arial,sans-serif';return MC.measureText(s).width}
+
+/* ---------- choosing a product or a city ---------- */
+function openSheet(mode){sheetMode=mode;$('sheet').classList.add('open');$('sq').value='';$('sq').placeholder=t(mode==='city'?'findC':'findP');fillSheet('');setTimeout(()=>$('sq').focus(),50)}
+function closeSheet(){$('sheet').classList.remove('open')}
+$('pick').onclick=()=>openSheet('item');$('sx').onclick=closeSheet;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('sq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('sl').querySelector('[data-i],[data-c]');if(f)f.click()}});
+$('sq').oninput=e=>fillSheet(e.target.value);
+function fillSheet(q){
+  q=q.trim().toLowerCase();let html='';
+  if(sheetMode==='item'){
+    for(const g of M.groups){const its=M.items.filter(i=>i.group===g.id&&(!q||(i.hy+' '+i.en).toLowerCase().includes(q)));
+      if(its.length)html+=`<h4>${esc(g[L])}</h4>`+its.map(i=>`<div class="it ${i.id===item?'on':''}" data-i="${i.id}"><b>${esc(i[L])}</b></div>`).join('')}
+  }else{
+    const list=C.filter(c=>c[0]!==M.home&&!sel.includes(c[0])&&(!q||(c[1]+' '+c[2]+' '+c[3]+' '+c[4]).toLowerCase().includes(q))).slice(0,q?80:40);
+    html=list.map(c=>`<div class="it" data-c="${c[0]}"><b>${esc(L==='hy'?c[2]:c[1])}</b><span>${esc(L==='hy'?c[4]:c[3])}</span></div>`).join('');
+  }
+  $('sl').innerHTML=html||`<div class="empty">${t('nothing')}</div>`;
+  $('sl').querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{item=e.dataset.i;closeSheet();render()});
+  $('sl').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{if(sel.length<M.max_compare)sel.push(+e.dataset.c);closeSheet();render()});
+}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{initMap();render()},250)});
+}
 </script>
 </body>
 </html>
