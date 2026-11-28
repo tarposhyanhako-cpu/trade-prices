@@ -10,9 +10,9 @@
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
 /* Colours from Armenian nature: tuff stone (background), Lake Sevan (accent), deep lake water (text) */
 :root{
-  --bg:#FAF8F4;--card:#FFFFFF;--text:#0F2B36;--line:#DCE4E6;--pale:#EEF4F6;
+  --bg:#ECE7DE;--card:#FFFFFF;--text:#0F2B36;--line:#DCE4E6;--pale:#EEF4F6;
   --accent:#0E8FA8;--accent-d:#0B6C80;--accent-l:#C7EAF0;
-  --land:#E9EEED;--edge:#FFFFFF;--ramp0:#CDEDF2;--ramp1:#0B5A6B;--arc:#0B7489;
+  --land:#E8E4DC;--edge:#FFFFFF;--ramp0:#CDEDF2;--ramp1:#0B5A6B;--arc:#0B7489;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -47,7 +47,7 @@ h2{font-size:21px;font-weight:700;margin:0}
 .list b{min-width:66px;font-weight:700}
 .list span{flex:1}
 .list em{font-style:normal;white-space:nowrap}
-.seg{display:flex;background:var(--pale);border-radius:12px;padding:4px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px}
 .seg button{border:0;background:none;height:46px;padding:0 20px;border-radius:9px;cursor:pointer;font-size:17px;font-weight:600}
 .seg button.on{background:var(--accent);color:#fff}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
@@ -85,7 +85,7 @@ select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;pad
 .country{fill:var(--land);stroke:var(--edge);stroke-width:.7px;vector-effect:non-scaling-stroke}
 .country.has{cursor:pointer}
 .country.has:hover{stroke:var(--text);stroke-width:1.2px}
-.country.off{fill:#F6F8F8;stroke:var(--line);stroke-dasharray:3 2}
+.country.off{fill:#F7F5F0;stroke:var(--line);stroke-dasharray:3 2}
 .arc{fill:none;stroke:var(--arc);stroke-opacity:.55;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
 .arc:hover,.arc.hi{stroke:var(--accent);stroke-opacity:1}
 .flow{fill:none;stroke:#fff;stroke-opacity:.95;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 7s linear infinite;pointer-events:none}
@@ -107,7 +107,8 @@ select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;pad
 .tip td{padding:3px 0}
 .tip td+td{text-align:right;padding-left:16px;font-weight:700}
 
-.block{margin-top:34px}
+.block{margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .chart svg{display:block;width:100%;height:260px}
 .chart .bar{fill:var(--accent-l);cursor:pointer}
@@ -125,8 +126,8 @@ table.ct{width:100%;border-collapse:collapse;font-size:17px}
 .ct tr.open td{background:var(--pale);font-weight:700}
 .ct td .arr{display:inline-block;width:18px;transition:transform .2s}
 .ct tr.open .arr{transform:rotate(90deg)}
-.ct tr.det td{cursor:default;background:var(--card);padding:6px 8px 18px}
-.ct tr.det:hover td{background:var(--card)}
+.ct tr.det td{cursor:default;background:var(--pale);padding:6px 8px 18px}
+.ct tr.det:hover td{background:var(--pale)}
 .det .bh{margin:4px 0 6px}
 .det .bh .seg button{height:40px;padding:0 16px}
 .det .x{border:1.5px solid var(--text);background:var(--card);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:20px;line-height:1;margin-left:8px}
@@ -177,7 +178,7 @@ footer a{color:var(--accent);font-weight:600}
   </div>
 
 
-  <section class="block">
+  <section class="block card">
     <div class="bh"><h2 id="cttitle"></h2></div>
     <table class="ct" id="ct"></table>
     <button class="more" id="more"></button>
