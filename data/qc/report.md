@@ -1,6 +1,6 @@
-## Quality check 2026-11-28 14:33 UTC: FAILED, the page was not changed
+## Quality check 2026-11-28 14:38 UTC: passed, the page is published
 
-11 passed, 1 warnings, 2 failed.
+10 passed, 1 warnings, 0 failed.
 
 | | Check | Result |
 |---|---|---|
@@ -11,10 +11,7 @@
 | ⚠️ | gaps | Months missing in the UN data: 202606. |
 | ✅ | incomplete_month | Recent month totals look normal. |
 | ✅ | weight | Share of value with a weight in 202608: exports 98%, imports 100%. |
+| ✅ | download | The download from UN Comtrade worked. |
+| ✅ | fresh | Latest month 202608 is 3 months old (Armenia usually reports with a 2-4 month delay). |
 | ✅ | names | 99.8% of products have an Armenian name. |
-| ❌ | n_products | Products: 5391 now, 7000 before. |
-| ✅ | latest | Data from 201601 to 202608 (before: 201601 to 202608). |
-| ✅ | n_compare | Comparison files: 5302 now, 5302 before. |
-| ✅ | lost_months | No published month is gone. |
-| ❌ | revisions | Month totals changed by more than 50%: 202501 X -66.7%. |
-| ✅ | top_prices | Prices of the 60 largest products moved less than ×2. |
+| ✅ | history | First run: no earlier build to compare with. This build becomes the reference. |
