@@ -167,11 +167,6 @@ footer a{color:var(--accent);font-weight:600}
     <div class="empty" id="empty"></div>
   </div>
 
-  <section class="block chart">
-    <div class="bh"><h2 data-t="tsval"></h2>
-      <div class="seg"><button id="tsY" class="on" data-t="yearly"></button><button id="tsM" data-t="monthly"></button></div></div>
-    <svg id="tsv"></svg>
-  </section>
 
   <section class="block">
     <div class="bh"><h2 id="cttitle"></h2></div>
@@ -322,7 +317,7 @@ function render(fit){
       <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div></div>
       <div class="facts"><div><b>${t('vfmt')(tot.v)}</b>${t('value')}</div><div><b>${t('vfmt')(tot.kg)}</b>${t('qty')}</div></div>`;
   $('cttitle').textContent=t('ct_'+flow);
-  drawMap(fit);drawTable();drawTS();
+  drawMap(fit);drawTable();
 }
 
 /* ---------- filters ---------- */
@@ -332,7 +327,6 @@ function initFilters(){
   $('minkg').onchange=e=>{minKg=+e.target.value;render()};
   $('mbtn').onclick=()=>{$('mpanel').classList.toggle('open');$('mbtn').classList.toggle('on')};
   $('more').onclick=()=>{showAll=!showAll;drawTable()};
-  $('tsY').onclick=()=>{tsMode='Y';drawTS()};$('tsM').onclick=()=>{tsMode='M';drawTS()};
 }
 function fillFilterLabels(){
   const n=maxM()+1, mopts=[...Array(n).keys()].map(i=>`<option value="${i}">${mname(i)}</option>`).join('');
@@ -357,33 +351,6 @@ function drawTable(){
   $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>toggle(+tr.dataset.c));
   $('more').style.display=rows.length>8?'inline-block':'none';$('more').textContent=showAll?t('showless'):t('showall')(rows.length);
-}
-
-/* ---------- value over time: one chart, weight in the tooltip, click a bar to choose that period ---------- */
-function drawTS(){
-  $('tsY').classList.toggle('on',tsMode==='Y');$('tsM').classList.toggle('on',tsMode==='M');
-  const F=rec.f[flow];if(!F)return;
-  const end=maxM();
-  const start=tsMode==='M'?Math.max(0,end-35):Math.max(0,(yearOf(end)-4)*12-mabs(0));
-  const rows=clean(F.r.filter(r=>r[0]>=start&&r[0]<=end&&!excluded.has(r[1])));
-  let bins;
-  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,a:start+k,b:start+k,lab:mname(start+k),v:0,kg:0}));
-    rows.forEach(r=>{const b=bins[r[0]-start];b.v+=r[2];b.kg+=r[3]})}
-  else{const ys=[];for(let y=yearOf(start);y<=yearOf(end);y++)ys.push(y);
-    bins=ys.map(y=>{const a=Math.max(0,y*12-mabs(0)),b=Math.min(end,y*12+11-mabs(0));return {key:y,a,b,lab:b-a<11?`${y}*`:String(y),v:0,kg:0}});
-    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}})}
-  bins.forEach(b=>b.sel=(b.a>=from&&b.b<=to)||(b.a<=from&&b.b>=to));
-  const el=d3.select('#tsv'),w=el.node().getBoundingClientRect().width||900,h=260,m={l:70,r:4,t:10,b:32};
-  el.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
-  const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>12?.2:.35);
-  const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.v)||1]).nice().range([h-m.b,m.t]);
-  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
-  const every=Math.ceil(bins.length/(w<600?4:8));
-  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>i%every===0).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em');
-  el.append('g').selectAll('rect').data(bins).join('rect').attr('class',b=>'bar'+(b.sel?' sel':'')).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
-    .attr('y',b=>y(b.v)).attr('height',b=>y(0)-y(b.v)).attr('rx',4)
-    .on('mousemove',(e,b)=>{$('tip').innerHTML=`<h4>${b.lab}</h4><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.v/b.kg:null)}</td></tr></table>`;placeTip(e)})
-    .on('mouseleave',hideTip).on('click',(e,b)=>setPeriod(b.a,b.b));
 }
 
 /* ---------- map ---------- */
