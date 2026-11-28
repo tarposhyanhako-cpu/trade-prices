@@ -12,6 +12,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: update
@@ -43,10 +44,35 @@ jobs:
           git pull --rebase && git push
       - name: Calculate page data
         run: Rscript R/build.R
+      - name: Quality checks
+        id: qc
+        continue-on-error: true
+        run: Rscript R/check.R
+      - name: Save check result
+        run: |
+          if [ "${{ steps.qc.outcome }}" = "success" ]; then cp data/qc/new_summary.json data/qc/last_good.json; fi
+          git add data/qc
+          git commit -m "Quality check $(date -u +%Y-%m-%d) (comparison data): ${{ steps.qc.outcome }}" || echo "Nothing to save"
+          git pull --rebase && git push
+      - name: Tell the owner (GitHub issue)
+        if: steps.qc.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create quality-check --color B8264A --description "Automatic data checks" 2>/dev/null || true
+          n=$(gh issue list --state open --label quality-check --json number -q '.[0].number')
+          { cat data/qc/report.md; echo; echo "---"; echo "The live page was not changed. The next run tries again. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+          if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+          else gh issue create --title "Trade prices: automatic check found a problem" --label quality-check -F body.md; fi
       - uses: actions/configure-pages@v5
+        if: steps.qc.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.qc.outcome == 'success'
         with:
           path: site
+      - name: Stop here if the checks failed
+        if: steps.qc.outcome != 'success'
+        run: exit 1
 
   deploy:
     needs: compare

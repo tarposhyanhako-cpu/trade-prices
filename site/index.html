@@ -265,7 +265,8 @@ const T={
   click_off:"Սեղմեք՝ բացառելու համար",click_on:"Բացառված է։ Սեղմեք՝ վերադարձնելու համար",nodata:"Այս ֆիլտրերով տվյալներ չկան",
   noprice:"Քաշի տվյալներ չկան",width:"Գծի հաստությունը՝ արժեք",
   per:(a,b)=>`${a} – ${b}`,
-  foot:(f,l,b)=>`Միջին գին = ընդհանուր արժեք ÷ ընդհանուր քաշ։ Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվությամբ ամսական տվյալներ (${f} – ${l})։ Թարմացվում է ամեն ամիս, վերջին անգամ՝ ${b}։ Ապրանքների անվանումները՝ ՀՀ ՊԵԿ, ԱՏԳ ԱԱ։ Երկրների անվանումները՝ Արմստատ և Unicode CLDR։ Ներբեռնել՝ <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
+  qc:d=>` Տվյալներն անցել են ավտոմատ որակի ստուգում (${d})։`,
+  foot:(f,l,b)=>`Միջին գին = ընդհանուր արժեք ÷ ընդհանուր քաշ։ Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվությամբ ամսական տվյալներ (${f} – ${l})։ Նոր տվյալներ ստուգվում են ամեն շաբաթ, վերջին թարմացումը՝ ${b}։ Ապրանքների անվանումները՝ ՀՀ ՊԵԿ, ԱՏԳ ԱԱ։ Երկրների անվանումները՝ Արմստատ և Unicode CLDR։ Ներբեռնել՝ <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
   vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":String(Math.round(x)),
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
  en:{brand:"Export and import prices · Armenia",ph:"Product or HS code (e.g. 070200 or tomatoes)",export:"Export",import:"Import",
@@ -292,7 +293,8 @@ const T={
   click_off:"Click to exclude",click_on:"Excluded. Click to add back",nodata:"No data with these filters",
   noprice:"No weight reported",width:"Line width: value",
   per:(a,b)=>`${a} – ${b}`,
-  foot:(f,l,b)=>`Average price = total value ÷ total weight. Source: UN Comtrade, monthly data reported by Armenia (${f} – ${l}). Updated every month, last on ${b}. Armenian product names: State Revenue Committee of Armenia (HS nomenclature). Country names: Armstat and Unicode CLDR. Download: <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
+  qc:d=>` The data passed automatic quality checks (${d}).`,
+  foot:(f,l,b)=>`Average price = total value ÷ total weight. Source: UN Comtrade, monthly data reported by Armenia (${f} – ${l}). New data are looked for every week, last update on ${b}. Armenian product names: State Revenue Committee of Armenia (HS nomenclature). Country names: Armstat and Unicode CLDR. Download: <a href="data/armenia_trade_prices.xlsx">Excel</a> · <a href="data/armenia_trade_prices.csv">CSV</a>`,
   vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+" bn":x>=1e6?(x/1e6).toFixed(1)+" m":x>=1e3?(x/1e3).toFixed(0)+" k":String(Math.round(x)),
   loc:"en-GB",units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
 };
@@ -301,6 +303,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const YEREVAN=[44.51,40.18];
 let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
 let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v';
+let QCI=null;fetch('data/qc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(q=>{QCI=q;if(rec)render()}).catch(()=>{});
 let mode='price',CMP=null,dest=0,cyear=null,csort='v',tsMode='Y',R=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
@@ -405,7 +408,7 @@ function setMode(m){
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
-  $('foot').innerHTML=t('foot')(mname(0),mname(maxM()),META.built);
+  $('foot').innerHTML=t('foot')(mname(0),mname(maxM()),META.built)+(QCI&&QCI.passed?t('qc')(QCI.checked):'');
   if(mode==='cmp'){renderCmp(fit);return}
   history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}`);
   syncFilters();
