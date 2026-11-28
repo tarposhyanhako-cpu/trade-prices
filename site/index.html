@@ -95,8 +95,8 @@ select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;pad
 .home{fill:#fff;stroke:var(--text);stroke-width:3px;vector-effect:non-scaling-stroke}
 .zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
 .zoom button{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
-.legend{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
-.legend .ramp{width:150px;height:10px;border-radius:5px;margin:6px 0 4px}
+.legend{position:absolute;left:16px;bottom:14px;font-size:15px}
+.legend .ramp{width:130px;height:8px;border-radius:5px;margin:6px 0 4px}
 .legend .ends{display:flex;justify-content:space-between}
 .empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:18px;background:rgba(255,255,255,.8)}
 .tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(15,43,54,.16);padding:14px 16px;font-size:16px;min-width:230px;opacity:0;transition:opacity .12s;z-index:40;color:var(--text)}
@@ -458,14 +458,15 @@ function drawMap(fit){
     const s=d3.select(this);s.classed('has',!!a).classed('off',!!a&&excluded.has(a.c));
     s.style('fill',a&&!excluded.has(a.c)&&a.pkg?ramp(a.pkg):null)});
   const maxv=d3.max(parts,a=>a.v)||1, w=d3.scaleSqrt().domain([0,maxv]).range([.8,10]), rr=d3.scaleSqrt().domain([0,maxv]).range([2,8]);
-  const vis=parts.filter(a=>!excluded.has(a.c)).sort((a,b)=>a.v-b.v);
+  // lines only to the 8 largest partners; the other countries are shown by colour only
+  const vis=parts.filter(a=>!excluded.has(a.c)).sort((a,b)=>b.v-a.v).slice(0,8).sort((a,b)=>a.v-b.v);
   const arcD=a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);const dx=x-hx,dy=y-hy,dist=Math.hypot(dx,dy)||1;
     const bend=Math.min(.32,.18+40/dist);return `M${hx},${hy}Q${(hx+x)/2-dy*bend},${(hy+y)/2+dx*bend} ${x},${y}`};
   gArcs.selectAll('path.arc').data(vis,a=>a.c).join('path').attr('class','arc').attr('d',arcD).style('stroke-width',a=>w(a.v)+'px')
     .on('mousemove',(e,a)=>{showTip(e,a);d3.select(e.currentTarget).classed('hi',true)}).on('mouseleave',e=>{hideTip();d3.select(e.currentTarget).classed('hi',false)})
     .on('click',(e,a)=>openCountry(a.c,true));
   gArcs.selectAll('path.flow').data(vis,a=>a.c).join('path').attr('class','flow'+(flow==='M'?' rev':'')).attr('d',arcD).style('stroke-width',a=>Math.max(1.2,w(a.v)*.45)+'px');
-  gDots.selectAll('circle.dot').data(vis.map(a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);return {x,y,r:rr(a.v)}}))
+  gDots.selectAll('circle.dot').data([].map(a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);return {x,y,r:rr(a.v)}}))
     .join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
   gDots.select('.home').raise();scaleDots();
   $('empty').style.display=vis.length?'none':'flex';$('empty').textContent=t('nodata');
@@ -474,7 +475,7 @@ function drawMap(fit){
 }
 function fitView(anim){
   const vis=R.parts.filter(a=>!excluded.has(a.c)&&PART.get(a.c)&&PART.get(a.c).lat!=null);
-  let cum=0;const sum=d3.sum(vis,a=>a.v)||1;const core=vis.filter((a,i)=>{const take=i<4||cum/sum<.9;cum+=a.v;return take});
+  let cum=0;const sum=d3.sum(vis,a=>a.v)||1;const core=vis.slice(0,8);
   const pts=[YEREVAN,...core.map(a=>[PART.get(a.c).lon,PART.get(a.c).lat])].map(p=>proj(p));
   const [x0,y0,x1,y1]=[d3.min(pts,p=>p[0]),d3.min(pts,p=>p[1]),d3.max(pts,p=>p[0]),d3.max(pts,p=>p[1])];
   const pad=30, aw=W-2*pad, ah=H-2*pad-40;
