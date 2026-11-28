@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 h2{font-size:21px;font-weight:700;margin:0}
 
 .top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
@@ -30,13 +30,16 @@ h2{font-size:21px;font-weight:700;margin:0}
 
 .wrap{max-width:1180px;margin:0 auto;padding:24px 24px 50px}
 
-.find{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.find{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
 .q{position:relative}
-.q input{width:100%;height:56px;border:1.5px solid var(--text);border-radius:14px;padding:0 16px 0 48px;font-size:18px;outline:none;background:var(--card);text-overflow:ellipsis}
+.q input,.qbox{display:block;width:100%;min-height:56px;border:1.5px solid var(--text);border-radius:14px;padding:14px 16px 14px 48px;font-size:18px;line-height:1.4;outline:none;background:var(--card);font-weight:600}
+.q input{height:56px;padding-top:0;padding-bottom:0}
+.qbox{cursor:text}
+.q.typing .qbox{display:none}.q:not(.typing) input{display:none}
 .q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(14,143,168,.18)}
 .q svg{position:absolute;left:17px;top:18px}
 .q svg *{stroke:var(--text)}
-.list{position:absolute;left:0;right:0;top:62px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,43,54,.14);max-height:460px;overflow:auto;z-index:30;display:none}
+.list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,43,54,.14);max-height:460px;overflow:auto;z-index:30;display:none}
 .list div{padding:12px 16px;cursor:pointer;display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line)}
 .list div:hover,.list div.on{background:var(--pale)}
 .list b{min-width:66px;font-weight:700}
@@ -148,7 +151,8 @@ footer a{color:var(--accent);font-weight:600}
   <div class="find">
     <div class="q">
       <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke-width="2"/><path d="M13.5 13.5 L18 18" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="q" autocomplete="off">
+      <div class="qbox" id="qbox"></div>
+      <input id="q" autocomplete="off" spellcheck="false">
       <div class="list" id="list"></div>
     </div>
     <div class="seg"><button id="fX" data-t="export"></button><button id="fM" data-t="import"></button></div>
@@ -255,11 +259,13 @@ function setLang(l){
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
   $('q').placeholder=t('ph');document.title=t('brand');
   fillFilterLabels();
-  if(rec){$('q').value=`${rec.hs} · ${prodName(rec)}`;render()}
+  if(rec){showName();render()}
 }
 $('lhy').onclick=()=>setLang('hy');$('len').onclick=()=>setLang('en');
 
-/* ---------- search ---------- */
+/* ---------- search: the box also shows the full product name ---------- */
+function showName(){$('qbox').textContent=`${rec.hs} · ${prodName(rec)}`;$('q').value='';$('qbox').parentNode.classList.remove('typing')}
+$('qbox').onclick=()=>{$('qbox').parentNode.classList.add('typing');$('q').focus()};
 let hi=0;
 function search(s){
   s=s.trim().toLowerCase();if(!s){$('list').style.display='none';return}
@@ -271,8 +277,8 @@ function search(s){
   $('list').style.display='block';
 }
 $('q').addEventListener('input',e=>search(e.target.value));
-$('q').addEventListener('focus',e=>e.target.select());
-$('q').addEventListener('keydown',e=>{const it=[...$('list').querySelectorAll('[data-hs]')];if(!it.length)return;
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(rec&&$('list').style.display==='none')showName()},250));
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();const it=[...$('list').querySelectorAll('[data-hs]')];if(!it.length)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[hi].classList.remove('on');hi=(hi+(e.key==='ArrowDown'?1:it.length-1))%it.length;it[hi].classList.add('on');it[hi].scrollIntoView({block:'nearest'})}
   if(e.key==='Enter')load(it[hi].dataset.hs);if(e.key==='Escape')$('list').style.display='none'});
 $('list').addEventListener('click',e=>{const d=e.target.closest('[data-hs]');if(d)load(d.dataset.hs)});
@@ -283,7 +289,7 @@ $('fM').onclick=()=>{flow='M';openC=null;render(true)};
 function load(hs){
   $('list').style.display='none';
   fetch(`data/p/${hs}.json?v=${META.built}`).then(r=>r.json()).then(r=>{rec=r;openC=null;showAll=false;
-    if(!rec.f[flow])flow=rec.f.X?'X':'M';$('q').value=`${rec.hs} · ${prodName(rec)}`;$('q').blur();render(true)});
+    if(!rec.f[flow])flow=rec.f.X?'X':'M';showName();$('q').blur();render(true)});
 }
 
 /* ---------- calculation ---------- */
@@ -319,7 +325,6 @@ function render(fit){
   R=compute();if(!R)return;
   const {tot,unit}=R, uname=unit&&T[L].units[unit]?T[L].units[unit]:unit;
   $('answer').innerHTML=`<div>
-      <div class="pname"><span class="code">${rec.hs}</span>${prodName(rec)}</div>
       <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small></div>
       <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div></div>
       <div class="facts"><div><b>${t('vfmt')(tot.v)}</b>${t('value')}</div><div><b>${t('vfmt')(tot.kg)}</b>${t('qty')}</div></div>`;
