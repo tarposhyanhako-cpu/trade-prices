@@ -11,8 +11,8 @@
 /* Colours from Armenian nature: tuff stone (background), Lake Sevan (accent), deep lake water (text) */
 :root{
   --bg:#FAF8F4;--card:#FFFFFF;--text:#0F2B36;--line:#DCE4E6;--pale:#EEF4F6;
-  --accent:#1E6A88;--accent-d:#174F66;--accent-l:#C9E0EA;
-  --land:#E7ECEC;--edge:#FFFFFF;--ramp0:#CFE3EB;--ramp1:#0F3E52;--arc:#0F3E52;
+  --accent:#0E8FA8;--accent-d:#0B6C80;--accent-l:#C7EAF0;
+  --land:#E9EEED;--edge:#FFFFFF;--ramp0:#CDEDF2;--ramp1:#0B5A6B;--arc:#0B7489;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -33,7 +33,7 @@ h2{font-size:21px;font-weight:700;margin:0}
 .find{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .q{position:relative}
 .q input{width:100%;height:56px;border:1.5px solid var(--text);border-radius:14px;padding:0 16px 0 48px;font-size:18px;outline:none;background:var(--card);text-overflow:ellipsis}
-.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(30,106,136,.15)}
+.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(14,143,168,.18)}
 .q svg{position:absolute;left:17px;top:18px}
 .q svg *{stroke:var(--text)}
 .list{position:absolute;left:0;right:0;top:62px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,43,54,.14);max-height:460px;overflow:auto;z-index:30;display:none}
@@ -69,6 +69,8 @@ h2{font-size:21px;font-weight:700;margin:0}
 .btn.on{background:var(--text);color:#fff}
 .morepanel{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .morepanel.open{display:grid}
+.morepanel .full{grid-column:1/-1}
+.morepanel .full .seg{display:inline-flex}
 .morepanel label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}
 select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;padding:0 10px;background:var(--card);font-size:16px}
 
@@ -79,8 +81,11 @@ select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;pad
 .country.has{cursor:pointer}
 .country.has:hover{stroke:var(--text);stroke-width:1.2px}
 .country.off{fill:#F6F8F8;stroke:var(--line);stroke-dasharray:3 2}
-.arc{fill:none;stroke:var(--arc);stroke-opacity:.4;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.arc{fill:none;stroke:var(--arc);stroke-opacity:.55;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
 .arc:hover,.arc.hi{stroke:var(--accent);stroke-opacity:1}
+.flow{fill:none;stroke:#fff;stroke-opacity:.95;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 7s linear infinite;pointer-events:none}
+.flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-150}}
 .dot{fill:var(--accent);stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
 .home{fill:#fff;stroke:var(--text);stroke-width:3px;vector-effect:non-scaling-stroke}
 .zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
@@ -122,7 +127,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:17px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:16px}
 footer a{color:var(--accent);font-weight:600}
 .method{font-size:14px;margin-top:6px}
-.noanim *{transition:none!important}
+.noanim *{transition:none!important;animation:none!important}
 @media(max-width:900px){.find{grid-template-columns:1fr}.morepanel{grid-template-columns:1fr 1fr}.mapbox{height:420px}.price{font-size:56px}.sw{margin-left:0}}
 @media(max-width:520px){.wrap{padding:16px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct td:nth-child(5),.ct th:nth-child(5){display:none}}
 </style>
@@ -146,10 +151,10 @@ footer a{color:var(--accent);font-weight:600}
   <section class="answer" id="answer"></section>
 
   <div class="ctl">
-    <div class="seg" id="pchips"></div>
     <button class="btn" id="mbtn" data-t="more_f"></button>
   </div>
   <div class="morepanel" id="mpanel">
+    <div class="full"><label data-t="period"></label><div class="seg" id="pchips"></div></div>
     <div><label data-t="from"></label><select id="from"></select></div>
     <div><label data-t="to"></label><select id="to"></select></div>
     <div><label data-t="small"></label><select id="minkg"></select></div>
@@ -186,7 +191,7 @@ const T={
   avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
   value:"Արժեք, $",qty:"Քաշ, կգ",country:"Երկիր",price:"$/կգ",share:"Բաժին",
   p3:"3 ամիս",p12:"12 ամիս",p36:"3 տարի",pall:"Բոլորը",outliers:"Առանց ծայրահեղ գների",more_f:"Ավելին",
-  from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
+  period:"Ժամանակահատված",from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
   k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` · ×${k}`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
   yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, $",
   ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",
@@ -199,7 +204,7 @@ const T={
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
   value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
   p3:"3 months",p12:"12 months",p36:"3 years",pall:"All",outliers:"Without extreme prices",more_f:"More",
-  from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
+  period:"Period",from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
   k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` · ×${k}`,none:"All",below:x=>`Without < ${x}/month`,
   yearly:"Yearly",monthly:"Monthly",tsval:"Value, $",
   ct_X:"Destinations",ct_M:"Origins",
@@ -418,6 +423,7 @@ function drawMap(fit){
   gArcs.selectAll('path.arc').data(vis,a=>a.c).join('path').attr('class','arc').attr('d',arcD).style('stroke-width',a=>w(a.v)+'px')
     .on('mousemove',(e,a)=>{showTip(e,a);d3.select(e.currentTarget).classed('hi',true)}).on('mouseleave',e=>{hideTip();d3.select(e.currentTarget).classed('hi',false)})
     .on('click',(e,a)=>toggle(a.c));
+  gArcs.selectAll('path.flow').data(vis,a=>a.c).join('path').attr('class','flow'+(flow==='M'?' rev':'')).attr('d',arcD).style('stroke-width',a=>Math.max(1.2,w(a.v)*.45)+'px');
   gDots.selectAll('circle.dot').data(vis.map(a=>{const p=PART.get(a.c);const [x,y]=proj([p.lon,p.lat]);return {x,y,r:rr(a.v)}}))
     .join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
   gDots.select('.home').raise();scaleDots();
