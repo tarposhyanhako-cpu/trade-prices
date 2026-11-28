@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest data, even when a code change started the run
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
@@ -38,6 +40,7 @@ jobs:
 
       - name: Download new months from UN Comtrade
         id: fetch
+        if: github.event_name != 'push'   # a code change only rebuilds; it does not use the UN daily limit
         continue-on-error: true   # if the UN limit is reached, still rebuild with the data we have
         env:
           COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
@@ -77,7 +80,7 @@ jobs:
             msg="Weekly update $(date -u +%Y-%m-%d): checks failed, page not changed"
           fi
           git commit -m "$msg" || echo "Nothing to save"
-          git pull --rebase && git push
+          git pull --rebase -X theirs && git push
 
       - name: Tell the owner (GitHub issue)
         if: always()
@@ -86,7 +89,7 @@ jobs:
         run: |
           gh label create quality-check --color B8264A --description "Automatic data checks" 2>/dev/null || true
           n=$(gh issue list --state open --label quality-check --json number -q '.[0].number')
-          if [ "${{ steps.qc.outcome }}" != "success" ] || [ "${{ steps.fetch.outcome }}" != "success" ] || [ "${{ steps.city.outcome }}" = "failure" ]; then
+          if [ "${{ steps.qc.outcome }}" != "success" ] || [ "${{ steps.fetch.outcome }}" = "failure" ] || [ "${{ steps.city.outcome }}" = "failure" ]; then
             { cat data/qc/report.md; [ -f data/city/report.md ] && { echo; cat data/city/report.md; }; echo; echo "---"; echo "The live page was not changed if a check failed. Nothing to do in most cases: the next weekly run tries again and closes this issue when everything passes. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
             if [ -n "$n" ]; then gh issue comment "$n" -F body.md
             else gh issue create --title "Trade prices: automatic check found a problem" --label quality-check -F body.md; fi

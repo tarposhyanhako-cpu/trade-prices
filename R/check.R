@@ -87,8 +87,9 @@ add("weight", if (any(wk$kgshare < 0.5)) "warn" else "pass",
     sprintf("Share of value with a weight in %s: exports %.0f%%, imports %.0f%%.", latest, 100 * wk[flowCode == "X", kgshare], 100 * wk[flowCode == "M", kgshare]))
 
 fs <- Sys.getenv("FETCH_STATUS")
-if (fs != "") add("download", if (fs == "success") "pass" else "warn",
-                  if (fs == "success") "The download from UN Comtrade worked." else "The download from UN Comtrade did not work this time (daily limit, key or UN server). The page keeps the data it has.")
+if (fs != "") add("download", if (fs %in% c("success", "skipped")) "pass" else "warn",
+                  if (fs == "success") "The download from UN Comtrade worked." else if (fs == "skipped") "No download in this run (code change only)." else
+                    "The download from UN Comtrade did not work this time (daily limit, key or UN server). The page keeps the data it has.")
 age <- (as.integer(format(Sys.Date(), "%Y")) * 12 + as.integer(format(Sys.Date(), "%m"))) - (as.integer(substr(latest, 1, 4)) * 12 + as.integer(substr(latest, 5, 6)))
 add("fresh", if (age > 5) "warn" else "pass", sprintf("Latest month %s is %d months old (Armenia usually reports with a 2-4 month delay).", latest, age))
 
