@@ -10,8 +10,8 @@
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
 /* Colours from Armenian nature: tuff stone (background), Lake Sevan (accent), deep lake water (text) */
 :root{
-  --bg:#ECE7DE;--card:#FFFFFF;--text:#0F2B36;--line:#DCE4E6;--pale:#EEF4F6;
-  --accent:#0E8FA8;--accent-d:#0B6C80;--accent-l:#C7EAF0;
+  --bg:#F3F6FA;--card:#FFFFFF;--text:#051C2C;--line:#C9D3DE;--pale:#F3F6FA;
+  --accent:#2251FF;--accent-d:#1A3FCC;--accent-l:#DCE4FF;
   --land:#ECF0F5;--edge:#FFFFFF;--ramp0:#B3C6FF;--ramp1:#1F45E6;--arc:#051C2C;--arc-hi:#2251FF;--sea:linear-gradient(#FBFCFE,#F3F6FA);
 }
 *{box-sizing:border-box}
@@ -38,7 +38,7 @@ h2{font-size:21px;font-weight:700;margin:0}
 .q input{height:56px;padding-top:0;padding-bottom:0}
 .qbox{cursor:text}
 .q.typing .qbox{display:none}.q:not(.typing) input{display:none}
-.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(14,143,168,.18)}
+.q input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(34,81,255,.18)}
 .q svg{position:absolute;left:17px;top:18px}
 .q svg *{stroke:var(--text)}
 .list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,43,54,.14);max-height:460px;overflow:auto;z-index:30;display:none}
@@ -49,7 +49,7 @@ h2{font-size:21px;font-weight:700;margin:0}
 .list em{font-style:normal;white-space:nowrap}
 .seg{display:flex;background:var(--card);border-radius:12px;padding:4px}
 .seg button{border:0;background:none;height:46px;padding:0 20px;border-radius:9px;cursor:pointer;font-size:17px;font-weight:600}
-.seg button.on{background:var(--accent);color:#fff}
+.seg button.on{background:var(--text);color:#fff}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
 
 .answer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:14px 0 14px}
