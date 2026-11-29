@@ -12,7 +12,7 @@
 :root{
   --bg:#ECE7DE;--card:#FFFFFF;--text:#0F2B36;--line:#DCE4E6;--pale:#EEF4F6;
   --accent:#0E8FA8;--accent-d:#0B6C80;--accent-l:#C7EAF0;
-  --land:#F2F0EB;--edge:#FFFFFF;--ramp0:#FFD60A;--ramp1:#FF3B30;--arc:#007AFF;--sea:#B3D9F7;
+  --land:#ECF0F5;--edge:#FFFFFF;--ramp0:#B3C6FF;--ramp1:#1F45E6;--arc:#051C2C;--arc-hi:#2251FF;--sea:linear-gradient(#FBFCFE,#F3F6FA);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Armenian","Arial Armenian",-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -92,10 +92,10 @@ select{width:100%;border:1px solid var(--line);border-radius:9px;height:44px;pad
 .country{fill:var(--land);stroke:var(--edge);stroke-width:.7px;vector-effect:non-scaling-stroke}
 .country.has{cursor:pointer}
 .country.has:hover{stroke:var(--text);stroke-width:1.2px}
-.country.off{fill:#F7F6F2;stroke:var(--line);stroke-dasharray:3 2}
-.arc{fill:none;stroke:var(--arc);stroke-opacity:.9;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
-.arc:hover,.arc.hi{stroke:var(--arc);stroke-opacity:1}
-.flow{fill:none;stroke:#FFFFFF;stroke-opacity:.95;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 7s linear infinite;pointer-events:none}
+.country.off{fill:#F7F9FB;stroke:var(--line);stroke-dasharray:3 2}
+.arc{fill:none;stroke:var(--arc);stroke-opacity:.5;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}
+.arc:hover,.arc.hi{stroke:var(--arc-hi);stroke-opacity:.95}
+.flow{fill:none;stroke:#fff;stroke-opacity:.9;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 14;animation:flow 7s linear infinite;pointer-events:none}
 .flow.rev{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-150}}
 .dot{fill:var(--accent);stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -357,7 +357,7 @@ function render(fit){
       <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small>${C?chg(tot.pkg,C.pkg):''}</div>
       <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
       ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
-      ${noC?`<div class="gap">${t('nocmp')}</div>`:''}${gapTxt?`<div class="gap">${gapTxt}</div>`:''}</div>
+      ${noC?`<div class="gap">${t('nocmp')}</div>`:''}</div>
       <div class="facts">${fact(tot.v,t('value'),C&&C.v)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);
   drawMap(fit);drawTable();
@@ -497,7 +497,7 @@ function drawMap(fit){
   const byNum=new Map();parts.forEach(a=>{const n=PART.get(a.c).n;if(n)byNum.set(n,a)});
   const prices=parts.filter(a=>!excluded.has(a.c)&&a.pkg).map(a=>a.pkg).sort((x,y)=>x-y);
   const lo=prices.length?d3.quantile(prices,.05):1, hi_=prices.length?d3.quantile(prices,.95):2;
-  const ramp=d3.scaleSequentialLog(d3.piecewise(d3.interpolateRgb,[css('--ramp0'),'#FF9500',css('--ramp1')])).domain([Math.max(lo,1e-6),Math.max(hi_,lo*1.01)]).clamp(true);
+  const ramp=d3.scaleSequentialLog(d3.interpolateRgb(css('--ramp0'),css('--ramp1'))).domain([Math.max(lo,1e-6),Math.max(hi_,lo*1.01)]).clamp(true);
   gLand.selectAll('path').each(function(d){const a=byNum.get(d.id);d.__a=a||null;
     const s=d3.select(this);s.classed('has',!!a).classed('off',!!a&&excluded.has(a.c));
     s.style('fill',a&&!excluded.has(a.c)&&a.pkg?ramp(a.pkg):null)});
@@ -514,7 +514,7 @@ function drawMap(fit){
     .join('circle').attr('class','dot').attr('cx',d=>d.x).attr('cy',d=>d.y);
   gDots.select('.home').raise();scaleDots();
   $('empty').style.display=vis.length?'none':'flex';$('empty').textContent=t('nodata');
-  $('legend').innerHTML=`<div>${t('price')}</div><div class="ramp" style="background:linear-gradient(90deg,${css('--ramp0')},#FF9500,${css('--ramp1')})"></div><div class="ends"><span>${fmtP(lo)}</span><span>${fmtP(hi_)}</span></div>`;
+  $('legend').innerHTML=`<div>${t('price')}</div><div class="ramp" style="background:linear-gradient(90deg,${css('--ramp0')},${css('--ramp1')})"></div><div class="ends"><span>${fmtP(lo)}</span><span>${fmtP(hi_)}</span></div>`;
   if(fit)fitView(true);
 }
 function fitView(anim){
