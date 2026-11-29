@@ -121,15 +121,6 @@ addStyle(wb, "How to", createStyle(fontName = "Arial", fontSize = 12, fontColour
 addStyle(wb, "How to", createStyle(fontName = "Georgia", fontSize = 16, fontColour = navy), rows = 1, cols = 1)
 setColWidths(wb, "How to", cols = 1, widths = 110)
 dir.create(file.path("data", "city", "manual"), recursive = TRUE, showWarnings = FALSE)
-out <- file.path("data", "city", "manual", "template.xlsx")
-saveWorkbook(wb, out, overwrite = TRUE)
-# openxlsx lists drawing parts it does not write. Remove those links so Excel opens the file without a repair message.
-tmp <- tempfile(); dir.create(tmp); unzip(out, exdir = tmp)
-for (f in c(list.files(file.path(tmp, "xl", "worksheets", "_rels"), full.names = TRUE), file.path(tmp, "[Content_Types].xml"))) {
-  x <- paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-  x <- gsub('<Relationship [^>]*(drawings/drawing|vmlDrawing)[^>]*/>', "", x)
-  x <- gsub('<Override [^>]*/xl/drawings/[^>]*/>', "", x)
-  writeLines(x, f, useBytes = TRUE)
-}
-unlink(out); old <- setwd(tmp); zip(file.path(old, out), list.files(".", recursive = TRUE, all.files = TRUE), flags = "-X -q"); setwd(old)
+source(file.path("R", "xlsx_save.R"))
+save_xlsx(wb, file.path("data", "city", "manual", "template.xlsx"))
 message(sprintf("Saved data/city/manual/template.xlsx: %d items x %d cities", n, k))

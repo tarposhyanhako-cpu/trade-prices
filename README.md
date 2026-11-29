@@ -58,3 +58,16 @@ A second page, published at `/city/` once it has checked data. It compares the p
 Checks (the report is in `data/city/report.md`): fewer than 50 cities, or fewer than 80% of last month's cities; Yerevan missing more than 40% of products; more than 10 products not found in Numbeo; a euro rate outside 100 to 1,000 drams; more than 10% of prices (with at least 5 Numbeo entries) moving more than ×2 since last month. Prices with fewer than 5 Numbeo entries are shown with "~".
 
 It switches on by itself when the repository secret `NUMBEO_API_KEY` exists (Numbeo API subscription, or a key Numbeo gives with written permission). Numbeo's terms forbid scraping, and public use of its data needs its licence, so no Numbeo data is downloaded without the key. Only real, checked data is ever published.
+
+
+## Productivity page (`/productivity/`)
+
+Armenia against 26 countries (neighbours, former USSR, new EU members, frontier), 1990-2025: GDP per person, per worker and per hour, hours, capital per hour, total factor productivity (TFP) and growth accounting. Method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016): GDP from the World Bank (2021 PPP dollars), hours from the ILO, capital in two assets (structures 2.5%, equipment 10%), TFP = GDP / (capital^0.3 x hours^0.7).
+
+| File | What it does |
+|---|---|
+| `R/prod_sources.R` | Keeps, for the 27 countries, the parts of the official source files the build uses (Penn World Table 11.0, Maddison 2023, World Bank WDI, ILO). Run after downloading new source files. |
+| `R/prod_build.R` | Builds the series, the cross-checks (Penn World Table, IMF method, ILO, IMF Armenia 2023) and the checks; writes `data/productivity/productivity.xlsx`, `productivity.csv`, `report.md` and `site/productivity/`. Stops if a check fails. |
+| `productivity/index.html` | The page. |
+| `tests/productivity/check_page.py` | 20 checks in a real browser. |
+| `R/xlsx_save.R` | Saves Excel files so that Excel opens them without a repair message (used by all three tools). |

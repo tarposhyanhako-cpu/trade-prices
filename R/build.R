@@ -98,7 +98,7 @@ writeData(wb, "About", data.frame(About = c(
   "Average price = total value / total net weight over the period, all partner countries together, no filters.",
   sprintf("Data %s-%s to %s-%s. Built %s with R.", substr(first, 1, 4), substr(first, 5, 6), substr(latest, 1, 4), substr(latest, 5, 6), meta$built))))
 for (n in c("12", "36")) { addWorksheet(wb, lab[[n]]); writeData(wb, lab[[n]], dl[Period == lab[[n]]]) }
-saveWorkbook(wb, file.path(OUT, "armenia_trade_prices.xlsx"), overwrite = TRUE)
+source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(OUT, "armenia_trade_prices.xlsx"))
 message(sprintf("Built %d products, %s to %s", length(products), first, latest))
 
 # ---------- other countries, yearly (Compare view) ----------
