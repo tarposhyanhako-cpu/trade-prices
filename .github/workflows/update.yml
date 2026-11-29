@@ -49,7 +49,7 @@ jobs:
       - name: Calculate average prices
         run: Rscript R/build.R
 
-      - name: City prices (monthly; only with a Numbeo API key)
+      - name: City prices (Numbeo API key, or the hand-entry table)
         id: city
         continue-on-error: true   # a problem here never stops the trade prices page
         env:
