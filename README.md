@@ -62,12 +62,15 @@ It switches on by itself when the repository secret `NUMBEO_API_KEY` exists (Num
 
 ## Productivity page (`/productivity/`)
 
-Armenia against 26 countries (neighbours, former USSR, new EU members, frontier), 1990-2025: GDP per person, per worker and per hour, hours, capital per hour, total factor productivity (TFP) and growth accounting. Method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016): GDP from the World Bank (2021 PPP dollars), hours from the ILO, capital in two assets (structures 2.5%, equipment 10%), TFP = GDP / (capital^0.3 x hours^0.7).
+Armenia against 26 countries (neighbours, former USSR, new EU members, advanced economies), 1990-2025: GDP per person, per worker and per hour, hours, capital per hour, total factor productivity (TFP) and growth accounting. Method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016): GDP from the World Bank (2021 PPP dollars), hours from the ILO (from 2005; earlier only where the Penn World Table has official hours), capital in two assets (structures 2.5%, equipment 10%), TFP = GDP / (capital^0.3 x hours^0.7). The weekly workflow rebuilds the page with `R/prod_build.R`, then `tests/productivity/recompute.py` recomputes every value independently. If either fails, the productivity page is left out of that run and a GitHub issue says why. The other pages are not affected.
 
 | File | What it does |
 |---|---|
-| `R/prod_sources.R` | Keeps, for the 27 countries, the parts of the official source files the build uses (Penn World Table 11.0, Maddison 2023, World Bank WDI, ILO). Run after downloading new source files. |
-| `R/prod_build.R` | Builds the series, the cross-checks (Penn World Table, IMF method, ILO, IMF Armenia 2023) and the checks; writes `data/productivity/productivity.xlsx`, `productivity.csv`, `report.md` and `site/productivity/`. Stops if a check fails. |
+| `R/prod_sources.R` | Keeps, for the 27 countries, the columns of the official source files that the build reads (Penn World Table 11.0, Maddison 2023, World Bank WDI, ILO). Run after downloading new source files. |
+| `R/prod_build.R` | Checks the inputs, builds the series, the cross-checks (Penn World Table, IMF method, ILO) and the published figures for Armenia (IMF, World Bank), runs the checks, then writes `data/productivity/productivity.xlsx`, `productivity.csv`, `report.md` and `site/productivity/`. Stops if a check fails. |
+| `tests/productivity/recompute.py` | Recomputes every value (about 15,000) from the sources in plain Python, independently of R, and compares it with the csv and the page data. |
+| `tests/productivity/check_page.py` | 24 checks: 5 on the data and 19 in a real browser, against the independent recomputation. |
 | `productivity/index.html` | The page. |
-| `tests/productivity/check_page.py` | 20 checks in a real browser. |
 | `R/xlsx_save.R` | Saves Excel files so that Excel opens them without a repair message (used by all three tools). |
+
+The comparison with the Long-Term Productivity database (version 2.6) was done once, on 30 November 2026, with a script outside this repository. That database is for non-commercial use and is not republished here.
