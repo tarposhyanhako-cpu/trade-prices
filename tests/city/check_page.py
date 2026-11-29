@@ -52,7 +52,7 @@ check(15, "at most 4 cities to compare", M.get("max_compare") == 4)
 check(16, "euro rate between 100 and 1000 drams", 100 < M.get("eur", 0) < 1000, M.get("eur"))
 check(17, "month written as YYYY-MM", re.fullmatch(r"\d{4}-\d{2}", M.get("month", "")))
 items = M.get("items", [])
-check(18, "54 products listed", len(items) == 54, len(items))
+check(18, "53 products listed (no McDonald's: none in Yerevan)", len(items) == 53, len(items))
 files = {os.path.basename(f)[:-5] for f in glob.glob(f"{DATA}/p/*.json")}
 check(19, "every product has a price file", all(i["id"] in files for i in items), [i["id"] for i in items if i["id"] not in files][:5])
 P = {}
@@ -144,7 +144,7 @@ with sync_playwright() as p:
         labels = pg.evaluate("[...document.querySelectorAll('#map g.lb text')].map(t=>t.textContent)")
         for x, v in zip(br, vals):
             if v and not any(x["n"] in l and f"{v:,.0f}" in l for l in labels) and v >= 100: errs41[49].append((k, x["n"]))
-    check(41, "bar chart has Yerevan + 3 cities for all 54 products", not errs41[41], errs41[41][:5])
+    check(41, "bar chart has Yerevan + 3 cities for all 53 products", not errs41[41], errs41[41][:5])
     check(42, "bars sorted cheapest first for all products", not errs41[42], errs41[42][:5])
     check(43, "Yerevan bar is black for all products", not errs41[43], errs41[43][:5])
     check(44, "cheaper = green, dearer = red for all products", not errs41[44], errs41[44][:5])
@@ -223,7 +223,7 @@ with sync_playwright() as p:
     go("?lang=hy", f"{first}/")
     pg.click("#pick"); pg.wait_for_timeout(300)
     check(76, "product button opens the list", pg.is_visible("#sheet.open"))
-    check(77, "all 54 products listed", pg.evaluate("document.querySelectorAll('#sl [data-i]').length") == 54)
+    check(77, "all 53 products listed", pg.evaluate("document.querySelectorAll('#sl [data-i]').length") == 53)
     check(78, "products grouped under 8 headings, with group tabs", pg.evaluate("document.querySelectorAll('#sl .gh').length") == len(groups) and pg.evaluate("document.querySelectorAll('#sl .gtabs button').length") == len(groups) + 1)
     check(81, "current product highlighted", pg.evaluate(f"document.querySelector('#sl [data-i=\"{first}\"]').classList.contains('on')"))
     hyn = pg.evaluate("[...document.querySelectorAll('#sl [data-i] .nm')].map(e=>e.textContent)")

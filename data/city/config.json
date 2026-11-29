@@ -67,13 +67,6 @@
   },
   {
    "group": "cafe",
-   "id": "mcmeal",
-   "match": "^McMeal",
-   "hy": "McMeal՝ McDonald's-ում",
-   "en": "McMeal at McDonald's"
-  },
-  {
-   "group": "cafe",
    "id": "cappuccino",
    "match": "^Cappuccino",
    "hy": "Կապուչինո",
