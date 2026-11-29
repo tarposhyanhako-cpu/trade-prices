@@ -25,6 +25,13 @@ parts <- as.data.table(fromJSON(file.path("data", "ref", "partners.json")))
 country_hy <- setNames(parts$hy, parts$en)
 country_hy[c("Russia", "Czech Republic", "Turkey", "South Korea", "Moldova", "Iran", "Syria", "Vietnam", "Bosnia And Herzegovina", "United States")] <-
   c("Ռուսաստան", "Չեխիա", "Թուրքիա", "Հարավային Կորեա", "Մոլդովա", "Իրան", "Սիրիա", "Վիետնամ", "Բոսնիա և Հերցեգովինա", "ԱՄՆ")
+extra_cn <- c("Democratic Republic of the Congo" = "Կոնգոյի Դեմոկրատական Հանրապետություն", "Congo" = "Կոնգո",
+  "The Netherlands" = "Նիդեռլանդներ", "Netherlands" = "Նիդեռլանդներ", "United Kingdom" = "Միացյալ Թագավորություն",
+  "United Arab Emirates" = "ԱՄԷ", "North Macedonia" = "Հյուսիսային Մակեդոնիա", "Kosovo (Disputed Territory)" = "Կոսովո",
+  "Kosovo" = "Կոսովո", "Hong Kong (China)" = "Հոնկոնգ", "Hong Kong" = "Հոնկոնգ", "Macao (China)" = "Մակաո", "Taiwan" = "Թայվան",
+  "Ivory Coast" = "Կոտ դ'Իվուար", "Cote d'Ivoire" = "Կոտ դ'Իվուար", "Palestine" = "Պաղեստին", "Myanmar" = "Մյանմա",
+  "Laos" = "Լաոս", "Cape Verde" = "Կաբո Վերդե", "Eswatini" = "Էսվատինի", "Timor-Leste" = "Արևելյան Թիմոր")
+country_hy[names(extra_cn)] <- extra_cn
 
 prices_of <- function(f) {
   m <- sub("\\.csv\\.gz$", "", basename(f))
@@ -74,9 +81,12 @@ cand <- file.path(DIR, "candidate"); unlink(cand, recursive = TRUE); dir.create(
 js <- function(x, f) writeLines(toJSON(x, auto_unbox = TRUE, digits = NA, null = "null"), f, useBytes = TRUE)
 cnt <- cur[, .N, by = city_id]
 cc <- merge(cities, cnt, by = "city_id")
+source(file.path("R", "city_translit.R"))
 chy <- unlist(cfg$city_hy)
-cc[, hy := ifelse(city %in% names(chy), chy[city], city)]
-cc[, cn_hy := ifelse(country %in% names(country_hy), country_hy[country], country)]
+# Armenian name: the official one from config, else the name written in Armenian letters (Numbeo names can end in ", NY")
+cc[, base := trimws(sub(",.*$", "", city))]
+cc[, hy := ifelse(city %in% names(chy), chy[city], ifelse(base %in% names(chy), chy[base], translit_hy(base)))]
+cc[, cn_hy := ifelse(country %in% names(country_hy), country_hy[country], translit_hy(country))]
 setorder(cc, -N, city)
 js(lapply(seq_len(nrow(cc)), function(i) list(cc$city_id[i], cc$city[i], cc$hy[i], cc$country[i], cc$cn_hy[i], round(cc$lat[i], 3), round(cc$lon[i], 3))),
    file.path(cand, "cities.json"))
@@ -84,12 +94,14 @@ for (g in split(cur, by = "item")) {
   x <- setNames(lapply(seq_len(nrow(g)), function(i) c(round(g$amd[i], if (g$amd[i] < 100) 1 else 0), g$points[i])), g$city_id)
   js(x, file.path(cand, "p", paste0(g$item[1], ".json")))
 }
-dflt <- vapply(cfg$defaults, function(n) {
+find_city <- function(n) {
   p <- trimws(strsplit(n, ",")[[1]])
-  cities[city == p[1] & (length(p) < 2 | country == p[2]), city_id][1]
-}, 0)
+  cities[(city == p[1] | trimws(sub(",.*$", "", city)) == p[1]) & (length(p) < 2 | country == p[length(p)]), city_id][1]
+}
+dflt <- vapply(cfg$defaults, find_city, 0)
+popular <- vapply(cfg$popular, find_city, 0)
 found <- items$id %in% unique(cur$item)
-js(list(month = month, built = format(Sys.Date()), home = home, defaults = unname(dflt[!is.na(dflt)]), max_compare = cfg$max_compare,
+js(list(month = month, built = format(Sys.Date()), home = home, defaults = unname(dflt[!is.na(dflt)]), popular = unname(popular[!is.na(popular)]), max_compare = cfg$max_compare,
         min_points = cfg$min_points, eur = round(cur$eur[1], 2), groups = cfg$groups,
         items = lapply(which(found), function(i) list(id = items$id[i], group = items$group[i], hy = items$hy[i], en = items$en[i]))),
    file.path(cand, "meta.json"))

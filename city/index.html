@@ -326,7 +326,13 @@ function fillSheet(q){
     for(const g of M.groups){const its=M.items.filter(i=>i.group===g.id&&(!q||(i.hy+' '+i.en).toLowerCase().includes(q)));
       if(its.length)html+=`<h4>${esc(g[L])}</h4>`+its.map(i=>`<div class="it ${i.id===item?'on':''}" data-i="${i.id}"><b>${esc(i[L])}</b></div>`).join('')}
   }else{
-    const list=C.filter(c=>c[0]!==M.home&&!sel.includes(c[0])&&(!q||(c[1]+' '+c[2]+' '+c[3]+' '+c[4]).toLowerCase().includes(q))).slice(0,q?80:40);
+    // empty search: popular cities first, then all others in alphabetical order of the chosen language
+    const nm=c=>L==='hy'?c[2]:c[1],loc=L==='hy'?'hy':'en',pop=M.popular||[];
+    let list=C.filter(c=>c[0]!==M.home&&!sel.includes(c[0])&&(!q||(c[1]+' '+c[2]+' '+c[3]+' '+c[4]).toLowerCase().includes(q)));
+    const rank=c=>{const i=pop.indexOf(c[0]);return i<0?1e6:i};
+    const starts=c=>q&&(nm(c).toLowerCase().startsWith(q)||c[1].toLowerCase().startsWith(q)||c[2].toLowerCase().startsWith(q))?0:1;
+    list.sort((a,b)=>q?(starts(a)-starts(b)||nm(a).localeCompare(nm(b),loc)):(rank(a)-rank(b)||nm(a).localeCompare(nm(b),loc)));
+    list=list.slice(0,q?80:400);
     html=list.map(c=>`<div class="it" data-c="${c[0]}"><b>${esc(L==='hy'?c[2]:c[1])}</b><span>${esc(L==='hy'?c[4]:c[3])}</span></div>`).join('');
   }
   $('sl').innerHTML=html||`<div class="empty">${t('nothing')}</div>`;

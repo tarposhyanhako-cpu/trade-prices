@@ -48,8 +48,11 @@ A second page, published at `/city/` once it has checked data. It compares the p
 | `R/city_fetch.R` | Once a month: the list of all Numbeo cities, then each city's prices in euros from the Numbeo API, and the official euro rate of the Central Bank of Armenia (SOAP service `api.cba.am/exchangerates.asmx`). Raw data goes to `data/city/raw/` and `data/city/fx/`. |
 | `R/city_build.R` | Converts euros to drams at the CBA rate, runs the checks, writes `data/city/candidate/` and copies it to `data/city/published/` only when no check fails. One small file per product (`p/<product>.json`), so the page loads only what it shows. |
 | `R/city_site.R` | Copies the page (`city/index.html`) and the last checked data into `site/city/`. |
+| `R/city_translit.R` | Writes a city name in Armenian letters when the config has no official Armenian name, so the Armenian page never shows Latin letters. |
+| `data/city/sample/` | Invented sample numbers, shown with a clear banner until the first real Numbeo month passes the checks. |
+| `tests/city/check_page.py` | 100 checks of the page and its data in a test browser: data files, prices, bars, map, city and product lists, languages, links, phone layout. |
 | `tests/city/make_fixtures.py` | Makes invented test data for about 360 cities, used only to test the scripts (`CITY_FIXTURES=tests/city/fixtures`). |
 
 Checks (the report is in `data/city/report.md`): fewer than 50 cities, or fewer than 80% of last month's cities; Yerevan missing more than 40% of products; more than 10 products not found in Numbeo; a euro rate outside 100 to 1,000 drams; more than 10% of prices (with at least 5 Numbeo entries) moving more than ×2 since last month. Prices with fewer than 5 Numbeo entries are shown with "~".
 
-It switches on by itself when the repository secret `NUMBEO_API_KEY` exists (Numbeo API subscription, or a key Numbeo gives with written permission). Numbeo's terms forbid scraping, and public use of its data needs its licence, so nothing runs and nothing is published without the key.
+It switches on by itself when the repository secret `NUMBEO_API_KEY` exists (Numbeo API subscription, or a key Numbeo gives with written permission). Numbeo's terms forbid scraping, and public use of its data needs its licence, so no Numbeo data is downloaded without the key. Until then the page runs on the sample numbers, with a banner that says so.
