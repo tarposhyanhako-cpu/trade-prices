@@ -41,10 +41,12 @@ prices_of <- function(f) {
   raw <- fread(f, encoding = "UTF-8")
   raw <- raw[!grepl(cfg$exclude, item_name, ignore.case = TRUE)]
   raw[, item := NA_character_]
+  raw[as.character(item_id) %in% items$id, item := as.character(item_id)]   # hand-entry table: item ids
   for (i in seq_len(nrow(items))) raw[is.na(item) & grepl(items$match[i], item_name, ignore.case = TRUE, perl = TRUE), item := items$id[i]]
   raw <- raw[!is.na(item) & price > 0 & currency == "EUR"]
   raw <- raw[, .SD[1], by = .(city_id, item)]
-  raw[, .(month = m, city_id, item, amd = price * eur, points)][, eur := eur][]
+  man <- "source" %in% names(raw) && all(raw$source == "manual")
+  raw[, .(month = m, city_id, item, amd = price * eur, points = as.numeric(points), label = item_name)][, `:=`(eur = eur, manual = man)][]
 }
 cur <- prices_of(tail(files, 1))
 if (is.null(cur)) stop("No exchange rates for the latest month")
@@ -55,7 +57,8 @@ home <- cities[city == cfg$home & country == "Armenia", city_id][1]
 # ---------- checks ----------
 checks <- list(); add <- function(id, level, text) checks[[length(checks) + 1]] <<- list(id = id, level = level, text = text)
 n_city <- uniqueN(cur$city_id)
-add("cities", if (n_city < 50) "fail" else "pass", sprintf("%d cities have prices (of %d Numbeo cities).", n_city, nrow(cities)))
+manual <- isTRUE(cur$manual[1])
+add("cities", if (n_city < (if (manual) 10 else 50)) "fail" else "pass", sprintf("%d cities have prices (of %d cities).", n_city, nrow(cities)))
 if (!is.null(prev)) {
   np <- uniqueN(prev$city_id)
   add("cities_vs_last", if (n_city < 0.8 * np) "fail" else "pass", sprintf("Cities with prices: %d now, %d in %s.", n_city, np, prev$month[1]))
@@ -69,16 +72,27 @@ add("items", if (length(miss_items) > 10) "fail" else if (length(miss_items)) "w
 add("fx", if (!length(cur$eur) || !is.finite(cur$eur[1]) || cur$eur[1] < 100 || cur$eur[1] > 1000) "fail" else "pass",
     sprintf("1 euro = %.2f drams (Central Bank of Armenia).", cur$eur[1]))
 if (!is.null(prev)) {
-  j <- merge(cur[points >= cfg$min_points, .(city_id, item, amd)], prev[points >= cfg$min_points, .(city_id, item, old = amd)], by = c("city_id", "item"))
+  j <- merge(cur[is.na(points) | points >= cfg$min_points, .(city_id, item, amd)], prev[is.na(points) | points >= cfg$min_points, .(city_id, item, old = amd)], by = c("city_id", "item"))
   share <- j[, mean(amd / old > 2 | amd / old < 0.5)]
   add("jumps", if (share > 0.1) "fail" else if (share > 0.02) "warn" else "pass",
       sprintf("%.1f%% of well-reported prices moved more than x2 since %s.", 100 * share, prev$month[1]))
+}
+# Typing mistakes in the hand-entry table: a price 7 times above or below the middle price of that item.
+if (manual) {
+  cur[, mid := median(amd), by = item]
+  odd <- merge(cur[.N > 0 & (amd > 7 * mid | amd < mid / 7)], cities[, .(city_id, city)], by = "city_id")
+  odd <- odd[uniqueN(cur$city_id) >= 5 & item %in% cur[, .N, by = item][N >= 5, item]]
+  add("typing", if (nrow(odd)) "fail" else "pass",
+      if (nrow(odd)) paste0("Please check these cells in the table: ", paste(sprintf("%s, row %s (%s drams, middle price of all cities %s drams)", odd$city, odd$label,
+        format(round(odd$amd), big.mark = ",", trim = TRUE), format(round(odd$mid), big.mark = ",", trim = TRUE)), collapse = "; "), ".")
+      else "No price is 7 times above or below the middle price of its item.")
+  cur[, mid := NULL]
 }
 lv <- vapply(checks, function(x) x$level, ""); ok <- !any(lv == "fail")
 
 # ---------- page data ----------
 cand <- file.path(DIR, "candidate"); unlink(cand, recursive = TRUE); dir.create(file.path(cand, "p"), recursive = TRUE)
-js <- function(x, f) writeLines(toJSON(x, auto_unbox = TRUE, digits = NA, null = "null"), f, useBytes = TRUE)
+js <- function(x, f) writeLines(toJSON(x, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), f, useBytes = TRUE)
 cnt <- cur[, .N, by = city_id]
 cc <- merge(cities, cnt, by = "city_id")
 source(file.path("R", "city_translit.R"))
@@ -102,7 +116,7 @@ dflt <- vapply(cfg$defaults, find_city, 0)
 popular <- vapply(cfg$popular, find_city, 0)
 found <- items$id %in% unique(cur$item)
 js(list(month = month, built = format(Sys.Date()), home = home, defaults = unname(dflt[!is.na(dflt)]), popular = unname(popular[!is.na(popular)]), default_item = cfg$default_item, max_compare = cfg$max_compare,
-        min_points = cfg$min_points, eur = round(cur$eur[1], 2), groups = cfg$groups,
+        min_points = cfg$min_points, manual = manual, eur = round(cur$eur[1], 2), groups = cfg$groups,
         items = lapply(which(found), function(i) list(id = items$id[i], group = items$group[i], hy = items$hy[i], en = items$en[i]))),
    file.path(cand, "meta.json"))
 

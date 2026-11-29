@@ -245,13 +245,13 @@ function countUp(el,to){
 // big Yerevan price at the top
 function drawHome(d){
   const v=d[M.home],p=v?v[0]:null;
-  $('homep').innerHTML=`<div class="hl">${esc(isPay()?cname(M.home):t('inYer')(cname(M.home)))}</div><div class="hp"><span data-v="${p==null?'':p}">–</span><small>֏</small></div>${p!=null&&v[1]<M.min_points?`<div class="few">~ ${t('few')}</div>`:''}`;
+  $('homep').innerHTML=`<div class="hl">${esc(isPay()?cname(M.home):t('inYer')(cname(M.home)))}</div><div class="hp"><span data-v="${p==null?'':p}">–</span><small>֏</small></div>${p!=null&&v[1]!=null&&v[1]<M.min_points?`<div class="few">~ ${t('few')}</div>`:''}`;
   const s_=$('homep').querySelector('[data-v]');countUp(s_,s_.dataset.v===''?null:+s_.dataset.v);
 }
 // all chosen cities as bars, cheapest first; Yerevan in black, others green (cheaper) or red (dearer)
 function drawBars(d){
   const H0=d[M.home]?d[M.home][0]:null;
-  const rows=[M.home,...sel].map(id=>{const v=d[id],p=v?v[0]:null;return {id,p,few:v&&v[1]<M.min_points,dd:id===M.home?null:diff(p,H0)}});
+  const rows=[M.home,...sel].map(id=>{const v=d[id],p=v?v[0]:null;return {id,p,few:v&&v[1]!=null&&v[1]<M.min_points,dd:id===M.home?null:diff(p,H0)}});
   rows.sort((a,b)=>(a.p==null)-(b.p==null)||(a.p-b.p));
   const mx=d3.max(rows,r=>r.p)||1;
   $('bars').innerHTML=rows.map(r=>`<div class="br ${r.id===M.home?'home':''}">

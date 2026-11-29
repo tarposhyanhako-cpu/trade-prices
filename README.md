@@ -46,6 +46,9 @@ A second page, published at `/city/` once it has checked data. It compares the p
 |---|---|
 | `data/city/config.json` | The 53 products in 8 groups (Armenian and English names, and the Numbeo item each one matches), the first cities shown, the most cities to compare (4) and Armenian names for about 115 cities. |
 | `R/city_fetch.R` | Once a month: the list of all Numbeo cities, then each city's prices in euros from the Numbeo API, and the official euro rate of the Central Bank of Armenia (SOAP service `api.cba.am/exchangerates.asmx`). Raw data goes to `data/city/raw/` and `data/city/fx/`. |
+| `R/city_manual.R` | Hand-entry route, used when there is no Numbeo API key. Reads the newest table `data/city/manual/<YYYY-MM>.xlsx` that the assistant fills in from the Numbeo city pages (prices in euros), and saves it in the same form as `R/city_fetch.R`. Stops with the city and row of any cell that is not a number. |
+| `R/city_template.R` | Makes the empty table `data/city/manual/template.xlsx`: all 53 products in the order of the Numbeo page, one column per city of `data/city/manual/cities.json`, a link to each city page in euros, and a "How to" sheet. |
+| `R/city_fx.R` | Official rates of the Central Bank of Armenia, shared by the two routes. The hand-entry route uses the rate of the 28th of the month. |
 | `R/city_build.R` | Converts euros to drams at the CBA rate, runs the checks, writes `data/city/candidate/` and copies it to `data/city/published/` only when no check fails. One small file per product (`p/<product>.json`), so the page loads only what it shows. |
 | `R/city_site.R` | Copies the page (`city/index.html`) and the last checked data into `site/city/`. |
 | `R/city_translit.R` | Writes a city name in Armenian letters when the config has no official Armenian name, so the Armenian page never shows Latin letters. |

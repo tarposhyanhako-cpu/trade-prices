@@ -32,7 +32,7 @@ except Exception:
     C = []; ok2 = False
 check(2, "cities.json is valid", ok2)
 CI = {c[0]: c for c in C}
-check(3, "at least 300 cities", len(C) >= 300, len(C))
+check(3, "at least 40 cities", len(C) >= 40, len(C))
 check(4, "no duplicate city ids", len(CI) == len(C))
 check(5, "every city has 7 fields", all(len(c) == 7 for c in C))
 check(6, "latitudes between -90 and 90", all(-90 <= c[5] <= 90 for c in C))
@@ -63,12 +63,12 @@ for i in items:
 check(20, "every price file is valid", okj)
 check(21, "Yerevan has a price for every product", all(str(home) in P[k] for k in P), [k for k in P if str(home) not in P[k]][:5])
 check(22, "no zero or negative prices", all(v[0] > 0 for d in P.values() for v in d.values()))
-check(23, "number of reports is a whole number, not negative", all(float(v[1]).is_integer() and v[1] >= 0 for d in P.values() for v in d.values()))
+check(23, "number of reports is empty (hand entry) or a whole number, not negative", all(v[1] is None or (float(v[1]).is_integer() and v[1] >= 0) for d in P.values() for v in d.values()))
 check(24, "product names in both languages, Armenian in Armenian letters", all(i.get("hy") and i.get("en") and ARM.search(i["hy"]) and not ARM.search(i["en"]) for i in items))
 groups = {g["id"] for g in M.get("groups", [])}
 check(25, "every group has products", all(any(i["group"] == g for i in items) for g in groups))
 check(26, "every product belongs to a known group", all(i["group"] in groups for i in items))
-check(27, "sample data is marked as sample", M.get("sample") is True or not os.path.exists(f"{DATA}/../../../data/city/published/meta.json"))
+check(27, "real data only: no sample flag in the page data", "sample" not in M, M.get("sample"))
 
 H = lambda k: P[k][str(home)][0]
 first = M.get("default_item", "cappuccino")  # the product the page opens on
@@ -110,8 +110,10 @@ with sync_playwright() as p:
     pg.evaluate(f"location.hash='#{items[3]['id']}/'"); pg.reload(); pg.wait_for_timeout(300)
     pg.evaluate("window.requestAnimationFrame=()=>0"); pg.wait_for_timeout(1200)
     check(38, "big price exact even if the browser pauses animation", abs(num(pg.inner_text("#homep .hp span")) - H(items[3]["id"])) < 0.06)
-    few = next((k for k in P if P[k][str(home)][1] < M["min_points"]), None)
-    if few:
+    few = next((k for k in P if P[k][str(home)][1] is not None and P[k][str(home)][1] < M["min_points"]), None)
+    if M.get("manual"):
+        go("?lang=en", f"{first}/"); check(39, "hand-entered prices show no 'few reports' note", pg.query_selector("#homep .few") is None and "~" not in pg.inner_text("#bars"))
+    elif few:
         go("?lang=en", f"{few}/"); check(39, "'few reports' note when under 5 reports", pg.query_selector("#homep .few") is not None, few)
     else:
         check(39, "'few reports' note when under 5 reports (no such product: nothing to show)", True)

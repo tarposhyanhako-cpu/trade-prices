@@ -82,25 +82,12 @@ fwrite(d, out)
 message(sprintf("Saved %s: %d prices for %d cities (%d without prices)", out, nrow(d), uniqueN(d$city_id), failed))
 
 # ---------- 3. official exchange rates: Central Bank of Armenia ----------
-cba_rates <- function(date) {
-  body <- sprintf('<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><ExchangeRatesByDate xmlns="http://www.cba.am/"><date>%sT00:00:00</date></ExchangeRatesByDate></soap:Body></soap:Envelope>', date)
-  resp <- request("https://api.cba.am/exchangerates.asmx") |>
-    req_headers(`Content-Type` = "text/xml; charset=utf-8", SOAPAction = '"http://www.cba.am/ExchangeRatesByDate"') |>
-    req_body_raw(body) |> req_timeout(60) |> req_error(is_error = function(r) FALSE) |> req_perform()
-  if (resp_status(resp) != 200) return(NULL)
-  x <- resp_body_string(resp)
-  blocks <- regmatches(x, gregexpr("<ExchangeRate>.*?</ExchangeRate>", x))[[1]]
-  if (!length(blocks)) return(NULL)
-  tag <- function(b, t) sub(sprintf(".*<%s>([^<]*)</%s>.*", t, t), "\\1", b)
-  r <- data.table(iso = vapply(blocks, tag, "", t = "ISO"), amount = as.numeric(vapply(blocks, tag, "", t = "Amount")),
-                  rate = as.numeric(vapply(blocks, tag, "", t = "Rate")), date = date, source = "CBA")
-  r[!is.na(rate) & rate > 0]
-}
+source(file.path("R", "city_fx.R"))
 fx <- NULL
 if (FIX != "") {
   fx <- fread(file.path(FIX, "fx.csv"))[, `:=`(date = format(Sys.Date()), source = "test")]
 } else {
-  for (k in 0:7) { fx <- tryCatch(cba_rates(format(Sys.Date() - k)), error = function(e) NULL); if (!is.null(fx)) break }
+  fx <- cba_fx(Sys.Date())
 }
 if (is.null(fx) || !nrow(fx[iso == "EUR"])) stop("No euro rate from the Central Bank of Armenia")
 fwrite(fx, file.path(FX, paste0(month, ".csv")))
