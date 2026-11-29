@@ -12,9 +12,9 @@ button,select{font:inherit;color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px 40px}
 .top{position:sticky;top:0;z-index:15;background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
 .top .in{max-width:1100px;margin:0 auto;padding:0 18px;height:52px;display:flex;align-items:center;gap:14px}
-.brand{font-size:21px;font-weight:600}
+.brand{font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lang{margin-left:auto;display:flex;gap:4px}
-.lang button{border:0;background:none;font-size:15px;padding:4px 12px;border-radius:980px;cursor:pointer}
+.lang button{border:0;background:none;font-size:16px;padding:4px 12px;border-radius:980px;cursor:pointer}
 .lang button.on{background:var(--text);color:#fff}
 .hero{background:var(--pale);margin:0 calc(50% - 50vw);padding:40px calc(50vw - 50%) 36px;text-align:center}
 .hero h1{font-size:40px;font-weight:600;letter-spacing:-.01em;margin:0 0 22px;line-height:1.15}
@@ -33,11 +33,12 @@ button,select{font:inherit;color:inherit}
 .chip.home{background:var(--text);color:#fff;padding-right:16px}
 .add{border:0;background:var(--text);color:#fff;border-radius:980px;padding:9px 18px;font-size:17px;cursor:pointer}
 .tile{background:#fff;border-radius:40px;box-shadow:2px 4px 12px rgba(0,0,0,.08);padding:34px 40px;margin-top:40px}
-.tile h2{font-size:40px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.15}
+.tile h2{font-size:40px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.15;overflow-wrap:anywhere}
 .tile .sub{font-size:19px;margin:0 0 20px}
-svg text{fill:var(--text);font-size:15px}
+svg text{fill:var(--text);font-size:16px}
 .ax line{stroke:#E5E5EA}
-.est{font-size:16px;margin-top:8px}
+.est{font-size:17px;margin-top:10px}
+.src{font-size:17px;margin-top:12px}
 .br{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:16px;align-items:center;padding:9px 0;border-top:1px solid #EDEDF0}
 .br:first-child{border-top:0}
 .bn{font-size:18px;font-weight:600}
@@ -47,7 +48,7 @@ svg text{fill:var(--text);font-size:15px}
 .ga{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
 .gc h3{font-size:21px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .gc h3 i{width:12px;height:12px;border-radius:50%;display:block}
-.gr{display:grid;grid-template-columns:96px 1fr 62px;gap:10px;align-items:center;font-size:16px;padding:5px 0}
+.gr{display:grid;grid-template-columns:104px 1fr 66px;gap:10px;align-items:center;font-size:17px;padding:5px 0}
 .gb{position:relative;height:22px;background:var(--pale);border-radius:6px}
 .gb span{position:absolute;top:0;height:100%}
 .gl{display:flex;flex-wrap:wrap;gap:16px;font-size:16px;font-weight:600;margin:6px 0 18px}
@@ -61,8 +62,9 @@ svg text{fill:var(--text);font-size:15px}
 .gh{background:var(--pale);border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:18px;font-weight:700}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:17px}
 footer a{color:var(--blue)}
+sup{font-size:16px;line-height:0}
 .dl{display:inline-block;margin-top:14px;background:var(--blue);color:#fff;border-radius:980px;padding:11px 22px;text-decoration:none;font-weight:600}
-@media(max-width:560px){.brand{font-size:17px}.lang button{padding:4px 9px;font-size:14px}.seg button{font-size:16px;padding:8px 14px}.hero{padding:24px calc(50vw - 50%) 26px}.hero h1{font-size:28px}.big .v{font-size:64px}.tile{border-radius:28px;padding:22px 16px;margin-top:24px}.tile h2{font-size:28px}
+@media(max-width:560px){.brand{font-size:17px}.lang button{padding:4px 9px;font-size:16px}.seg button{font-size:16px;padding:8px 14px}.hero{padding:24px calc(50vw - 50%) 26px}.hero h1{font-size:28px}.big .v{font-size:64px}.tile{border-radius:28px;padding:22px 16px;margin-top:24px}.tile h2{font-size:28px}
   .br{grid-template-columns:1fr auto;gap:4px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:80px 1fr 54px}}
 </style>
 </head>
@@ -77,108 +79,130 @@ footer a{color:var(--blue)}
   </section>
   <section class="tile"><h2 id="tLine"></h2><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div></section>
   <section class="tile"><h2 id="tRank"></h2><p class="sub" id="sRank"></p><div id="rank"></div></section>
-  <section class="tile"><h2 id="tGa"></h2><p class="sub" id="sGa"></p><div class="gl" id="gaKey"></div><div class="ga" id="ga"></div></section>
-  <section class="tile"><h2 id="tLong"></h2><p class="sub" id="sLong"></p><div id="long"></div></section>
+  <section class="tile"><h2 id="tGa"></h2><p class="sub" id="sGa"></p><div class="gl" id="gaKey"></div><div class="ga" id="ga"></div><div class="est" id="estGa"></div></section>
+  <section class="tile"><h2 id="tLong"></h2><p class="sub" id="sLong"></p><div id="long"></div><div class="src" id="srcLong"></div></section>
   <footer id="foot"></footer>
 </div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script>
-const COL=['#0071E3','#BF5AF2','#FF9500','#30B0C7'],HOME='ARM';
+const COL=['#0071E3','#BF5AF2','#FF9500','#30B0C7'],HOME='ARM',ILO_M=['gdp_ph','gdp_pw','avh','k_ph','tfp_rel'],HOURS_M=['gdp_ph','avh','k_ph','tfp_rel'];
+const gen=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ի':w.endsWith('ություն')?w.slice(0,-4)+'յան':w.endsWith('ա')?w+'յի':w+'ի';
+const abl=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ից':w.endsWith('ա')?w+'յից':w+'ից';
 const T={
-hy:{brand:'Արտադրողականություն',loc:'hy-AM',
+hy:{brand:'Արտադրողականություն',dec:',',grp:' ',full:'։',
  title:'Որքա՞ն է արտադրում Հայաստանը',
- m:{gdp_ph:'Մեկ ժամում',gdp_pw:'Մեկ աշխատողի հաշվով',gdp_pc:'Մեկ բնակչի հաշվով',tfp_rel:'Ընդհանուր արտադրողականություն (TFP)',k_ph:'Կապիտալ մեկ ժամում',avh:'Աշխատաժամեր'},
- big:{gdp_ph:'Մեկ ժամվա աշխատանքով ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած ՀՆԱ տարեկան',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր՝ մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի աշխատաժամերը տարեկան'},
+ m:{gdp_ph:'Մեկ աշխատաժամում',gdp_pw:'Մեկ աշխատողի հաշվով',gdp_pc:'Մեկ բնակչի հաշվով',tfp_rel:'Գործոնների ընդհանուր արտադրողականություն (TFP)',k_ph:'Կապիտալ մեկ աշխատաժամի հաշվով',avh:'Աշխատաժամեր'},
+ big:{gdp_ph:'Մեկ աշխատաժամում ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած տարեկան ՀՆԱ',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
- times:x=>`${x}×`,of:(c,r)=>`${gen(c)} համեմատ՝ ${r}`,
- add:'+ Երկիր',pick:'Ընտրեք երկիրը',tLine:'Ինչպես է փոխվել 1990-ից',sLine:'2021 թ․ միջազգային դոլար (գնողունակության համարժեքով)։',est:'2024–2025՝ ԱՄԿ-ի գնահատական (կետագիծ)։',
- tRank:(n,y)=>`${n} երկիր, ${y}`,miss:x=>`Այս տարվա տվյալ չկա՝ ${x}։`,sRank:'Հայաստանը սևով, համեմատվող երկրները՝ գույնով։',
- tGa:'Ինչից է եկել աճը',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%)՝ բաժանված երեք մասի։ Գումարը հավասար է ՀՆԱ-ի աճին։',
- ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ ժամում',t:'TFP',g:'ՀՆԱ'},
- tLong:'Երկար ժամանակահատված՝ 1950-ից',sLong:'ՀՆԱ մեկ բնակչի հաշվով, 2011 թ․ դոլար, Maddison Project 2023։ Հայաստանը՝ 1973-ից։ Համեմատելի չէ վերևի թվերի հետ, ցույց է տալիս միայն ընդհանուր պատկերը։',
- tfpNote:'TFP՝ արտադրանքի այն մասը, որը չի բացատրվում աշխատողների, աշխատաժամերի, մեքենաների և շենքերի քանակով։ Այն ցույց է տալիս տեխնոլոգիան, հմտությունները, կառավարումը և շուկաների աշխատանքը։',
- foot:b=>`Մեթոդը՝ Long-Term Productivity database (Bergeaud, Cette, Lecat 2016)։ ՀՆԱ՝ Համաշխարհային բանկ։ Զբաղվածություն և աշխատաժամեր՝ ԱՄԿ (2025 թ․ նոյեմբեր)։ Կապիտալ՝ Համաշխարհային բանկ և Penn World Table 11.0։ TFP = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>)։ Ստուգված է ԱՄԿ-ի, Penn World Table-ի, ԱՄՀ-ի և Long-Term Productivity database-ի թվերով։ Թարմացվել է ${b}։`,
- dl:'Ներբեռնել ամբողջ տվյալները (Excel)'},
-en:{brand:'Productivity',loc:'en-GB',
+ of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
+ add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',
+ ppp:'2021 թ․ միջազգային դոլար՝ գնողունակության համարժեքով, այսինքն՝ մեկ դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք',
+ est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
+ late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
+ tRank:(n,y)=>`${n} երկիր, ${y}`,sRank:'Հայաստանը՝ սև, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
+ tGa:'Աճի աղբյուրները',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%), բաժանված երեք մասի։ Մասերի գումարը հավասար է ՀՆԱ-ի աճին։',
+ ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ աշխատաժամի հաշվով',t:'TFP',g:'ՀՆԱ'},
+ gaNote:'2019–2025 ժամանակահատվածը ներառում է 2024–2025 թթ․ գնահատականները։ Ուկրաինայի համար 2021-ից հետո տվյալներ չկան։ Մոլդովայի համար ցույց չենք տալիս՝ ԱՄԿ-ի զբաղվածությունը և ՀՆԱ-ն ընդգրկում են տարբեր տարածք։',
+ tLong:'Երկար ժամանակահատված՝ 1950-ից',sLong:'ՀՆԱ մեկ բնակչի հաշվով, 2011 թ․ դոլար։ Հայաստանը՝ 1973-ից։ Այս թվերը համեմատելի չեն վերևի թվերի հետ։ Դրանք ցույց են տալիս միայն ընդհանուր պատկերը։',
+ srcLong:'Աղբյուր՝ Maddison Project Database 2023, Bolt J. and van Zanden J.L. (2024), Journal of Economic Surveys։ 1950–2008 թթ․՝ Angus Maddison-ի գնահատականներ (Maddison 2001, OECD), 2008-ից՝ The Conference Board Total Economy Database կամ ՄԱԿ-ի ազգային հաշիվներ։',
+ tfpNote:'TFP-ն արտադրանքի այն մասն է, որը չի բացատրվում աշխատողների, աշխատաժամերի, մեքենաների և շենքերի քանակով։ Այն ցույց է տալիս տեխնոլոգիան, հմտությունները, ձեռնարկությունների կառավարման որակը և շուկաների աշխատանքը։',
+ foot:b=>`Մեթոդը՝ Long-Term Productivity database (Bergeaud, Cette, Lecat 2016)։ ՀՆԱ՝ Համաշխարհային բանկ։ Զբաղվածություն և աշխատաժամեր՝ ԱՄԿ (2025 թ․ նոյեմբեր), 2005-ից առաջ՝ Penn World Table 11.0 (16 երկիր)։ Կապիտալ՝ Համաշխարհային բանկի ներդրումներ և Penn World Table 11.0։ TFP = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>), որտեղ 0,3-ը կապիտալի բաժինն է եկամտում։ Ստուգված է ԱՄԿ-ի, Penn World Table-ի, ԱՄՀ-ի, Համաշխարհային բանկի և Long-Term Productivity database-ի թվերով։ Թարմացվել է ${b}։`,
+ dl:'Ներբեռնել ամբողջ տվյալները (Excel)',
+ groups:{'Neighbours':'Հարևաններ','Former USSR':'Նախկին ԽՍՀՄ','New EU members':'ԵՄ նոր անդամներ','Advanced economies':'Զարգացած տնտեսություններ'}},
+en:{brand:'Productivity',dec:'.',grp:',',full:'.',
  title:'How much does Armenia produce?',
- m:{gdp_ph:'Per hour',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'Total factor productivity (TFP)',k_ph:'Capital per hour',avh:'Hours worked'},
+ m:{gdp_ph:'Per hour worked',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'Total factor productivity (TFP)',k_ph:'Capital per hour worked',avh:'Hours worked'},
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
- times:x=>`${x}×`,of:(c,r)=>r.endsWith('%')?`${r} of ${c}`:`${r} ${c}`,
- add:'+ Country',pick:'Choose a country',tLine:'How it changed since 1990',sLine:'2021 international dollars at purchasing power parity.',est:'2024–2025: ILO estimates (dashed).',
- tRank:(n,y)=>`${n} countries, ${y}`,miss:x=>`No data for this year: ${x}.`,sRank:'Armenia in black, compared countries in colour.',
- tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. They add up to GDP growth.',
- ga:{h:'Hours worked',k:'Capital per hour',t:'TFP',g:'GDP'},
- tLong:'The long run, since 1950',sLong:'GDP per person, 2011 dollars, Maddison Project 2023. Armenia from 1973. Not comparable with the figures above; it shows only the broad picture.',
- tfpNote:'TFP is the part of output that more workers, hours, machines and buildings do not explain. It captures technology, skills, management and how well markets work.',
- foot:b=>`Method: Long-Term Productivity database (Bergeaud, Cette, Lecat 2016). GDP: World Bank. Employment and hours: ILO (November 2025). Capital: World Bank and Penn World Table 11.0. TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>). Checked against the ILO, Penn World Table, IMF and Long-Term Productivity database. Updated ${b}.`,
- dl:'Download the full dataset (Excel)'}};
-let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,M='gdp_ph',SEL=['GEO','TUR','POL','DEU'];
-const gen=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ի':w.endsWith('ություն')?w.slice(0,-4)+'յան':w.endsWith('ա')?w+'յի':w+'ի';
+ of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
+ add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',
+ ppp:'2021 international dollars at purchasing power parity. One such dollar buys the same amount of goods in every country',
+ est:'The dashed line for 2024 and 2025 uses ILO estimates.',
+ late:x=>`Hours worked start in 2005 for ${x}.`,
+ tRank:(n,y)=>`${n} countries, ${y}`,sRank:'Armenia in black, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
+ tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. The parts add up to GDP growth.',
+ ga:{h:'Hours worked',k:'Capital per hour worked',t:'TFP',g:'GDP'},
+ gaNote:'The period 2019–2025 includes the 2024–2025 estimates. Ukraine has no data after 2021. Moldova is not shown, because ILO employment and GDP cover different territory.',
+ tLong:'The long run, since 1950',sLong:'GDP per person, 2011 dollars. Armenia from 1973. These figures are not comparable with the figures above. They show only the broad picture.',
+ srcLong:'Source: Maddison Project Database 2023, Bolt J. and van Zanden J.L. (2024), Journal of Economic Surveys. For 1950–2008 the figures are Angus Maddison\'s estimates (Maddison 2001, OECD). From 2008 they come from The Conference Board Total Economy Database or UN national accounts.',
+ tfpNote:'TFP is the part of output that more workers, hours, machines and buildings do not explain. It captures technology, skills, the quality of business management and how well markets work.',
+ foot:b=>`Method: Long-Term Productivity database (Bergeaud, Cette, Lecat 2016). GDP: World Bank. Employment and hours: ILO (November 2025), before 2005 Penn World Table 11.0 (16 countries). Capital: World Bank investment and Penn World Table 11.0. TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>), where 0.3 is the share of capital in income. Checked against the ILO, Penn World Table, IMF, World Bank and Long-Term Productivity database. Updated ${b}.`,
+ dl:'Download the full dataset (Excel)',
+ groups:{}}};
+const DEF=['GEO','TUR','POL','DEU'];
+let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,CI={},M='gdp_ph',SEL=DEF.slice();
 const $=id=>document.getElementById(id),t=k=>T[L][k];
-const C=()=>Object.fromEntries(D.countries.map(c=>[c.iso3,c]));
-const nm=i=>C()[i][L==='en'?'en':'hy'];
-const fmt=(v,d)=>v==null?'–':v.toLocaleString(t('loc'),{maximumFractionDigits:d,minimumFractionDigits:d});
+const nm=i=>CI[i][L==='en'?'en':'hy'];
+const fmt=(v,d)=>{if(v==null||!isFinite(v))return '–';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'−':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
 const dig=()=>({gdp_ph:1,tfp_rel:0,k_ph:0}[M]??0);
-const val=(i,y)=>{const s=D.series[M][i];return s?s[D.years.indexOf(y)]:null};
-const last=i=>{for(let y=D.years.at(-1);y>=D.years[0];y--){const v=val(i,y);if(v!=null)return [y,v]}return [null,null]};
+const val=(i,y,m=M)=>{const s=D.series[m][i];if(!s)return null;const v=s[D.years.indexOf(y)];return v==null?null:v};
+const last=(i,m=M)=>{for(let k=D.years.length-1;k>=0;k--){const v=val(i,D.years[k],m);if(v!=null)return [D.years[k],v]}return [null,null]};
 const colOf=i=>i===HOME?'#1D1D1F':COL[SEL.indexOf(i)]||'#AEAEB2';
-function readHash(){const h=location.hash.slice(1).split('/');if(h[0]&&T.hy.m[h[0]])M=h[0];if(h[1]){const s=h[1].split(',').filter(x=>D&&C()[x]&&x!==HOME).slice(0,4);if(s.length)SEL=s}}
+const money=v=>`${t('unit')[M]==='$'?'$':''}${fmt(v,dig())}`;
+function readHash(){const h=location.hash.slice(1);if(!h)return;const [m,c]=h.split('/');if(m&&Object.prototype.hasOwnProperty.call(T.hy.m,m))M=m;
+  if(c!==undefined){SEL=[...new Set(c.split(',').filter(x=>Object.prototype.hasOwnProperty.call(CI,x)&&x!==HOME))].slice(0,4)}}
 function writeHash(){history.replaceState(null,'',`${location.pathname}${location.search}#${M}/${SEL.join(',')}`)}
 function draw(){
   document.documentElement.lang=L;document.title=t('brand');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   $('brand').textContent=t('brand');$('title').textContent=t('title');
   $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}">${t('m')[k]}</button>`).join('');
-  const [y,v]=last(HOME),u=t('unit')[M];
-  const cmp=SEL.map(i=>{const w=val(i,y);if(w==null||!v)return '';const r=v/w;return t('of')(nm(i),r>=1?t('times')(fmt(r,1)):`${fmt(100*r,0)}%`)}).filter(Boolean).join(' · ');
-  $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
-  $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="remove">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:'');
-  $('tLine').textContent=t('tLine');$('sLine').textContent=`${t('big')[M]}. ${M==='avh'||M==='tfp_rel'?'':t('sLine')}`;$('estLine').textContent=t('est');
+  const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from;
+  const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
+  $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
+  $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:'');
+  $('tLine').textContent=t('tLine');
+  const unitNote=(M==='avh'||M==='tfp_rel')?'':t('ppp')+t('full');
+  $('sLine').textContent=`${t('big')[M]}${t('full')} ${unitNote}`.trim();
+  const late=HOURS_M.includes(M)?[HOME,...SEL].filter(i=>{const s=D.series[M][i];return s&&s[D.years.indexOf(2004)]==null&&s[D.years.indexOf(2005)]!=null}).map(nm):[];
+  $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',late.length?t('late')(late.join(', ')):''].filter(Boolean).join(' ');
   lineChart();rank();ga();longRun();
   $('foot').innerHTML=`${t('foot')(D.built.split('-').reverse().join('.'))}<br><a class="dl" href="productivity.xlsx" download>${t('dl')}</a>`;
   writeHash();
 }
+function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;v<=mx+1e-9;v+=st)tk.push(v);return tk}
+function padL(tk,W){const w=Math.max(...tk.map(v=>fmt(v,0).length));return Math.max(W<560?40:52,w*9.6+14)}
 function lineChart(){
-  const W=Math.min(1000,$('line').clientWidth||900),H=W<560?300:380,p={l:W<560?44:60,r:16,t:14,b:30};
-  const ids=[HOME,...SEL],ys=D.years;let mx=0;ids.forEach(i=>ys.forEach(y=>{const v=val(i,y);if(v!=null&&v>mx)mx=v}));mx*=1.08;
-  const X=y=>p.l+(y-ys[0])/(ys.at(-1)-ys[0])*(W-p.l-p.r),Y=v=>H-p.b-v/mx*(H-p.t-p.b);
-  const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);
-  let g='';for(let v=0;v<=mx;v+=st)g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-8}" y="${Y(v)+5}" text-anchor="end">${fmt(v,0)}</text></g>`;
+  const W=Math.min(1000,$('line').clientWidth||900),H=W<560?300:380;
+  const ids=[HOME,...SEL],ys=D.years;let mx=0;ids.forEach(i=>ys.forEach(y=>{const v=val(i,y);if(v!=null&&v>mx)mx=v}));mx=mx*1.08||1;
+  const tk=axis(mx),p={l:padL(tk,W),r:26,t:14,b:30};
+  const X=y=>p.l+(y-ys[0])/(ys.at(-1)-ys[0])*(W-p.l-p.r),Y=v=>H-p.b-v/tk.at(-1)*(H-p.t-p.b);
+  let g='';tk.forEach(v=>g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-8}" y="${Y(v)+5}" text-anchor="end">${fmt(v,0)}</text></g>`);
   for(let y=1990;y<=2025;y+=W<560?10:5)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
   const path=(i,a,b)=>{let d='',on=false;ys.forEach(y=>{if(y<a||y>b)return;const v=val(i,y);if(v==null){on=false;return}d+=`${on?'L':'M'}${X(y).toFixed(1)},${Y(v).toFixed(1)}`;on=true});return d};
-  ids.slice().reverse().forEach(i=>{const c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,D.estimate_from-1)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/><path d="${path(i,D.estimate_from-1,2025)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
+  const cut=ILO_M.includes(M)?D.estimate_from-1:2025;
+  ids.slice().reverse().forEach(i=>{const c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,cut)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    if(cut<2025)g+=`<path d="${path(i,cut,2025)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
     const [ly,lv]=last(i);if(ly)g+=`<circle cx="${X(ly)}" cy="${Y(lv)}" r="5" fill="${c}"/>`});
   $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')}">${g}</svg>`;
 }
 function rank(){
-  const y=last(HOME)[0];const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r[0][1];
+  const y=last(HOME)[0];const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
   const miss=D.countries.filter(c=>val(c.iso3,y)==null).map(c=>nm(c.iso3));
   $('tRank').textContent=t('tRank')(r.length,y);$('sRank').textContent=t('sRank')+(miss.length?' '+t('miss')(miss.join(', ')):'');
-  $('rank').innerHTML=r.map(([i,v])=>`<div class="br"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#AEAEB2'}"></i></div><div class="bv">${t('unit')[M]==='$'?'$':''}${fmt(v,dig())}</div></div>`).join('');
+  $('rank').innerHTML=r.map(([i,v])=>`<div class="br"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#AEAEB2'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
 }
 function ga(){
-  $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');const k=t('ga'),cl={h:'#AEAEB2',k:'#30B0C7',t:'#0071E3'};
+  $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');$('estGa').textContent=t('gaNote');const k=t('ga'),cl={h:'#AEAEB2',k:'#30B0C7',t:'#0071E3'};
   $('gaKey').innerHTML=['h','k','t'].map(x=>`<span><i style="background:${cl[x]}"></i>${k[x]}</span>`).join('');
-  const ids=[HOME,...SEL];let mx=0;ids.forEach(i=>(D.ga[i]||[]).forEach(r=>{mx=Math.max(mx,Math.max(0,r.h)+Math.max(0,r.k)+Math.max(0,r.t),-(Math.min(0,r.h)+Math.min(0,r.k)+Math.min(0,r.t)))}));
+  const ids=[HOME,...SEL].filter(i=>D.ga[i]);let mx=0.1;ids.forEach(i=>D.ga[i].forEach(r=>{mx=Math.max(mx,Math.max(0,r.h)+Math.max(0,r.k)+Math.max(0,r.t),-(Math.min(0,r.h)+Math.min(0,r.k)+Math.min(0,r.t)))}));
   const sc=48/mx;
-  $('ga').innerHTML=ids.map(i=>`<div class="gc"><h3><i style="background:${colOf(i)}"></i>${nm(i)}</h3>${(D.ga[i]||[]).filter(r=>r.p!=='2000-2025').map(r=>{let pos=50,neg=50,s='';['h','k','t'].forEach(x=>{const v=r[x];if(v>=0){s+=`<span style="left:${pos}%;width:${v*sc}%;background:${cl[x]}"></span>`;pos+=v*sc}else{neg+=v*sc;s+=`<span style="left:${neg}%;width:${-v*sc}%;background:${cl[x]}"></span>`}});return `<div class="gr"><b>${r.p.replace('-','–')}</b><div class="gb">${s}<span style="left:50%;width:2px;background:#1D1D1F"></span></div><b>${fmt(r.g,1)}%</b></div>`}).join('')}</div>`).join('');
+  $('ga').innerHTML=ids.map(i=>`<div class="gc"><h3><i style="background:${colOf(i)}"></i>${nm(i)}</h3>${D.ga[i].filter(r=>r.p!=='2005-2025').map(r=>{let pos=50,neg=50,s='';['h','k','t'].forEach(x=>{const v=r[x];if(v>=0){s+=`<span style="left:${pos}%;width:${v*sc}%;background:${cl[x]}"></span>`;pos+=v*sc}else{neg+=v*sc;s+=`<span style="left:${neg}%;width:${-v*sc}%;background:${cl[x]}"></span>`}});return `<div class="gr"><b>${r.p.replace('-','–')}</b><div class="gb">${s}<span style="left:50%;width:2px;background:#1D1D1F"></span></div><b>${fmt(r.g,1)}%</b></div>`}).join('')}</div>`).join('');
 }
 function longRun(){
-  $('tLong').textContent=t('tLong');$('sLong').textContent=t('sLong');
-  const W=Math.min(1000,$('long').clientWidth||900),H=W<560?260:320,p={l:W<560?50:64,r:16,t:14,b:30};
-  const ids=[HOME,...SEL].filter(i=>D.longrun[i]);let mx=0;ids.forEach(i=>D.longrun[i].v.forEach(v=>{if(v>mx)mx=v}));mx*=1.08;
-  const X=y=>p.l+(y-1950)/(2022-1950)*(W-p.l-p.r),Y=v=>H-p.b-v/mx*(H-p.t-p.b);
-  const st=[5000,10000,20000].find(s=>mx/s<=6);let g='';
-  for(let v=0;v<=mx;v+=st)g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-8}" y="${Y(v)+5}" text-anchor="end">${fmt(v,0)}</text></g>`;
+  $('tLong').textContent=t('tLong');$('sLong').textContent=t('sLong');$('srcLong').textContent=t('srcLong');
+  const W=Math.min(1000,$('long').clientWidth||900),H=W<560?260:320;
+  const ids=[HOME,...SEL].filter(i=>D.longrun[i]);let mx=0;ids.forEach(i=>D.longrun[i].v.forEach(v=>{if(v>mx)mx=v}));mx=mx*1.08||1;
+  const tk=axis(mx),p={l:padL(tk,W),r:26,t:14,b:30};
+  const X=y=>p.l+(y-1950)/(2022-1950)*(W-p.l-p.r),Y=v=>H-p.b-v/tk.at(-1)*(H-p.t-p.b);let g='';
+  tk.forEach(v=>g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-8}" y="${Y(v)+5}" text-anchor="end">${fmt(v,0)}</text></g>`);
   for(let y=1950;y<=2020;y+=W<560?20:10)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
-  ids.slice().reverse().forEach(i=>{const s=D.longrun[i];let d='';s.y.forEach((y,j)=>{d+=`${j&&s.y[j-1]===y-1?'L':'M'}${X(y).toFixed(1)},${Y(s.v[j]).toFixed(1)}`});g+=`<path d="${d}" fill="none" stroke="${colOf(i)}" stroke-width="${i===HOME?4:3}" stroke-linejoin="round"/>`});
+  ids.slice().reverse().forEach(i=>{const s=D.longrun[i],c=colOf(i);let d='';s.y.forEach((y,j)=>{const joined=j&&s.y[j-1]===y-1,next=j<s.y.length-1&&s.y[j+1]===y+1;d+=`${joined?'L':'M'}${X(y).toFixed(1)},${Y(s.v[j]).toFixed(1)}`;if(!joined&&!next)g+=`<circle cx="${X(y)}" cy="${Y(s.v[j])}" r="4" fill="${c}"/>`});g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${i===HOME?4:3}" stroke-linejoin="round"/>`});
   $('long').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLong')}">${g}</svg>`;
 }
 function picker(){
   const groups=[...new Set(D.countries.map(c=>c.group))].filter(g=>g!=='Armenia');
-  const gname={hy:{'Neighbours':'Հարևաններ','Former USSR':'Նախկին ԽՍՀՄ','New EU members':'ԵՄ նոր անդամներ','Frontier':'Զարգացած տնտեսություններ'},en:{}};
-  $('panel').innerHTML=`<h3>${t('pick')}</h3>`+groups.map(g=>`<div class="gh">${gname[L][g]||g}</div>`+D.countries.filter(c=>c.group===g&&!SEL.includes(c.iso3)).map(c=>`<button class="it" data-c="${c.iso3}">${nm(c.iso3)}</button>`).join('')).join('');
+  $('panel').innerHTML=`<h3>${t('pick')}</h3>`+groups.map(g=>`<div class="gh">${t('groups')[g]||g}</div>`+D.countries.filter(c=>c.group===g&&!SEL.includes(c.iso3)).map(c=>`<button class="it" data-c="${c.iso3}">${nm(c.iso3)}</button>`).join('')).join('');
   $('sheet').classList.add('on');
 }
 document.addEventListener('click',e=>{
@@ -187,10 +211,11 @@ document.addEventListener('click',e=>{
   else if(b.dataset.m){M=b.dataset.m;draw()}
   else if(b.dataset.x){SEL=SEL.filter(i=>i!==b.dataset.x);draw()}
   else if(b.id==='add')picker();
-  else if(b.dataset.c){SEL.push(b.dataset.c);$('sheet').classList.remove('on');draw()}
+  else if(b.dataset.c&&SEL.length<4&&!SEL.includes(b.dataset.c)){SEL.push(b.dataset.c);$('sheet').classList.remove('on');draw()}
 });
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>D&&draw(),150)});
-fetch('data.json').then(r=>r.json()).then(j=>{D=j;readHash();draw()});
+addEventListener('hashchange',()=>{if(D){readHash();draw()}});
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;D.countries.forEach(c=>CI[c.iso3]=c);readHash();draw()});
 </script>
 </body>
 </html>

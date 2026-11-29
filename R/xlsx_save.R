@@ -9,7 +9,11 @@ save_xlsx <- function(wb, path) {
     x <- gsub("<Override [^>]*/xl/drawings/[^>]*/>", "", x)
     writeLines(x, f, useBytes = TRUE)
   }
-  full <- normalizePath(path); unlink(full); old <- setwd(tmp); on.exit(setwd(old))
-  utils::zip(full, list.files(".", recursive = TRUE, all.files = TRUE), flags = "-X -q")
+  full <- normalizePath(path); new <- tempfile(fileext = ".xlsx"); old <- setwd(tmp); on.exit(setwd(old))
+  rc <- utils::zip(new, list.files(".", recursive = TRUE, all.files = TRUE), flags = "-X -q")
+  setwd(old); on.exit()
+  # only replace the saved file when the cleaned copy was written; otherwise keep the openxlsx file and say so
+  if (rc != 0 || !file.exists(new) || file.size(new) == 0) { warning("xlsx_save: could not clean ", path, "; the file was kept as openxlsx wrote it"); return(invisible(path)) }
+  file.copy(new, full, overwrite = TRUE)
   invisible(path)
 }

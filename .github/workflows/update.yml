@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_fx.R", "R/city_manual.R", "R/city_build.R", "R/city_site.R", "R/prod_build.R", "productivity/**", "data/productivity/**", "data/city/manual/**", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**"]
+    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_fx.R", "R/city_manual.R", "R/city_build.R", "R/city_site.R", "R/prod_build.R", "R/xlsx_save.R", "productivity/**", "data/productivity/**", "tests/productivity/**", "data/city/manual/**", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**"]
 
 permissions:
   contents: write
@@ -60,6 +60,13 @@ jobs:
           else echo "No Numbeo table in data/city/manual yet: city prices skipped."; exit 0; fi
           Rscript R/city_build.R
 
+      - name: Productivity page (built from data/productivity/sources, then recomputed independently)
+        id: prod
+        continue-on-error: true   # a problem here never stops the other pages; the page is then left out of this run
+        run: |
+          Rscript R/prod_build.R
+          python3 tests/productivity/recompute.py . || { rm -rf site/productivity; exit 1; }
+
       - name: Quality checks
         id: qc
         continue-on-error: true
@@ -90,8 +97,8 @@ jobs:
         run: |
           gh label create quality-check --color B8264A --description "Automatic data checks" 2>/dev/null || true
           n=$(gh issue list --state open --label quality-check --json number -q '.[0].number')
-          if [ "${{ steps.qc.outcome }}" != "success" ] || [ "${{ steps.fetch.outcome }}" = "failure" ] || [ "${{ steps.city.outcome }}" = "failure" ]; then
-            { cat data/qc/report.md; [ -f data/city/report.md ] && { echo; cat data/city/report.md; }; echo; echo "---"; echo "The live page was not changed if a check failed. Nothing to do in most cases: the next weekly run tries again and closes this issue when everything passes. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+          if [ "${{ steps.qc.outcome }}" != "success" ] || [ "${{ steps.fetch.outcome }}" = "failure" ] || [ "${{ steps.city.outcome }}" = "failure" ] || [ "${{ steps.prod.outcome }}" = "failure" ]; then
+            { cat data/qc/report.md; [ -f data/city/report.md ] && { echo; cat data/city/report.md; }; [ "${{ steps.prod.outcome }}" = "failure" ] && { echo; cat data/productivity/report.md 2>/dev/null; echo "The productivity page was left out of this run."; }; echo; echo "---"; echo "The live page was not changed if a check failed. Nothing to do in most cases: the next weekly run tries again and closes this issue when everything passes. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
             if [ -n "$n" ]; then gh issue comment "$n" -F body.md
             else gh issue create --title "Trade prices: automatic check found a problem" --label quality-check -F body.md; fi
           elif [ -n "$n" ]; then
@@ -101,9 +108,6 @@ jobs:
       - name: Add the city prices page (last checked month)
         if: steps.qc.outcome == 'success'
         run: Rscript R/city_site.R
-      - name: Add the productivity page (built from data/productivity/sources, checked)
-        if: steps.qc.outcome == 'success'
-        run: Rscript R/prod_build.R
       - uses: actions/configure-pages@v5
         if: steps.qc.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3

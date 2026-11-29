@@ -4,7 +4,7 @@ GEO,Georgia,Վրաստան,Neighbours
 AZE,Azerbaijan,Ադրբեջան,Neighbours
 TUR,Türkiye,Թուրքիա,Neighbours
 IRN,Iran,Իրան,Neighbours
-RUS,Russia,Ռուսաստան,Neighbours
+RUS,Russia,Ռուսաստան,Former USSR
 KAZ,Kazakhstan,Ղազախստան,Former USSR
 BLR,Belarus,Բելառուս,Former USSR
 UKR,Ukraine,Ուկրաինա,Former USSR
@@ -21,8 +21,8 @@ BGR,Bulgaria,Բուլղարիա,New EU members
 EST,Estonia,Էստոնիա,New EU members
 LVA,Latvia,Լատվիա,New EU members
 LTU,Lithuania,Լիտվա,New EU members
-DEU,Germany,Գերմանիա,Frontier
-FRA,France,Ֆրանսիա,Frontier
-ITA,Italy,Իտալիա,Frontier
-GBR,United Kingdom,Միացյալ Թագավորություն,Frontier
-USA,United States,ԱՄՆ,Frontier
+DEU,Germany,Գերմանիա,Advanced economies
+FRA,France,Ֆրանսիա,Advanced economies
+ITA,Italy,Իտալիա,Advanced economies
+GBR,United Kingdom,Միացյալ Թագավորություն,Advanced economies
+USA,United States,ԱՄՆ,Advanced economies
