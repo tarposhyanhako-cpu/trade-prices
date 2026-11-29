@@ -59,6 +59,12 @@ h2{font-size:21px;font-weight:700;margin:0}
 .price small{font-size:22px;font-weight:600;color:var(--text);margin-left:8px;letter-spacing:0}
 .plabel{font-size:17px;margin-top:6px}
 .gap{font-size:17px;font-weight:600;color:#A4411C;margin-top:8px}
+.note{font-size:17px;font-weight:600;margin-top:8px}
+.chg{display:inline-block;font-size:17px;font-weight:700;padding:2px 9px;border-radius:8px;color:#fff;white-space:nowrap;vertical-align:middle}
+.chg i{font-style:normal}.chg.up{background:#2F7A45}.chg.dn{background:#B23A2B}.chg.eq{background:var(--text)}
+.price .chg{font-size:20px;margin-left:12px;letter-spacing:0}
+.was{display:block;font-size:16px;margin-top:4px}
+.cmpline{font-size:17px;margin-top:6px}
 .facts{display:flex;gap:40px}
 .facts div{font-size:16px}
 .facts b{display:block;font-size:28px;font-weight:700}
@@ -142,7 +148,7 @@ footer a{color:var(--accent);font-weight:600}
 .method{font-size:14px;margin-top:6px}
 .noanim *{transition:none!important;animation:none!important}
 @media(max-width:900px){.find{grid-template-columns:1fr auto}.find .q{grid-column:1/-1}.find .seg{justify-self:start}.morepanel{grid-template-columns:1fr 1fr}.mapbox{height:max(340px,calc(100vh - 330px))}.price{font-size:56px}.sw{margin-left:0}}
-@media(max-width:520px){.find .seg{justify-self:stretch;min-width:0}.find .seg button{flex:1;padding:0 6px;font-size:16px}.find .btn{padding:0 12px;font-size:16px}.answer{margin:12px 0}.wrap{padding:12px 16px 40px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct tr:not(.det) td:nth-child(4),.ct th:nth-child(4){display:none}}
+@media(max-width:520px){.find .seg{justify-self:stretch;min-width:0}.find .seg button{flex:1;padding:0 6px;font-size:16px}.find .btn{padding:0 12px;font-size:16px}.answer{margin:12px 0}.wrap{padding:12px 16px 40px}.top .in{padding:0 16px}.brand span+span{font-size:16px}.facts{gap:28px}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.morepanel{grid-template-columns:1fr}.ct tr:not(.det) td:nth-child(4),.ct th:nth-child(4){display:none}.facts{flex-wrap:wrap;row-gap:12px}.ct td,.ct th{padding:10px 4px}.ct .chg{font-size:15px;padding:2px 5px}.ct td:first-child{min-width:96px}.ct th{white-space:normal}.ct .chg .ar{display:none}.ct .arr{display:none!important}.ct td,.ct th{font-size:15px}}
 </style>
 </head>
 <body>
@@ -164,8 +170,8 @@ footer a{color:var(--accent);font-weight:600}
   </div>
   <div class="morepanel" id="mpanel">
     <div class="full"><label data-t="period"></label><div class="seg" id="pchips"></div></div>
-    <div><label data-t="from"></label><select id="from"></select></div>
-    <div><label data-t="to"></label><select id="to"></select></div>
+    <div><label data-t="endm"></label><select id="endm"></select></div>
+    <div><label data-t="cmp"></label><select id="cmp"></select></div>
     <div><label data-t="small"></label><select id="minkg"></select></div>
   </div>
 
@@ -196,7 +202,7 @@ const T={
  hy:{brand:"Արտահանման և ներմուծման գներ · Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
   avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
   value:"Արժեք, $",qty:"Քաշ, կգ",country:"Երկիր",price:"$/կգ",share:"Բաժին",
-  p3:"3 ամիս",p12:"12 ամիս",p36:"3 տարի",pall:"Բոլորը",outliers:"Առանց ծայրահեղ գների",more_f:"Ավելին",
+  p3:"3 ամիս",p6:"6 ամիս",p9:"9 ամիս",p12:"12 ամիս",pytd:"Տարեսկզբից",pall:"Բոլորը",endm:"Վերջին ամիսը",cmp:"Համեմատել",cmp0:"Չհամեմատել",cmp1:"1 տարի առաջվա նույն ամիսների հետ",cmp2:"2 տարի առաջվա նույն ամիսների հետ",chgcol:"Փոփոխ.",newm:"նոր",nocmp:"Այդքան վաղ տվյալներ չկան, համեմատել հնարավոր չէ։",gapc:(a,b)=>`ՄԱԿ-ը դեռ չունի ${a}-ի տվյալները։ Արդար համեմատության համար ${b}-ն էլ հանված է։`,only:(m)=>`Այս ժամանակահատվածում առևտուր եղել է միայն՝ ${m}։`,onlyn:(n,k)=>`Առևտուր եղել է ${k} ամսից միայն ${n}-ում։`,outliers:"Առանց ծայրահեղ գների",more_f:"Ավելին",
   period:"Ժամանակահատված",from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
   k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` · ×${k}`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
   yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, $",
@@ -209,7 +215,7 @@ const T={
  en:{brand:"Export and import prices · Armenia",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
   value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
-  p3:"3 months",p12:"12 months",p36:"3 years",pall:"All",outliers:"Without extreme prices",more_f:"More",
+  p3:"3 months",p6:"6 months",p9:"9 months",p12:"12 months",pytd:"Since January",pall:"All",endm:"Last month",cmp:"Compare",cmp0:"Do not compare",cmp1:"Same months 1 year earlier",cmp2:"Same months 2 years earlier",chgcol:"Change",newm:"new",nocmp:"No data that far back, so no comparison.",gapc:(a,b)=>`The UN has no data yet for ${a}. For a fair comparison, ${b} is left out too.`,only:(m)=>`In this period there was trade only in ${m}.`,onlyn:(n,k)=>`There was trade in only ${n} of ${k} months.`,outliers:"Without extreme prices",more_f:"More",
   period:"Period",from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
   k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` · ×${k}`,none:"All",below:x=>`Without < ${x}/month`,
   yearly:"Yearly",monthly:"Monthly",tsval:"Value, $",
@@ -224,7 +230,7 @@ if((new URLSearchParams(location.search)).get('shot'))document.documentElement.c
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const YEREVAN=[44.51,40.18];
 let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
-let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null;
+let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null,RC=null,cmpY=0,CMP=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
 const fmtP=x=>x==null||!isFinite(x)?'–':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
@@ -249,6 +255,7 @@ Promise.all([fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()),fe
   const start=P.find(p=>p.hs===h[0])||P.find(p=>p.hs==='220820')||P[0];
   if(h[1]==='M'||h[1]==='X')flow=h[1];
   if(h[2]&&/^\d+-\d+$/.test(h[2])){[from,to]=h[2].split('-').map(Number)}else{to=maxM();from=Math.max(0,to-11)}
+  if(/^c[12]$/.test(h[3]||''))cmpY=+h[3][1];
   load(start.hs);
 });
 
@@ -301,9 +308,11 @@ function clean(rows){
     if(isFinite(med))rows=rows.filter(r=>!(r[3]>0)||((r[2]/r[3])<=med*outK&&(r[2]/r[3])>=med/outK))}
   return rows;
 }
-function compute(){
+const msKey=i=>{const k=mabs(i);return String(Math.floor(k/12))+String(k%12+1).padStart(2,'0')};
+const missing=i=>!META.months.includes(msKey(i));
+function compute(a=from,b=to,drop=null){
   const F=rec.f[flow];if(!F)return null;
-  const rows=clean(F.r.filter(r=>r[0]>=from&&r[0]<=to));
+  const rows=clean(F.r.filter(r=>r[0]>=a&&r[0]<=b&&!(drop&&drop.has(r[0]))));
   const parts=new Map();
   for(const r of rows){let a=parts.get(r[1]);if(!a){a={c:r[1],v:0,vw:0,kg:0,vq:0,q:0,ms:new Set()};parts.set(r[1],a)}
     a.v+=r[2];if(r[3]>0){a.vw+=r[2];a.kg+=r[3]}if(r[4]>0){a.vq+=r[2];a.q+=r[4]}a.ms.add(r[0])}
@@ -311,60 +320,88 @@ function compute(){
   for(const a of parts.values()){a.pkg=a.kg>0?a.vw/a.kg:null;a.pq=a.q>0?a.vq/a.q:null;
     if(excluded.has(a.c))continue;tot.v+=a.v;tot.vw+=a.vw;tot.kg+=a.kg;tot.vq+=a.vq;tot.q+=a.q}
   tot.pkg=tot.kg>0?tot.vw/tot.kg:null;tot.pq=tot.q>0?tot.vq/tot.q:null;
-  return {tot,parts:[...parts.values()].sort((a,b)=>b.v-a.v),unit:F.u};
+  const tm=new Set(rows.filter(r=>r[2]>0).map(r=>r[0]));
+  return {tot,parts:[...parts.values()].sort((a,b)=>b.v-a.v),unit:F.u,tm};
 }
 
 /* ---------- render ---------- */
+function chg(a,b){if(a==null||!(b>0))return a>0&&b===0?`<span class="chg up">${t('newm')}</span>`:'';const p=(a/b-1)*100,r=Math.round(p);
+  return `<span class="chg ${r>0?'up':r<0?'dn':'eq'}"><i class="ar">${r>0?'▲ ':r<0?'▼ ':''}</i>${r>0?'+':r<0?'−':''}${Math.abs(r)}%</span>`}
+function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12);return y1===y2?String(y1):`${y1}–${y2}`}
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
   const b=META.built.split('-');
   $('foot').innerHTML=`${t('updated')} ${b[2]}.${b[1]}.${b[0]} · ${t('src')} · <a href="#" id="dlx">Excel</a> · <a href="#" id="dlc">CSV</a><div class="method">${t('method')}</div>`;
   $('dlx').onclick=e=>{e.preventDefault();download('xlsx')};$('dlc').onclick=e=>{e.preventDefault();download('csv')};
-  history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}`);
+  history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}${cmpY?'/c'+cmpY:''}`);
   syncFilters();
-  R=compute();if(!R)return;
+  // comparison with the same months one or two years earlier; a month missing in either year is left out of both
+  const off=12*cmpY,miss=[],dropA=new Set(),dropB=new Set(),dropN=[];
+  for(let i=from;i<=to;i++)if(missing(i))miss.push(mname(i));
+  CMP=null;let noC=false;
+  if(cmpY){if(from-off<0)noC=true;else{
+    for(let i=from;i<=to;i++){if(missing(i)&&!missing(i-off)){dropB.add(i-off);dropN.push(mname(i-off))}if(missing(i-off)&&!missing(i)){dropA.add(i);dropN.push(mname(i))}}
+    CMP={a:from-off,b:to-off}}}
+  R=compute(from,to,dropA);if(!R)return;
+  RC=CMP?compute(CMP.a,CMP.b,dropB):null;
   const {tot,unit}=R, uname=unit&&T[L].units[unit]?T[L].units[unit]:unit;
-  const have=new Set(META.months),miss=[];for(let i=from;i<=to;i++){const k=mabs(i),ms=String(Math.floor(k/12))+String(k%12+1).padStart(2,'0');if(!have.has(ms))miss.push(mname(i))}
+  // months in the period with any trade (explains why 3 and 12 months can show the same numbers)
+  let avail=0;for(let i=from;i<=to;i++)if(!missing(i)&&!dropA.has(i))avail++;
+  const tm=[...R.tm].sort((x,y)=>x-y);
+  const onlyTxt=tm.length&&tm.length<avail?(tm.length<=4?t('only')(tm.map(mname).join(', ')):t('onlyn')(tm.length,avail)):'';
+  const gapTxt=miss.length?(cmpY&&dropN.length?t('gapc')(miss.join(', '),dropN.filter(x=>!miss.includes(x)).join(', ')):t('gap')(miss.join(', '))):'';
+  const C=RC?RC.tot:null;
+  const fact=(v,lab,cv)=>`<div><b>${t('vfmt')(v)}</b>${lab}${C?`<span class="was">${pyr()}${L==='hy'?'՝':':'} ${t('vfmt')(cv)} ${chg(v,cv)}</span>`:''}</div>`;
   $('answer').innerHTML=`<div>
-      <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small></div>
-      <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>${miss.length?`<div class="gap">${t('gap')(miss.join(', '))}</div>`:''}</div>
-      <div class="facts"><div><b>${t('vfmt')(tot.v)}</b>${t('value')}</div><div><b>${t('vfmt')(tot.kg)}</b>${t('qty')}</div></div>`;
+      <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small>${C?chg(tot.pkg,C.pkg):''}</div>
+      <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
+      ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
+      ${noC?`<div class="gap">${t('nocmp')}</div>`:''}${gapTxt?`<div class="gap">${gapTxt}</div>`:''}${onlyTxt?`<div class="note">${onlyTxt}</div>`:''}</div>
+      <div class="facts">${fact(tot.v,t('value'),C&&C.v)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);
   drawMap(fit);drawTable();
 }
 
 /* ---------- filters ---------- */
 function setPeriod(a,b){from=a;to=b;render()}
+const janOf=i=>Math.max(0,i-(mabs(i)%12));
+function curLen(){const span=to-from+1;if([3,6,9,12].includes(span))return span;if(from===janOf(to))return 'ytd';if(from===0)return 'all';return span}
+function periodFor(len,end){return len==='all'?[0,end]:len==='ytd'?[janOf(end),end]:[Math.max(0,end-len+1),end]}
 function initFilters(){
-  ['from','to'].forEach(id=>$(id).onchange=e=>{const v=+e.target.value;if(id==='from')setPeriod(Math.min(v,to),to);else setPeriod(from,Math.max(v,from))});
+  $('endm').onchange=e=>{const[a,b]=periodFor(curLen(),+e.target.value);setPeriod(a,b)};
+  $('cmp').onchange=e=>{cmpY=+e.target.value;render()};
   $('minkg').onchange=e=>{minKg=+e.target.value;render()};
   $('mbtn').onclick=()=>{$('mpanel').classList.toggle('open');$('mbtn').classList.toggle('on')};
   $('more').onclick=()=>{showAll=!showAll;drawTable()};
 }
 function fillFilterLabels(){
-  const n=maxM()+1, mopts=[...Array(n).keys()].map(i=>`<option value="${i}">${mname(i)}</option>`).join('');
-  $('from').innerHTML=mopts;$('to').innerHTML=mopts;
+  const n=maxM()+1;
+  $('endm').innerHTML=[...Array(n).keys()].reverse().map(i=>`<option value="${i}">${mname(i)}</option>`).join('');
+  $('cmp').innerHTML=[0,1,2].map(k=>`<option value="${k}">${t('cmp'+k)}</option>`).join('');
   $('minkg').innerHTML=[0,100,1000,10000].map(x=>`<option value="${x}">${x?t('below')(t('kgfmt')(x)):t('none')}</option>`).join('');
-  $('pchips').innerHTML=[['p3',3],['p12',12],['p36',36],['pall',0]].map(([k,n])=>`<button data-n="${n}">${t(k)}</button>`).join('');
-  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,e=maxM();setPeriod(n?Math.max(0,e-n+1):0,e)});
+  $('pchips').innerHTML=[['p3',3],['p6',6],['p9',9],['p12',12],['pytd','ytd'],['pall','all']].map(([k,n])=>`<button data-n="${n}">${t(k)}</button>`).join('');
+  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset.n,len=isNaN(+d)?d:+d;const[a,e]=periodFor(len,to);setPeriod(a,e)});
 }
 function syncFilters(){
-  $('from').value=from;$('to').value=to;$('minkg').value=minKg;
-  const span=to-from+1;$('pchips').querySelectorAll('button').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('on',to===maxM()&&(n?span===n:from===0))});
+  $('endm').value=to;$('cmp').value=cmpY;$('minkg').value=minKg;
+  const L_=String(curLen());$('pchips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.n===L_));
 }
 
 /* ---------- country table ---------- */
 let openC=null;
 function drawTable(){
-  const tot=R.tot.v||1;
-  const rows=[...R.parts].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(b.v-a.v));
+  const tot=R.tot.v||1,CP=RC?new Map(RC.parts.map(p=>[p.c,p])):null,nc=CP?5:4;
+  // in comparison mode, countries that bought a year earlier but not now stay in the table (value 0, −100%)
+  const lost=CP?RC.parts.filter(p=>p.v>0&&!R.parts.some(a=>a.c===p.c)).map(p=>({c:p.c,v:0,pkg:null,lost:true})):[];
+  const big=a=>Math.max(a.v,CP&&CP.has(a.c)?CP.get(a.c).v:0);
+  const rows=[...R.parts,...lost].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(big(b)-big(a)));
   if(openC!=null&&!rows.some(a=>a.c===openC))openC=null;
   let show=showAll?rows:rows.slice(0,8);
   if(openC!=null&&!show.some(a=>a.c===openC))show=[...show,rows.find(a=>a.c===openC)];
-  $('ct').innerHTML=`<tr><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th></tr>`+
-    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${pname(a.c)}</td><td class="n"><b>${fmtP(a.pkg)}</b></td><td class="n">${t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td></tr>`+
-      (a.c===openC?`<tr class="det"><td colspan="4"><div class="det"><div class="bh"><h2>${pname(a.c)}</h2><div style="display:flex;align-items:center"><div class="seg"><button data-m="Y" class="${tsMode==='Y'?'on':''}">${t('yearly')}</button><button data-m="M" class="${tsMode==='M'?'on':''}">${t('monthly')}</button></div><button class="x" aria-label="close">×</button></div></div><svg id="dsv"></svg></div></td></tr>`:'')).join('');
+  $('ct').innerHTML=`<tr><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th>${CP?`<th class="n">${t('chgcol')}</th>`:''}</tr>`+
+    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${pname(a.c)}</td><td class="n"><b>${a.lost?'—':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
+      (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det"><div class="bh"><h2>${pname(a.c)}</h2><div style="display:flex;align-items:center"><div class="seg"><button data-m="Y" class="${tsMode==='Y'?'on':''}">${t('yearly')}</button><button data-m="M" class="${tsMode==='M'?'on':''}">${t('monthly')}</button></div><button class="x" aria-label="close">×</button></div></div><svg id="dsv"></svg></div></td></tr>`:'')).join('');
   $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>openCountry(+tr.dataset.c,false));
   const det=$('ct').querySelector('.det');
@@ -423,7 +460,8 @@ function download(kind){
   const go=()=>{
     const wb=XLSX.utils.book_new();
     const sum=[[D.code,rec.hs],[D.product,prodName(rec)],[D.flow,t(flow==='X'?'export':'import')],[D.period,`${ym(from)} – ${ym(to)}`],
-      [D.avg,R.tot.pkg!=null?+R.tot.pkg.toFixed(4):''],[D.value,Math.round(R.tot.v)],[D.kg,Math.round(R.tot.kg)],[],[D.src]];
+      [D.avg,R.tot.pkg!=null?+R.tot.pkg.toFixed(4):''],[D.value,Math.round(R.tot.v)],[D.kg,Math.round(R.tot.kg)],
+      ...(RC?[[],[D.period,`${ym(CMP.a)} – ${ym(CMP.b)}`],[D.avg,RC.tot.pkg!=null?+RC.tot.pkg.toFixed(4):''],[D.value,Math.round(RC.tot.v)],[D.kg,Math.round(RC.tot.kg)]]:[]),[],[D.src]];
     const ws1=XLSX.utils.aoa_to_sheet(sum);ws1['!cols']=[{wch:24},{wch:80}];
     const ws2=XLSX.utils.aoa_to_sheet([head,...rows]);ws2['!cols']=[{wch:10},{wch:28},{wch:16},{wch:16},{wch:14},{wch:12},{wch:8}];
     XLSX.utils.book_append_sheet(wb,ws1,D.summary.slice(0,31));XLSX.utils.book_append_sheet(wb,ws2,D.data.slice(0,31));
