@@ -357,7 +357,7 @@ function render(fit){
       <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small>${C?chg(tot.pkg,C.pkg):''}</div>
       <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
       ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
-      ${noC?`<div class="gap">${t('nocmp')}</div>`:''}${gapTxt?`<div class="gap">${gapTxt}</div>`:''}${onlyTxt?`<div class="note">${onlyTxt}</div>`:''}</div>
+      ${noC?`<div class="gap">${t('nocmp')}</div>`:''}${gapTxt?`<div class="gap">${gapTxt}</div>`:''}</div>
       <div class="facts">${fact(tot.v,t('value'),C&&C.v)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);
   drawMap(fit);drawTable();
