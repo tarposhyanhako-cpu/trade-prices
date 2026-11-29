@@ -224,7 +224,10 @@ function diff(v,h){
 }
 function countUp(el,to){
   if(to==null||STILL){el.textContent=amd(to);return}
-  const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/600),e=1-Math.pow(1-k,3);el.textContent=amd(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  // the browser can pause animation frames (background tab, embedded page), so the exact value is always set at the end
+  const t0=performance.now();let done=false;
+  const step=n=>{if(done)return;const k=Math.min(1,(n-t0)/600),e=1-Math.pow(1-k,3);el.textContent=amd(to*e);if(k<1)requestAnimationFrame(step);else done=true};
+  requestAnimationFrame(step);setTimeout(()=>{done=true;el.textContent=amd(to)},650);
 }
 // big Yerevan price at the top
 function drawHome(d){
