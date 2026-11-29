@@ -101,7 +101,7 @@ find_city <- function(n) {
 dflt <- vapply(cfg$defaults, find_city, 0)
 popular <- vapply(cfg$popular, find_city, 0)
 found <- items$id %in% unique(cur$item)
-js(list(month = month, built = format(Sys.Date()), home = home, defaults = unname(dflt[!is.na(dflt)]), popular = unname(popular[!is.na(popular)]), max_compare = cfg$max_compare,
+js(list(month = month, built = format(Sys.Date()), home = home, defaults = unname(dflt[!is.na(dflt)]), popular = unname(popular[!is.na(popular)]), default_item = cfg$default_item, max_compare = cfg$max_compare,
         min_points = cfg$min_points, eur = round(cur$eur[1], 2), groups = cfg$groups,
         items = lapply(which(found), function(i) list(id = items$id[i], group = items$group[i], hy = items$hy[i], en = items$en[i]))),
    file.path(cand, "meta.json"))

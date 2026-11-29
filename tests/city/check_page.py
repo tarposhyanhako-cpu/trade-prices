@@ -71,7 +71,7 @@ check(26, "every product belongs to a known group", all(i["group"] in groups for
 check(27, "sample data is marked as sample", M.get("sample") is True or not os.path.exists(f"{DATA}/../../../data/city/published/meta.json"))
 
 H = lambda k: P[k][str(home)][0]
-first = "cappuccino"  # the page opens on cappuccino
+first = M.get("default_item", "cappuccino")  # the product the page opens on
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
@@ -92,7 +92,7 @@ with sync_playwright() as p:
     check(29, "no failed downloads", not bad_req, bad_req[:3])
     check(30, "title is Armenian", ARM.search(pg.title()), pg.title())
     check(31, "sample banner shown", (not M.get("sample")) or pg.is_visible("#sample"))
-    check(32, "cappuccino shown by default", pg.evaluate("location.hash").startswith("#" + first))
+    check(32, "3-room rent outside the centre shown by default", pg.evaluate("location.hash").startswith("#" + first))
     ch = chips()
     check(33, "default cities Rome, Vienna, Paris", ch[1:] == [CI[i][2] for i in M["defaults"]], ch)
     check(34, "Yerevan chip first and cannot be removed", ch[0] == CI[home][2] and not pg.query_selector("#chips .chip.home button"))
@@ -224,9 +224,9 @@ with sync_playwright() as p:
     pg.click("#pick"); pg.wait_for_timeout(300)
     check(76, "product button opens the list", pg.is_visible("#sheet.open"))
     check(77, "all 54 products listed", pg.evaluate("document.querySelectorAll('#sl [data-i]').length") == 54)
-    check(78, "products grouped under 8 headings", pg.evaluate("document.querySelectorAll('#sl h4').length") == len(groups))
+    check(78, "products grouped under 8 headings, with group tabs", pg.evaluate("document.querySelectorAll('#sl .gh').length") == len(groups) and pg.evaluate("document.querySelectorAll('#sl .gtabs button').length") == len(groups) + 1)
     check(81, "current product highlighted", pg.evaluate(f"document.querySelector('#sl [data-i=\"{first}\"]').classList.contains('on')"))
-    hyn = pg.evaluate("[...document.querySelectorAll('#sl [data-i] b')].map(e=>e.textContent)")
+    hyn = pg.evaluate("[...document.querySelectorAll('#sl [data-i] .nm')].map(e=>e.textContent)")
     check(85, "product names in Armenian letters", all(ARM.search(n) for n in hyn), [n for n in hyn if not ARM.search(n)][:5])
     pg.fill("#sq", "beer"); pg.wait_for_timeout(200)
     nb = pg.evaluate("document.querySelectorAll('#sl [data-i]').length")

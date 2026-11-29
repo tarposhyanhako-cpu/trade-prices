@@ -753,5 +753,6 @@
   "Minsk, Belarus",
   "Almaty, Kazakhstan",
   "Riga, Latvia"
- ]
+ ],
+ "default_item": "rent3o"
 }
