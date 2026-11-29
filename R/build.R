@@ -67,7 +67,7 @@ for (g in split(df, by = "cmdCode", keep.by = TRUE)) {
     fl <- gf$flowCode[1]
     u <- unname(units[paste(h, fl)]); if (is.na(u)) u <- NULL
     qcol <- if (is.null(u)) rep(0, nrow(gf)) else fifelse(gf$qtyUnitAbbr == u, gf$q, 0)
-    m <- cbind(gf$mi, gf$partnerCode, round(gf$primaryValue), round(gf$netWgt, 1), round(qcol, 1))
+    m <- cbind(gf$mi, gf$partnerCode, round(gf$primaryValue), fifelse(gf$netWgt < 100, round(gf$netWgt, 3), round(gf$netWgt, 1)), round(qcol, 1))
     rec$f[[fl]] <- list(u = u, r = unname(m))
     v12[[fl]] <- round(sum(gf[mi >= last12, primaryValue]))
   }
