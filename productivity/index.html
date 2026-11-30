@@ -46,9 +46,11 @@ ul.red li{position:relative;padding-left:28px;margin:0 0 12px}
 ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
 /* explorer */
 .ex{border-top:3px solid var(--ink);margin-top:20px;padding-top:22px}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.seg button{border:1.5px solid var(--ink);background:#fff;border-radius:980px;padding:6px 16px;font-size:16px;cursor:pointer}
-.seg button.on{background:var(--ink);color:#fff}
+.seg{display:flex;gap:30px;border-bottom:1.5px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:0;background:none;padding:12px 0 10px;font-size:18px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-1.5px}
+.seg button:hover{border-bottom-color:var(--line)}
+.seg button.on{border-bottom-color:var(--red)}
 .big{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:8px 0 20px}
 .big .l{font-size:18px;font-weight:600}
 .big .v{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
@@ -98,7 +100,7 @@ sup{font-size:16px;line-height:0}
 footer{background:#000;color:#fff;margin-top:70px}
 footer .in{max-width:1140px;margin:0 auto;padding:34px 24px;font-size:17px}
 footer a{color:#fff}
-@media(max-width:600px){.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
+@media(max-width:600px){.seg{flex-wrap:wrap;gap:2px 22px}.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
   h2.head{font-size:30px}.big .v{font-size:48px}.br{grid-template-columns:1fr auto;gap:2px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:84px 1fr 58px}.brand{font-size:17px}}
 @media(max-width:380px){.big .v{font-size:40px}}
 </style>
@@ -173,6 +175,7 @@ hy:{brand:'Արտադրողականություն',
  foot:b=>`Արտադրողականության տվյալների բազա · Թարմացվել է ${b}`,
 dec:',',grp:' ',full:'։',
  title:'Որքա՞ն է արտադրում Հայաստանը',
+ ms:{gdp_ph:'Մեկ ժամում',gdp_pw:'Մեկ աշխատողի',gdp_pc:'Մեկ բնակչի',tfp_rel:'TFP',k_ph:'Կապիտալ',avh:'Աշխատաժամեր'},
  m:{gdp_ph:'Մեկ աշխատաժամում',gdp_pw:'Մեկ աշխատողի հաշվով',gdp_pc:'Մեկ բնակչի հաշվով',tfp_rel:'Գործոնների ընդհանուր արտադրողականություն (TFP)',k_ph:'Կապիտալ մեկ աշխատաժամի հաշվով',avh:'Աշխատաժամեր'},
  big:{gdp_ph:'Մեկ աշխատաժամում ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած տարեկան ՀՆԱ',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
@@ -223,6 +226,7 @@ en:{brand:'Productivity',
  foot:b=>`Productivity database · Updated ${b}`,
 dec:'.',grp:',',full:'.',
  title:'How much does Armenia produce?',
+ ms:{gdp_ph:'Per hour',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'TFP',k_ph:'Capital',avh:'Hours worked'},
  m:{gdp_ph:'Per hour worked',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'Total factor productivity (TFP)',k_ph:'Capital per hour worked',avh:'Hours worked'},
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
@@ -263,7 +267,7 @@ function draw(){
   $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="productivity.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
   $('citeBox').textContent=t('cite')(bd);$('dates').innerHTML=t('dates')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
-  $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}">${t('m')[k]}</button>`).join('');
+  $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}" title="${t('m')[k]}">${t('ms')[k]}</button>`).join('');
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from;
   const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
   $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
