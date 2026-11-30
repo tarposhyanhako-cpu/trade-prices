@@ -115,10 +115,10 @@ with sync_playwright() as p:
     check("no growth-accounting section", pg.locator("#tGa").count() == 0 and "Աճի աղբյուրները" not in txt)
     check("no long-run chart", pg.locator("#tLong").count() == 0)
     check("method section present", "Մեթոդը" in pg.inner_text("#method"))
-    check("checks section present", "Ինչպես ենք ստուգել" in pg.inner_text("#method"))
+    check("no checks section (removed on request)", "Ինչպես ենք ստուգել" not in txt)
     check("sources section lists 6 sources", len(re.findall("CC BY|նախարարություն|ԱՄՀ", pg.inner_text("#method"))) >= 6)
     check("how to cite present", "Ինչպես հղում անել" in pg.inner_text("#method"))
-    check("Ministry of Economy figure stated in the checks", "10,3" in pg.inner_text("#method"))
+    check("sources section comes right after the method", pg.inner_text("#method").index("Աղբյուրներ") > pg.inner_text("#method").index("Մեթոդը"))
     check("footer filled", "Թարմացվել է" in pg.inner_text("footer"))
     # ---------- D. numbers on screen (20) ----------
     for m in ["gdp_ph", "gdp_pw", "gdp_pc", "k_ph", "avh", "tfp_rel"]:
