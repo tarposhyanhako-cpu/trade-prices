@@ -32,11 +32,7 @@ with sync_playwright() as p:
     y, v = last("gdp_ph", "ARM")
     check(7, "big number = Armenia GDP per hour, latest year", abs(num(pg.inner_text("#big .v")) - v) < 0.051, (pg.inner_text("#big .v"), v))
     check(8, "Armenia's latest year is Armstat data, not marked as an estimate", "2024" in pg.inner_text("#big .l") and "գնահատական" not in pg.inner_text("#big .l"), pg.inner_text("#big .l"))
-    s = pg.inner_text("#big .s"); ok = True
-    for c in ["GEO", "TUR", "POL", "DEU"]:
-        r = v / D["series"]["gdp_ph"][c][yrs.index(y)]
-        ok &= f"{GEN[c]} մակարդակի {round(100 * r)}%" in s
-    check(9, "comparison line: correct % and Armenian endings (computed here)", ok, s)
+    check(9, "no comparison sentence under the big number", pg.locator("#big .s").count() == 0, pg.inner_text("#big"))
     rows = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>[x.querySelector('.bn').innerText,x.querySelector('.bv').innerText])")
     have = sorted(((D["series"]["gdp_ph"][c][yrs.index(y)], HY[c]) for c in iso if D["series"]["gdp_ph"][c][yrs.index(y)] is not None), reverse=True)
     check(10, "ranking: names, order and values", [r[0] for r in rows] == [h[1] for h in have] and all(abs(num(r[1]) - h[0]) < 0.051 for r, h in zip(rows, have)))
@@ -48,7 +44,7 @@ with sync_playwright() as p:
     check(12, "line chart: Armenia's last point read back from the axis", abs(val - v) < 0.01 * num(l1), (val, v))
     check(13, "axis labels are not cut off", pg.evaluate("[...document.querySelectorAll('#line .ax text')].every(e=>e.getBBox().x>=0)"))
     pg.evaluate("location.hash='#gdp_ph/UKR,GEO'"); pg.wait_for_timeout(300)
-    check(14, "a country without data is named, not dropped", "Ուկրաինա՝ տվյալներ չկան" in pg.inner_text("#big .s"), pg.inner_text("#big .s"))
+    check(14, "a country without data is named, not dropped", pg.locator("#chips .chip").count() == 3 and "Ուկրաինա" in pg.inner_text("#chips") and "Ուկրաինա" in pg.inner_text("#sRank"), pg.inner_text("#sRank"))
     for bad in ["#toString/GEO", "#gdp_ph/constructor", "#gdp_ph/GEO,GEO,GEO", "#nonsense/XXX"]:
         pg.evaluate(f"location.hash='{bad}'"); pg.wait_for_timeout(200)
     check(15, "bad web addresses cause no errors and no duplicates", not errs and pg.locator("#chips .chip").count() <= 5, errs)

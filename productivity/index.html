@@ -49,7 +49,6 @@ ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;heigh
 .big .l{font-size:18px;font-weight:600}
 .big .v{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
 .big .v small{font-size:.4em;margin-left:8px}
-.big .s{font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:980px;padding:4px 8px 4px 14px;font-size:16px;font-weight:600}
 .chip i{width:12px;height:12px;border-radius:50%;display:block}
@@ -248,8 +247,7 @@ function draw(){
   $('citeBox').textContent=t('cite')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');$('sEx').textContent=t('sEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
-  const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
-  $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
+  $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div>`;
   $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:`<span class="maxn" id="maxn">${t('maxN')}</span>`);
   $('tLine').textContent=t('tLine')(t('m')[M]);
   const unitNote=(M==='avh'||M==='tfp_rel')?t('sub')[M]:t('usd')+t('full');

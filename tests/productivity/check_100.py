@@ -130,11 +130,11 @@ with sync_playwright() as p:
     check("chart title: GDP per hour, 1990-2025", pg.inner_text("#tLine") == "ՀՆԱ մեկ աշխատաժամում, 1990-2025", pg.inner_text("#tLine"))
     pg.evaluate("location.hash='#tfp_rel/GEO,TUR,POL,DEU'"); pg.wait_for_timeout(200)
     check("an old link to another measure opens GDP per hour with its countries", abs(num(pg.inner_text("#big .v")) - round(v, 1)) <= 0.051 and pg.locator("#chips .chip").count() == 5)
-    s = pg.inner_text("#big .s"); y, v = last("gdp_ph", "ARM")
-    GEN = {"GEO": "Վրաստանի", "TUR": "Թուրքիայի", "POL": "Լեհաստանի", "DEU": "Գերմանիայի"}
-    for c in GEN:
-        r = v / exp("gdp_ph", c, y)
-        check(f"comparison with {EN[c]}: {round(100 * r)}% computed here", f"{GEN[c]} մակարդակի {round(100 * r)}%" in s, s)
+    y, v = last("gdp_ph", "ARM")
+    check("no comparison sentence under the big number", pg.locator("#big .s").count() == 0 and "մակարդակի" not in pg.inner_text("#big"), pg.inner_text("#big"))
+    check("chart: Armenia's line is red", pg.locator('#line path[stroke="#C8102E"]').count() >= 1)
+    check("ranking: Armenia's bar is red", "200, 16, 46" in pg.eval_on_selector("#rank .br[data-r=ARM] .bt i", "e=>getComputedStyle(e).backgroundColor"))
+    check("each chosen country has its own chip colour and chart line", all(pg.locator(f'#line path[stroke="{c}"]').count() >= 1 for c in pg.eval_on_selector_all("#chips .chip i", "e=>e.map(x=>{const m=getComputedStyle(x).backgroundColor.match(/\\d+/g).map(Number);return '#'+m.slice(0,3).map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()})")))
     yy = max(y for y in D["years"] if exp("gdp_ph", "ARM", y) is not None)
     rows = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>[x.dataset.r,x.querySelector('.bv').innerText])")
     want = sorted([(exp("gdp_ph", c, yy), c) for c in iso if exp("gdp_ph", c, yy) is not None], reverse=True)
