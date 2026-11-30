@@ -164,7 +164,7 @@ dec:',',grp:' ',full:'։',
  big:{gdp_ph:'ՀՆԱ մեկ աշխատաժամում',gdp_pw:'Տարեկան ՀՆԱ մեկ զբաղվածի հաշվով',gdp_pc:'ՀՆԱ մեկ շնչի հաշվով',tfp_rel:'ՀԳԱ, ԱՄՆ = 100',k_ph:'Կապիտալի պաշար մեկ աշխատաժամի հաշվով',avh:'Մեկ զբաղվածի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
  of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
- add:'+ Երկիր',maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:m=>`${m}, 1990-2025`,rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
+ add:'+ Երկիր',maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:m=>`${m}, 1990-2025`,
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
@@ -210,7 +210,7 @@ dec:'.',grp:',',full:'.',
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
  of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
- add:'+ Country',maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:m=>`${m}, 1990-2025`,rowHint:'Click a country to add it to the comparison or remove it.',
+ add:'+ Country',maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:m=>`${m}, 1990-2025`,
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Data start in ${x.map(([y,n])=>`${y} for ${n}`).join(' and ')}.`,
@@ -292,7 +292,7 @@ function rank(){
   const yrs=D.years.filter(y=>val(HOME,y)!=null);const y=yrs.at(-1);
   const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
   const miss=D.countries.filter(c=>val(c.iso3,y)==null).map(c=>nm(c.iso3));
-  $('tRank').textContent=t('tRank')(t('m')[M],r.length,y);$('sRank').textContent=t('sRank')+' '+t('rowHint')+(miss.length?' '+t('miss')(miss.join(', ')):'');
+  $('tRank').textContent=t('tRank')(t('m')[M],r.length,y);$('sRank').textContent=t('sRank')+(miss.length?' '+t('miss')(miss.join(', ')):'');
   $('rank').innerHTML=r.map(([i,v])=>`<div class="br" data-r="${i}"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#B5B5B5'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
 }
 function ga(){

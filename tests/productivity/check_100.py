@@ -140,9 +140,9 @@ with sync_playwright() as p:
     want = sorted([(exp("gdp_ph", c, yy), c) for c in iso if exp("gdp_ph", c, yy) is not None], reverse=True)
     bad = [(r, w) for r, w in zip(rows, want) if r[0] != w[1] or abs(num(r[1]) - round(w[0], 1)) > 0.051]
     check(f"ranking {yy}: countries, order and values", len(rows) == len(want) and not bad, (len(rows), len(want), bad[:3]))
-    check("ranking title names the measure and year", pg.inner_text("#tRank") == f"ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների, {yy}", pg.inner_text("#tRank"))
+    check("ranking: no 'click a country' instruction line", "Սեղմեք" not in pg.inner_text("#sRank"), pg.inner_text("#sRank"))
+    check("ranking title names the measure and the latest year, no year slider", pg.locator("#ry").count() == 0 and pg.inner_text("#tRank") == f"ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների, {yy}", pg.inner_text("#tRank"))
     check("Armenia's ranking value = the big number", next(r[1] for r in rows if r[0] == "ARM").replace("$", "") == pg.inner_text("#big .v").replace("$", ""))
-    check("ranking shows the latest year, with no year slider", pg.locator("#ry").count() == 0 and str(last("gdp_ph", "ARM")[0]) in pg.inner_text("#tRank"))
     check("ranking names countries without data (Moldova, Ukraine)", all(HY[c] in pg.inner_text("#sRank") for c in ["MDA", "UKR"]))
     pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
     for frac in (0.55, 0.8, 0.98):
