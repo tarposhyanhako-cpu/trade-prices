@@ -69,6 +69,7 @@ Armenia against 26 countries (neighbours, former USSR, new EU members, advanced 
 | `R/prod_sources.R` | Keeps, for the 27 countries, the columns of the official source files that the build reads (Penn World Table 11.0, Maddison 2023, World Bank WDI, ILO). Run after downloading new source files. |
 | `R/prod_build.R` | Checks the inputs, builds the series, the cross-checks (Penn World Table, IMF method, ILO) and the published figures for Armenia (IMF, World Bank), runs the checks, then writes `data/productivity/productivity.xlsx`, `productivity.csv`, `report.md` and `site/productivity/`. Stops if a check fails. |
 | `tests/productivity/recompute.py` | Recomputes every value (about 19,000) from the sources in plain Python, independently of R, and compares it with the csv and the page data. |
+| `tests/productivity/check_100.py` | 100 quality checks in 6 groups (data, Excel and downloads, page content, numbers on screen, interactions, layout and accessibility), against the independent recomputation. Run: `python3 tests/productivity/check_100.py URL .` |
 | `tests/productivity/check_page.py` | 24 checks: 5 on the data and 19 in a real browser, against the independent recomputation. |
 | `productivity/index.html` | The page. |
 | `R/xlsx_save.R` | Saves Excel files so that Excel opens them without a repair message (used by all three tools). |
