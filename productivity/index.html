@@ -281,7 +281,7 @@ function draw(){
   $('foot').textContent=t('foot')(bd);
   writeHash();
 }
-function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;v<=mx+1e-9;v+=st)tk.push(v);return tk}
+function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;;v+=st){tk.push(+v.toFixed(10));if(v>=mx-1e-9)break}return tk}
 function padL(tk,W){const w=Math.max(...tk.map(v=>fmt(v,0).length));return Math.max(W<560?40:52,w*9.6+14)}
 function hover(box,W,H,p,X,Y,xs,ids,get,fv){
   const svg=box.querySelector('svg');const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);

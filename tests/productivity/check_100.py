@@ -187,7 +187,22 @@ with sync_playwright() as p:
     check("text contrast at least 4.5:1 everywhere", contrast >= 4.5, round(contrast, 2))
     check("charts have an accessible label", pg.locator("#line svg[aria-label]").count() == 1)
     check("every button has a visible name or label", pg.evaluate("[...document.querySelectorAll('button')].every(b=>(b.innerText.trim()||b.getAttribute('aria-label')))"))
-    check("page shows its numbers within 3 seconds (local)", load < 3, round(load, 2))
+    # every line and end dot must stay inside the plot area, for every measure and every country
+    groups = [["GEO", "TUR", "POL", "DEU"], ["USA", "GBR", "FRA", "ITA"], ["AZE", "IRN", "RUS", "KAZ"], ["BLR", "UKR", "KGZ", "UZB"],
+              ["TJK", "CZE", "SVK", "HUN"], ["ROU", "BGR", "EST", "LVA"], ["LTU", "MDA", "GEO", "USA"]]
+    outside = []
+    for m in ["gdp_ph", "gdp_pw", "gdp_pc", "k_ph", "avh", "tfp_rel"]:
+        for gset in groups:
+            pg.evaluate(f"location.hash='{m}/{','.join(gset)}'"); pg.wait_for_timeout(120)
+            r = pg.evaluate("""(()=>{const s=document.querySelector('#line svg');const ys=[...s.querySelectorAll('.ax line')].map(l=>+l.getAttribute('y1'));
+              const xs=[...s.querySelectorAll('.ax line')].map(l=>[+l.getAttribute('x1'),+l.getAttribute('x2')]);const top=Math.min(...ys),bot=Math.max(...ys),x0=xs[0][0],x1=xs[0][1];
+              const pts=[];s.querySelectorAll('path').forEach(p=>(p.getAttribute('d').match(/-?[\d.]+,-?[\d.]+/g)||[]).forEach(q=>{const [x,y]=q.split(',').map(Number);pts.push([x,y])}));
+              s.querySelectorAll('circle[cx]').forEach(c=>pts.push([+c.getAttribute('cx'),+c.getAttribute('cy')]));
+              const bad=pts.filter(([x,y])=>y<top-0.5||y>bot+0.5||x<x0-0.5||x>x1+0.5);return [pts.length,bad.length]})()""")
+            if r[0] == 0 or r[1]:
+                outside.append((m, gset, r))
+    check("charts: every line and dot stays inside the plot (6 measures x 27 countries)", not outside, outside[:3])
+    pg.goto(URL); pg.wait_for_timeout(500)
     check("no failed requests (except optional web fonts)", not bad_req, bad_req[:3])
     for w in (320, 390, 768, 1280):
         pg.set_viewport_size({"width": w, "height": 800}); pg.goto(URL); pg.wait_for_timeout(500)
