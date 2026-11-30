@@ -62,7 +62,7 @@ with sync_playwright() as p:
     check(18, "GDP per person has no ILO estimate note", (pg.click("#seg button[data-m=gdp_pc]"), pg.wait_for_timeout(150), "ԱՄԿ" not in pg.inner_text("#estLine"))[2], pg.inner_text("#estLine"))
     pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(200)
     txt = pg.inner_text("body")
-    check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#tLine") + pg.inner_text("#tGa") + pg.inner_text("#sGa") + pg.inner_text("#srcLong")))
+    check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#tLine") + pg.inner_text("#srcLong")))
     check(20, "Maddison original sources named under the long-run chart", "Bolt" in pg.inner_text("#srcLong") and "Maddison 2001" in pg.inner_text("#srcLong"))
     small = pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.offsetParent!==null&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.tagName+':'+e.textContent.slice(0,20))")
     check(21, "no visible text smaller than 16 px", not small, small[:5])

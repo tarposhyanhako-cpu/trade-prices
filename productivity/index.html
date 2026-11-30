@@ -65,6 +65,15 @@ ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;heigh
 svg text{fill:var(--ink);font-size:16px;font-family:Inter,"Noto Sans Armenian",Arial,sans-serif}
 .ax line{stroke:#E2E2E2}
 .est,.src{font-size:17px;margin-top:10px}
+#line,#long{position:relative;touch-action:pan-y}
+.tip{position:absolute;top:44px;background:#fff;border:1.5px solid var(--ink);padding:8px 12px;font-size:16px;line-height:1.45;pointer-events:none;display:none;z-index:5;min-width:170px;box-shadow:2px 4px 12px rgba(0,0,0,.12)}
+.tip b{display:block;font-size:17px;margin-bottom:2px}
+.tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.ry{display:flex;align-items:center;gap:14px;margin:4px 0 12px;font-size:17px;font-weight:600}
+.ry input{flex:1;max-width:420px;accent-color:var(--red)}
+.br{cursor:pointer}.br:hover{background:var(--pale)}
+.hint{font-size:16px;margin:0 0 8px}
 .br{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:14px;align-items:center;padding:6px 0;border-top:1px solid #EEE}
 .bn{font-size:17px;font-weight:600}
 .bt{height:12px;background:var(--pale)}
@@ -119,8 +128,7 @@ footer a{color:#fff}
       <div class="big" id="big"></div>
       <div class="chips" id="chips"></div>
       <div class="chartttl" id="tLine"></div><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div>
-      <div class="chartttl" id="tRank"></div><p class="sub" id="sRank"></p><div id="rank"></div>
-      <div class="chartttl" id="tGa"></div><p class="sub" id="sGa"></p><div class="gl" id="gaKey"></div><div class="ga" id="ga"></div><div class="est" id="estGa"></div>
+      <div class="chartttl" id="tRank"></div><p class="sub" id="sRank"></p><div class="ry"><span id="ryL"></span><input type="range" id="ry"><span id="ryV"></span></div><div id="rank"></div>
       <div class="chartttl" id="tLong"></div><p class="sub" id="sLong"></p><div id="long"></div><div class="src" id="srcLong"></div>
     </div>
   </div>
@@ -137,13 +145,13 @@ hy:{brand:'Արտադրողականություն',
  crumb:'Գլխավոր / Տվյալների բազաներ',tag:'Տվյալների բազա',
  dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025',
  stand:'Որքան է Հայաստանն արտադրում մեկ բնակչի, մեկ աշխատողի և մեկ աշխատաժամի հաշվով, որքան կապիտալ է օգտագործում և որքան արագ է աճում գործոնների ընդհանուր արտադրողականությունը՝ համեմատած հարևանների, նախկին ԽՍՀՄ երկրների, ԵՄ նոր անդամների և զարգացած տնտեսությունների հետ։',
- metaL:['Հրապարակման ամսաթիվ','Հեղինակ','Վերջին թարմացում'],author:'Հակոբ Թարփոշյան',
+ metaL:['Հրապարակման ամսաթիվ','Վերջին թարմացում'],
  bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',copied:'Հղումը պատճենվեց',
- cite:b=>`Թարփոշյան Հ. (2026), «Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025», տվյալների բազա, թարմացված՝ ${b}։`,
+ cite:b=>`«Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025», տվյալների բազա, թարմացված՝ ${b}։`,
  dates:b=>`<p>Առաջին հրապարակում՝ 30 նոյեմբերի 2026</p><p>Վերջին թարմացում՝ ${b}</p>`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3 class="head">Բազան ներառում է հետևյալ տվյալները</h3>
- <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990–2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991–2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005–2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li><li>Աճի աղբյուրները՝ ՀՆԱ-ի աճը բաժանված աշխատաժամերի, կապիտալի և TFP-ի միջև։</li><li>ՀՆԱ մեկ բնակչի հաշվով 1950-ից (Maddison Project)՝ որպես ընդհանուր պատկեր։</li></ul>
+ <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990–2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991–2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005–2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li><li>ՀՆԱ մեկ բնակչի հաշվով 1950-ից (Maddison Project)՝ որպես ընդհանուր պատկեր։</li></ul>
  <p>Բոլոր դրամական ցուցանիշները 2021 թ․ միջազգային դոլարով են՝ գնողունակության համարժեքով (PPP)։ Այսինքն՝ մեկ այդպիսի դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք։</p>`,
  tEx:'Տվյալների ուսումնասիրություն',
  method:`<h2 class="head">Մեթոդը</h2>
@@ -163,14 +171,14 @@ hy:{brand:'Արտադրողականություն',
  <h2 class="head">Աղբյուրներ</h2>
  <ul class="red"><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
  <h2 class="head">Ինչպես հղում անել</h2>`,
- foot:b=>`Արտադրողականության տվյալների բազա · Հակոբ Թարփոշյան · Թարմացվել է ${b}`,
+ foot:b=>`Արտադրողականության տվյալների բազա · Թարմացվել է ${b}`,
 dec:',',grp:' ',full:'։',
  title:'Որքա՞ն է արտադրում Հայաստանը',
  m:{gdp_ph:'Մեկ աշխատաժամում',gdp_pw:'Մեկ աշխատողի հաշվով',gdp_pc:'Մեկ բնակչի հաշվով',tfp_rel:'Գործոնների ընդհանուր արտադրողականություն (TFP)',k_ph:'Կապիտալ մեկ աշխատաժամի հաշվով',avh:'Աշխատաժամեր'},
  big:{gdp_ph:'Մեկ աշխատաժամում ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած տարեկան ՀՆԱ',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
  of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
- add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',
+ add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',hover:'Մկնիկը կամ մատը տարեք գծապատկերի վրայով՝ տարվա թվերը տեսնելու համար։',ryL:'Տարի',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
  ppp:'2021 թ․ միջազգային դոլար՝ գնողունակության համարժեքով, այսինքն՝ մեկ դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
@@ -187,13 +195,13 @@ en:{brand:'Productivity',
  crumb:'Home / Datasets',tag:'Dataset',
  dtitle:'Productivity in Armenia and 26 countries, 1990–2025',
  stand:'How much Armenia produces per person, per worker and per hour of work, how much capital it uses, and how fast its total factor productivity grows, compared with its neighbours, other former Soviet countries, new EU members and advanced economies.',
- metaL:['Publishing date','Author','Latest update'],author:'Hakob Tarposhyan',
+ metaL:['Publishing date','Latest update'],
  bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',copied:'Link copied',
- cite:b=>`Tarposhyan, H. (2026), 'Productivity in Armenia and 26 countries, 1990–2025', dataset, updated ${b}.`,
+ cite:b=>`'Productivity in Armenia and 26 countries, 1990–2025', dataset, updated ${b}.`,
  dates:b=>`<p>First published: 30 November 2026</p><p>Latest update: ${b}</p>`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3 class="head">The database includes the following data</h3>
- <ul class="red"><li>GDP per person, 1990–2025.</li><li>GDP per worker, 1991–2025.</li><li>GDP per hour worked and hours worked per worker, 2005–2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2005 = 100.</li><li>Sources of growth: GDP growth split into hours worked, capital and TFP.</li><li>GDP per person since 1950 (Maddison Project), as background.</li></ul>
+ <ul class="red"><li>GDP per person, 1990–2025.</li><li>GDP per worker, 1991–2025.</li><li>GDP per hour worked and hours worked per worker, 2005–2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2005 = 100.</li><li>GDP per person since 1950 (Maddison Project), as background.</li></ul>
  <p>All money values are 2021 international dollars at purchasing power parity (PPP). One such dollar buys the same amount of goods in every country.</p>`,
  tEx:'Explore the data',
  method:`<h2 class="head">Method</h2>
@@ -213,14 +221,14 @@ en:{brand:'Productivity',
  <h2 class="head">Sources</h2>
  <ul class="red"><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0).</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
  <h2 class="head">How to cite</h2>`,
- foot:b=>`Productivity database · Hakob Tarposhyan · Updated ${b}`,
+ foot:b=>`Productivity database · Updated ${b}`,
 dec:'.',grp:',',full:'.',
  title:'How much does Armenia produce?',
  m:{gdp_ph:'Per hour worked',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'Total factor productivity (TFP)',k_ph:'Capital per hour worked',avh:'Hours worked'},
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
  of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
- add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',
+ add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',hover:'Move the mouse or your finger over the chart to see the values for each year.',ryL:'Year',rowHint:'Click a country to add it to the comparison or remove it.',
  ppp:'2021 international dollars at purchasing power parity. One such dollar buys the same amount of goods in every country',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Hours worked start in 2005 for ${x}.`,
@@ -234,6 +242,7 @@ dec:'.',grp:',',full:'.',
  dl:'Download the full dataset (Excel)',
  groups:{}}};
 const DEF=['GEO','TUR','POL','DEU'];
+let RY=null;
 let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,CI={},M='gdp_ph',SEL=DEF.slice();
 const $=id=>document.getElementById(id),t=k=>T[L][k];
 const nm=i=>CI[i][L==='en'?'en':'hy'];
@@ -251,7 +260,7 @@ function draw(){
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   const bd=D.built.split('-').reverse().join('.');
   $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('tag').textContent=t('tag');$('title').textContent=t('dtitle');$('stand').textContent=t('stand');
-  const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">30.11.2026</dd><dt>${ml[1]}</dt><dd style="margin:0">${t('author')}</dd><dt>${ml[2]}</dt><dd style="margin:0">${bd}</dd>`;
+  const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">30.11.2026</dd><dt>${ml[1]}</dt><dd style="margin:0">${bd}</dd>`;
   $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="productivity.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
   $('citeBox').textContent=t('cite')(bd);$('dates').innerHTML=t('dates')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
@@ -265,12 +274,25 @@ function draw(){
   $('sLine').textContent=`${t('big')[M]}${t('full')} ${unitNote}`.trim();
   const late=HOURS_M.includes(M)?[HOME,...SEL].filter(i=>{const s=D.series[M][i];return s&&s[D.years.indexOf(2004)]==null&&s[D.years.indexOf(2005)]!=null}).map(nm):[];
   $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',late.length?t('late')(late.join(', ')):''].filter(Boolean).join(' ');
-  lineChart();rank();ga();longRun();
+  lineChart();rank();longRun();
   $('foot').textContent=t('foot')(bd);
   writeHash();
 }
 function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;v<=mx+1e-9;v+=st)tk.push(v);return tk}
 function padL(tk,W){const w=Math.max(...tk.map(v=>fmt(v,0).length));return Math.max(W<560?40:52,w*9.6+14)}
+function hover(box,W,H,p,X,Y,xs,ids,get,fv){
+  const svg=box.querySelector('svg');const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
+  const ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('y1',p.t);ln.setAttribute('y2',H-p.b);ln.setAttribute('stroke','#111');ln.setAttribute('stroke-width','1.5');ln.style.display='none';svg.appendChild(ln);
+  const dots=ids.map(i=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','6');c.setAttribute('fill',colOf(i));c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2');c.style.display='none';svg.appendChild(c);return c});
+  const move=e=>{const r=svg.getBoundingClientRect(),pt=e.touches?e.touches[0]:e,x=(pt.clientX-r.left)*W/r.width;
+    let y=xs[0],d=1e9;xs.forEach(v=>{const dd=Math.abs(X(v)-x);if(dd<d){d=dd;y=v}});
+    ln.setAttribute('x1',X(y));ln.setAttribute('x2',X(y));ln.style.display='';
+    const rows=ids.map((i,k)=>{const v=get(i,y);if(v==null){dots[k].style.display='none';return null}dots[k].setAttribute('cx',X(y));dots[k].setAttribute('cy',Y(v));dots[k].style.display='';return [i,v]}).filter(Boolean).sort((a,b)=>b[1]-a[1]);
+    tip.innerHTML=`<b>${y}</b>`+(rows.length?rows.map(([i,v])=>`<div><span><i style="background:${colOf(i)}"></i>${nm(i)}</span><span>${fv(v)}</span></div>`).join(''):`<div>–</div>`);
+    tip.style.display='block';const left=X(y)*r.width/W;tip.style.left=(left>r.width/2?Math.max(0,left-tip.offsetWidth-14):left+14)+'px'};
+  const out=()=>{tip.style.display='none';ln.style.display='none';dots.forEach(c=>c.style.display='none')};
+  svg.addEventListener('mousemove',move);svg.addEventListener('touchstart',move,{passive:true});svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('mouseleave',out);
+}
 function lineChart(){
   const W=Math.min(1000,$('line').clientWidth||900),H=W<560?300:380;
   const ids=[HOME,...SEL],ys=D.years;let mx=0;ids.forEach(i=>ys.forEach(y=>{const v=val(i,y);if(v!=null&&v>mx)mx=v}));mx=mx*1.08||1;
@@ -283,13 +305,16 @@ function lineChart(){
   ids.slice().reverse().forEach(i=>{const c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,cut)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
     if(cut<2025)g+=`<path d="${path(i,cut,2025)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
     const [ly,lv]=last(i);if(ly)g+=`<circle cx="${X(ly)}" cy="${Y(lv)}" r="5" fill="${c}"/>`});
-  $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')}">${g}</svg>`;
+  $('line').innerHTML=`<p class="hint">${t('hover')}</p><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')}">${g}</svg>`;
+  hover($('line'),W,H,p,X,Y,ys,ids,(i,y)=>val(i,y),v=>money(v)+(t('unit')[M]&&t('unit')[M]!=='$'?' '+t('unit')[M]:''));
 }
 function rank(){
-  const y=last(HOME)[0];const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
+  const yrs=D.years.filter(y=>val(HOME,y)!=null);const yl=yrs.at(-1);if(RY==null||!yrs.includes(RY))RY=yl;const y=RY;
+  const sl=$('ry');sl.min=yrs[0];sl.max=yl;sl.step=1;sl.value=y;$('ryL').textContent=t('ryL');$('ryV').textContent=y+(ILO_M.includes(M)&&y>=D.estimate_from?` (${t('est1')})`:'');
+  const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
   const miss=D.countries.filter(c=>val(c.iso3,y)==null).map(c=>nm(c.iso3));
-  $('tRank').textContent=t('tRank')(r.length,y);$('sRank').textContent=t('sRank')+(miss.length?' '+t('miss')(miss.join(', ')):'');
-  $('rank').innerHTML=r.map(([i,v])=>`<div class="br"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#B5B5B5'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
+  $('tRank').textContent=t('tRank')(r.length,y);$('sRank').textContent=t('sRank')+' '+t('rowHint')+(miss.length?' '+t('miss')(miss.join(', ')):'');
+  $('rank').innerHTML=r.map(([i,v])=>`<div class="br" data-r="${i}"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#B5B5B5'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
 }
 function ga(){
   $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');$('estGa').textContent=t('gaNote');const k=t('ga'),cl={h:'#B5B5B5',k:'#E39B00',t:'#C8102E'};
@@ -308,6 +333,8 @@ function longRun(){
   for(let y=1950;y<=2020;y+=W<560?20:10)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
   ids.slice().reverse().forEach(i=>{const s=D.longrun[i],c=colOf(i);let d='';s.y.forEach((y,j)=>{const joined=j&&s.y[j-1]===y-1,next=j<s.y.length-1&&s.y[j+1]===y+1;d+=`${joined?'L':'M'}${X(y).toFixed(1)},${Y(s.v[j]).toFixed(1)}`;if(!joined&&!next)g+=`<circle cx="${X(y)}" cy="${Y(s.v[j])}" r="4" fill="${c}"/>`});g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${i===HOME?4:3}" stroke-linejoin="round"/>`});
   $('long').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLong')}">${g}</svg>`;
+  const ly=[];for(let y=1950;y<=2022;y++)ly.push(y);
+  hover($('long'),W,H,p,X,Y,ly,ids,(i,y)=>{const s=D.longrun[i],k=s.y.indexOf(y);return k<0?null:s.v[k]},v=>'$'+fmt(v,0));
 }
 function picker(){
   const groups=[...new Set(D.countries.map(c=>c.group))].filter(g=>g!=='Armenia');
@@ -317,13 +344,16 @@ function picker(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(e.target.id==='sheet'){$('sheet').classList.remove('on');return}if(!b)return;
   if(b.dataset.l){L=b.dataset.l;const q=new URLSearchParams(location.search);L==='en'?q.set('lang','en'):q.delete('lang');history.replaceState(null,'',`${location.pathname}${q.toString()?'?'+q:''}${location.hash}`);draw()}
-  else if(b.dataset.m){M=b.dataset.m;draw()}
+  else if(b.dataset.m){M=b.dataset.m;RY=null;draw()}
   else if(b.dataset.x){SEL=SEL.filter(i=>i!==b.dataset.x);draw()}
   else if(b.id==='add')picker();
   else if(b.id==='bCite')$('citeBox').classList.toggle('on');
   else if(b.id==='bShare'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent=t('copied')}).catch(()=>{b.textContent=u})}
   else if(b.dataset.c&&SEL.length<4&&!SEL.includes(b.dataset.c)){SEL.push(b.dataset.c);$('sheet').classList.remove('on');draw()}
 });
+document.addEventListener('input',e=>{if(e.target.id==='ry'){RY=+e.target.value;rank()}});
+document.addEventListener('click',e=>{const row=e.target.closest('.br');if(!row||!D)return;const i=row.dataset.r;if(i===HOME)return;
+  if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else if(SEL.length<4)SEL.push(i);else return;draw()});
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>D&&draw(),150)});
 addEventListener('hashchange',()=>{if(D){readHash();draw()}});
 fetch('data.json').then(r=>r.json()).then(j=>{D=j;D.countries.forEach(c=>CI[c.iso3]=c);readHash();draw()});
