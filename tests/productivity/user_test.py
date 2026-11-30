@@ -74,6 +74,21 @@ with sync_playwright() as p:
     note(who, "no script errors", not err, "; ".join(err[:2]))
     ctx.close()
 
+    # ---------- Same design in both languages ----------
+    who = "Anna and Mark (same design in Armenian and English)"
+    SEL_ = ["#brand", "#crumb", "#title", "#stand", ".meta dt", ".pill", "#intro p", "#intro li", "#tEx", "#sEx", "#big .l", "#big .v",
+            ".chip", "#tLine", "#sLine", "svg text", "#tRank", "#sRank", ".bn", ".bv", "#method h2", "#method li"]
+    def look(lang):
+        c = b.new_context(viewport={"width": 1200, "height": 900}); q = c.new_page()
+        q.goto(URL + ("?lang=en" if lang == "en" else "")); q.wait_for_selector("#big .v"); q.wait_for_timeout(500)
+        st = {k: q.eval_on_selector(k, "e=>{const c=getComputedStyle(e);return [c.fontFamily,c.fontSize,c.fontWeight,c.lineHeight,c.letterSpacing,c.textTransform,c.color].join(' | ')}") for k in SEL_}
+        q.screenshot(path=f"{OUT}/7_design_{lang}.png"); c.close(); return st
+    hy, en = look("hy"), look("en")
+    diff = [k for k in SEL_ if hy[k] != en[k]]
+    note(who, "every text element has the same font, size, weight and colour in both languages", not diff, "; ".join(f"{k}: {hy[k]} vs {en[k]}" for k in diff[:3]))
+    fams = {v.split(" | ")[0] for v in list(hy.values()) + list(en.values())}
+    note(who, "one font pair only, with matching Latin and Armenian letters (Noto Sans + Noto Sans Armenian)", fams == {'"Noto Sans", "Noto Sans Armenian", Arial, sans-serif'}, fams)
+
     # ---------- User 2: Mark, journalist, English, phone ----------
     who = "Mark (journalist, English, phone)"
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, accept_downloads=True,

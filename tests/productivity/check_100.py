@@ -120,7 +120,7 @@ with sync_playwright() as p:
     check("sources section lists 6 sources", len(re.findall("CC BY|նախարարություն|ԱՄՀ", pg.inner_text("#method"))) >= 6)
     check("how to cite present", "Ինչպես հղում անել" in pg.inner_text("#method"))
     check("sources section comes right after the method", pg.inner_text("#method").index("Աղբյուրներ") > pg.inner_text("#method").index("Մեթոդը"))
-    check("footer filled", "Թարմացվել է" in pg.inner_text("footer"))
+    check("no footer line", pg.locator("footer").count() == 0 and "Թարմացվել է" not in pg.inner_text("body"))
     # ---------- D. numbers on screen (20) ----------
     y, v = last("gdp_ph", "ARM")
     check(f"big number = recomputed Armenia GDP per hour {y}", abs(num(pg.inner_text("#big .v")) - round(v, 1)) <= 0.051, (pg.inner_text("#big .v"), v))

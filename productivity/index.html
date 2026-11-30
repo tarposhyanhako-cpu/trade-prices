@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Արտադրողականություն՝ Հայաստանը և 26 երկիր, 1990-2025</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Sans+Armenian:wght@400;600&family=Noto+Serif:wght@400&family=Noto+Serif+Armenian:wght@400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Sans+Armenian:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111111;--red:#C8102E;--line:#D9D9D9;--pale:#F4F4F4;--blue:#1F5FAD}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#fff;color:var(--ink);font-family:Inter,"Noto Sans Armenian",Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,select{font:inherit;color:inherit}
 a{color:var(--ink)}
-.head,.title,.chartttl{font-family:"Barlow Semi Condensed","Noto Sans Armenian",Arial,sans-serif;font-weight:600;letter-spacing:.005em}
-.serif{font-family:"Noto Serif","Noto Serif Armenian",Georgia,serif}
+.head,.title,.chartttl{font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-weight:600}
 /* dark top band */
 .dark{background:#000;color:#fff}
 .dark a{color:#fff}
@@ -27,7 +26,7 @@ a{color:var(--ink)}
 .crumb{font-size:16px;margin-bottom:26px}
 .title{font-size:clamp(18px,6.1vw,48px);line-height:1.1;margin:0 0 20px;overflow-wrap:break-word}
 .stand{font-size:21px;line-height:1.5;margin:0 0 28px}
-.meta{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;border-radius:980px;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
 .pill:hover{background:#fff;color:#000}
@@ -47,7 +46,7 @@ ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;heigh
 .ex{border-top:3px solid var(--ink);margin-top:20px;padding-top:22px}
 .big{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:8px 0 20px}
 .big .l{font-size:18px;font-weight:600}
-.big .v{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
+.big .v{font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
 .big .v small{font-size:.4em;margin-left:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:980px;padding:4px 8px 4px 14px;font-size:16px;font-weight:600}
@@ -57,7 +56,7 @@ ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;heigh
 .add{border:1.5px dashed var(--ink);background:#fff;border-radius:980px;padding:4px 16px;font-size:16px;cursor:pointer}
 .chartttl{font-size:24px;margin:30px 0 4px}
 .sub{font-size:17px;margin:0 0 12px}
-svg text{fill:var(--ink);font-size:16px;font-family:Inter,"Noto Sans Armenian",Arial,sans-serif}
+svg text{fill:var(--ink);font-size:16px;font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif}
 .ax line{stroke:#E2E2E2}
 .est,.src{font-size:17px;margin-top:10px}
 #line,#long{position:relative;touch-action:pan-y}
@@ -87,9 +86,6 @@ sup{font-size:16px;line-height:0}
 .it{display:flex;width:100%;border:0;background:none;text-align:left;padding:12px 10px;border-bottom:1px solid #EEE;font-size:18px;cursor:pointer}
 .it:hover{background:var(--pale)}
 .gh{background:var(--pale);padding:8px 12px;margin:12px 0 4px;font-size:18px;font-weight:700}
-footer{background:#000;color:#fff;margin-top:70px}
-footer .in{max-width:1140px;margin:0 auto;padding:34px 24px;font-size:17px}
-footer a{color:#fff}
 @media(max-width:600px){.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
   h2.head{font-size:30px}.big .v{font-size:48px}.br{grid-template-columns:1fr auto;gap:2px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:84px 1fr 58px}.brand{font-size:17px}}
 @media(max-width:380px){.big .v{font-size:40px}}
@@ -101,7 +97,7 @@ footer a{color:#fff}
   <section class="hero">
     <div class="crumb" id="crumb"></div>
     <h1 class="title" id="title"></h1>
-    <p class="stand serif" id="stand"></p>
+    <p class="stand" id="stand"></p>
     <dl class="meta" id="meta"></dl>
     <div class="btns" id="btns"></div>
     <div class="cite" id="citeBox"></div>
@@ -123,7 +119,6 @@ footer a{color:#fff}
   </div>
   <div class="col" id="method"></div>
 </main>
-<footer><div class="in" id="foot"></div></footer>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script>
 const COL=['#1F5FAD','#111111','#E39B00','#3E9C8F'],HOME='ARM',ILO_M=['gdp_ph','gdp_pw','avh','k_ph','tfp_rel'],HOURS_M=['gdp_ph','avh','k_ph','tfp_rel'];
@@ -155,7 +150,6 @@ hy:{brand:'Արտադրողականություն',
  <h2 class="head">Աղբյուրներ</h2>
  <ul class="red"><li>ՀՀ վիճակագրական կոմիտե (Արմստատ), ArmStatBank՝ EF-NA-08A, EF-NA-93A, EF-NA-08AE03, EF-NA-93AE03, PS-eu-13-2024, PS-eu-17-2024 աղյուսակներ (ներբեռնված՝ 30.11.2026)։</li><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)՝ միայն Excel ֆայլում։</li><li>ՀՀ էկոնոմիկայի նախարարություն, 2025 թ․ գործունեության հաշվետվություն։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
  <h2 class="head">Ինչպես հղում անել</h2>`,
- foot:b=>`Արտադրողականության տվյալների բազա · Թարմացվել է ${b}`,
 dec:',',grp:' ',full:'։',
  title:'Որքա՞ն է արտադրում Հայաստանը',
  ms:{gdp_ph:'Մեկ ժամում',gdp_pw:'Մեկ զբաղվածի',gdp_pc:'Մեկ շնչի',tfp_rel:'ՀԳԱ',k_ph:'Կապիտալ',avh:'Աշխատաժամեր'},
@@ -201,7 +195,6 @@ en:{brand:'Productivity',
  <h2 class="head">Sources</h2>
  <ul class="red"><li>Statistical Committee of the Republic of Armenia (Armstat), ArmStatBank tables EF-NA-08A, EF-NA-93A, EF-NA-08AE03, EF-NA-93AE03, PS-eu-13-2024, PS-eu-17-2024 (downloaded 30.11.2026).</li><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0), in the Excel file only.</li><li>Ministry of Economy of Armenia, activity report 2025.</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
  <h2 class="head">How to cite</h2>`,
- foot:b=>`Productivity database · Updated ${b}`,
 dec:'.',grp:',',full:'.',
  title:'How much does Armenia produce?',
  ms:{gdp_ph:'Per hour',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'TFP',k_ph:'Capital',avh:'Hours worked'},
@@ -255,7 +248,6 @@ function draw(){
   const late={};[HOME,...SEL].forEach(i=>{const s=D.series[M][i];if(!s)return;const k=s.findIndex(v=>v!=null);if(k>=0&&D.years[k]>1991)(late[D.years[k]]=late[D.years[k]]||[]).push(nm(i))});
   $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',Object.keys(late).length?t('late')(Object.entries(late).map(([y,n])=>[y,n.join(', ')])):''].filter(Boolean).join(' ');
   lineChart();rank();
-  $('foot').textContent=t('foot')(bd);
   writeHash();
 }
 function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;;v+=st){tk.push(+v.toFixed(10));if(v>=mx-1e-9)break}return tk}
