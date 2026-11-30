@@ -46,7 +46,7 @@ with sync_playwright() as p:
     (y0, l0), (y1, l1) = pt["t"][0], pt["t"][-1]
     val = num(l0) + (num(l1) - num(l0)) * (pt["cy"] - y0) / (y1 - y0)
     check(12, "line chart: Armenia's last point read back from the axis", abs(val - v) < 0.01 * num(l1), (val, v))
-    check(13, "axis labels are not cut off", pg.evaluate("[...document.querySelectorAll('#line .ax text,#long .ax text')].every(e=>e.getBBox().x>=0)"))
+    check(13, "axis labels are not cut off", pg.evaluate("[...document.querySelectorAll('#line .ax text')].every(e=>e.getBBox().x>=0)"))
     pg.evaluate("location.hash='#gdp_ph/UKR,GEO'"); pg.wait_for_timeout(300)
     check(14, "a country without data is named, not dropped", "Ուկրաինա՝ տվյալներ չկան" in pg.inner_text("#big .s"), pg.inner_text("#big .s"))
     for bad in ["#toString/GEO", "#gdp_ph/constructor", "#gdp_ph/GEO,GEO,GEO", "#nonsense/XXX"]:
@@ -62,8 +62,8 @@ with sync_playwright() as p:
     check(18, "GDP per person has no ILO estimate note", (pg.click("#seg button[data-m=gdp_pc]"), pg.wait_for_timeout(150), "ԱՄԿ" not in pg.inner_text("#estLine"))[2], pg.inner_text("#estLine"))
     pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(200)
     txt = pg.inner_text("body")
-    check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#tLine") + pg.inner_text("#srcLong")))
-    check(20, "Maddison original sources named under the long-run chart", "Bolt" in pg.inner_text("#srcLong") and "Maddison 2001" in pg.inner_text("#srcLong"))
+    check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#tLine")))
+    check(20, "money values are in US dollars at market exchange rates", "US dollars at market exchange rates" in pg.inner_text("#sLine") and "PPP" not in pg.inner_text("#sLine"), pg.inner_text("#sLine"))
     small = pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.offsetParent!==null&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.tagName+':'+e.textContent.slice(0,20))")
     check(21, "no visible text smaller than 16 px", not small, small[:5])
     check(22, "Excel and CSV downloads work", pg.request.get(URL + "productivity.xlsx").status == 200 and pg.request.get(URL + "productivity.csv").status == 200)

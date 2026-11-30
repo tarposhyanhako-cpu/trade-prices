@@ -3,6 +3,7 @@
 #   pwt110.xlsx, pwt110_capital_detail.xlsx  Penn World Table 11.0, dataverse.nl doi:10.34894/FABVLR (CC BY 4.0)
 #   mpd2023_web.xlsx                         Maddison Project Database 2023, doi:10.34894/INZBF2 (CC BY 4.0)
 #   wdi.json                                 World Bank WDI API v2 (CC BY 4.0)
+#   wdi_NY.GDP.PCAP.CD.csv                   World Bank WDI bulk CSV of GDP per person in current US$ (last updated 11 Nov 2026)
 #   ilo_<id>.csv                             ILOSTAT rplumber API, ILO modelled estimates Nov 2025 (CC BY 4.0)
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(data.table); library(openxlsx); library(jsonlite) })
@@ -17,6 +18,13 @@ m <- as.data.table(read.xlsx(file.path(IN, "mpd2023_web.xlsx"), sheet = "Full da
 fwrite(m[, .(iso3 = countrycode, year, gdppc, pop)], file.path(OUT, "mpd2023.csv"))
 j <- fromJSON(file.path(IN, "wdi.json"), simplifyVector = TRUE)
 w <- rbindlist(lapply(names(j$data), function(i) { r <- j$data[[i]]$rows; if (!length(r)) NULL else data.table(ind = i, iso3 = r[, 1], year = as.integer(r[, 2]), value = as.numeric(r[, 3])) }))
+pc <- file.path(IN, "wdi_NY.GDP.PCAP.CD.csv")
+if (file.exists(pc)) {
+  d <- fread(pc, skip = 4, header = TRUE)
+  d <- melt(d[`Country Code` %in% iso], id.vars = c("Country Name", "Country Code", "Indicator Name", "Indicator Code"), variable.name = "year", variable.factor = FALSE)
+  d <- d[grepl("^[0-9]{4}$", year) & !is.na(value), .(ind = "NY.GDP.PCAP.CD", iso3 = `Country Code`, year = as.integer(year), value = as.numeric(value))]
+  w <- rbind(w[ind != "NY.GDP.PCAP.CD"], d)
+}
 fwrite(w[iso3 %in% iso], file.path(OUT, "wdi.csv"))
 for (id in c("GDP_2HRW_NOC_NB_A", "EMP_2EMP_SEX_AGE_NB_A", "HOW_2EMP_SEX_NB_A", "LAP_2GDP_NOC_RT_A")) {
   d <- fread(file.path(IN, paste0("ilo_", id, ".csv")))

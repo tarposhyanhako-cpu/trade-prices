@@ -64,9 +64,12 @@ for c in cty:
         else: avh = h05 * 52 * PWT[(c, y)] / p05 if PWT.get((c, y)) is not None and p05 is not None and h05 is not None else None
         k = Kd.get(y); hrs = emp * avh if emp is not None and avh is not None else None
         tfp = gdp / (k ** ALPHA * hrs ** (1 - ALPHA)) if None not in (gdp, k, hrs) else None
-        res[(c, y)] = dict(gdp=gdp, k=k, hrs=hrs, tfp=tfp, gdp_per_person=w("NY.GDP.PCAP.PP.KD", c, y),
-            gdp_per_worker=gdp / emp if emp and gdp else None, gdp_per_hour=gdp / hrs if hrs and gdp else None, hours_per_worker=avh,
-            employment_per_100_people=100 * emp / pop if emp and pop else None, capital_per_hour=k / hrs if hrs and k else None)
+        cd = w("NY.GDP.MKTP.CD", c, y)
+        res[(c, y)] = dict(gdp=gdp, k=k, hrs=hrs, tfp=tfp, gdp_per_person_ppp=w("NY.GDP.PCAP.PP.KD", c, y),
+            gdp_per_worker_ppp=gdp / emp if emp and gdp else None, gdp_per_hour_ppp=gdp / hrs if hrs and gdp else None, hours_per_worker=avh,
+            employment_per_100_people=100 * emp / pop if emp and pop else None, capital_per_hour_ppp=k / hrs if hrs and k else None,
+            gdp_per_person_usd=w("NY.GDP.PCAP.CD", c, y), gdp_per_worker_usd=cd / emp if emp and cd else None,
+            gdp_per_hour_usd=cd / hrs if hrs and cd else None, capital_per_hour_usd=k / gdp * cd / hrs if hrs and k and cd and gdp else None)
 for (c, y), d in res.items():
     us, b = res[("USA", y)]["tfp"], res[(c, 2005)]["tfp"]
     d["tfp_us_100"] = 100 * d["tfp"] / us if d["tfp"] and us else None
@@ -76,14 +79,14 @@ fails, n = [], 0
 def same(a, b, tol):
     return (a is None and b is None) or (a is not None and b is not None and abs(a - b) <= tol * max(1.0, abs(b)))
 pub = {(r["iso3"], int(r["year"]), r["variable"]): float(r["value"]) for r in csv.DictReader(open(os.path.join(R, "data", "productivity", "productivity.csv"), encoding="utf-8"))}
-VARS = ["gdp_per_person", "gdp_per_worker", "gdp_per_hour", "hours_per_worker", "employment_per_100_people", "capital_per_hour", "tfp_us_100", "tfp_index_2005_100"]
+VARS = ["gdp_per_person_usd", "gdp_per_worker_usd", "gdp_per_hour_usd", "capital_per_hour_usd", "gdp_per_person_ppp", "gdp_per_worker_ppp", "gdp_per_hour_ppp", "capital_per_hour_ppp", "hours_per_worker", "employment_per_100_people", "tfp_us_100", "tfp_index_2005_100"]
 for (c, y), d in res.items():
     for v in VARS:
         n += 1
         if not same(pub.get((c, y, v)), d[v], 2e-5): fails.append(f"csv {c} {y} {v}: published {pub.get((c, y, v))} recomputed {d[v]}")
 J = json.load(open(os.path.join(R, "site", "productivity", "data.json"), encoding="utf-8"))
-key = {"gdp_ph": ("gdp_per_hour", 3), "gdp_pw": ("gdp_per_worker", 0), "gdp_pc": ("gdp_per_person", 0), "avh": ("hours_per_worker", 0),
-       "emp_rate": ("employment_per_100_people", 1), "k_ph": ("capital_per_hour", 2), "tfp_rel": ("tfp_us_100", 2)}
+key = {"gdp_ph": ("gdp_per_hour_usd", 3), "gdp_pw": ("gdp_per_worker_usd", 0), "gdp_pc": ("gdp_per_person_usd", 0), "avh": ("hours_per_worker", 0),
+       "emp_rate": ("employment_per_100_people", 1), "k_ph": ("capital_per_hour_usd", 2), "tfp_rel": ("tfp_us_100", 2)}
 for m, (v, dg) in key.items():
     for c in cty:
         for k, y in enumerate(J["years"]):

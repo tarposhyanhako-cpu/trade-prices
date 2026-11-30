@@ -129,7 +129,6 @@ footer a{color:#fff}
       <div class="chips" id="chips"></div>
       <div class="chartttl" id="tLine"></div><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div>
       <div class="chartttl" id="tRank"></div><p class="sub" id="sRank"></p><div class="ry"><span id="ryL"></span><input type="range" id="ry"><span id="ryV"></span></div><div id="rank"></div>
-      <div class="chartttl" id="tLong"></div><p class="sub" id="sLong"></p><div id="long"></div><div class="src" id="srcLong"></div>
     </div>
   </div>
   <div class="col" id="method"></div>
@@ -151,12 +150,12 @@ hy:{brand:'Արտադրողականություն',
  dates:b=>`<p>Առաջին հրապարակում՝ 30 նոյեմբերի 2026</p><p>Վերջին թարմացում՝ ${b}</p>`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3 class="head">Բազան ներառում է հետևյալ տվյալները</h3>
- <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990–2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991–2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005–2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li><li>ՀՆԱ մեկ բնակչի հաշվով 1950-ից (Maddison Project)՝ որպես ընդհանուր պատկեր։</li></ul>
- <p>Բոլոր դրամական ցուցանիշները 2021 թ․ միջազգային դոլարով են՝ գնողունակության համարժեքով (PPP)։ Այսինքն՝ մեկ այդպիսի դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք։</p>`,
+ <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990–2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991–2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005–2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li></ul>
+ <p>Բոլոր դրամական ցուցանիշները ԱՄՆ դոլարով են՝ շուկայական փոխարժեքով։ Նույն միավորն է օգտագործում ՀՀ էկոնոմիկայի նախարարությունը։ Excel ֆայլում կան նաև գնողունակության համարժեքով (PPP) թվերը և ՀՆԱ-ն մեկ բնակչի հաշվով 1950-ից։</p>`,
  tEx:'Տվյալների ուսումնասիրություն',
  method:`<h2 class="head">Մեթոդը</h2>
  <p>Մենք հետևում ենք Long-Term Productivity database-ի մեթոդին (Bergeaud, Cette, Lecat 2016, Review of Income and Wealth 62(3))։</p>
- <ul class="red"><li>ՀՆԱ՝ Համաշխարհային բանկ, 2021 թ․ PPP դոլար։ ՀՆԱ մեկ բնակչի հաշվով՝ Համաշխարհային բանկի հրապարակած ցուցանիշը։</li>
+ <ul class="red"><li>ՀՆԱ՝ Համաշխարհային բանկ, ԱՄՆ դոլարով՝ շուկայական փոխարժեքով։ Աճը, կապիտալը և TFP-ն հաշվում ենք հաստատուն գներով (2021 թ․ PPP դոլար), որպեսզի տարիներն ու երկրները համեմատելի լինեն։</li>
  <li>Աշխատաժամեր՝ ԱՄԿ-ի զբաղվածների թիվը × շաբաթական փաստացի աշխատաժամերը × 52 (ԱՄԿ-ի մոդելային գնահատականներ, 2025 թ․ նոյեմբեր)։ ԱՄԿ-ն աշխատաժամեր ունի միայն 2005-ից։ Մինչև 2005-ը դրանք ցույց ենք տալիս միայն այն 16 երկրի համար, որոնց համար Penn World Table 11.0-ն ունի պաշտոնական տվյալներ։</li>
  <li>Կապիտալ՝ շենքեր (տարեկան 2,5% մաշվածություն) և սարքավորումներ (10%), Համաշխարհային բանկի ներդրումներից՝ առաջին տարուց, որի համար տվյալներ կան (1960–1995)։</li>
  <li>TFP = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>)։ 0,3-ը կապիտալի բաժինն է եկամտում և նույնն է բոլոր երկրների համար։</li>
@@ -164,12 +163,12 @@ hy:{brand:'Արտադրողականություն',
  <h2 class="head">Ինչպես ենք ստուգել թվերը</h2>
  <ul class="red"><li>Բազան կառուցել ենք երեք եղանակով՝ Penn World Table 11.0, այս մեթոդ և ԱՄՀ-ի մեթոդ։ Երեքն էլ կան Excel ֆայլում։</li>
  <li>Գերմանիայի, Ֆրանսիայի, Իտալիայի, Միացյալ Թագավորության և ԱՄՆ-ի համար 2000–2022 թթ․ TFP-ի աճը Long-Term Productivity database-ից տարբերվում է տարեկան 0,00–0,18 տոկոսային կետով։</li>
- <li>2023 թ․ ՀՆԱ-ն մեկ աշխատաժամում ԱՄԿ-ի հրապարակած թվից տարբերվում է 3%-ից պակաս 25 երկրից 22-ի համար։</li>
+ <li>Հայաստանի ՀՆԱ-ն մեկ աշխատաժամում 2024 թ․ 10,4 դոլար է։ Էկոնոմիկայի նախարարությունը հրապարակել է 10,3 դոլար։</li><li>PPP դոլարով ՀՆԱ-ն մեկ աշխատաժամում ԱՄԿ-ի հրապարակած թվից տարբերվում է 3%-ից պակաս 25 երկրից 22-ի համար (2023)։</li>
  <li>Հայաստանի TFP-ն աճել է տարեկան 3,2%՝ 2012–2022 թթ․։ ԱՄՀ-ի գնահատականը 2,9% է (2023)։ Համաշխարհային բանկը և ԱՄՀ-ն TFP-ին տալիս են աճի ավելի փոքր բաժին, մասամբ որովհետև կապիտալին տալիս են ավելի մեծ կշիռ (0,45)։ Excel-ում կա համեմատությունը։</li>
  <li>Ամեն թիվ նորից հաշվարկվում է առանձին ծրագրով յուրաքանչյուր հրապարակումից առաջ (15 052 արժեք)։</li>
  <li>Մոլդովայի համար մեկ աշխատողի, մեկ աշխատաժամի և TFP-ի թվերը ցույց չենք տալիս՝ ԱՄԿ-ի զբաղվածությունը և ՀՆԱ-ն ընդգրկում են տարբեր տարածք։ Ուկրաինայի համար ԱՄԿ-ն տվյալներ չունի 2021-ից հետո։</li></ul>
  <h2 class="head">Աղբյուրներ</h2>
- <ul class="red"><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
+ <ul class="red"><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)՝ միայն Excel ֆայլում։</li><li>ՀՀ էկոնոմիկայի նախարարություն, 2025 թ․ գործունեության հաշվետվություն։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
  <h2 class="head">Ինչպես հղում անել</h2>`,
  foot:b=>`Արտադրողականության տվյալների բազա · Թարմացվել է ${b}`,
 dec:',',grp:' ',full:'։',
@@ -179,7 +178,7 @@ dec:',',grp:' ',full:'։',
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
  of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
  add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',hover:'Մկնիկը կամ մատը տարեք գծապատկերի վրայով՝ տարվա թվերը տեսնելու համար։',ryL:'Տարի',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
- ppp:'2021 թ․ միջազգային դոլար՝ գնողունակության համարժեքով, այսինքն՝ մեկ դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք',
+ usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
  tRank:(n,y)=>`${n} երկիր, ${y}`,sRank:'Հայաստանը՝ կարմիր, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
@@ -201,12 +200,12 @@ en:{brand:'Productivity',
  dates:b=>`<p>First published: 30 November 2026</p><p>Latest update: ${b}</p>`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3 class="head">The database includes the following data</h3>
- <ul class="red"><li>GDP per person, 1990–2025.</li><li>GDP per worker, 1991–2025.</li><li>GDP per hour worked and hours worked per worker, 2005–2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2005 = 100.</li><li>GDP per person since 1950 (Maddison Project), as background.</li></ul>
- <p>All money values are 2021 international dollars at purchasing power parity (PPP). One such dollar buys the same amount of goods in every country.</p>`,
+ <ul class="red"><li>GDP per person, 1990–2025.</li><li>GDP per worker, 1991–2025.</li><li>GDP per hour worked and hours worked per worker, 2005–2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2005 = 100.</li></ul>
+ <p>All money values are US dollars at market exchange rates, the unit that Armenia's Ministry of Economy uses. The Excel file also has the values in purchasing power parity (PPP) dollars and GDP per person since 1950.</p>`,
  tEx:'Explore the data',
  method:`<h2 class="head">Method</h2>
  <p>We follow the method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016, Review of Income and Wealth 62(3)).</p>
- <ul class="red"><li>GDP: World Bank, 2021 PPP dollars. GDP per person is the World Bank's own published figure.</li>
+ <ul class="red"><li>GDP: World Bank, in US dollars at market exchange rates. Growth, capital and TFP use constant prices (2021 PPP dollars), so that years and countries can be compared.</li>
  <li>Hours worked: ILO persons employed × weekly hours actually worked × 52 (ILO modelled estimates, November 2025). The ILO has hours only from 2005. Before 2005 we show them only for the 16 countries where the Penn World Table 11.0 has official hours.</li>
  <li>Capital: structures (2.5% depreciation a year) and equipment (10%), built from World Bank investment from the first year with data (1960–1995).</li>
  <li>TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>). The number 0.3 is the share of capital in income and is the same for every country.</li>
@@ -214,12 +213,12 @@ en:{brand:'Productivity',
  <h2 class="head">How we checked the numbers</h2>
  <ul class="red"><li>We built the database three ways: Penn World Table 11.0, this method and the IMF method. The Excel file shows all three.</li>
  <li>For Germany, France, Italy, the United Kingdom and the United States, TFP growth in 2000–2022 differs from the Long-Term Productivity database by 0.00 to 0.18 percentage points a year.</li>
- <li>GDP per hour in 2023 is within 3% of the ILO's published figure for 22 of 25 countries.</li>
+ <li>Armenia's GDP per hour in 2024 is $10.4. The Ministry of Economy reports $10.3.</li><li>In PPP dollars, the ILO's unit, GDP per hour in 2023 is within 3% of the ILO's published figure for 22 of 25 countries.</li>
  <li>Armenia's TFP grew 3.2% a year in 2012–2022. The IMF estimates 2.9% (2023). The World Bank and the IMF give TFP a smaller part of growth, partly because they give capital a larger weight (0.45). The Excel file compares them.</li>
  <li>Before every update, a separate program recomputes every number from the sources (15,052 values).</li>
  <li>Moldova: per-worker, per-hour and TFP figures are not shown, because ILO employment and GDP cover different territory. Ukraine: the ILO has no data after 2021.</li></ul>
  <h2 class="head">Sources</h2>
- <ul class="red"><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0).</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
+ <ul class="red"><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0), in the Excel file only.</li><li>Ministry of Economy of Armenia, activity report 2025.</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
  <h2 class="head">How to cite</h2>`,
  foot:b=>`Productivity database · Updated ${b}`,
 dec:'.',grp:',',full:'.',
@@ -229,7 +228,7 @@ dec:'.',grp:',',full:'.',
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
  of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
  add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',hover:'Move the mouse or your finger over the chart to see the values for each year.',ryL:'Year',rowHint:'Click a country to add it to the comparison or remove it.',
- ppp:'2021 international dollars at purchasing power parity. One such dollar buys the same amount of goods in every country',
+ usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Hours worked start in 2005 for ${x}.`,
  tRank:(n,y)=>`${n} countries, ${y}`,sRank:'Armenia in red, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
@@ -270,11 +269,11 @@ function draw(){
   $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
   $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:'');
   $('tLine').textContent=t('tLine');
-  const unitNote=(M==='avh'||M==='tfp_rel')?'':t('ppp')+t('full');
+  const unitNote=(M==='avh'||M==='tfp_rel')?'':t('usd')+t('full');
   $('sLine').textContent=`${t('big')[M]}${t('full')} ${unitNote}`.trim();
   const late=HOURS_M.includes(M)?[HOME,...SEL].filter(i=>{const s=D.series[M][i];return s&&s[D.years.indexOf(2004)]==null&&s[D.years.indexOf(2005)]!=null}).map(nm):[];
   $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',late.length?t('late')(late.join(', ')):''].filter(Boolean).join(' ');
-  lineChart();rank();longRun();
+  lineChart();rank();
   $('foot').textContent=t('foot')(bd);
   writeHash();
 }
@@ -322,19 +321,6 @@ function ga(){
   const ids=[HOME,...SEL].filter(i=>D.ga[i]);let mx=0.1;ids.forEach(i=>D.ga[i].forEach(r=>{mx=Math.max(mx,Math.max(0,r.h)+Math.max(0,r.k)+Math.max(0,r.t),-(Math.min(0,r.h)+Math.min(0,r.k)+Math.min(0,r.t)))}));
   const sc=48/mx;
   $('ga').innerHTML=ids.map(i=>`<div class="gc"><h3><i style="background:${colOf(i)}"></i>${nm(i)}</h3>${D.ga[i].filter(r=>r.p!=='2005-2025').map(r=>{let pos=50,neg=50,s='';['h','k','t'].forEach(x=>{const v=r[x];if(v>=0){s+=`<span style="left:${pos}%;width:${v*sc}%;background:${cl[x]}"></span>`;pos+=v*sc}else{neg+=v*sc;s+=`<span style="left:${neg}%;width:${-v*sc}%;background:${cl[x]}"></span>`}});return `<div class="gr"><b>${r.p.replace('-','–')}</b><div class="gb">${s}<span style="left:50%;width:2px;background:#111"></span></div><b>${fmt(r.g,1)}%</b></div>`}).join('')}</div>`).join('');
-}
-function longRun(){
-  $('tLong').textContent=t('tLong');$('sLong').textContent=t('sLong');$('srcLong').textContent=t('srcLong');
-  const W=Math.min(1000,$('long').clientWidth||900),H=W<560?260:320;
-  const ids=[HOME,...SEL].filter(i=>D.longrun[i]);let mx=0;ids.forEach(i=>D.longrun[i].v.forEach(v=>{if(v>mx)mx=v}));mx=mx*1.08||1;
-  const tk=axis(mx),p={l:padL(tk,W),r:26,t:14,b:30};
-  const X=y=>p.l+(y-1950)/(2022-1950)*(W-p.l-p.r),Y=v=>H-p.b-v/tk.at(-1)*(H-p.t-p.b);let g='';
-  tk.forEach(v=>g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-8}" y="${Y(v)+5}" text-anchor="end">${fmt(v,0)}</text></g>`);
-  for(let y=1950;y<=2020;y+=W<560?20:10)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
-  ids.slice().reverse().forEach(i=>{const s=D.longrun[i],c=colOf(i);let d='';s.y.forEach((y,j)=>{const joined=j&&s.y[j-1]===y-1,next=j<s.y.length-1&&s.y[j+1]===y+1;d+=`${joined?'L':'M'}${X(y).toFixed(1)},${Y(s.v[j]).toFixed(1)}`;if(!joined&&!next)g+=`<circle cx="${X(y)}" cy="${Y(s.v[j])}" r="4" fill="${c}"/>`});g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${i===HOME?4:3}" stroke-linejoin="round"/>`});
-  $('long').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLong')}">${g}</svg>`;
-  const ly=[];for(let y=1950;y<=2022;y++)ly.push(y);
-  hover($('long'),W,H,p,X,Y,ly,ids,(i,y)=>{const s=D.longrun[i],k=s.y.indexOf(y);return k<0?null:s.v[k]},v=>'$'+fmt(v,0));
 }
 function picker(){
   const groups=[...new Set(D.countries.map(c=>c.group))].filter(g=>g!=='Armenia');

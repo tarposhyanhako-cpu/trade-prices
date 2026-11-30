@@ -11,3 +11,4 @@
 | ✅ | ranges | Hours per worker 1,300-2,700; employed 20-65 per 100 people; TFP 5-150% of the US level. |
 | ✅ | no_jumps | GDP per hour never moves more than 35% in one year (Azerbaijan oil boom 2006: GDP +35%) ; largest: AZE 2006, 33%. |
 | ✅ | positive | GDP, employment, hours and capital are positive. |
+| ✅ | ministry_armenia | Armenia GDP per hour 2024: $10.38; Ministry of Economy (activity report 2025): $10.3. Allowed gap 3%. |
