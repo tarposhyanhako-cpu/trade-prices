@@ -19,6 +19,7 @@
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(data.table); library(openxlsx); library(jsonlite) })
 DIR <- file.path("data", "productivity"); S <- file.path(DIR, "sources")
+SRC_DATE <- "2026-11-29"   # date the source files were downloaded (update with R/prod_sources.R)
 ALPHA <- 0.3; DS <- 0.025; DE <- 0.10; G0 <- 0.03; Y0 <- 1990; Y1 <- 2025
 cty <- fread(file.path(DIR, "countries.csv"), encoding = "UTF-8")
 wdi <- fread(file.path(S, "wdi.csv"))
@@ -227,7 +228,7 @@ writeData(wb, "Published figures", pub, startRow = 3, headerStyle = hs); setColW
 lr <- dcast(mpd, en ~ year, value.var = "gdppc"); setnames(lr, "en", "Country")
 addWorksheet(wb, "Long run (Maddison)"); writeData(wb, "Long run (Maddison)", "GDP per person, 2011 international dollars, Maddison Project Database 2023 (Bolt and van Zanden 2024). It is background only. It is not comparable with the other sheets.", colNames = FALSE)
 writeData(wb, "Long run (Maddison)", lr, startRow = 3, headerStyle = hs); freezePane(wb, "Long run (Maddison)", firstActiveRow = 4, firstActiveCol = 2)
-source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(DIR, "productivity.xlsx"))
+source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(DIR, "productivity.xlsx"), stamp = SRC_DATE)
 
 # ---------- page data ----------
 out <- file.path("site", "productivity"); dir.create(out, recursive = TRUE, showWarnings = FALSE)
