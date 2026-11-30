@@ -3,93 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Արտադրողականություն՝ Հայաստանը և աշխարհը</title>
+<title>Արտադրողականություն՝ Հայաստանը և 26 երկիր, 1990–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Sans+Armenian:wght@400;600&family=Noto+Serif:wght@400&family=Noto+Serif+Armenian:wght@400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFFFFF;--text:#1D1D1F;--line:#D2D2D7;--fill:#E8E8ED;--pale:#F5F5F7;--blue:#0071E3;--good:#248A3D;--bad:#D70015}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Noto Sans Armenian","Arial Armenian",Arial,sans-serif;font-size:17px;line-height:1.45;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:root{--ink:#111111;--red:#C8102E;--line:#D9D9D9;--pale:#F4F4F4;--blue:#1F5FAD}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Inter,"Noto Sans Armenian",Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,select{font:inherit;color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px 40px}
-.top{position:sticky;top:0;z-index:15;background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-.top .in{max-width:1100px;margin:0 auto;padding:0 18px;height:52px;display:flex;align-items:center;gap:14px}
-.brand{font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lang{margin-left:auto;display:flex;gap:4px}
-.lang button{border:0;background:none;font-size:16px;padding:4px 12px;border-radius:980px;cursor:pointer}
-.lang button.on{background:var(--text);color:#fff}
-.hero{background:var(--pale);margin:0 calc(50% - 50vw);padding:40px calc(50vw - 50%) 36px;text-align:center}
-.hero h1{font-size:40px;font-weight:600;letter-spacing:-.01em;margin:0 0 22px;line-height:1.15}
-.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.seg button{border:0;background:#fff;border-radius:980px;padding:9px 18px;font-size:17px;cursor:pointer;box-shadow:2px 4px 12px rgba(0,0,0,.06)}
-.seg button.on{background:var(--text);color:#fff}
-.big{margin:30px 0 8px}
-.big .l{font-size:21px;font-weight:600}
-.big .v{font-size:96px;font-weight:600;letter-spacing:-.015em;line-height:1.05;white-space:nowrap}
-.big .v small{font-size:.32em;margin-left:8px;font-weight:600}
-.big .s{font-size:19px;margin-top:6px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
-.chip{display:flex;align-items:center;gap:8px;background:#fff;border-radius:980px;padding:8px 10px 8px 14px;font-size:17px;font-weight:600;box-shadow:2px 4px 12px rgba(0,0,0,.06)}
+a{color:var(--ink)}
+.head,.title,.chartttl{font-family:"Barlow Semi Condensed","Noto Sans Armenian",Arial,sans-serif;font-weight:600;letter-spacing:.005em}
+.serif{font-family:"Noto Serif","Noto Serif Armenian",Georgia,serif}
+/* dark top band */
+.dark{background:#000;color:#fff}
+.dark a{color:#fff}
+.bar{max-width:1140px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #333}
+.brand{font-size:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{margin-left:auto;display:flex;gap:6px}
+.lang button{border:1px solid #fff;background:none;color:#fff;font-size:16px;padding:4px 14px;border-radius:980px;cursor:pointer}
+.lang button.on{background:#fff;color:#000}
+.hero{max-width:760px;margin:0 auto;padding:40px 24px 56px}
+.crumb{font-size:16px;margin-bottom:26px}
+.tag{font-size:16px;font-weight:600;margin-bottom:10px}
+.title{font-size:clamp(18px,6.1vw,48px);line-height:1.1;margin:0 0 20px;overflow-wrap:break-word}
+.stand{font-size:21px;line-height:1.5;margin:0 0 28px}
+.meta{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;border-radius:980px;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
+.pill:hover{background:#fff;color:#000}
+.cite{display:none;margin-top:18px;border:1.5px solid #fff;padding:14px 18px;font-size:17px}
+.cite.on{display:block}
+/* reading column */
+.col{max-width:760px;margin:0 auto;padding:48px 24px 10px}
+.wide{max-width:1000px;margin:0 auto;padding:0 24px}
+.box{border:1.5px solid var(--red);padding:16px 20px;margin-bottom:34px;font-size:18px}
+.box p{margin:6px 0}
+h2.head{font-size:38px;line-height:1.15;margin:56px 0 16px;overflow-wrap:anywhere}
+h3.head{font-size:27px;line-height:1.2;margin:30px 0 10px}
+p{margin:0 0 18px}
+ul.red{list-style:none;padding:0;margin:0 0 22px}
+ul.red li{position:relative;padding-left:28px;margin:0 0 12px}
+ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
+/* explorer */
+.ex{border-top:3px solid var(--ink);margin-top:20px;padding-top:22px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.seg button{border:1.5px solid var(--ink);background:#fff;border-radius:980px;padding:6px 16px;font-size:16px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.big{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:8px 0 20px}
+.big .l{font-size:18px;font-weight:600}
+.big .v{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
+.big .v small{font-size:.4em;margin-left:8px}
+.big .s{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:980px;padding:4px 8px 4px 14px;font-size:16px;font-weight:600}
 .chip i{width:12px;height:12px;border-radius:50%;display:block}
-.chip button{border:0;background:var(--fill);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
-.chip.home{background:var(--text);color:#fff;padding-right:16px}
-.add{border:0;background:var(--text);color:#fff;border-radius:980px;padding:9px 18px;font-size:17px;cursor:pointer}
-.tile{background:#fff;border-radius:40px;box-shadow:2px 4px 12px rgba(0,0,0,.08);padding:34px 40px;margin-top:40px}
-.tile h2{font-size:40px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.15;overflow-wrap:anywhere}
-.tile .sub{font-size:19px;margin:0 0 20px}
-svg text{fill:var(--text);font-size:16px}
-.ax line{stroke:#E5E5EA}
-.est{font-size:17px;margin-top:10px}
-.src{font-size:17px;margin-top:12px}
-.br{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:16px;align-items:center;padding:9px 0;border-top:1px solid #EDEDF0}
-.br:first-child{border-top:0}
-.bn{font-size:18px;font-weight:600}
-.bt{height:14px;background:var(--pale);border-radius:7px;overflow:hidden}
-.bt i{display:block;height:100%;border-radius:7px;background:#AEAEB2}
-.bv{font-size:19px;font-weight:600;white-space:nowrap;text-align:right}
-.ga{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.gc h3{font-size:21px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.chip button{border:0;background:var(--pale);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:17px;line-height:1}
+.chip.home{background:var(--red);border-color:var(--red);color:#fff;padding-right:14px}
+.add{border:1.5px dashed var(--ink);background:#fff;border-radius:980px;padding:4px 16px;font-size:16px;cursor:pointer}
+.chartttl{font-size:24px;margin:30px 0 4px}
+.sub{font-size:17px;margin:0 0 12px}
+svg text{fill:var(--ink);font-size:16px;font-family:Inter,"Noto Sans Armenian",Arial,sans-serif}
+.ax line{stroke:#E2E2E2}
+.est,.src{font-size:17px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:14px;align-items:center;padding:6px 0;border-top:1px solid #EEE}
+.bn{font-size:17px;font-weight:600}
+.bt{height:12px;background:var(--pale)}
+.bt i{display:block;height:100%;background:#B5B5B5}
+.bv{font-size:17px;font-weight:600;white-space:nowrap;text-align:right}
+.ga{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.gc h3{font-size:19px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .gc h3 i{width:12px;height:12px;border-radius:50%;display:block}
-.gr{display:grid;grid-template-columns:104px 1fr 66px;gap:10px;align-items:center;font-size:17px;padding:5px 0}
-.gb{position:relative;height:22px;background:var(--pale);border-radius:6px}
+.gr{display:grid;grid-template-columns:104px 1fr 66px;gap:10px;align-items:center;font-size:17px;padding:4px 0}
+.gb{position:relative;height:20px;background:var(--pale)}
 .gb span{position:absolute;top:0;height:100%}
-.gl{display:flex;flex-wrap:wrap;gap:16px;font-size:16px;font-weight:600;margin:6px 0 18px}
-.gl span{display:flex;align-items:center;gap:6px}.gl i{width:14px;height:14px;border-radius:4px;display:block}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:30;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.panel{background:#fff;width:100%;max-width:560px;max-height:80vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px}
-.panel h3{font-size:21px;margin:4px 6px 12px}
-.it{display:flex;justify-content:space-between;width:100%;border:0;background:none;text-align:left;padding:13px 10px;border-bottom:1px solid #EDEDF0;font-size:18px;cursor:pointer}
-.it:hover{background:var(--pale)}
-.gh{background:var(--pale);border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:18px;font-weight:700}
-footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:17px}
-footer a{color:var(--blue)}
+.gl{display:flex;flex-wrap:wrap;gap:16px;font-size:17px;font-weight:600;margin:6px 0 16px}
+.gl span{display:flex;align-items:center;gap:6px}.gl i{width:14px;height:14px;display:block}
 sup{font-size:16px;line-height:0}
-.dl{display:inline-block;margin-top:14px;background:var(--blue);color:#fff;border-radius:980px;padding:11px 22px;text-decoration:none;font-weight:600}
-@media(max-width:560px){.brand{font-size:17px}.lang button{padding:4px 9px;font-size:16px}.seg button{font-size:16px;padding:8px 14px}.hero{padding:24px calc(50vw - 50%) 26px}.hero h1{font-size:28px}.big .v{font-size:64px}.tile{border-radius:28px;padding:22px 16px;margin-top:24px}.tile h2{font-size:28px}
-  .br{grid-template-columns:1fr auto;gap:4px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:80px 1fr 54px}}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:30;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:#fff;width:100%;max-width:560px;max-height:80vh;overflow:auto;padding:18px}
+.panel h3{font-size:21px;margin:4px 6px 12px}
+.it{display:flex;width:100%;border:0;background:none;text-align:left;padding:12px 10px;border-bottom:1px solid #EEE;font-size:18px;cursor:pointer}
+.it:hover{background:var(--pale)}
+.gh{background:var(--pale);padding:8px 12px;margin:12px 0 4px;font-size:18px;font-weight:700}
+footer{background:#000;color:#fff;margin-top:70px}
+footer .in{max-width:1140px;margin:0 auto;padding:34px 24px;font-size:17px}
+footer a{color:#fff}
+@media(max-width:600px){.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
+  h2.head{font-size:30px}.big .v{font-size:48px}.br{grid-template-columns:1fr auto;gap:2px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:84px 1fr 58px}.brand{font-size:17px}}
+@media(max-width:380px){.big .v{font-size:40px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><div class="brand" id="brand"></div><div class="lang"><button data-l="hy">ՀԱՅ</button><button data-l="en">ENG</button></div></div></header>
-<div class="wrap">
+<div class="dark">
+  <header class="bar"><div class="brand" id="brand"></div><div class="lang"><button data-l="hy">ՀԱՅ</button><button data-l="en">ENG</button></div></header>
   <section class="hero">
-    <h1 id="title"></h1>
-    <div class="seg" id="seg"></div>
-    <div class="big" id="big"></div>
-    <div class="chips" id="chips"></div>
+    <div class="crumb" id="crumb"></div>
+    <div class="tag" id="tag"></div>
+    <h1 class="title" id="title"></h1>
+    <p class="stand serif" id="stand"></p>
+    <dl class="meta" id="meta"></dl>
+    <div class="btns" id="btns"></div>
+    <div class="cite" id="citeBox"></div>
   </section>
-  <section class="tile"><h2 id="tLine"></h2><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div></section>
-  <section class="tile"><h2 id="tRank"></h2><p class="sub" id="sRank"></p><div id="rank"></div></section>
-  <section class="tile"><h2 id="tGa"></h2><p class="sub" id="sGa"></p><div class="gl" id="gaKey"></div><div class="ga" id="ga"></div><div class="est" id="estGa"></div></section>
-  <section class="tile"><h2 id="tLong"></h2><p class="sub" id="sLong"></p><div id="long"></div><div class="src" id="srcLong"></div></section>
-  <footer id="foot"></footer>
 </div>
+<main>
+  <div class="col">
+    <div class="box" id="dates"></div>
+    <div id="intro"></div>
+  </div>
+  <div class="wide">
+    <h2 class="head" id="tEx"></h2>
+    <div class="ex">
+      <div class="seg" id="seg"></div>
+      <div class="big" id="big"></div>
+      <div class="chips" id="chips"></div>
+      <div class="chartttl" id="tLine"></div><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div>
+      <div class="chartttl" id="tRank"></div><p class="sub" id="sRank"></p><div id="rank"></div>
+      <div class="chartttl" id="tGa"></div><p class="sub" id="sGa"></p><div class="gl" id="gaKey"></div><div class="ga" id="ga"></div><div class="est" id="estGa"></div>
+      <div class="chartttl" id="tLong"></div><p class="sub" id="sLong"></p><div id="long"></div><div class="src" id="srcLong"></div>
+    </div>
+  </div>
+  <div class="col" id="method"></div>
+</main>
+<footer><div class="in" id="foot"></div></footer>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script>
-const COL=['#0071E3','#BF5AF2','#FF9500','#30B0C7'],HOME='ARM',ILO_M=['gdp_ph','gdp_pw','avh','k_ph','tfp_rel'],HOURS_M=['gdp_ph','avh','k_ph','tfp_rel'];
+const COL=['#1F5FAD','#111111','#E39B00','#3E9C8F'],HOME='ARM',ILO_M=['gdp_ph','gdp_pw','avh','k_ph','tfp_rel'],HOURS_M=['gdp_ph','avh','k_ph','tfp_rel'];
 const gen=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ի':w.endsWith('ություն')?w.slice(0,-4)+'յան':w.endsWith('ա')?w+'յի':w+'ի';
 const abl=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ից':w.endsWith('ա')?w+'յից':w+'ից';
 const T={
-hy:{brand:'Արտադրողականություն',dec:',',grp:' ',full:'։',
+hy:{brand:'Արտադրողականություն',
+ crumb:'Գլխավոր / Տվյալների բազաներ',tag:'Տվյալների բազա',
+ dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025',
+ stand:'Որքան է Հայաստանն արտադրում մեկ բնակչի, մեկ աշխատողի և մեկ աշխատաժամի հաշվով, որքան կապիտալ է օգտագործում և որքան արագ է աճում գործոնների ընդհանուր արտադրողականությունը՝ համեմատած հարևանների, նախկին ԽՍՀՄ երկրների, ԵՄ նոր անդամների և զարգացած տնտեսությունների հետ։',
+ metaL:['Հրապարակման ամսաթիվ','Հեղինակ','Վերջին թարմացում'],author:'Հակոբ Թարփոշյան',
+ bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',copied:'Հղումը պատճենվեց',
+ cite:b=>`Թարփոշյան Հ. (2026), «Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025», տվյալների բազա, թարմացված՝ ${b}։`,
+ dates:b=>`<p>Առաջին հրապարակում՝ 30 նոյեմբերի 2026</p><p>Վերջին թարմացում՝ ${b}</p>`,
+ intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
+ <h3 class="head">Բազան ներառում է հետևյալ տվյալները</h3>
+ <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990–2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991–2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005–2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li><li>Աճի աղբյուրները՝ ՀՆԱ-ի աճը բաժանված աշխատաժամերի, կապիտալի և TFP-ի միջև։</li><li>ՀՆԱ մեկ բնակչի հաշվով 1950-ից (Maddison Project)՝ որպես ընդհանուր պատկեր։</li></ul>
+ <p>Բոլոր դրամական ցուցանիշները 2021 թ․ միջազգային դոլարով են՝ գնողունակության համարժեքով (PPP)։ Այսինքն՝ մեկ այդպիսի դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք։</p>`,
+ tEx:'Տվյալների ուսումնասիրություն',
+ method:`<h2 class="head">Մեթոդը</h2>
+ <p>Մենք հետևում ենք Long-Term Productivity database-ի մեթոդին (Bergeaud, Cette, Lecat 2016, Review of Income and Wealth 62(3))։</p>
+ <ul class="red"><li>ՀՆԱ՝ Համաշխարհային բանկ, 2021 թ․ PPP դոլար։ ՀՆԱ մեկ բնակչի հաշվով՝ Համաշխարհային բանկի հրապարակած ցուցանիշը։</li>
+ <li>Աշխատաժամեր՝ ԱՄԿ-ի զբաղվածների թիվը × շաբաթական փաստացի աշխատաժամերը × 52 (ԱՄԿ-ի մոդելային գնահատականներ, 2025 թ․ նոյեմբեր)։ ԱՄԿ-ն աշխատաժամեր ունի միայն 2005-ից։ Մինչև 2005-ը դրանք ցույց ենք տալիս միայն այն 16 երկրի համար, որոնց համար Penn World Table 11.0-ն ունի պաշտոնական տվյալներ։</li>
+ <li>Կապիտալ՝ շենքեր (տարեկան 2,5% մաշվածություն) և սարքավորումներ (10%), Համաշխարհային բանկի ներդրումներից՝ առաջին տարուց, որի համար տվյալներ կան (1960–1995)։</li>
+ <li>TFP = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>)։ 0,3-ը կապիտալի բաժինն է եկամտում և նույնն է բոլոր երկրների համար։</li>
+ <li>2024 և 2025 թվականները գնահատականներ են։</li></ul>
+ <h2 class="head">Ինչպես ենք ստուգել թվերը</h2>
+ <ul class="red"><li>Բազան կառուցել ենք երեք եղանակով՝ Penn World Table 11.0, այս մեթոդ և ԱՄՀ-ի մեթոդ։ Երեքն էլ կան Excel ֆայլում։</li>
+ <li>Գերմանիայի, Ֆրանսիայի, Իտալիայի, Միացյալ Թագավորության և ԱՄՆ-ի համար 2000–2022 թթ․ TFP-ի աճը Long-Term Productivity database-ից տարբերվում է տարեկան 0,00–0,18 տոկոսային կետով։</li>
+ <li>2023 թ․ ՀՆԱ-ն մեկ աշխատաժամում ԱՄԿ-ի հրապարակած թվից տարբերվում է 3%-ից պակաս 25 երկրից 22-ի համար։</li>
+ <li>Հայաստանի TFP-ն աճել է տարեկան 3,2%՝ 2012–2022 թթ․։ ԱՄՀ-ի գնահատականը 2,9% է (2023)։ Համաշխարհային բանկը և ԱՄՀ-ն TFP-ին տալիս են աճի ավելի փոքր բաժին, մասամբ որովհետև կապիտալին տալիս են ավելի մեծ կշիռ (0,45)։ Excel-ում կա համեմատությունը։</li>
+ <li>Ամեն թիվ նորից հաշվարկվում է առանձին ծրագրով յուրաքանչյուր հրապարակումից առաջ (15 052 արժեք)։</li>
+ <li>Մոլդովայի համար մեկ աշխատողի, մեկ աշխատաժամի և TFP-ի թվերը ցույց չենք տալիս՝ ԱՄԿ-ի զբաղվածությունը և ՀՆԱ-ն ընդգրկում են տարբեր տարածք։ Ուկրաինայի համար ԱՄԿ-ն տվյալներ չունի 2021-ից հետո։</li></ul>
+ <h2 class="head">Աղբյուրներ</h2>
+ <ul class="red"><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
+ <h2 class="head">Ինչպես հղում անել</h2>`,
+ foot:b=>`Արտադրողականության տվյալների բազա · Հակոբ Թարփոշյան · Թարմացվել է ${b}`,
+dec:',',grp:' ',full:'։',
  title:'Որքա՞ն է արտադրում Հայաստանը',
  m:{gdp_ph:'Մեկ աշխատաժամում',gdp_pw:'Մեկ աշխատողի հաշվով',gdp_pc:'Մեկ բնակչի հաշվով',tfp_rel:'Գործոնների ընդհանուր արտադրողականություն (TFP)',k_ph:'Կապիտալ մեկ աշխատաժամի հաշվով',avh:'Աշխատաժամեր'},
  big:{gdp_ph:'Մեկ աշխատաժամում ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած տարեկան ՀՆԱ',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի տարեկան աշխատաժամերը'},
@@ -99,17 +174,47 @@ hy:{brand:'Արտադրողականություն',dec:',',grp:' ',full:'։',
  ppp:'2021 թ․ միջազգային դոլար՝ գնողունակության համարժեքով, այսինքն՝ մեկ դոլարով բոլոր երկրներում գնվում է նույն քանակով ապրանք',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
- tRank:(n,y)=>`${n} երկիր, ${y}`,sRank:'Հայաստանը՝ սև, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
+ tRank:(n,y)=>`${n} երկիր, ${y}`,sRank:'Հայաստանը՝ կարմիր, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
  tGa:'Աճի աղբյուրները',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%), բաժանված երեք մասի։ Մասերի գումարը հավասար է ՀՆԱ-ի աճին։',
  ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ աշխատաժամի հաշվով',t:'TFP',g:'ՀՆԱ'},
  gaNote:'2019–2025 ժամանակահատվածը ներառում է 2024–2025 թթ․ գնահատականները։ Ուկրաինայի համար 2021-ից հետո տվյալներ չկան։ Մոլդովայի համար ցույց չենք տալիս՝ ԱՄԿ-ի զբաղվածությունը և ՀՆԱ-ն ընդգրկում են տարբեր տարածք։',
  tLong:'Երկար ժամանակահատված՝ 1950-ից',sLong:'ՀՆԱ մեկ բնակչի հաշվով, 2011 թ․ դոլար։ Հայաստանը՝ 1973-ից։ Այս թվերը համեմատելի չեն վերևի թվերի հետ։ Դրանք ցույց են տալիս միայն ընդհանուր պատկերը։',
  srcLong:'Աղբյուր՝ Maddison Project Database 2023, Bolt J. and van Zanden J.L. (2024), Journal of Economic Surveys։ 1950–2008 թթ․՝ Angus Maddison-ի գնահատականներ (Maddison 2001, OECD), 2008-ից՝ The Conference Board Total Economy Database կամ ՄԱԿ-ի ազգային հաշիվներ։',
  tfpNote:'TFP-ն արտադրանքի այն մասն է, որը չի բացատրվում աշխատողների, աշխատաժամերի, մեքենաների և շենքերի քանակով։ Այն ցույց է տալիս տեխնոլոգիան, հմտությունները, ձեռնարկությունների կառավարման որակը և շուկաների աշխատանքը։',
- foot:b=>`Մեթոդը՝ Long-Term Productivity database (Bergeaud, Cette, Lecat 2016)։ ՀՆԱ՝ Համաշխարհային բանկ։ Զբաղվածություն և աշխատաժամեր՝ ԱՄԿ (2025 թ․ նոյեմբեր), 2005-ից առաջ՝ Penn World Table 11.0 (16 երկիր)։ Կապիտալ՝ Համաշխարհային բանկի ներդրումներ և Penn World Table 11.0։ TFP = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>), որտեղ 0,3-ը կապիտալի բաժինն է եկամտում։ Ստուգված է ԱՄԿ-ի, Penn World Table-ի, ԱՄՀ-ի, Համաշխարհային բանկի և Long-Term Productivity database-ի թվերով։ Թարմացվել է ${b}։`,
  dl:'Ներբեռնել ամբողջ տվյալները (Excel)',
  groups:{'Neighbours':'Հարևաններ','Former USSR':'Նախկին ԽՍՀՄ','New EU members':'ԵՄ նոր անդամներ','Advanced economies':'Զարգացած տնտեսություններ'}},
-en:{brand:'Productivity',dec:'.',grp:',',full:'.',
+en:{brand:'Productivity',
+ crumb:'Home / Datasets',tag:'Dataset',
+ dtitle:'Productivity in Armenia and 26 countries, 1990–2025',
+ stand:'How much Armenia produces per person, per worker and per hour of work, how much capital it uses, and how fast its total factor productivity grows, compared with its neighbours, other former Soviet countries, new EU members and advanced economies.',
+ metaL:['Publishing date','Author','Latest update'],author:'Hakob Tarposhyan',
+ bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',copied:'Link copied',
+ cite:b=>`Tarposhyan, H. (2026), 'Productivity in Armenia and 26 countries, 1990–2025', dataset, updated ${b}.`,
+ dates:b=>`<p>First published: 30 November 2026</p><p>Latest update: ${b}</p>`,
+ intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
+ <h3 class="head">The database includes the following data</h3>
+ <ul class="red"><li>GDP per person, 1990–2025.</li><li>GDP per worker, 1991–2025.</li><li>GDP per hour worked and hours worked per worker, 2005–2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2005 = 100.</li><li>Sources of growth: GDP growth split into hours worked, capital and TFP.</li><li>GDP per person since 1950 (Maddison Project), as background.</li></ul>
+ <p>All money values are 2021 international dollars at purchasing power parity (PPP). One such dollar buys the same amount of goods in every country.</p>`,
+ tEx:'Explore the data',
+ method:`<h2 class="head">Method</h2>
+ <p>We follow the method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016, Review of Income and Wealth 62(3)).</p>
+ <ul class="red"><li>GDP: World Bank, 2021 PPP dollars. GDP per person is the World Bank's own published figure.</li>
+ <li>Hours worked: ILO persons employed × weekly hours actually worked × 52 (ILO modelled estimates, November 2025). The ILO has hours only from 2005. Before 2005 we show them only for the 16 countries where the Penn World Table 11.0 has official hours.</li>
+ <li>Capital: structures (2.5% depreciation a year) and equipment (10%), built from World Bank investment from the first year with data (1960–1995).</li>
+ <li>TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>). The number 0.3 is the share of capital in income and is the same for every country.</li>
+ <li>2024 and 2025 are estimates.</li></ul>
+ <h2 class="head">How we checked the numbers</h2>
+ <ul class="red"><li>We built the database three ways: Penn World Table 11.0, this method and the IMF method. The Excel file shows all three.</li>
+ <li>For Germany, France, Italy, the United Kingdom and the United States, TFP growth in 2000–2022 differs from the Long-Term Productivity database by 0.00 to 0.18 percentage points a year.</li>
+ <li>GDP per hour in 2023 is within 3% of the ILO's published figure for 22 of 25 countries.</li>
+ <li>Armenia's TFP grew 3.2% a year in 2012–2022. The IMF estimates 2.9% (2023). The World Bank and the IMF give TFP a smaller part of growth, partly because they give capital a larger weight (0.45). The Excel file compares them.</li>
+ <li>Before every update, a separate program recomputes every number from the sources (15,052 values).</li>
+ <li>Moldova: per-worker, per-hour and TFP figures are not shown, because ILO employment and GDP cover different territory. Ukraine: the ILO has no data after 2021.</li></ul>
+ <h2 class="head">Sources</h2>
+ <ul class="red"><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0).</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
+ <h2 class="head">How to cite</h2>`,
+ foot:b=>`Productivity database · Hakob Tarposhyan · Updated ${b}`,
+dec:'.',grp:',',full:'.',
  title:'How much does Armenia produce?',
  m:{gdp_ph:'Per hour worked',gdp_pw:'Per worker',gdp_pc:'Per person',tfp_rel:'Total factor productivity (TFP)',k_ph:'Capital per hour worked',avh:'Hours worked'},
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
@@ -119,14 +224,13 @@ en:{brand:'Productivity',dec:'.',grp:',',full:'.',
  ppp:'2021 international dollars at purchasing power parity. One such dollar buys the same amount of goods in every country',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Hours worked start in 2005 for ${x}.`,
- tRank:(n,y)=>`${n} countries, ${y}`,sRank:'Armenia in black, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
+ tRank:(n,y)=>`${n} countries, ${y}`,sRank:'Armenia in red, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
  tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. The parts add up to GDP growth.',
  ga:{h:'Hours worked',k:'Capital per hour worked',t:'TFP',g:'GDP'},
  gaNote:'The period 2019–2025 includes the 2024–2025 estimates. Ukraine has no data after 2021. Moldova is not shown, because ILO employment and GDP cover different territory.',
  tLong:'The long run, since 1950',sLong:'GDP per person, 2011 dollars. Armenia from 1973. These figures are not comparable with the figures above. They show only the broad picture.',
  srcLong:'Source: Maddison Project Database 2023, Bolt J. and van Zanden J.L. (2024), Journal of Economic Surveys. For 1950–2008 the figures are Angus Maddison\'s estimates (Maddison 2001, OECD). From 2008 they come from The Conference Board Total Economy Database or UN national accounts.',
  tfpNote:'TFP is the part of output that more workers, hours, machines and buildings do not explain. It captures technology, skills, the quality of business management and how well markets work.',
- foot:b=>`Method: Long-Term Productivity database (Bergeaud, Cette, Lecat 2016). GDP: World Bank. Employment and hours: ILO (November 2025), before 2005 Penn World Table 11.0 (16 countries). Capital: World Bank investment and Penn World Table 11.0. TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>), where 0.3 is the share of capital in income. Checked against the ILO, Penn World Table, IMF, World Bank and Long-Term Productivity database. Updated ${b}.`,
  dl:'Download the full dataset (Excel)',
  groups:{}}};
 const DEF=['GEO','TUR','POL','DEU'];
@@ -137,7 +241,7 @@ const fmt=(v,d)=>{if(v==null||!isFinite(v))return '–';const s=Math.abs(v).toFi
 const dig=()=>({gdp_ph:1,tfp_rel:0,k_ph:0}[M]??0);
 const val=(i,y,m=M)=>{const s=D.series[m][i];if(!s)return null;const v=s[D.years.indexOf(y)];return v==null?null:v};
 const last=(i,m=M)=>{for(let k=D.years.length-1;k>=0;k--){const v=val(i,D.years[k],m);if(v!=null)return [D.years[k],v]}return [null,null]};
-const colOf=i=>i===HOME?'#1D1D1F':COL[SEL.indexOf(i)]||'#AEAEB2';
+const colOf=i=>i===HOME?'#C8102E':COL[SEL.indexOf(i)]||'#AEAEB2';
 const money=v=>`${t('unit')[M]==='$'?'$':''}${fmt(v,dig())}`;
 function readHash(){const h=location.hash.slice(1);if(!h)return;const [m,c]=h.split('/');if(m&&Object.prototype.hasOwnProperty.call(T.hy.m,m))M=m;
   if(c!==undefined){SEL=[...new Set(c.split(',').filter(x=>Object.prototype.hasOwnProperty.call(CI,x)&&x!==HOME))].slice(0,4)}}
@@ -145,7 +249,12 @@ function writeHash(){history.replaceState(null,'',`${location.pathname}${locatio
 function draw(){
   document.documentElement.lang=L;document.title=t('brand');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  $('brand').textContent=t('brand');$('title').textContent=t('title');
+  const bd=D.built.split('-').reverse().join('.');
+  $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('tag').textContent=t('tag');$('title').textContent=t('dtitle');$('stand').textContent=t('stand');
+  const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">30.11.2026</dd><dt>${ml[1]}</dt><dd style="margin:0">${t('author')}</dd><dt>${ml[2]}</dt><dd style="margin:0">${bd}</dd>`;
+  $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="productivity.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
+  $('citeBox').textContent=t('cite')(bd);$('dates').innerHTML=t('dates')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
+  $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
   $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}">${t('m')[k]}</button>`).join('');
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from;
   const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
@@ -157,7 +266,7 @@ function draw(){
   const late=HOURS_M.includes(M)?[HOME,...SEL].filter(i=>{const s=D.series[M][i];return s&&s[D.years.indexOf(2004)]==null&&s[D.years.indexOf(2005)]!=null}).map(nm):[];
   $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',late.length?t('late')(late.join(', ')):''].filter(Boolean).join(' ');
   lineChart();rank();ga();longRun();
-  $('foot').innerHTML=`${t('foot')(D.built.split('-').reverse().join('.'))}<br><a class="dl" href="productivity.xlsx" download>${t('dl')}</a>`;
+  $('foot').textContent=t('foot')(bd);
   writeHash();
 }
 function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;v<=mx+1e-9;v+=st)tk.push(v);return tk}
@@ -180,14 +289,14 @@ function rank(){
   const y=last(HOME)[0];const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
   const miss=D.countries.filter(c=>val(c.iso3,y)==null).map(c=>nm(c.iso3));
   $('tRank').textContent=t('tRank')(r.length,y);$('sRank').textContent=t('sRank')+(miss.length?' '+t('miss')(miss.join(', ')):'');
-  $('rank').innerHTML=r.map(([i,v])=>`<div class="br"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#AEAEB2'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
+  $('rank').innerHTML=r.map(([i,v])=>`<div class="br"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#B5B5B5'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
 }
 function ga(){
-  $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');$('estGa').textContent=t('gaNote');const k=t('ga'),cl={h:'#AEAEB2',k:'#30B0C7',t:'#0071E3'};
+  $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');$('estGa').textContent=t('gaNote');const k=t('ga'),cl={h:'#B5B5B5',k:'#E39B00',t:'#C8102E'};
   $('gaKey').innerHTML=['h','k','t'].map(x=>`<span><i style="background:${cl[x]}"></i>${k[x]}</span>`).join('');
   const ids=[HOME,...SEL].filter(i=>D.ga[i]);let mx=0.1;ids.forEach(i=>D.ga[i].forEach(r=>{mx=Math.max(mx,Math.max(0,r.h)+Math.max(0,r.k)+Math.max(0,r.t),-(Math.min(0,r.h)+Math.min(0,r.k)+Math.min(0,r.t)))}));
   const sc=48/mx;
-  $('ga').innerHTML=ids.map(i=>`<div class="gc"><h3><i style="background:${colOf(i)}"></i>${nm(i)}</h3>${D.ga[i].filter(r=>r.p!=='2005-2025').map(r=>{let pos=50,neg=50,s='';['h','k','t'].forEach(x=>{const v=r[x];if(v>=0){s+=`<span style="left:${pos}%;width:${v*sc}%;background:${cl[x]}"></span>`;pos+=v*sc}else{neg+=v*sc;s+=`<span style="left:${neg}%;width:${-v*sc}%;background:${cl[x]}"></span>`}});return `<div class="gr"><b>${r.p.replace('-','–')}</b><div class="gb">${s}<span style="left:50%;width:2px;background:#1D1D1F"></span></div><b>${fmt(r.g,1)}%</b></div>`}).join('')}</div>`).join('');
+  $('ga').innerHTML=ids.map(i=>`<div class="gc"><h3><i style="background:${colOf(i)}"></i>${nm(i)}</h3>${D.ga[i].filter(r=>r.p!=='2005-2025').map(r=>{let pos=50,neg=50,s='';['h','k','t'].forEach(x=>{const v=r[x];if(v>=0){s+=`<span style="left:${pos}%;width:${v*sc}%;background:${cl[x]}"></span>`;pos+=v*sc}else{neg+=v*sc;s+=`<span style="left:${neg}%;width:${-v*sc}%;background:${cl[x]}"></span>`}});return `<div class="gr"><b>${r.p.replace('-','–')}</b><div class="gb">${s}<span style="left:50%;width:2px;background:#111"></span></div><b>${fmt(r.g,1)}%</b></div>`}).join('')}</div>`).join('');
 }
 function longRun(){
   $('tLong').textContent=t('tLong');$('sLong').textContent=t('sLong');$('srcLong').textContent=t('srcLong');
@@ -211,6 +320,8 @@ document.addEventListener('click',e=>{
   else if(b.dataset.m){M=b.dataset.m;draw()}
   else if(b.dataset.x){SEL=SEL.filter(i=>i!==b.dataset.x);draw()}
   else if(b.id==='add')picker();
+  else if(b.id==='bCite')$('citeBox').classList.toggle('on');
+  else if(b.id==='bShare'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent=t('copied')}).catch(()=>{b.textContent=u})}
   else if(b.dataset.c&&SEL.length<4&&!SEL.includes(b.dataset.c)){SEL.push(b.dataset.c);$('sheet').classList.remove('on');draw()}
 });
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>D&&draw(),150)});

@@ -240,4 +240,5 @@ js <- list(built = format(Sys.Date()), years = Y0:Y1, estimate_from = 2024, hour
 writeLines(toJSON(js, auto_unbox = TRUE, na = "null", digits = NA), file.path(out, "data.json"), useBytes = TRUE)
 file.copy(file.path(DIR, "productivity.xlsx"), file.path(out, "productivity.xlsx"), overwrite = TRUE)
 file.copy(file.path("productivity", "index.html"), file.path(out, "index.html"), overwrite = TRUE)
+file.copy(file.path(DIR, "productivity.csv"), file.path(out, "productivity.csv"), overwrite = TRUE)
 message("Productivity dataset built: ", nrow(long), " values")

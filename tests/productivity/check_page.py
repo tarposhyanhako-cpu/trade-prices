@@ -42,7 +42,7 @@ with sync_playwright() as p:
     check(10, "ranking: names, order and values", [r[0] for r in rows] == [h[1] for h in have] and all(abs(num(r[1]) - h[0]) < 0.051 for r, h in zip(rows, have)))
     check(11, "ranking names the countries without data", all(HY[c] in pg.inner_text("#sRank") for c in ["MDA", "UKR"]), pg.inner_text("#sRank"))
     pt = pg.evaluate("""()=>{const s=document.querySelector('#line svg');const t=[...s.querySelectorAll('.ax text')].map(e=>[+e.getAttribute('y')-5,e.textContent]);
-      const c=[...s.querySelectorAll('circle')].find(e=>e.getAttribute('fill')==='#1D1D1F');return {t,cy:+c.getAttribute('cy')}}""")
+      const c=[...s.querySelectorAll('circle')].find(e=>e.getAttribute('fill')==='#C8102E');return {t,cy:+c.getAttribute('cy')}}""")
     (y0, l0), (y1, l1) = pt["t"][0], pt["t"][-1]
     val = num(l0) + (num(l1) - num(l0)) * (pt["cy"] - y0) / (y1 - y0)
     check(12, "line chart: Armenia's last point read back from the axis", abs(val - v) < 0.01 * num(l1), (val, v))
@@ -62,11 +62,11 @@ with sync_playwright() as p:
     check(18, "GDP per person has no ILO estimate note", (pg.click("#seg button[data-m=gdp_pc]"), pg.wait_for_timeout(150), "ԱՄԿ" not in pg.inner_text("#estLine"))[2], pg.inner_text("#estLine"))
     pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(200)
     txt = pg.inner_text("body")
-    check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#tLine") + pg.inner_text("#tGa") + pg.inner_text("#sGa") + pg.inner_text("#srcLong")))
+    check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#tLine") + pg.inner_text("#tGa") + pg.inner_text("#sGa") + pg.inner_text("#srcLong")))
     check(20, "Maddison original sources named under the long-run chart", "Bolt" in pg.inner_text("#srcLong") and "Maddison 2001" in pg.inner_text("#srcLong"))
     small = pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.offsetParent!==null&&parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.tagName+':'+e.textContent.slice(0,20))")
     check(21, "no visible text smaller than 16 px", not small, small[:5])
-    check(22, "download link works", pg.request.get(URL + "productivity.xlsx").status == 200)
+    check(22, "Excel and CSV downloads work", pg.request.get(URL + "productivity.xlsx").status == 200 and pg.request.get(URL + "productivity.csv").status == 200)
     for w in (320, 390, 768):
         pg.set_viewport_size({"width": w, "height": 800}); pg.goto(URL); pg.wait_for_timeout(500)
         sw = pg.evaluate("document.documentElement.scrollWidth"); ov = pg.evaluate("(()=>{const a=document.querySelector('.brand').getBoundingClientRect(),b=document.querySelector('.lang').getBoundingClientRect();return a.right>b.left})()")
