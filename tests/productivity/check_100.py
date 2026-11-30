@@ -122,26 +122,26 @@ with sync_playwright() as p:
     check("sources section comes right after the method", pg.inner_text("#method").index("Աղբյուրներ") > pg.inner_text("#method").index("Մեթոդը"))
     check("footer filled", "Թարմացվել է" in pg.inner_text("footer"))
     # ---------- D. numbers on screen (20) ----------
-    for m in ["gdp_ph", "gdp_pw", "gdp_pc", "k_ph", "avh", "tfp_rel"]:
-        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(120)
-        y, v = last(m, "ARM"); d = 1 if m == "gdp_ph" else 0
-        shown = num(pg.inner_text("#big .v").split("ժամ")[0])
-        check(f"big number for {m} = recomputed Armenia {y}", abs(shown - round(v, d)) <= 0.51 * 10 ** -d, (shown, v))
-    pg.click("#seg button[data-m=gdp_ph]"); pg.wait_for_timeout(120)
+    y, v = last("gdp_ph", "ARM")
+    check(f"big number = recomputed Armenia GDP per hour {y}", abs(num(pg.inner_text("#big .v")) - round(v, 1)) <= 0.051, (pg.inner_text("#big .v"), v))
+    check("one measure only: no tab bar", pg.locator("#seg").count() == 0 and pg.locator("button[data-m]").count() == 0)
+    check("section says the other measures are in the Excel file", "Excel" in pg.inner_text("#sEx") and "մեկ շնչի" in pg.inner_text("#sEx"))
+    check("big number label names the measure, country and year", pg.inner_text("#big .l").startswith("ՀՆԱ մեկ աշխատաժամում") and f"Հայաստան {y}" in pg.inner_text("#big .l"), pg.inner_text("#big .l"))
+    check("chart title: GDP per hour, 1990-2025", pg.inner_text("#tLine") == "ՀՆԱ մեկ աշխատաժամում, 1990-2025", pg.inner_text("#tLine"))
+    pg.evaluate("location.hash='#tfp_rel/GEO,TUR,POL,DEU'"); pg.wait_for_timeout(200)
+    check("an old link to another measure opens GDP per hour with its countries", abs(num(pg.inner_text("#big .v")) - round(v, 1)) <= 0.051 and pg.locator("#chips .chip").count() == 5)
     s = pg.inner_text("#big .s"); y, v = last("gdp_ph", "ARM")
     GEN = {"GEO": "Վրաստանի", "TUR": "Թուրքիայի", "POL": "Լեհաստանի", "DEU": "Գերմանիայի"}
     for c in GEN:
         r = v / exp("gdp_ph", c, y)
         check(f"comparison with {EN[c]}: {round(100 * r)}% computed here", f"{GEN[c]} մակարդակի {round(100 * r)}%" in s, s)
-    for m in ("gdp_ph", "gdp_pc", "tfp_rel"):
-        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(150)
-        yy = max(y for y in D["years"] if exp(m, "ARM", y) is not None)
-        rows = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>[x.dataset.r,x.querySelector('.bv').innerText])")
-        want = sorted([(exp(m, c, yy), c) for c in iso if exp(m, c, yy) is not None], reverse=True)
-        d = 1 if m == "gdp_ph" else 0
-        bad = [(r, w) for r, w in zip(rows, want) if r[0] != w[1] or abs(num(r[1]) - round(w[0], d)) > 0.51 * 10 ** -d]
-        check(f"ranking {m} {yy}: countries, order and values", len(rows) == len(want) and not bad, (len(rows), len(want), bad[:3]))
-    pg.click("#seg button[data-m=gdp_ph]"); pg.wait_for_timeout(150)
+    yy = max(y for y in D["years"] if exp("gdp_ph", "ARM", y) is not None)
+    rows = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>[x.dataset.r,x.querySelector('.bv').innerText])")
+    want = sorted([(exp("gdp_ph", c, yy), c) for c in iso if exp("gdp_ph", c, yy) is not None], reverse=True)
+    bad = [(r, w) for r, w in zip(rows, want) if r[0] != w[1] or abs(num(r[1]) - round(w[0], 1)) > 0.051]
+    check(f"ranking {yy}: countries, order and values", len(rows) == len(want) and not bad, (len(rows), len(want), bad[:3]))
+    check("ranking title names the measure and year", pg.inner_text("#tRank") == f"ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների, {yy}", pg.inner_text("#tRank"))
+    check("Armenia's ranking value = the big number", next(r[1] for r in rows if r[0] == "ARM").replace("$", "") == pg.inner_text("#big .v").replace("$", ""))
     check("ranking shows the latest year, with no year slider", pg.locator("#ry").count() == 0 and str(last("gdp_ph", "ARM")[0]) in pg.inner_text("#tRank"))
     check("ranking names countries without data (Moldova, Ukraine)", all(HY[c] in pg.inner_text("#sRank") for c in ["MDA", "UKR"]))
     pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
@@ -171,8 +171,8 @@ with sync_playwright() as p:
     check("clicking a ranking row adds a country", "KAZ" in pg.evaluate("location.hash"))
     pg.click("#rank .br[data-r=ARM]"); pg.wait_for_timeout(150)
     check("clicking Armenia does nothing", pg.locator("#chips .chip").count() == 5)
-    pg.click("#seg button[data-m=tfp_rel]"); pg.wait_for_timeout(100); h = pg.evaluate("location.hash"); pg.reload(); pg.wait_for_timeout(700)
-    check("measure and countries kept after reload", pg.evaluate("location.hash") == h and "on" in pg.get_attribute("#seg button[data-m=tfp_rel]", "class"))
+    h = pg.evaluate("location.hash"); pg.reload(); pg.wait_for_timeout(700)
+    check("countries kept after reload", pg.evaluate("location.hash") == h and pg.locator("#chips .chip").count() == 5)
     pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(200)
     check("language switch keeps the state", pg.evaluate("location.hash") == h and "lang=en" in pg.url)
     check("English: no Armenian letters in title, summary, method", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#intro")))

@@ -45,11 +45,6 @@ ul.red li{position:relative;padding-left:28px;margin:0 0 12px}
 ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
 /* explorer */
 .ex{border-top:3px solid var(--ink);margin-top:20px;padding-top:22px}
-.seg{display:flex;gap:30px;border-bottom:1.5px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;border:0;background:none;padding:12px 0 10px;font-size:18px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-1.5px}
-.seg button:hover{border-bottom-color:var(--line)}
-.seg button.on{border-bottom-color:var(--red)}
 .big{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:8px 0 20px}
 .big .l{font-size:18px;font-weight:600}
 .big .v{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
@@ -96,7 +91,7 @@ sup{font-size:16px;line-height:0}
 footer{background:#000;color:#fff;margin-top:70px}
 footer .in{max-width:1140px;margin:0 auto;padding:34px 24px;font-size:17px}
 footer a{color:#fff}
-@media(max-width:600px){.seg{flex-wrap:wrap;gap:2px 22px}.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
+@media(max-width:600px){.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
   h2.head{font-size:30px}.big .v{font-size:48px}.br{grid-template-columns:1fr auto;gap:2px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:84px 1fr 58px}.brand{font-size:17px}}
 @media(max-width:380px){.big .v{font-size:40px}}
 </style>
@@ -120,7 +115,7 @@ footer a{color:#fff}
   <div class="wide">
     <h2 class="head" id="tEx"></h2>
     <div class="ex">
-      <div class="seg" id="seg"></div>
+      <p class="sub" id="sEx"></p>
       <div class="big" id="big"></div>
       <div class="chips" id="chips"></div>
       <div class="chartttl" id="tLine"></div><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div>
@@ -148,7 +143,8 @@ hy:{brand:'Արտադրողականություն',
  <ul class="red"><li>ՀՆԱ մեկ շնչի հաշվով, 1990-2025։</li><li>ՀՆԱ մեկ զբաղվածի հաշվով, 1991-2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ զբաղվածի տարեկան աշխատաժամերը՝ 2005-2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալի պաշար (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Համախառն գործոնային արտադրողականություն (ՀԳԱ)՝ ԱՄՆ-ի մակարդակի համեմատ և 2010 թ․ = 100 ինդեքսով։</li></ul>
  <p>Բոլոր դրամական ցուցանիշները ԱՄՆ դոլարով են՝ շուկայական փոխարժեքով։ Նույն միավորն է օգտագործում ՀՀ էկոնոմիկայի նախարարությունը։ Excel ֆայլում կան նաև գնողունակության համարժեքով (PPP) թվերը և ՀՆԱ-ն մեկ շնչի հաշվով 1950-ից։</p>
  <p><b>Հայաստանի տվյալների աղբյուրը Արմստատն է</b>՝ ՀՆԱ (2000-2025), բնակչություն, զբաղվածներ և աշխատաժամեր (2008-2024)։ Մյուս 26 երկրների համար աղբյուրը մեկն է՝ Համաշխարհային բանկ և ԱՄԿ։</p>`,
- tEx:'Ցուցանիշներն ըստ երկրների և տարիների',
+ tEx:'Աշխատանքի արտադրողականություն',
+ sEx:'Էջում ցույց ենք տալիս աշխատանքի արտադրողականությունը՝ ՀՆԱ մեկ աշխատաժամում։ ՀՆԱ-ն մեկ շնչի և մեկ զբաղվածի հաշվով, համախառն գործոնային արտադրողականությունը, կապիտալի պաշարը և աշխատաժամերը Excel ֆայլում են։',
  method:`<h2 class="head">Մեթոդը</h2>
  <p>Մենք հետևում ենք Long-Term Productivity database-ի մեթոդին (Bergeaud, Cette, Lecat 2016, Review of Income and Wealth 62(3))։</p>
  <ul class="red"><li>Հայաստան՝ ՀՀ վիճակագրական կոմիտե (Արմստատ)։ ՀՆԱ-ն ԱՄՆ դոլարով և բնակչությունը՝ 2000-2025, զբաղվածները և շաբաթական փաստացի աշխատաժամերը՝ Աշխատուժի հետազոտությունից, 2008-2024։ Արմստատը 2012-ից ՀՆԱ-ն հաշվում է SNA 2008 մեթոդով։ 2000-2011 թվականները բերել ենք նույն մակարդակին՝ 2012 թ․ հարաբերակցությամբ։ 2018-ից Արմստատը փոխել է աշխատուժի հետազոտության մեթոդը։ Ավելի վաղ տարիների համար Արմստատի տվյալներ չկան, ուստի դրանք դատարկ են։</li>
@@ -193,7 +189,8 @@ en:{brand:'Productivity',
  <h3 class="head">The database includes the following data</h3>
  <ul class="red"><li>GDP per person, 1990-2025.</li><li>GDP per worker, 1991-2025.</li><li>GDP per hour worked and hours worked per worker, 2005-2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2010 = 100.</li></ul>
  <p>All money values are US dollars at market exchange rates, the unit that Armenia's Ministry of Economy uses. The Excel file also has the values in purchasing power parity (PPP) dollars and GDP per person since 1950.</p>`,
- tEx:'Indicators by country and year',
+ tEx:'Labour productivity',
+ sEx:'This page shows labour productivity, measured as GDP per hour worked. GDP per person and per person employed, total factor productivity, the capital stock and hours worked are in the Excel file.',
  method:`<h2 class="head">Method</h2>
  <p>We follow the method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016, Review of Income and Wealth 62(3)).</p>
  <ul class="red"><li>Armenia: Statistical Committee of the Republic of Armenia (Armstat). GDP in US dollars and population for 2000-2025. Persons employed and weekly hours actually worked from the Labour Force Survey for 2008-2024. Armstat measures GDP with SNA 2008 from 2012. We moved 2000-2011 to the same level with the 2012 ratio. Armstat revised the Labour Force Survey method in 2018. Armstat has no data for earlier years, so they are empty.</li>
@@ -238,7 +235,7 @@ const val=(i,y,m=M)=>{const s=D.series[m][i];if(!s)return null;const v=s[D.years
 const last=(i,m=M)=>{for(let k=D.years.length-1;k>=0;k--){const v=val(i,D.years[k],m);if(v!=null)return [D.years[k],v]}return [null,null]};
 const colOf=i=>i===HOME?'#C8102E':COL[SEL.indexOf(i)]||'#AEAEB2';
 const money=v=>`${t('unit')[M]==='$'?'$':''}${fmt(v,dig())}`;
-function readHash(){const h=location.hash.slice(1);if(!h)return;const [m,c]=h.split('/');if(m&&Object.prototype.hasOwnProperty.call(T.hy.m,m))M=m;
+function readHash(){const h=location.hash.slice(1);if(!h)return;const [m,c]=h.split('/');
   if(c!==undefined){SEL=[...new Set(c.split(',').filter(x=>Object.prototype.hasOwnProperty.call(CI,x)&&x!==HOME))].slice(0,4)}}
 function writeHash(){history.replaceState(null,'',`${location.pathname}${location.search}#${M}/${SEL.join(',')}`)}
 function draw(){
@@ -248,9 +245,8 @@ function draw(){
   $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('title').textContent=t('dtitle');$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">30.11.2026</dd><dt>${ml[1]}</dt><dd style="margin:0">${bd}</dd>`;
   $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="productivity.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
-  $('citeBox').textContent=t('cite')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
+  $('citeBox').textContent=t('cite')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');$('sEx').textContent=t('sEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
-  $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}" title="${t('m')[k]}">${t('ms')[k]}</button>`).join('');
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
   const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
   $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;

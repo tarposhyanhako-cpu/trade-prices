@@ -54,12 +54,9 @@ with sync_playwright() as p:
     check(15, "bad web addresses cause no errors and no duplicates", not errs and pg.locator("#chips .chip").count() <= 5, errs)
     pg.goto(URL + "#tfp_rel/"); pg.wait_for_timeout(600)
     check(16, "an empty comparison stays empty after reload", pg.locator("#chips .chip").count() == 1)
-    for m in ["gdp_pw", "gdp_pc", "k_ph", "avh"]:
-        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(150)
-        yy, vv = last(m, "ARM"); d = {"k_ph": 0}.get(m, 0)
-        if abs(num(pg.inner_text("#big .v").split("ժամ")[0]) - vv) > 0.51: check(17, f"big number for {m}", False, (pg.inner_text("#big .v"), vv)); break
-    else: check(17, "big number right for every measure", True)
-    check(18, "GDP per person has no ILO estimate note", (pg.click("#seg button[data-m=gdp_pc]"), pg.wait_for_timeout(150), "ԱՄԿ" not in pg.inner_text("#estLine"))[2], pg.inner_text("#estLine"))
+    pg.goto(URL + "#gdp_pc/GEO"); pg.wait_for_timeout(600)
+    check(17, "old link to another measure shows GDP per hour", pg.inner_text("#big .l").startswith("ՀՆԱ մեկ աշխատաժամում"), pg.inner_text("#big .l"))
+    check(18, "estimate note names the ILO", "ԱՄԿ" in pg.inner_text("#estLine"), pg.inner_text("#estLine"))
     pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(200)
     txt = pg.inner_text("body")
     check(19, "English: no Armenian letters in titles and notes", not re.search("[Ա-և]", pg.inner_text("#title") + pg.inner_text("#stand") + pg.inner_text("#method") + pg.inner_text("#tLine")))

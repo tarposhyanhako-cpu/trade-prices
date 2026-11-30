@@ -41,18 +41,13 @@ with sync_playwright() as p:
     note(who, "publishing and update dates shown only once (in the header)", pg.locator("#dates").count() == 0 and "Առաջին հրապարակում" not in pg.inner_text("body"))
     note(who, "sees that Armenia's numbers come from Armstat", "Հայաստանի տվյալների աղբյուրը Արմստատն է" in pg.inner_text("#intro"))
     note(who, "no label said twice in the header", pg.inner_text("header").count("Տվյալների բազա") <= 1, pg.inner_text("header")[:120])
-    for m in ["gdp_pw", "gdp_pc", "tfp_rel", "k_ph", "avh", "gdp_ph"]:
-        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(200)
-        note(who, f"tab {m} changes the big number and the chart", pg.locator("#line svg path").count() > 0 and pg.inner_text("#big .v") != "")
+    note(who, "sees one clear measure: labour productivity, GDP per hour worked", pg.locator("button[data-m]").count() == 0 and pg.inner_text("#tEx") == "Աշխատանքի արտադրողականություն" and pg.inner_text("#big .l").startswith("ՀՆԱ մեկ աշխատաժամում"), pg.inner_text("#big .l"))
+    note(who, "is told where the other measures are (Excel)", "Excel" in pg.inner_text("#sEx"), pg.inner_text("#sEx"))
     note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#maxn"),
          pg.inner_text("#maxn") if pg.locator("#maxn").count() else "no Add button and no message")
     pg.click("#chips button[data-x=DEU]"); pg.wait_for_timeout(200)
-    titles_ok = True
-    for m in ["gdp_ph", "gdp_pw", "gdp_pc", "tfp_rel", "k_ph", "avh"]:
-        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(150)
-        name = pg.get_attribute(f"#seg button[data-m={m}]", "title")
-        titles_ok &= pg.inner_text("#tLine").startswith(name) and "1990-2025" in pg.inner_text("#tLine") and pg.inner_text("#tRank").startswith(name)
-    note(who, "every chart and ranking title names its measure and years", titles_ok, pg.inner_text("#tLine"))
+    titles_ok = pg.inner_text("#tLine") == "ՀՆԱ մեկ աշխատաժամում, 1990-2025" and pg.inner_text("#tRank").startswith("ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների,")
+    note(who, "chart and ranking titles name the measure and years", titles_ok, pg.inner_text("#tLine") + " | " + pg.inner_text("#tRank"))
     note(who, "reads only Armenian terms: no 'TFP' on the Armenian page", "TFP" not in pg.inner_text("body"))
     pg.click("#add"); pg.wait_for_timeout(200)
     pg.click("#panel .it[data-c=KAZ]"); pg.wait_for_timeout(300)
@@ -72,7 +67,6 @@ with sync_playwright() as p:
     arm = next(r for r in ws.iter_rows(values_only=True) if r[0] in ("Armenia", "ARM"))
     last_year = max(i for i, v in enumerate(arm) if isinstance(v, (int, float)) and i > 1)
     xl = arm[last_year]
-    pg.click("#seg button[data-m=gdp_ph]"); pg.wait_for_timeout(200)
     page_v = num(pg.inner_text("#big .v").split("ժամ")[0])
     note(who, "Armenia's latest GDP per hour in Excel = the number on the page", abs(round(xl, 1) - page_v) < 0.051, f"Excel {head[last_year]}: {xl:.2f}, page: {page_v}")
     pg.click("#bCite"); pg.wait_for_timeout(200)
@@ -97,12 +91,11 @@ with sync_playwright() as p:
     pg.screenshot(path=f"{OUT}/4_mark_taps_chart.png")
     tip = pg.inner_text("#line .tip") if pg.is_visible("#line .tip") else ""
     note(who, "tapping the chart shows the year and values", bool(re.match(r"\d{4}", tip)), tip.replace("\n", " | ")[:100])
-    pg.click("#seg button[data-m=gdp_pc]"); pg.wait_for_timeout(300)
     pg.click("#bShare"); pg.wait_for_timeout(300)
     shared = pg.evaluate("navigator.clipboard.readText()")
     note(who, "Share copies a link", shared.startswith("http"), shared)
     pg2 = ctx.new_page(); pg2.goto(shared); pg2.wait_for_selector("#big .v"); pg2.wait_for_timeout(500)
-    note(who, "his editor opens the link and sees the same view", "on" in pg2.get_attribute("#seg button[data-m=gdp_pc]", "class") and "lang=en" in pg2.url)
+    note(who, "his editor opens the link and sees the same view", pg2.evaluate("location.hash") == pg.evaluate("location.hash") and "lang=en" in pg2.url)
     with pg.expect_download() as d:
         pg.click('#btns a[href="productivity.csv"]')
     f = f"{OUT}/mark_download.csv"; d.value.save_as(f)
