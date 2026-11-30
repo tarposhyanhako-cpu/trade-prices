@@ -1,0 +1,42 @@
+city_id,city,country,lat,lon
+1,Yerevan,Armenia,40.181,44.514
+2,Rome,Italy,41.903,12.496
+3,Vienna,Austria,48.208,16.372
+4,Paris,France,48.857,2.352
+5,Berlin,Germany,52.52,13.405
+6,Munich,Germany,48.137,11.575
+7,London,United Kingdom,51.507,-0.128
+8,Madrid,Spain,40.417,-3.704
+9,Barcelona,Spain,41.387,2.17
+10,Amsterdam,Netherlands,52.368,4.904
+11,Brussels,Belgium,50.85,4.352
+12,Prague,Czech Republic,50.076,14.438
+13,Warsaw,Poland,52.23,21.012
+14,Budapest,Hungary,47.498,19.04
+15,Athens,Greece,37.984,23.728
+16,Lisbon,Portugal,38.722,-9.139
+17,Milan,Italy,45.464,9.19
+18,Zurich,Switzerland,47.377,8.542
+19,Geneva,Switzerland,46.204,6.143
+20,Stockholm,Sweden,59.329,18.069
+21,Copenhagen,Denmark,55.676,12.568
+22,Oslo,Norway,59.914,10.752
+23,Helsinki,Finland,60.17,24.938
+24,Dublin,Ireland,53.35,-6.26
+25,Tbilisi,Georgia,41.716,44.783
+26,Moscow,Russia,55.756,37.617
+27,Istanbul,Turkey,41.008,28.978
+28,Dubai,United Arab Emirates,25.205,55.271
+29,Tel Aviv-Yafo,Israel,32.085,34.782
+30,Beirut,Lebanon,33.894,35.502
+31,Tehran,Iran,35.689,51.389
+32,New York,United States,40.713,-74.006
+33,Los Angeles,United States,34.052,-118.244
+34,Toronto,Canada,43.653,-79.383
+35,Tokyo,Japan,35.676,139.65
+36,Singapore,Singapore,1.352,103.82
+37,Sydney,Australia,-33.869,151.209
+38,Kyiv,Ukraine,50.45,30.523
+39,Minsk,Belarus,53.9,27.567
+40,Almaty,Kazakhstan,43.238,76.946
+41,Riga,Latvia,56.95,24.105
