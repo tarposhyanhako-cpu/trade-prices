@@ -60,6 +60,7 @@ svg text{fill:var(--ink);font-size:16px;font-family:"Noto Sans","Noto Sans Armen
 .ax line{stroke:#E2E2E2}
 .est,.src{font-size:17px;margin-top:10px}
 #line,#long{position:relative;touch-action:pan-y}
+.nw{white-space:nowrap}
 .tip{position:absolute;top:44px;background:#fff;border:1.5px solid var(--ink);padding:8px 12px;font-size:16px;line-height:1.45;pointer-events:none;display:none;z-index:5;min-width:170px;box-shadow:2px 4px 12px rgba(0,0,0,.12)}
 .tip b{display:block;font-size:17px;margin-bottom:2px}
 .tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -87,7 +88,7 @@ sup{font-size:16px;line-height:0}
 .it:hover{background:var(--pale)}
 .gh{background:var(--pale);padding:8px 12px;margin:12px 0 4px;font-size:18px;font-weight:700}
 @media(max-width:600px){.stand{font-size:19px}.meta{grid-template-columns:1fr;gap:0}.meta dt{margin-top:6px}
-  h2.head{font-size:30px}.big .v{font-size:48px}.br{grid-template-columns:1fr auto;gap:2px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:84px 1fr 58px}.brand{font-size:17px}}
+  h2.head{font-size:30px}.big .v{font-size:48px}.br{grid-template-columns:1fr auto;gap:2px 12px}.bt{grid-column:1/-1;grid-row:2}.gr{grid-template-columns:84px 1fr 58px}.brand{font-size:17px}.bar{padding:0 14px;gap:10px}.lang{gap:4px}.lang button{padding:4px 10px}}
 @media(max-width:380px){.big .v{font-size:40px}}
 </style>
 </head>
@@ -157,8 +158,8 @@ dec:',',grp:' ',full:'։',
  sub:{gdp_ph:'',gdp_pw:'',gdp_pc:'',tfp_rel:'ԱՄՆ-ի մակարդակը = 100։',k_ph:'',avh:'Ժամ տարեկան։'},
  big:{gdp_ph:'ՀՆԱ մեկ աշխատաժամում',gdp_pw:'Տարեկան ՀՆԱ մեկ զբաղվածի հաշվով',gdp_pc:'ՀՆԱ մեկ շնչի հաշվով',tfp_rel:'ՀԳԱ, ԱՄՆ = 100',k_ph:'Կապիտալի պաշար մեկ աշխատաժամի հաշվով',avh:'Մեկ զբաղվածի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
- of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
- add:'+ Երկիր',maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:m=>`${m}, 1990-2025`,
+ of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,noData:'Այս տարվա տվյալներ չկան',est1:'գնահատական',
+ add:'+ Երկիր',maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:m=>`${m}, <span class="nw">1990-2025</span>`,
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
@@ -202,8 +203,8 @@ dec:'.',grp:',',full:'.',
  sub:{gdp_ph:'',gdp_pw:'',gdp_pc:'',tfp_rel:'United States = 100.',k_ph:'',avh:'Hours a year.'},
  big:{gdp_ph:'GDP per hour worked',gdp_pw:'GDP per person employed, a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Capital stock per hour worked',avh:'Hours worked per person employed'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
- of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
- add:'+ Country',maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:m=>`${m}, 1990-2025`,
+ of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,noData:'No data for this year',est1:'estimate',
+ add:'+ Country',maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:m=>`${m}, <span class="nw">1990-2025</span>`,
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Data start in ${x.map(([y,n])=>`${y} for ${n}`).join(' and ')}.`,
@@ -226,6 +227,7 @@ const dig=()=>({gdp_ph:1,tfp_rel:0,k_ph:0}[M]??0);
 const val=(i,y,m=M)=>{const s=D.series[m][i];if(!s)return null;const v=s[D.years.indexOf(y)];return v==null?null:v};
 const last=(i,m=M)=>{for(let k=D.years.length-1;k>=0;k--){const v=val(i,D.years[k],m);if(v!=null)return [D.years[k],v]}return [null,null]};
 const colOf=i=>i===HOME?'#C8102E':COL[SEL.indexOf(i)]||'#AEAEB2';
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=v=>`${t('unit')[M]==='$'?'$':''}${fmt(v,dig())}`;
 function readHash(){const h=location.hash.slice(1);if(!h)return;const [m,c]=h.split('/');
   if(c!==undefined){SEL=[...new Set(c.split(',').filter(x=>Object.prototype.hasOwnProperty.call(CI,x)&&x!==HOME))].slice(0,4)}}
@@ -242,7 +244,7 @@ function draw(){
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
   $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div>`;
   $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:`<span class="maxn" id="maxn">${t('maxN')}</span>`);
-  $('tLine').textContent=t('tLine')(t('m')[M]);
+  $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));
   const unitNote=(M==='avh'||M==='tfp_rel')?t('sub')[M]:t('usd')+t('full');
   $('sLine').textContent=unitNote;
   const late={};[HOME,...SEL].forEach(i=>{const s=D.series[M][i];if(!s)return;const k=s.findIndex(v=>v!=null);if(k>=0&&D.years[k]>1991)(late[D.years[k]]=late[D.years[k]]||[]).push(nm(i))});
@@ -250,7 +252,7 @@ function draw(){
   lineChart();rank();
   writeHash();
 }
-function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;;v+=st){tk.push(+v.toFixed(10));if(v>=mx-1e-9)break}return tk}
+function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;;v+=st){tk.push(+v.toFixed(10));if(v>=mx-1e-9)break}return tk}
 function padL(tk,W){const w=Math.max(...tk.map(v=>fmt(v,0).length));return Math.max(W<560?40:52,w*9.6+14)}
 let HOUT=null;document.addEventListener('pointerdown',e=>{if(HOUT)HOUT(e)});
 function hover(box,W,H,p,X,Y,xs,ids,get,fv){
@@ -261,7 +263,7 @@ function hover(box,W,H,p,X,Y,xs,ids,get,fv){
     let y=xs[0],d=1e9;xs.forEach(v=>{const dd=Math.abs(X(v)-x);if(dd<d){d=dd;y=v}});
     ln.setAttribute('x1',X(y));ln.setAttribute('x2',X(y));ln.style.display='';
     const rows=ids.map((i,k)=>{const v=get(i,y);if(v==null){dots[k].style.display='none';return null}dots[k].setAttribute('cx',X(y));dots[k].setAttribute('cy',Y(v));dots[k].style.display='';return [i,v]}).filter(Boolean).sort((a,b)=>b[1]-a[1]);
-    tip.innerHTML=`<b>${y}</b>`+(rows.length?rows.map(([i,v])=>`<div><span><i style="background:${colOf(i)}"></i>${nm(i)}</span><span>${fv(v)}</span></div>`).join(''):`<div>-</div>`);
+    tip.innerHTML=`<b>${y}</b>`+(rows.length?rows.map(([i,v])=>`<div><span><i style="background:${colOf(i)}"></i>${nm(i)}</span><span>${fv(v)}</span></div>`).join(''):`<div>${t('noData')}</div>`);
     tip.style.display='block';const left=X(y)*r.width/W;tip.style.left=(left>r.width/2?Math.max(0,left-tip.offsetWidth-14):left+14)+'px'};
   const out=()=>{tip.style.display='none';ln.style.display='none';dots.forEach(c=>c.style.display='none')};
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')out()});HOUT=e=>{if(!svg.contains(e.target))out()};
@@ -277,7 +279,7 @@ function lineChart(){
   ids.slice().reverse().forEach(i=>{const cut=ILO_M.includes(M)&&!(D.no_estimate||[]).includes(i)?D.estimate_from-1:2025,c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,cut)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
     if(cut<2025)g+=`<path d="${path(i,cut,2025)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
     const [ly,lv]=last(i);if(ly)g+=`<circle cx="${X(ly)}" cy="${Y(lv)}" r="5" fill="${c}"/>`});
-  $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')(t('m')[M])}">${g}</svg>`;
+  $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(t('m')[M])}, 1990-2025">${g}</svg>`;
   hover($('line'),W,H,p,X,Y,ys,ids,(i,y)=>val(i,y),v=>money(v)+(t('unit')[M]&&t('unit')[M]!=='$'?' '+t('unit')[M]:''));
 }
 function rank(){

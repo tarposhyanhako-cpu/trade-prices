@@ -182,7 +182,15 @@ with sync_playwright() as p:
     m = ctx.new_page(); m.set_viewport_size({"width": 390, "height": 844})
     m.goto(URL + "?lang=hy"); m.wait_for_timeout(1500)
     r2 = m.evaluate("[...document.querySelectorAll('#map g.lb rect')].map(r=>r.getBoundingClientRect()).map(r=>[r.x,r.y,r.width,r.height])")
-    check(54, "map labels do not overlap (phone)", not any(ov(r2[i], r2[j]) for i in range(len(r2)) for j in range(i)))
+    far = []; overkey = []
+    for h in ["#milk/2,3,4", "#rent1c/25,26,28", "#rent1c/27,31,32", "#rent1c/18,19,22"]:
+        m.goto(URL + "?lang=hy" + h); m.reload(); m.wait_for_timeout(1500)
+        g = m.evaluate("""[...document.querySelectorAll('#map g.lb')].map(g=>{const c=g.querySelector('circle').getBoundingClientRect(),r=g.querySelector('rect').getBoundingClientRect();
+            return [g.querySelector('text').textContent,Math.hypot(c.x+c.width/2-(r.x+r.width/2),c.y+c.height/2-(r.y+r.height/2)),r.bottom]})""")
+        kt = m.evaluate("document.querySelector('#key').getBoundingClientRect().top")
+        far += [(h, x[0], round(x[1])) for x in g if x[1] > 150]; overkey += [(h, x[0]) for x in g if x[2] > kt]
+    check(54, "phone map: labels do not overlap, stay near their city (150 px), never cover the legend",
+          not any(ov(r2[i], r2[j]) for i in range(len(r2)) for j in range(i)) and not far and not overkey, (far[:3], overkey[:3]))
 
     # ---------- choosing cities (61-75) ----------
     go("?lang=hy", f"{first}/")
@@ -229,7 +237,8 @@ with sync_playwright() as p:
     pg.click("#pick"); pg.wait_for_timeout(300)
     check(76, "product button opens the list", pg.is_visible("#sheet.open"))
     check(77, "all 53 products listed", pg.evaluate("document.querySelectorAll('#sl [data-i]').length") == 53)
-    check(78, "products grouped under 8 headings, with group tabs", pg.evaluate("document.querySelectorAll('#sl .gh').length") == len(groups) and pg.evaluate("document.querySelectorAll('#sl .gtabs button').length") == len(groups) + 1)
+    check(78, "products grouped under 8 headings, with group tabs", pg.evaluate("document.querySelectorAll('#sl .gh').length") == len(groups) and pg.evaluate("document.querySelectorAll('#sl .gtabs button').length") == len(groups) + 1
+          and pg.evaluate("(()=>{const p=document.querySelector('#sl').getBoundingClientRect();return [...document.querySelectorAll('#sl .gtabs button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1})})()"))
     check(81, "current product highlighted", pg.evaluate(f"document.querySelector('#sl [data-i=\"{first}\"]').classList.contains('on')"))
     hyn = pg.evaluate("[...document.querySelectorAll('#sl [data-i] .nm')].map(e=>e.textContent)")
     check(85, "product names in Armenian letters", all(ARM.search(n) for n in hyn), [n for n in hyn if not ARM.search(n)][:5])

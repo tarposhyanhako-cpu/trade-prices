@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Գները Երևանում և աշխարհում</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Colours from nature: apricot (Yerevan), leaf green (cheaper), pomegranate red (dearer), tuff stone (page) */
 :root{
@@ -86,7 +88,7 @@ footer a{color:var(--text);font-weight:600}
 /* ---------- Apple product-page look, same as the trade page ---------- */
 :root{--bg:#FFFFFF;--card:#FFFFFF;--text:#1D1D1F;--line:#D2D2D7;--fill:#E8E8ED;--pale:#F5F5F7;
   --home:#1D1D1F;--home-l:#F5F5F7;--good:#248A3D;--bad:#D70015;--land:#E8E8ED;--sea:#FFFFFF}
-html,body{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Noto Sans Armenian","Arial Armenian",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+html,body{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Noto Sans","Noto Sans Armenian","Arial Armenian",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
 .top{display:block;position:sticky;top:0;z-index:15;background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);padding:0}
 .top .in{max-width:1100px;margin:0 auto;padding:0 18px;height:52px;display:flex;align-items:center;gap:14px}
 .brand{font-size:21px;font-weight:600;letter-spacing:.011em}
@@ -129,7 +131,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
   .br{grid-template-columns:1fr auto;gap:6px 12px}.bt{grid-column:1/-1;grid-row:2}.bv{font-size:18px}}
 
 /* product list: group tabs, grey group bands, plain product rows */
-.gtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 10px 14px;position:sticky;top:0;background:#fff;z-index:2}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;padding:4px 10px 14px;position:sticky;top:0;background:#fff;z-index:2}
 .gtabs button{flex:none;border:0;background:var(--fill);border-radius:980px;padding:8px 16px;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap}
 .gtabs button.on{background:var(--text);color:#fff}
 .gh{display:flex;justify-content:space-between;align-items:center;background:var(--pale);margin:10px 0 2px;padding:12px 14px;border-radius:12px;font-size:20px;font-weight:700;letter-spacing:-.01em}
@@ -209,6 +211,7 @@ Promise.all([load(V+'d3.min.js').then(()=>load(V+'topojson-client.min.js')),
   sel=(h[1]?h[1].split(',').map(Number):M.defaults).filter(id=>CI.has(id)&&id!==M.home).slice(0,M.max_compare);
   if(!sel.length)sel=M.defaults.slice(0,3);
   initMap();setLang(L);
+  if(document.fonts)document.fonts.ready.then(()=>render());   // labels are measured again once the web fonts are in
 });
 
 function setLang(l){
@@ -285,7 +288,7 @@ function drawMap(d){
   // frame the chosen cities, with room for the labels
   const lon=d3.extent(pts,p=>p[0]),lat=d3.extent(pts,p=>p[1]),pad=Math.max(4,(lon[1]-lon[0])*.12);
   const box={type:'MultiPoint',coordinates:[[lon[0]-pad,lat[0]-pad*.6],[lon[1]+pad,lat[1]+pad*.6],[lon[0]-pad,lat[1]+pad*.6],[lon[1]+pad,lat[0]-pad*.6]]};
-  proj.fitExtent([[60,70],[W-60,H-60]],box);
+  const nar=W<600;proj.fitExtent([[nar?70:60,nar?110:70],[W-(nar?70:60),H-(nar?100:60)]],box);
   // fill the height with the world where possible, but keep every chosen city inside the frame
   const sb=path.bounds({type:'Sphere'}),sh=sb[1][1]-sb[0][1];
   if(sh<H){const xs=pts.map(p=>proj(p)[0]),span=Math.max(1,d3.max(xs)-d3.min(xs));
@@ -305,21 +308,35 @@ function drawMap(d){
   const segRect=(ax,ay,bx,by,r)=>{for(let t=0;t<=1;t+=.05){const px=ax+(bx-ax)*t,py=ay+(by-ay)*t;if(px>r.x&&px<r.x+r.w&&py>r.y&&py<r.y+r.h)return true}return false};
   const cross=(a,b)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a[0],a[1],b[0])!==o(a[0],a[1],b[1])&&o(b[0],b[1],a[0])!==o(b[0],b[1],a[1])};
   const ov=(r,u)=>!(r.x+r.w+4<u.x||u.x+u.w+4<r.x||r.y+r.h+4<u.y||u.y+u.h+4<r.y);
-  const cost=(r,x,y,dist)=>{const e=[x,y],m=[r.x+r.w/2,r.y+r.h/2];let c=dist;
+  const cost=(r,x,y,dist)=>{const e=[x,y],m=[r.x+r.w/2,r.y+r.h/2];let c=dist*(narrow?3:1);
     used.forEach(u=>{if(ov(r,u))c+=10000;if(segRect(x,y,m[0],m[1],u))c+=800});
     dots.forEach(([px,py])=>{if(px>r.x-8&&px<r.x+r.w+8&&py>r.y-8&&py<r.y+r.h+8)c+=3000});
     segs.forEach(([a,b])=>{if(segRect(a[0],a[1],b[0],b[1],r))c+=800;if(cross([a,b],[e,m]))c+=300});return c};
-  const lab=ids.map((id,k)=>{const[x,y]=dots[k],v=d[id],p=v?v[0]:null;
+  // every label gets a list of possible positions; then all labels are placed together (best combination):
+  // short lines, no label on top of another label or dot, no line through a label, lines not crossing
+  const bot=narrow?($('key').offsetHeight||60)+18:48,fit=r=>r.x>=4&&r.x+r.w<=W-4&&r.y>=4&&r.y+r.h<=H-bot;
+  const info=ids.map((id,k)=>{const[x,y]=dots[k],v=d[id],p=v?v[0]:null;
     const dd=id===M.home?null:diff(p,H0),pc=dd?`${dd.r>0?'+':dd.r<0?'−':''}${Math.abs(dd.r)}%`:'';
     const text=narrow?(id===M.home?cname(id):`${cname(id)}  ${pc}`):`${cname(id)}  ${amd(p)} ֏${pc?'  '+pc:''}`;
-    const w=measure(text)+28,h=34,fit=r=>r.x>=4&&r.x+r.w<=W-4&&r.y>=4&&r.y+r.h<=H-48;
-    let best=null,bc=1e9;
-    for(const dist of [14,30,50,75,105,140,180,230])for(const a of [-90,90,-30,-150,30,150,0,180,-60,-120,60,120]){
+    const w=measure(text)+28,h=34,cand=[];
+    for(const dist of [12,24,40,60,85,115,150,190])for(const a of [-90,90,-30,-150,30,150,0,180,-60,-120,60,120]){
       const ra=a*Math.PI/180,cx=x+Math.cos(ra)*(dist+w/2*Math.abs(Math.cos(ra))),cy=y+Math.sin(ra)*(dist+h/2*Math.abs(Math.sin(ra)));
-      const r={x:cx-w/2,y:cy-h/2,w,h};if(!fit(r))continue;const c=cost(r,x,y,dist);if(c<bc){bc=c;best=r}}
-    if(!best)best={x:Math.max(4,Math.min(W-w-4,x-w/2)),y:Math.max(4,Math.min(H-h-48,y-h-14)),w,h};
-    used.push(best);segs.push([[x,y],[best.x+best.w/2,best.y+best.h/2]]);
-    return {id,x,y,r:best,text,cls:id===M.home?'home':dd?dd.cls:'same'}});
+      const r={x:cx-w/2,y:cy-h/2,w,h};if(!fit(r))continue;
+      let c=dist*(narrow?3:1.5);dots.forEach(([px,py])=>{if(px>r.x-8&&px<r.x+r.w+8&&py>r.y-8&&py<r.y+r.h+8)c+=3000});
+      cand.push({r,c,m:[cx,cy]})}
+    cand.sort((a,b)=>a.c-b.c);
+    if(!cand.length){const r={x:Math.max(4,Math.min(W-w-4,x-w/2)),y:Math.max(4,Math.min(H-h-bot,y-h-14)),w,h};cand.push({r,c:5000,m:[r.x+w/2,r.y+h/2]})}
+    return {id,x,y,text,cls:id===M.home?'home':dd?dd.cls:'same',cand:cand.slice(0,14)}});
+  const pair=(A,a,B,b)=>{let c=0;if(ov(a.r,b.r))c+=10000;
+    if(segRect(A.x,A.y,a.m[0],a.m[1],b.r))c+=800;if(segRect(B.x,B.y,b.m[0],b.m[1],a.r))c+=800;
+    if(cross([[A.x,A.y],a.m],[[B.x,B.y],b.m]))c+=400;return c};
+  let bestC=1e12,bestPick=info.map(()=>0);const pick=[];
+  const t0=performance.now();
+  (function go(k,acc){if(acc>=bestC||performance.now()-t0>120)return;if(k===info.length){bestC=acc;bestPick=pick.slice();return}
+    for(let q=0;q<info[k].cand.length;q++){const a=info[k].cand[q];let c=acc+a.c;
+      for(let j=0;j<k&&c<bestC;j++)c+=pair(info[k],a,info[j],info[j].cand[pick[j]]);
+      if(c<bestC){pick[k]=q;go(k+1,c)}}})(0,0);
+  const lab=info.map((L0,k)=>({id:L0.id,x:L0.x,y:L0.y,r:L0.cand[bestPick[k]].r,text:L0.text,cls:L0.cls}));
   const fill={home:'var(--home)',good:'var(--good)',bad:'var(--bad)',same:'var(--text)'};
   if(gm.select('.leaders').empty())gm.insert('g','.labels').attr('class','leaders');
   gm.select('.leaders').selectAll('line').data(lab,d=>d.id).join('line').attr('x1',d=>d.x).attr('y1',d=>d.y).attr('x2',d=>d.r.x+d.r.w/2).attr('y2',d=>d.r.y+d.r.h/2).attr('stroke',d=>fill[d.cls]).attr('stroke-width',2);
@@ -331,7 +348,7 @@ function drawMap(d){
 }
 
 const MC=document.createElement('canvas').getContext('2d');
-function measure(s){MC.font='700 16px Inter,"Noto Sans Armenian",Arial,sans-serif';return MC.measureText(s).width}
+function measure(s){const lb=document.querySelector('#map g.lb text')||document.body;MC.font='700 16px '+getComputedStyle(lb).fontFamily;return MC.measureText(s).width}
 
 /* ---------- choosing a product or a city ---------- */
 function openSheet(mode){sheetMode=mode;$('sheet').classList.add('open');$('sq').value='';$('sq').placeholder=t(mode==='city'?'findC':'findP');fillSheet('');setTimeout(()=>$('sq').focus(),50)}
