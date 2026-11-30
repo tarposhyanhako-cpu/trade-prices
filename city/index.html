@@ -185,7 +185,7 @@ let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'
 const STILL=new URLSearchParams(location.search).has('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 let M=null,C=[],CI=new Map(),P={},item='rent3o',sel=[],WORLD=null,sheetMode=null,sheetGroup='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const amd=x=>x==null?'–':(x<100?x.toLocaleString(t('loc'),{maximumFractionDigits:1}):Math.round(x).toLocaleString(t('loc')));
+const amd=x=>x==null?'-':(x<100?x.toLocaleString(t('loc'),{maximumFractionDigits:1}):Math.round(x).toLocaleString(t('loc')));
 const cname=id=>{const c=CI.get(id);return c?(L==='hy'?c[2]:c[1]):''};
 const ccountry=id=>{const c=CI.get(id);return c?(L==='hy'?c[4]:c[3]):''};
 const itemOf=id=>M.items.find(i=>i.id===id);
@@ -245,7 +245,7 @@ function countUp(el,to){
 // big Yerevan price at the top
 function drawHome(d){
   const v=d[M.home],p=v?v[0]:null;
-  $('homep').innerHTML=`<div class="hl">${esc(isPay()?cname(M.home):t('inYer')(cname(M.home)))}</div><div class="hp"><span data-v="${p==null?'':p}">–</span><small>֏</small></div>${p!=null&&v[1]!=null&&v[1]<M.min_points?`<div class="few">~ ${t('few')}</div>`:''}`;
+  $('homep').innerHTML=`<div class="hl">${esc(isPay()?cname(M.home):t('inYer')(cname(M.home)))}</div><div class="hp"><span data-v="${p==null?'':p}">-</span><small>֏</small></div>${p!=null&&v[1]!=null&&v[1]<M.min_points?`<div class="few">~ ${t('few')}</div>`:''}`;
   const s_=$('homep').querySelector('[data-v]');countUp(s_,s_.dataset.v===''?null:+s_.dataset.v);
 }
 // all chosen cities as bars, cheapest first; Yerevan in black, others green (cheaper) or red (dearer)

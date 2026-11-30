@@ -282,7 +282,7 @@ let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy
 let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null,RC=null,cmpY=0,CMP=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
-const fmtP=x=>x==null||!isFinite(x)?'–':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
+const fmtP=x=>x==null||!isFinite(x)?'-':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
 const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const MHY=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սեպ','հոկ','նոյ','դեկ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mabs=i=>(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;
@@ -376,7 +376,7 @@ function compute(a=from,b=to,drop=null){
 /* ---------- render ---------- */
 function chg(a,b){if(a==null||!(b>0))return a>0&&b===0?`<span class="chg up">${t('newm')}</span>`:'';const p=(a/b-1)*100,r=Math.round(p);
   return `<span class="chg ${r>0?'up':r<0?'dn':'eq'}"><i class="ar">${r>0?'▲ ':r<0?'▼ ':''}</i>${r>0?'+':r<0?'−':''}${Math.abs(r)}%</span>`}
-function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12);return y1===y2?String(y1):`${y1}–${y2}`}
+function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12);return y1===y2?String(y1):`${y1}-${y2}`}
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
@@ -404,8 +404,8 @@ function render(fit){
   const fact=(v,lab,cv)=>`<div><b>${t('vfmt')(v)}</b>${lab}${C?`<span class="was">${pyr()}${L==='hy'?'՝':':'} ${t('vfmt')(cv)} ${chg(v,cv)}</span>`:''}</div>`;
   $('answer').innerHTML=`<div>
       <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small>${C?chg(tot.pkg,C.pkg):''}</div>
-      <div class="plabel">${t('avg_'+flow)} · ${mname(from)} – ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
-      ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
+      <div class="plabel">${t('avg_'+flow)} · ${mname(from)} - ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
+      ${C?`<div class="cmpline">${mname(CMP.a)} - ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
       ${noC?`<div class="gap">${t('nocmp')}</div>`:''}</div>
       <div class="facts">${fact(tot.v,t('value'),C&&C.v)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);
@@ -449,7 +449,7 @@ function drawTable(){
   let show=showAll?rows:rows.slice(0,8);
   if(openC!=null&&!show.some(a=>a.c===openC))show=[...show,rows.find(a=>a.c===openC)];
   $('ct').innerHTML=`<tr><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th>${CP?`<th class="n">${t('chgcol')}</th>`:''}</tr>`+
-    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${pname(a.c)}</td><td class="n"><b>${a.lost?'—':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
+    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${pname(a.c)}</td><td class="n"><b>${a.lost?'-':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
       (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det"><div class="bh"><h2>${pname(a.c)}</h2><div style="display:flex;align-items:center"><div class="seg"><button data-m="Y" class="${tsMode==='Y'?'on':''}">${t('yearly')}</button><button data-m="M" class="${tsMode==='M'?'on':''}">${t('monthly')}</button></div><button class="x" aria-label="close">×</button></div></div><svg id="dsv"></svg></div></td></tr>`:'')).join('');
   $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>openCountry(+tr.dataset.c,false));
@@ -508,9 +508,9 @@ function download(kind){
   }
   const go=()=>{
     const wb=XLSX.utils.book_new();
-    const sum=[[D.code,rec.hs],[D.product,prodName(rec)],[D.flow,t(flow==='X'?'export':'import')],[D.period,`${ym(from)} – ${ym(to)}`],
+    const sum=[[D.code,rec.hs],[D.product,prodName(rec)],[D.flow,t(flow==='X'?'export':'import')],[D.period,`${ym(from)} - ${ym(to)}`],
       [D.avg,R.tot.pkg!=null?+R.tot.pkg.toFixed(4):''],[D.value,Math.round(R.tot.v)],[D.kg,Math.round(R.tot.kg)],
-      ...(RC?[[],[D.period,`${ym(CMP.a)} – ${ym(CMP.b)}`],[D.avg,RC.tot.pkg!=null?+RC.tot.pkg.toFixed(4):''],[D.value,Math.round(RC.tot.v)],[D.kg,Math.round(RC.tot.kg)]]:[]),[],[D.src]];
+      ...(RC?[[],[D.period,`${ym(CMP.a)} - ${ym(CMP.b)}`],[D.avg,RC.tot.pkg!=null?+RC.tot.pkg.toFixed(4):''],[D.value,Math.round(RC.tot.v)],[D.kg,Math.round(RC.tot.kg)]]:[]),[],[D.src]];
     const ws1=XLSX.utils.aoa_to_sheet(sum);ws1['!cols']=[{wch:24},{wch:80}];
     const ws2=XLSX.utils.aoa_to_sheet([head,...rows]);ws2['!cols']=[{wch:10},{wch:28},{wch:16},{wch:16},{wch:14},{wch:12},{wch:8}];
     XLSX.utils.book_append_sheet(wb,ws1,D.summary.slice(0,31));XLSX.utils.book_append_sheet(wb,ws2,D.data.slice(0,31));

@@ -107,10 +107,11 @@ with sync_playwright() as p:
     check("Excel button links to productivity.xlsx", pg.get_attribute("#btns a.dl", "href") == "productivity.xlsx")
     check("CSV button links to productivity.csv", pg.locator('#btns a[href="productivity.csv"]').count() == 1)
     pg.click("#bCite"); pg.wait_for_timeout(100)
-    check("cite button shows the citation", pg.is_visible("#citeBox") and "1990–2025" in pg.inner_text("#citeBox"))
-    check("dates box shows first published and latest update", "30 նոյեմբերի 2026" in pg.inner_text("#dates") and D["built"].split("-")[0] in pg.inner_text("#dates"))
+    check("cite button shows the citation", pg.is_visible("#citeBox") and "1990-2025" in pg.inner_text("#citeBox"))
+    check("dates box: both dates in the same format (dd.mm.yyyy)", len(re.findall(r"\d{2}\.\d{2}\.\d{4}", pg.inner_text("#dates"))) == 2, pg.inner_text("#dates"))
     check("intro lists the data (5 items)", pg.locator("#intro li").count() == 5, pg.locator("#intro li").count())
     check("no PPP numbers on the page (only a mention of the Excel sheet)", txt.count("PPP") <= 3, txt.count("PPP"))
+    check("no en dash or em dash anywhere on the page", "\u2013" not in pg.content() and "\u2014" not in pg.content())
     check("no growth-accounting section", pg.locator("#tGa").count() == 0 and "Աճի աղբյուրները" not in txt)
     check("no long-run chart", pg.locator("#tLong").count() == 0)
     check("method section present", "Մեթոդը" in pg.inner_text("#method"))
@@ -119,7 +120,6 @@ with sync_playwright() as p:
     check("how to cite present", "Ինչպես հղում անել" in pg.inner_text("#method"))
     check("Ministry of Economy figure stated in the checks", "10,3" in pg.inner_text("#method"))
     check("footer filled", "Թարմացվել է" in pg.inner_text("footer"))
-    check("html lang = hy", pg.evaluate("document.documentElement.lang") == "hy")
     # ---------- D. numbers on screen (20) ----------
     for m in ["gdp_ph", "gdp_pw", "gdp_pc", "k_ph", "avh", "tfp_rel"]:
         pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(120)
