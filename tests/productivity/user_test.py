@@ -99,6 +99,7 @@ with sync_playwright() as p:
     pg.screenshot(path=f"{OUT}/3_mark_phone_english.png")
     note(who, "page switches to English", "Productivity" in pg.inner_text("#title"), pg.inner_text("#title"))
     note(who, "no sideways scrolling on the phone", pg.evaluate("document.documentElement.scrollWidth") <= 390)
+    note(who, "big number label matches the Armenian one (GDP per hour worked)", pg.inner_text("#big .l").startswith("GDP per hour worked"), pg.inner_text("#big .l"))
     note(who, "chart subtitle reads cleanly (no text glued in)", "Up to 4" not in pg.inner_text("#sLine") and not re.search(r"[a-z][A-Z]", pg.inner_text("#sLine")), pg.inner_text("#sLine"))
     note(who, "no instruction line above the chart", "Move the mouse" not in pg.inner_text("#line") and "Մկնիկը" not in pg.inner_text("#line"))
     pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
