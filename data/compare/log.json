@@ -1,10 +1,6 @@
 {
-  "calls": 162,
+  "calls": 145,
   "jobs_total": 900,
-  "jobs_done": 755,
-  "errors": [
-    {
-      "error": "Failed to perform HTTP request.\nCaused by error in `curl::curl_fetch_memory()`:\n! Timeout was reached [comtradeapi.un.org]:\nOperation timed out after 240002 milliseconds with 12320768 bytes received"
-    }
-  ]
+  "jobs_done": 900,
+  "errors": []
 }
