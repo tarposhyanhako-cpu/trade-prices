@@ -22,7 +22,7 @@ def last(m, i):
 GEN = {"GEO": "Վրաստանի", "TUR": "Թուրքիայի", "POL": "Լեհաստանի", "DEU": "Գերմանիայի", "USA": "ԱՄՆ-ի", "GBR": "Միացյալ Թագավորության", "RUS": "Ռուսաստանի", "AZE": "Ադրբեջանի"}
 check(2, "27 countries and years 1990-2025", len(iso) == 27 and yrs[0] == 1990 and yrs[-1] == 2025)
 check(3, "every series has one value per year", all(len(D["series"][m][c]) == len(yrs) for m in D["series"] for c in iso))
-check(4, "Armenia: TFP from 2005 to 2025, none before 2005 (no hours data)", D["series"]["tfp_rel"]["ARM"][yrs.index(2004)] is None and all(v is not None for v in D["series"]["tfp_rel"]["ARM"][yrs.index(2005):]))
+check(4, "Armenia: TFP exactly 2008-2024 (Armstat employment and hours)", [y for y, v in zip(yrs, D["series"]["tfp_rel"]["ARM"]) if v is not None] == list(range(2008, 2025)))
 check(5, "Moldova shows no per-worker, per-hour or TFP values", all(v is None for m in ["gdp_pw", "gdp_ph", "tfp_rel"] for v in D["series"][m]["MDA"]))
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     check(6, "no script errors", not errs, errs)
     y, v = last("gdp_ph", "ARM")
     check(7, "big number = Armenia GDP per hour, latest year", abs(num(pg.inner_text("#big .v")) - v) < 0.051, (pg.inner_text("#big .v"), v))
-    check(8, "latest year marked as an estimate", "գնահատական" in pg.inner_text("#big .l"), pg.inner_text("#big .l"))
+    check(8, "Armenia's latest year is Armstat data, not marked as an estimate", "2024" in pg.inner_text("#big .l") and "գնահատական" not in pg.inner_text("#big .l"), pg.inner_text("#big .l"))
     s = pg.inner_text("#big .s"); ok = True
     for c in ["GEO", "TUR", "POL", "DEU"]:
         r = v / D["series"]["gdp_ph"][c][yrs.index(y)]

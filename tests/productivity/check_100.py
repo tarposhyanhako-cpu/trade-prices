@@ -41,20 +41,21 @@ check("Armenia 2024 per hour within 3% of the Ministry of Economy ($10.3)", abs(
 check("United States TFP = 100 in every year", all(v is None or abs(v - 100) < 0.01 for v in D["series"]["tfp_rel"]["USA"]))
 check("Moldova: no per-worker, per-hour, capital or TFP values", all(v is None for m in ["gdp_pw", "gdp_ph", "k_ph", "tfp_rel"] for v in D["series"][m]["MDA"]))
 check("Ukraine: no per-hour values after 2021", all(v is None for v in D["series"]["gdp_ph"]["UKR"][yrs.index(2022):]))
-check("Armenia: per-hour values 2005-2025, none before", D["series"]["gdp_ph"]["ARM"][yrs.index(2004)] is None and all(v is not None for v in D["series"]["gdp_ph"]["ARM"][yrs.index(2005):]))
+A = D["series"]["gdp_ph"]["ARM"]
+check("Armenia (Armstat): per-hour values exactly 2008-2024", [y for y, v in zip(yrs, A) if v is not None] == list(range(2008, 2025)))
 check("hours per worker between 1,300 and 2,700", all(v is None or 1300 <= v <= 2700 for c in iso for v in D["series"]["avh"][c]))
 check("employed per 100 people between 20 and 65", all(v is None or 20 <= v <= 65 for c in iso for v in D["series"]["emp_rate"][c]))
-check("estimates start in 2024", D["estimate_from"] == 2024 and all((r["estimate"] == "TRUE") == (int(r["year"]) >= 2024) for r in CSV))
+check("estimates: 2024-2025 for the 26 ILO countries, none for Armenia (Armstat)", D["estimate_from"] == 2024 and D.get("no_estimate") == ["ARM"] and all((r["estimate"] == "TRUE") == (int(r["year"]) >= 2024 and r["iso3"] != "ARM") for r in CSV))
 check("country names in Armenian and English all filled", all(HY[c] and EN[c] for c in iso))
 check("country groups are the 5 expected ones", {c["group"] for c in D["countries"]} == {"Armenia", "Neighbours", "Former USSR", "New EU members", "Advanced economies"})
 check("build date is recent (within 10 days)", (time.time() - time.mktime(time.strptime(D["built"], "%Y-%m-%d"))) < 10 * 86400, D["built"])
-check("csv has the 12 variables", {r["variable"] for r in CSV} == {"gdp_per_person_usd", "gdp_per_worker_usd", "gdp_per_hour_usd", "capital_per_hour_usd", "gdp_per_person_ppp", "gdp_per_worker_ppp", "gdp_per_hour_ppp", "capital_per_hour_ppp", "hours_per_worker", "employment_per_100_people", "tfp_us_100", "tfp_index_2005_100"})
+check("csv has the 12 variables", {r["variable"] for r in CSV} == {"gdp_per_person_usd", "gdp_per_worker_usd", "gdp_per_hour_usd", "capital_per_hour_usd", "gdp_per_person_ppp", "gdp_per_worker_ppp", "gdp_per_hour_ppp", "capital_per_hour_ppp", "hours_per_worker", "employment_per_100_people", "tfp_us_100", "tfp_index_2010_100"})
 
 # ---------- B. Excel and downloads (15) ----------
 import openpyxl
 XL = os.path.join(R, "data", "productivity", "productivity.xlsx")
 wb = openpyxl.load_workbook(XL)  # fails here if the file does not open
-need = ["Read me", "GDP per person (US$)", "GDP per worker (US$)", "GDP per hour (US$)", "Capital per hour (US$)", "Hours per worker", "Employed per 100 people", "TFP (United States = 100)", "TFP index (2005 = 100)", "Cross-check", "Published figures", "PPP", "PPP long run (Maddison)"]
+need = ["Read me", "GDP per person (US$)", "GDP per worker (US$)", "GDP per hour (US$)", "Capital per hour (US$)", "Hours per worker", "Employed per 100 people", "TFP (United States = 100)", "TFP index (2010 = 100)", "Cross-check", "Published figures", "PPP", "PPP long run (Maddison)"]
 check("Excel has all expected sheets", all(s in wb.sheetnames for s in need), wb.sheetnames)
 z = zipfile.ZipFile(XL); names = set(z.namelist()); dangling = []
 for n in names:
@@ -138,7 +139,8 @@ with sync_playwright() as p:
         rows = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>[x.dataset.r,x.querySelector('.bv').innerText])")
         want = sorted([(exp(m, c, yy), c) for c in iso if exp(m, c, yy) is not None], reverse=True)
         d = 1 if m == "gdp_ph" else 0
-        check(f"ranking {m} {yy}: countries, order and values", [r[0] for r in rows] == [w[1] for w in want] and all(abs(num(r[1]) - round(w[0], d)) <= 0.51 * 10 ** -d for r, w in zip(rows, want)))
+        bad = [(r, w) for r, w in zip(rows, want) if r[0] != w[1] or abs(num(r[1]) - round(w[0], d)) > 0.51 * 10 ** -d]
+        check(f"ranking {m} {yy}: countries, order and values", len(rows) == len(want) and not bad, (len(rows), len(want), bad[:3]))
     pg.click("#seg button[data-m=gdp_ph]"); pg.wait_for_timeout(150)
     check("ranking shows the latest year, with no year slider", pg.locator("#ry").count() == 0 and str(last("gdp_ph", "ARM")[0]) in pg.inner_text("#tRank"))
     check("ranking names countries without data (Moldova, Ukraine)", all(HY[c] in pg.inner_text("#sRank") for c in ["MDA", "UKR"]))
@@ -152,7 +154,7 @@ with sync_playwright() as p:
         check(f"hover box {yy}: every country's value right", okt, tip.replace("\n", " | "))
     pg.mouse.move(5, 5); pg.wait_for_timeout(100)
     check("hover box hides when the mouse leaves", not pg.is_visible("#line .tip"))
-    check("line chart: dashed estimate lines for 5 countries", pg.locator("#line path[stroke-dasharray]").count() == 5)
+    check("line chart: dashed estimate lines for the 4 ILO countries, solid line for Armenia", pg.locator("#line path[stroke-dasharray]").count() == 4 and pg.locator('#line path[stroke-dasharray][stroke="#C8102E"]').count() == 0)
     # ---------- E. interaction (13) ----------
     check("default countries: Georgia, Türkiye, Poland, Germany", pg.evaluate("location.hash") == "#gdp_ph/GEO,TUR,POL,DEU")
     check("4 countries chosen: Add button replaced by a line saying how to add another", pg.locator("#add").count() == 0 and pg.is_visible("#maxn"))

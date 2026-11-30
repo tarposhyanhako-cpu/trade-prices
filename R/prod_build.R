@@ -64,6 +64,29 @@ x <- x[year >= Y0]
 # the ILO 2005 level moved back with the PWT change. Elsewhere hours, GDP per hour, capital per hour and TFP start in 2005.
 x[, avh := { b <- which(year == 2005)[1]; ifelse(year >= 2005, avh_ilo, ifelse(!is.na(avh_pwt) & !is.na(avh_pwt[b]), avh_ilo[b] * avh_pwt / avh_pwt[b], NA_real_)) }, by = iso3]
 x[, hours_source := fifelse(year >= 2005, "ILO", fifelse(!is.na(avh), "ILO 2005 level, PWT 11 change", ""))]
+# Armenia: Armstat for GDP, population, employment and hours (R/prod_armstat.R makes armstat.csv from the statbank answers).
+#   GDP in US$ and drams: SNA 2008 for 2012-2025; 2000-2011 from SNA 1993, moved to the SNA 2008 level of 2012 (same ratio every year).
+#   GDP in constant 2021 PPP $: Armstat volume index (SNA 1993 for 2001-2012, SNA 2008 for 2013-2025) on the World Bank 2021 level.
+#   Employed persons and weekly hours actually worked: Labour Force Survey 2008-2024 (method revised in 2018, 19th ICLS).
+#   Years Armstat does not publish (GDP before 2000, employment and hours before 2008 and in 2025) are left empty.
+#   Capital stays as for the other countries (World Bank investment).
+am <- dcast(fread(file.path(S, "armstat.csv")), year ~ series, value.var = "value")
+if (!all(2000:2025 %in% am$year)) stopf("armstat.csv does not cover 2000-2025")
+r12 <- am[year == 2012, gdp_usd_m_sna2008 / gdp_usd_m_sna1993]
+am[, `:=`(gdp_usd = 1e6 * fifelse(year >= 2012, gdp_usd_m_sna2008, gdp_usd_m_sna1993 * r12),
+          pop_a = 1e3 * fifelse(year >= 2012, pop_000_sna2008, pop_000_sna1993),
+          vol = fifelse(year >= 2013, gdp_volume_prev100_sna2008, gdp_volume_prev100_sna1993) / 100,
+          emp_a = 1e3 * employed_000_lfs, avh_a = 52 * weekly_hours_lfs)]
+setorder(am, year); am <- am[year >= 2000]
+am[, vol := cumprod(fifelse(year == 2000, 1, vol))]
+y21 <- x[iso3 == "ARM" & year == 2021, gdp]
+if (!length(y21) || is.na(y21)) stopf("World Bank 2021 PPP GDP for Armenia missing")
+am[, gdp_ppp := y21 * vol / vol[year == 2021]]
+x <- merge(x, am[, .(iso3 = "ARM", year, a_gdp_usd = gdp_usd, a_pop = pop_a, a_gdp = gdp_ppp, a_emp = emp_a, a_avh = avh_a)], by = c("iso3", "year"), all.x = TRUE)
+x[iso3 == "ARM", `:=`(gdp = a_gdp, gdp_cd = a_gdp_usd, pop = a_pop, gdp_pc_cd = a_gdp_usd / a_pop, gdp_pc_wb = a_gdp / a_pop,
+                      emp = a_emp, avh = a_avh, hours_source = fifelse(is.na(a_avh), "", "Armstat"))]
+x[, c("a_gdp_usd", "a_pop", "a_gdp", "a_emp", "a_avh") := NULL]
+setorder(x, iso3, year)
 # Moldova: ILO employment (1.7 million, 70% of the population) covers more territory than World Bank GDP and population
 # (inconsistency between the sources). Per-worker, per-hour and TFP values are therefore not shown for Moldova.
 x[iso3 == "MDA", emp := NA_real_]
@@ -75,8 +98,8 @@ x[, `:=`(gdp_pc = gdp_pc_wb, gdp_pw = gdp / emp, gdp_ph = gdp / hours, emp_rate 
          tfp = gdp / ((Ks + Ke)^ALPHA * hours^(1 - ALPHA)))]
 us <- x[iso3 == "USA", .(year, tfp_us = tfp)]
 x <- merge(x, us, by = "year", all.x = TRUE)[, tfp_rel := 100 * tfp / tfp_us]
-x[, tfp_idx := 100 * tfp / tfp[year == 2005], by = iso3]
-x[, estimate := year >= 2024]   # 2024-2025: ILO projections from incomplete survey data
+x[, tfp_idx := 100 * tfp / tfp[year == 2010], by = iso3]
+x[, estimate := year >= 2024 & iso3 != "ARM"]   # 2024-2025: ILO projections from incomplete survey data (Armenia: Armstat, no projections)
 setorder(x, iso3, year)
 x <- merge(x, cty, by = "iso3")
 
@@ -124,16 +147,17 @@ checks <- list(); add <- function(id, ok, text) checks[[length(checks) + 1]] <<-
 add("method_constants", ALPHA == 0.3 && DS == 0.025 && DE == 0.10 && G0 == 0.03, "Capital share 0.3, depreciation 2.5% (structures) and 10% (equipment), starting growth 3%, as in the method.")
 add("one_row_per_year", x[, .N, by = iso3][, all(N == Y1 - Y0 + 1)] && uniqueN(x$iso3) == nrow(cty), sprintf("Every one of the %d countries has exactly one row for each year %d-%d.", nrow(cty), Y0, Y1))
 cover <- x[is.finite(tfp), .(from = min(year), to = max(year), n = .N), by = iso3]
-add("coverage", x[year %in% 2005:2025 & !iso3 %in% c("MDA", "UKR"), all(is.finite(tfp))] && x[iso3 == "UKR" & year %in% 2005:2021, all(is.finite(tfp))] && x[, all(is.finite(gdp_pc))],
-    sprintf("GDP per person for every country 1990-2025. TFP for every country 2005-2025 (Ukraine to 2021; Moldova not shown); before 2005 for %d countries with official hours.", cover[from < 2005, .N]))
-c23 <- cross[!is.na(gdp_ph_2023) & !is.na(gdp_ph_2023_ILO)]
+add("coverage", x[year %in% 2005:2025 & !iso3 %in% c("MDA", "UKR", "ARM"), all(is.finite(tfp))] && x[iso3 == "UKR" & year %in% 2005:2021, all(is.finite(tfp))] &&
+    x[iso3 == "ARM" & year %in% 2008:2024, all(is.finite(tfp))] && x[iso3 != "ARM", all(is.finite(gdp_pc))] && x[iso3 == "ARM" & year >= 2000, all(is.finite(gdp_pc_usd))],
+    sprintf("GDP per person for every country 1990-2025 (Armenia 2000-2025, Armstat). TFP for every country 2005-2025 (Armenia 2008-2024, Armstat; Ukraine to 2021; Moldova not shown); before 2005 for %d countries with official hours.", cover[from < 2005, .N]))
+c23 <- cross[!is.na(gdp_ph_2023) & !is.na(gdp_ph_2023_ILO) & iso3 != "ARM"]   # Armenia uses Armstat hours, not the ILO's
 gap <- c23[, .(en, gap = 100 * (gdp_ph_2023 / gdp_ph_2023_ILO - 1))]
 add("ilo_per_hour", all(abs(gap$gap) < 8),
     sprintf("GDP per hour 2023 within 8%% of ILO published for all %d countries; above 3%%: %s. Hours and employment are the ILO's own, so the gaps come from the GDP figures the ILO used (inconsistency).",
             nrow(gap), paste(gap[abs(gap) >= 3, sprintf("%s %+.1f%%", en, gap)], collapse = ", ")))
 arm <- cross[iso3 == "ARM"]
-add("imf_armenia", abs(arm$tfp_growth_2012_22 - 2.9) < 0.5 && abs(arm$tfp_growth_2017_22 - 2.7) < 0.5,
-    sprintf("Armenia TFP growth %.1f%% (2012-22) and %.1f%% (2017-22); IMF Selected Issues 2023: 2.9%% (10 years) and 2.7%% (5 years). Allowed gap 0.5 points.", arm$tfp_growth_2012_22, arm$tfp_growth_2017_22))
+add("imf_armenia", abs(arm$tfp_growth_2012_22 - 2.9) < 0.5,
+    sprintf("Armenia TFP growth %.1f%% a year 2012-22; IMF Selected Issues 2023: 2.9%% (10 years). Allowed gap 0.5 points. Not a check: 2017-22 %.1f%% against the IMF's 2.7%%, because Armstat counts 12%% more workers in 2022 than in 2017 and the IMF uses other labour data.", arm$tfp_growth_2012_22, arm$tfp_growth_2017_22))
 ky <- x[year >= 2000 & iso3 != "UKR", .(lo = min(k / gdp), hi = max(k / gdp))]
 add("ky_plausible", ky$lo >= 1 && ky$hi <= 7,
     sprintf("Capital-to-GDP ratio between 1 and 7 in every country from 2000 (%.1f to %.1f). In the 1990s output collapse it reaches %.1f (%s). Ukraine left out: its GDP fell by more than half in the 1990s and again after 2014, while the capital stock does not record war damage, so its ratio stays between 7 and %.1f and its TFP level is less reliable.",
@@ -154,7 +178,7 @@ if (!ok) quit(status = 1)
 # ---------- outputs ----------
 long <- melt(x[, .(iso3, country = en, group, year, estimate,
                    gdp_per_person_usd = gdp_pc_usd, gdp_per_worker_usd = gdp_pw_usd, gdp_per_hour_usd = gdp_ph_usd, capital_per_hour_usd = k_ph_usd,
-                   hours_per_worker = avh, employment_per_100_people = emp_rate, tfp_us_100 = tfp_rel, tfp_index_2005_100 = tfp_idx,
+                   hours_per_worker = avh, employment_per_100_people = emp_rate, tfp_us_100 = tfp_rel, tfp_index_2010_100 = tfp_idx,
                    gdp_per_person_ppp = gdp_pc, gdp_per_worker_ppp = gdp_pw, gdp_per_hour_ppp = gdp_ph, capital_per_hour_ppp = k_ph)],
              id.vars = c("iso3", "country", "group", "year", "estimate"), variable.name = "variable")
 fwrite(long[is.finite(value)][, value := signif(value, 6)], file.path(DIR, "productivity.csv"))
@@ -172,13 +196,15 @@ readme <- c("Productivity in Armenia, its region, Europe and the United States, 
   "",
   "Method",
   "We follow the Long-Term Productivity database of Bergeaud, Cette and Lecat (Review of Income and Wealth, 2016, 62(3): 420-444).",
+  "Armenia's data come from Armstat, the Statistical Committee of the Republic of Armenia. GDP in drams and US dollars, the dram/US dollar rate, population and the GDP volume index come from the national accounts for 2000-2025. Persons employed and weekly hours actually worked come from the Labour Force Survey for 2008-2024. Armstat measures GDP with SNA 2008 from 2012 and with SNA 1993 before. We moved 2000-2011 to the SNA 2008 level with the 2012 ratio (1.066). GDP in constant 2021 PPP dollars is the World Bank 2021 level moved with the Armstat volume index. Armstat revised the Labour Force Survey method in 2018 (19th ICLS). Armstat has no data for earlier years, so GDP before 2000 and employment and hours before 2008 and in 2025 are empty. Armenia's capital is built the same way as for the other countries.",
+  "The data for the other 26 countries come from the World Bank and the ILO, as described below.",
   "GDP comes from the World Bank. The money values use GDP in current US dollars, and growth, capital and TFP use GDP in constant 2021 PPP dollars. GDP per person is the World Bank's own published figure. Capital per hour in US dollars is the capital-to-GDP ratio times GDP per hour in US dollars.",
   "Hours worked are ILO persons employed times ILO weekly hours actually worked times 52. Both are ILO modelled estimates (November 2025).",
   "The ILO has hours only from 2005. Before 2005 we use hours only for the 16 countries where the Penn World Table 11.0 has official hours. For them we take the ILO 2005 level and move it back in time with the Penn World Table change. For the other 11 countries, including Armenia, GDP per hour, hours, capital per hour and TFP start in 2005.",
   "Capital is the sum of structures (2.5% depreciation a year) and equipment (10% a year). We build it from World Bank investment, starting in the first year with data (1960-1995, depending on the country), and split it with the Penn World Table 11.0 shares by asset. Where investment data start after 1990 (Estonia, Latvia, Lithuania, Moldova, Poland), the missing early years take the first observed value.",
   "TFP = GDP / (capital^0.3 x hours^0.7). The number 0.3 is the share of capital in income. We use 0.3 for every country, as in the Long-Term Productivity database. TFP is measured with constant PPP prices, because only these make output and capital comparable across countries and years. It is shown as % of the United States.",
   "Growth accounting splits average GDP growth a year into three parts that add up to it. The parts are more hours worked, more capital per hour (capital deepening, counted with the weight 0.3) and TFP. The split is made in logarithms and then scaled to ordinary % growth.",
-  "2024 and 2025 are estimates. The ILO projects employment and hours for these years from incomplete survey data.",
+  "For the other 26 countries, 2024 and 2025 are estimates. The ILO projects employment and hours for these years from incomplete survey data. Armenia's figures are Armstat's published data.",
   "",
   "Countries with less data",
   "Moldova. ILO employment is 1.7 million people, which is 70% of the population used by the World Bank. Employment and GDP seem to cover different territory. This is an inconsistency between the sources, so we do not show GDP per worker, GDP per hour or TFP for Moldova.",
@@ -189,11 +215,12 @@ readme <- c("Productivity in Armenia, its region, Europe and the United States, 
   "We checked this method once, on 30 November 2026, against version 2.6 of the Long-Term Productivity database for Germany, France, Italy, the United Kingdom and the United States. For 2000-2022 our TFP growth differs from theirs by 0.00 to 0.18 percentage points a year, and our growth of GDP per hour by 0.04 to 0.23. For 1995-2007 the gap is up to 0.51 points (Germany).",
   sprintf("Our GDP per hour in PPP dollars for 2023 is within 3%% of the ILO's published figure for %d of %d countries, and within 6%% for all. The hours and employment are the ILO's own, so the gaps come from the GDP figures the ILO used.", sum(abs(c23$gdp_ph_2023 / c23$gdp_ph_2023_ILO - 1) < 0.03), nrow(c23)),
   "The Penn World Table counts 42% fewer workers than the ILO in Georgia, and 23% fewer hours per worker in Türkiye. Its GDP per hour for 2023 is therefore 46.9 PPP dollars for Georgia and 56.5 for Türkiye, against 25.2 and 39.9 here. We use the ILO, which is harmonised across countries.",
-  sprintf("Armenia's TFP grows %.1f%% a year in 2012-2022 and %.1f%% in 2017-2022. The IMF (Selected Issues 2023) estimates 2.9%% and 2.7%%. Other official reports give TFP a smaller part of Armenia's growth. Part of the reason is that they give capital a larger weight (0.45 instead of 0.3). The sheet Published figures compares them, with our results for both weights.", arm$tfp_growth_2012_22, arm$tfp_growth_2017_22),
+  sprintf("Armenia's TFP grows %.1f%% a year in 2012-2022 and %.1f%% in 2017-2022. The IMF (Selected Issues 2023) estimates 2.9%% and 2.7%%. For 2017-2022 our figure is lower because Armstat counts 12%% more workers in 2022 than in 2017, so more of the growth comes from labour. Other official reports give TFP a smaller part of Armenia's growth. Part of the reason is that they give capital a larger weight (0.45 instead of 0.3). The sheet Published figures compares them, with our results for both weights.", arm$tfp_growth_2012_22, arm$tfp_growth_2017_22),
   sprintf("Armenia's GDP per hour in US dollars is $%.1f for 2024. The Ministry of Economy reports $10.3 for 2024 and has a target of $12 for 2026.", x[iso3 == "ARM" & year == 2024, gdp_ph_usd]),
-  "Armenia's national accounts start in 1990. Soviet-era figures are not comparable. The sheet PPP long run (Maddison) shows Maddison Project GDP per person from 1950 (Armenia from 1973) only as background.",
+  "Soviet-era figures are not comparable. The sheet PPP long run (Maddison) shows Maddison Project GDP per person from 1950 (Armenia from 1973) only as background.",
   "",
   "Sources",
+  "Statistical Committee of the Republic of Armenia (Armstat), ArmStatBank (statbank.armstat.am), tables EF-NA-08A, EF-NA-93A, EF-NA-08AE03, EF-NA-93AE03, PS-eu-13-2024 and PS-eu-17-2024, downloaded on 30 November 2026.",
   "Data under the CC BY 4.0 licence:",
   "World Bank, World Development Indicators (API v2), downloaded on 29 November 2026.",
   "ILO, ILOSTAT, ILO modelled estimates, November 2025: EMP_2EMP_SEX_AGE_NB, HOW_2EMP_SEX_NB, GDP_2HRW_NOC_NB.",
@@ -209,7 +236,7 @@ addStyle(wb, "Read me", createStyle(fontName = "Arial", fontSize = 12, fontColou
 setColWidths(wb, "Read me", 1, 140)
 sheets <- list("GDP per person (US$)" = list("gdp_pc_usd", 0), "GDP per worker (US$)" = list("gdp_pw_usd", 0), "GDP per hour (US$)" = list("gdp_ph_usd", 1),
   "Capital per hour (US$)" = list("k_ph_usd", 1), "Hours per worker" = list("avh", 0), "Employed per 100 people" = list("emp_rate", 1),
-  "TFP (United States = 100)" = list("tfp_rel", 1), "TFP index (2005 = 100)" = list("tfp_idx", 1))
+  "TFP (United States = 100)" = list("tfp_rel", 1), "TFP index (2010 = 100)" = list("tfp_idx", 1))
 for (n in names(sheets)) { d <- wide(sheets[[n]][[1]], sheets[[n]][[2]]); addWorksheet(wb, n); writeData(wb, n, d, headerStyle = hs)
   addStyle(wb, n, body, rows = 2:(nrow(d) + 1), cols = 1:ncol(d), gridExpand = TRUE, stack = TRUE); freezePane(wb, n, firstActiveRow = 2, firstActiveCol = 3); setColWidths(wb, n, 1:2, c(18, 16)) }
 gaw <- ga[, .(Country = en, Period = period, `GDP growth` = round(gdp, 2), Hours = round(hours, 2), `Capital deepening` = round(capital_deepening, 2), TFP = round(tfp, 2))]
@@ -246,9 +273,9 @@ source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(DIR, "productivit
 # ---------- page data ----------
 out <- file.path("site", "productivity"); dir.create(out, recursive = TRUE, showWarnings = FALSE)
 ser <- function(v, d) setNames(lapply(sort(unique(x$iso3)), function(i) { z <- x[iso3 == i]; round(z[[v]][match(Y0:Y1, z$year)], d) }), sort(unique(x$iso3)))   # one value per year, in year order
-js <- list(built = format(Sys.Date()), years = Y0:Y1, estimate_from = 2024, hours_from = 2005,
+js <- list(built = format(Sys.Date()), years = Y0:Y1, estimate_from = 2024, no_estimate = list("ARM"), hours_from = 2005,
   countries = lapply(seq_len(nrow(cty)), function(i) as.list(cty[i])),
-  series = list(gdp_ph = ser("gdp_ph_usd", 3), gdp_pw = ser("gdp_pw_usd", 0), gdp_pc = ser("gdp_pc_usd", 0), avh = ser("avh", 0), emp_rate = ser("emp_rate", 1), k_ph = ser("k_ph_usd", 2), tfp_rel = ser("tfp_rel", 2), tfp_idx = ser("tfp_idx", 1)),
+  series = list(gdp_ph = ser("gdp_ph_usd", 5), gdp_pw = ser("gdp_pw_usd", 0), gdp_pc = ser("gdp_pc_usd", 0), avh = ser("avh", 0), emp_rate = ser("emp_rate", 4), k_ph = ser("k_ph_usd", 5), tfp_rel = ser("tfp_rel", 5), tfp_idx = ser("tfp_idx", 1)),
   ga = lapply(split(ga, ga$iso3), function(z) lapply(seq_len(nrow(z)), function(i) list(p = z$period[i], g = round(z$gdp[i], 2), h = round(z$hours[i], 2), k = round(z$capital_deepening[i], 2), t = round(z$tfp[i], 2)))),
   longrun = lapply(split(mpd, mpd$iso3), function(z) list(y = z$year, v = round(z$gdppc))))
 writeLines(toJSON(js, auto_unbox = TRUE, na = "null", digits = NA), file.path(out, "data.json"), useBytes = TRUE)

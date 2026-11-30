@@ -146,17 +146,19 @@ hy:{brand:'Արտադրողականություն',
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3 class="head">Բազան ներառում է հետևյալ տվյալները</h3>
  <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990-2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991-2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005-2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li></ul>
- <p>Բոլոր դրամական ցուցանիշները ԱՄՆ դոլարով են՝ շուկայական փոխարժեքով։ Նույն միավորն է օգտագործում ՀՀ էկոնոմիկայի նախարարությունը։ Excel ֆայլում կան նաև գնողունակության համարժեքով (PPP) թվերը և ՀՆԱ-ն մեկ բնակչի հաշվով 1950-ից։</p>`,
+ <p>Բոլոր դրամական ցուցանիշները ԱՄՆ դոլարով են՝ շուկայական փոխարժեքով։ Նույն միավորն է օգտագործում ՀՀ էկոնոմիկայի նախարարությունը։ Excel ֆայլում կան նաև գնողունակության համարժեքով (PPP) թվերը և ՀՆԱ-ն մեկ բնակչի հաշվով 1950-ից։</p>
+ <p><b>Հայաստանի տվյալների աղբյուրը Արմստատն է</b>՝ ՀՆԱ (2000-2025), բնակչություն, զբաղվածներ և աշխատաժամեր (2008-2024)։ Մյուս 26 երկրների համար աղբյուրը մեկն է՝ Համաշխարհային բանկ և ԱՄԿ։</p>`,
  tEx:'Տվյալների ուսումնասիրություն',
  method:`<h2 class="head">Մեթոդը</h2>
  <p>Մենք հետևում ենք Long-Term Productivity database-ի մեթոդին (Bergeaud, Cette, Lecat 2016, Review of Income and Wealth 62(3))։</p>
- <ul class="red"><li>ՀՆԱ՝ Համաշխարհային բանկ, ԱՄՆ դոլարով՝ շուկայական փոխարժեքով։ Աճը, կապիտալը և TFP-ն հաշվում ենք հաստատուն գներով (2021 թ․ PPP դոլար), որպեսզի տարիներն ու երկրները համեմատելի լինեն։</li>
- <li>Աշխատաժամեր՝ ԱՄԿ-ի զբաղվածների թիվը × շաբաթական փաստացի աշխատաժամերը × 52 (ԱՄԿ-ի մոդելային գնահատականներ, 2025 թ․ նոյեմբեր)։ ԱՄԿ-ն աշխատաժամեր ունի միայն 2005-ից։ Մինչև 2005-ը դրանք ցույց ենք տալիս միայն այն 16 երկրի համար, որոնց համար Penn World Table 11.0-ն ունի պաշտոնական տվյալներ։</li>
+ <ul class="red"><li>Հայաստան՝ ՀՀ վիճակագրական կոմիտե (Արմստատ)։ ՀՆԱ-ն ԱՄՆ դոլարով և բնակչությունը՝ 2000-2025, զբաղվածները և շաբաթական փաստացի աշխատաժամերը՝ Աշխատուժի հետազոտությունից, 2008-2024։ Արմստատը 2012-ից ՀՆԱ-ն հաշվում է SNA 2008 մեթոդով։ 2000-2011 թվականները բերել ենք նույն մակարդակին՝ 2012 թ․ հարաբերակցությամբ։ 2018-ից Արմստատը փոխել է աշխատուժի հետազոտության մեթոդը։ Ավելի վաղ տարիների համար Արմստատի տվյալներ չկան, ուստի դրանք դատարկ են։</li>
+ <li>Մյուս 26 երկրներ, ՀՆԱ՝ Համաշխարհային բանկ, ԱՄՆ դոլարով՝ շուկայական փոխարժեքով։ Աճը, կապիտալը և TFP-ն հաշվում ենք հաստատուն գներով (2021 թ․ PPP դոլար), որպեսզի տարիներն ու երկրները համեմատելի լինեն։</li>
+ <li>Մյուս 26 երկրներ, աշխատաժամեր՝ ԱՄԿ-ի զբաղվածների թիվը × շաբաթական փաստացի աշխատաժամերը × 52 (ԱՄԿ-ի մոդելային գնահատականներ, 2025 թ․ նոյեմբեր)։ ԱՄԿ-ն աշխատաժամեր ունի միայն 2005-ից։ Մինչև 2005-ը դրանք ցույց ենք տալիս միայն այն 16 երկրի համար, որոնց համար Penn World Table 11.0-ն ունի պաշտոնական տվյալներ։</li>
  <li>Կապիտալ՝ շենքեր (տարեկան 2,5% մաշվածություն) և սարքավորումներ (10%), Համաշխարհային բանկի ներդրումներից՝ առաջին տարուց, որի համար տվյալներ կան (1960-1995)։</li>
  <li>TFP = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>)։ 0,3-ը կապիտալի բաժինն է եկամտում և նույնն է բոլոր երկրների համար։</li>
- <li>2024 և 2025 թվականները գնահատականներ են։</li></ul>
+ <li>Մյուս 26 երկրների համար 2024 և 2025 թվականները ԱՄԿ-ի գնահատականներ են։ Հայաստանի թվերը Արմստատի հրապարակած տվյալներն են։</li></ul>
  <h2 class="head">Աղբյուրներ</h2>
- <ul class="red"><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)՝ միայն Excel ֆայլում։</li><li>ՀՀ էկոնոմիկայի նախարարություն, 2025 թ․ գործունեության հաշվետվություն։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
+ <ul class="red"><li>ՀՀ վիճակագրական կոմիտե (Արմստատ), ArmStatBank՝ EF-NA-08A, EF-NA-93A, EF-NA-08AE03, EF-NA-93AE03, PS-eu-13-2024, PS-eu-17-2024 աղյուսակներ (ներբեռնված՝ 30.11.2026)։</li><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)՝ միայն Excel ֆայլում։</li><li>ՀՀ էկոնոմիկայի նախարարություն, 2025 թ․ գործունեության հաշվետվություն։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
  <h2 class="head">Ինչպես հղում անել</h2>`,
  foot:b=>`Արտադրողականության տվյալների բազա · Թարմացվել է ${b}`,
 dec:',',grp:' ',full:'։',
@@ -169,7 +171,7 @@ dec:',',grp:' ',full:'։',
  add:'+ Երկիր',maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
- late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
+ late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
  tRank:(n,y)=>`${n} երկիր, ${y}`,sRank:'Հայաստանը՝ կարմիր, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
  tGa:'Աճի աղբյուրները',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%), բաժանված երեք մասի։ Մասերի գումարը հավասար է ՀՆԱ-ի աճին։',
  ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ աշխատաժամի հաշվով',t:'TFP',g:'ՀՆԱ'},
@@ -193,13 +195,14 @@ en:{brand:'Productivity',
  tEx:'Explore the data',
  method:`<h2 class="head">Method</h2>
  <p>We follow the method of the Long-Term Productivity database (Bergeaud, Cette and Lecat 2016, Review of Income and Wealth 62(3)).</p>
- <ul class="red"><li>GDP: World Bank, in US dollars at market exchange rates. Growth, capital and TFP use constant prices (2021 PPP dollars), so that years and countries can be compared.</li>
- <li>Hours worked: ILO persons employed × weekly hours actually worked × 52 (ILO modelled estimates, November 2025). The ILO has hours only from 2005. Before 2005 we show them only for the 16 countries where the Penn World Table 11.0 has official hours.</li>
+ <ul class="red"><li>Armenia: Statistical Committee of the Republic of Armenia (Armstat). GDP in US dollars and population for 2000-2025. Persons employed and weekly hours actually worked from the Labour Force Survey for 2008-2024. Armstat measures GDP with SNA 2008 from 2012. We moved 2000-2011 to the same level with the 2012 ratio. Armstat revised the Labour Force Survey method in 2018. Armstat has no data for earlier years, so they are empty.</li>
+ <li>Other 26 countries, GDP: World Bank, in US dollars at market exchange rates. Growth, capital and TFP use constant prices (2021 PPP dollars), so that years and countries can be compared.</li>
+ <li>Other 26 countries, hours worked: ILO persons employed × weekly hours actually worked × 52 (ILO modelled estimates, November 2025). The ILO has hours only from 2005. Before 2005 we show them only for the 16 countries where the Penn World Table 11.0 has official hours.</li>
  <li>Capital: structures (2.5% depreciation a year) and equipment (10%), built from World Bank investment from the first year with data (1960-1995).</li>
  <li>TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>). The number 0.3 is the share of capital in income and is the same for every country.</li>
- <li>2024 and 2025 are estimates.</li></ul>
+ <li>For the other 26 countries, 2024 and 2025 are ILO estimates. Armenia's figures are Armstat's published data.</li></ul>
  <h2 class="head">Sources</h2>
- <ul class="red"><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0), in the Excel file only.</li><li>Ministry of Economy of Armenia, activity report 2025.</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
+ <ul class="red"><li>Statistical Committee of the Republic of Armenia (Armstat), ArmStatBank tables EF-NA-08A, EF-NA-93A, EF-NA-08AE03, EF-NA-93AE03, PS-eu-13-2024, PS-eu-17-2024 (downloaded 30.11.2026).</li><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0), in the Excel file only.</li><li>Ministry of Economy of Armenia, activity report 2025.</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
  <h2 class="head">How to cite</h2>`,
  foot:b=>`Productivity database · Updated ${b}`,
 dec:'.',grp:',',full:'.',
@@ -212,7 +215,7 @@ dec:'.',grp:',',full:'.',
  add:'+ Country',maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',rowHint:'Click a country to add it to the comparison or remove it.',
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
- late:x=>`Hours worked start in 2005 for ${x}.`,
+ late:x=>`Data start in ${x.map(([y,n])=>`${y} for ${n}`).join(' and ')}.`,
  tRank:(n,y)=>`${n} countries, ${y}`,sRank:'Armenia in red, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
  tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. The parts add up to GDP growth.',
  ga:{h:'Hours worked',k:'Capital per hour worked',t:'TFP',g:'GDP'},
@@ -246,15 +249,15 @@ function draw(){
   $('citeBox').textContent=t('cite')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
   $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}" title="${t('m')[k]}">${t('ms')[k]}</button>`).join('');
-  const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from;
+  const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
   const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
   $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
   $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:`<span class="maxn" id="maxn">${t('maxN')}</span>`);
   $('tLine').textContent=t('tLine');
   const unitNote=(M==='avh'||M==='tfp_rel')?'':t('usd')+t('full');
   $('sLine').textContent=`${t('big')[M]}${t('full')} ${unitNote}`.trim();
-  const late=HOURS_M.includes(M)?[HOME,...SEL].filter(i=>{const s=D.series[M][i];return s&&s[D.years.indexOf(2004)]==null&&s[D.years.indexOf(2005)]!=null}).map(nm):[];
-  $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',late.length?t('late')(late.join(', ')):''].filter(Boolean).join(' ');
+  const late={};[HOME,...SEL].forEach(i=>{const s=D.series[M][i];if(!s)return;const k=s.findIndex(v=>v!=null);if(k>=0&&D.years[k]>1991)(late[D.years[k]]=late[D.years[k]]||[]).push(nm(i))});
+  $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',Object.keys(late).length?t('late')(Object.entries(late).map(([y,n])=>[y,n.join(', ')])):''].filter(Boolean).join(' ');
   lineChart();rank();
   $('foot').textContent=t('foot')(bd);
   writeHash();
@@ -283,8 +286,7 @@ function lineChart(){
   let g='';tk.forEach(v=>g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-8}" y="${Y(v)+5}" text-anchor="end">${fmt(v,0)}</text></g>`);
   for(let y=1990;y<=2025;y+=W<560?10:5)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
   const path=(i,a,b)=>{let d='',on=false;ys.forEach(y=>{if(y<a||y>b)return;const v=val(i,y);if(v==null){on=false;return}d+=`${on?'L':'M'}${X(y).toFixed(1)},${Y(v).toFixed(1)}`;on=true});return d};
-  const cut=ILO_M.includes(M)?D.estimate_from-1:2025;
-  ids.slice().reverse().forEach(i=>{const c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,cut)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  ids.slice().reverse().forEach(i=>{const cut=ILO_M.includes(M)&&!(D.no_estimate||[]).includes(i)?D.estimate_from-1:2025,c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,cut)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
     if(cut<2025)g+=`<path d="${path(i,cut,2025)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
     const [ly,lv]=last(i);if(ly)g+=`<circle cx="${X(ly)}" cy="${Y(lv)}" r="5" fill="${c}"/>`});
   $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')}">${g}</svg>`;

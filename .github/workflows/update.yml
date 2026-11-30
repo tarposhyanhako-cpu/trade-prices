@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_fx.R", "R/city_manual.R", "R/city_build.R", "R/city_site.R", "R/prod_build.R", "R/xlsx_save.R", "productivity/**", "data/productivity/**", "tests/productivity/**", "data/city/manual/**", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**"]
+    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_fx.R", "R/city_manual.R", "R/city_build.R", "R/city_site.R", "R/prod_build.R", "R/prod_armstat.R", "R/xlsx_save.R", "productivity/**", "data/productivity/**", "tests/productivity/**", "data/city/manual/**", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**"]
 
 permissions:
   contents: write
@@ -64,6 +64,7 @@ jobs:
         id: prod
         continue-on-error: true   # a problem here never stops the other pages; the page is then left out of this run
         run: |
+          Rscript R/prod_armstat.R
           Rscript R/prod_build.R
           python3 tests/productivity/recompute.py . || { rm -rf site/productivity; exit 1; }
 

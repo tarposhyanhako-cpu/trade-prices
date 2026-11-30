@@ -39,6 +39,7 @@ with sync_playwright() as p:
     big = pg.inner_text("#big .v")
     note(who, "sees Armenia's GDP per hour as the first number", "$" in big, big)
     note(who, "publishing and update dates shown only once (in the header)", pg.locator("#dates").count() == 0 and "Առաջին հրապարակում" not in pg.inner_text("body"))
+    note(who, "sees that Armenia's numbers come from Armstat", "Հայաստանի տվյալների աղբյուրը Արմստատն է" in pg.inner_text("#intro"))
     note(who, "no label said twice in the header", pg.inner_text("header").count("Տվյալների բազա") <= 1, pg.inner_text("header")[:120])
     for m in ["gdp_pw", "gdp_pc", "tfp_rel", "k_ph", "avh", "gdp_ph"]:
         pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(200)
@@ -117,6 +118,7 @@ with sync_playwright() as p:
     pg.locator("#method").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
     mt = pg.inner_text("#method")
     note(who, "reads the method and the sources", "Method" in mt and "Sources" in mt and "How we checked" not in mt)
+    note(who, "finds the Armstat tables she can cite", all(t in mt for t in ["Armstat", "PS-eu-13-2024", "PS-eu-17-2024", "EF-NA-08A"]))
     pg.screenshot(path=f"{OUT}/6_lena_method.png")
     with pg.expect_download() as d:
         pg.click("#btns a.dl")

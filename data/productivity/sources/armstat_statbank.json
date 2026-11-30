@@ -1,0 +1,3752 @@
+{
+ "downloaded_utc": "2026-11-30T09:56:33.251Z",
+ "api": "https://statbank.armstat.am/api/v1/en/ArmStatBank/",
+ "tables": [
+  {
+   "table": "1 Econnomy and finance/15 National Accounts/151 SNA 2008/1511 Annual data/EF-NA-08A.px",
+   "title": "GDP by years and GDP per capita by SNA 2008",
+   "metadata": {
+    "title": "GDP by years and GDP per capita by SNA 2008",
+    "variables": [
+     {
+      "code": "years",
+      "text": "years",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13"
+      ],
+      "valueTexts": [
+       "2012",
+       "2013",
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024",
+       "2025"
+      ]
+     },
+     {
+      "code": "GDP per capita by SNA 2008",
+      "text": "GDP per capita by SNA 2008",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      "valueTexts": [
+       "GDP, mil. drams",
+       "GDP, mil.USD",
+       "GDP, mil. euro",
+       "GDP, per capita dram",
+       "GDP, per capita USD",
+       "GDP, per capita euro",
+       "Reference dram/USD average annual exchange rate",
+       "Reference dram/euro average annual exchange rate",
+       "Reference average annual de jure population size of RA, ths. persons"
+      ]
+     }
+    ]
+   },
+   "query": {
+    "query": [
+     {
+      "code": "years",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+       ]
+      }
+     },
+     {
+      "code": "GDP per capita by SNA 2008",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     }
+    ],
+    "response": {
+     "format": "json"
+    }
+   },
+   "status": 200,
+   "response": {
+    "columns": [
+     {
+      "code": "years",
+      "text": "years",
+      "type": "d"
+     },
+     {
+      "code": "GDP per capita by SNA 2008",
+      "text": "GDP per capita by SNA 2008",
+      "type": "d"
+     },
+     {
+      "code": "GDP",
+      "text": "GDP",
+      "type": "c"
+     }
+    ],
+    "comments": [],
+    "data": [
+     {
+      "key": [
+       "0",
+       "0"
+      ],
+      "values": [
+       "4266460.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "1"
+      ],
+      "values": [
+       "10619.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "2"
+      ],
+      "values": [
+       "8262.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "3"
+      ],
+      "values": [
+       "1410820.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "4"
+      ],
+      "values": [
+       "3512.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "5"
+      ],
+      "values": [
+       "2732.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "6"
+      ],
+      "values": [
+       "401.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "7"
+      ],
+      "values": [
+       "516.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "8"
+      ],
+      "values": [
+       "3024.1"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "0"
+      ],
+      "values": [
+       "4555638.2"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "1"
+      ],
+      "values": [
+       "11121.3"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "2"
+      ],
+      "values": [
+       "8372.5"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "3"
+      ],
+      "values": [
+       "1507491.0"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "4"
+      ],
+      "values": [
+       "3680.0"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "5"
+      ],
+      "values": [
+       "2771.0"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "6"
+      ],
+      "values": [
+       "409.6"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "7"
+      ],
+      "values": [
+       "544.1"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "8"
+      ],
+      "values": [
+       "3022.0"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "0"
+      ],
+      "values": [
+       "4828626.3"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "1"
+      ],
+      "values": [
+       "11609.5"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "2"
+      ],
+      "values": [
+       "8745.8"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "3"
+      ],
+      "values": [
+       "1602172.0"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "4"
+      ],
+      "values": [
+       "3852.0"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "5"
+      ],
+      "values": [
+       "2902.0"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "6"
+      ],
+      "values": [
+       "415.9"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "7"
+      ],
+      "values": [
+       "552.1"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "8"
+      ],
+      "values": [
+       "3013.8"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "0"
+      ],
+      "values": [
+       "5043633.2"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "1"
+      ],
+      "values": [
+       "10553.3"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "2"
+      ],
+      "values": [
+       "9505.5"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "3"
+      ],
+      "values": [
+       "1678637.0"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "4"
+      ],
+      "values": [
+       "3512.0"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "5"
+      ],
+      "values": [
+       "3164.0"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "6"
+      ],
+      "values": [
+       "477.9"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "7"
+      ],
+      "values": [
+       "530.6"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "8"
+      ],
+      "values": [
+       "3004.6"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "0"
+      ],
+      "values": [
+       "5067293.5"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "1"
+      ],
+      "values": [
+       "10546.1"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "2"
+      ],
+      "values": [
+       "9527.7"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "3"
+      ],
+      "values": [
+       "1693444.0"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "4"
+      ],
+      "values": [
+       "3524.0"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "5"
+      ],
+      "values": [
+       "3184.0"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "6"
+      ],
+      "values": [
+       "480.5"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "7"
+      ],
+      "values": [
+       "531.9"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "8"
+      ],
+      "values": [
+       "2992.3"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "0"
+      ],
+      "values": [
+       "5564493.3"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "1"
+      ],
+      "values": [
+       "11527.4"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "2"
+      ],
+      "values": [
+       "10205.4"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "3"
+      ],
+      "values": [
+       "1867656.0"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "4"
+      ],
+      "values": [
+       "3869.0"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "5"
+      ],
+      "values": [
+       "3425.0"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "6"
+      ],
+      "values": [
+       "482.7"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "7"
+      ],
+      "values": [
+       "545.3"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "8"
+      ],
+      "values": [
+       "2979.4"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "0"
+      ],
+      "values": [
+       "6017035.2"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "1"
+      ],
+      "values": [
+       "12457.9"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "2"
+      ],
+      "values": [
+       "10542.7"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "3"
+      ],
+      "values": [
+       "2026620.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "4"
+      ],
+      "values": [
+       "4196.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "5"
+      ],
+      "values": [
+       "3551.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "6"
+      ],
+      "values": [
+       "483.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "7"
+      ],
+      "values": [
+       "570.7"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "8"
+      ],
+      "values": [
+       "2969.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "0"
+      ],
+      "values": [
+       "6543321.8"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "1"
+      ],
+      "values": [
+       "13619.2"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "2"
+      ],
+      "values": [
+       "12162.3"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "3"
+      ],
+      "values": [
+       "2208716.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "4"
+      ],
+      "values": [
+       "4597.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "5"
+      ],
+      "values": [
+       "4105.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "6"
+      ],
+      "values": [
+       "480.5"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "7"
+      ],
+      "values": [
+       "538.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "8"
+      ],
+      "values": [
+       "2962.5"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "0"
+      ],
+      "values": [
+       "6181902.6"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "1"
+      ],
+      "values": [
+       "12641.7"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "2"
+      ],
+      "values": [
+       "11072.7"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "3"
+      ],
+      "values": [
+       "2087423.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "4"
+      ],
+      "values": [
+       "4269.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "5"
+      ],
+      "values": [
+       "3739.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "6"
+      ],
+      "values": [
+       "489.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "7"
+      ],
+      "values": [
+       "558.3"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "8"
+      ],
+      "values": [
+       "2961.5"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "0"
+      ],
+      "values": [
+       "6991777.8"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "1"
+      ],
+      "values": [
+       "13878.9"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "2"
+      ],
+      "values": [
+       "11721.7"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "3"
+      ],
+      "values": [
+       "2360253.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "4"
+      ],
+      "values": [
+       "4685.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "5"
+      ],
+      "values": [
+       "3957.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "6"
+      ],
+      "values": [
+       "503.8"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "7"
+      ],
+      "values": [
+       "596.5"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "8"
+      ],
+      "values": [
+       "2962.3"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "0"
+      ],
+      "values": [
+       "8501449.4"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "1"
+      ],
+      "values": [
+       "19513.5"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "2"
+      ],
+      "values": [
+       "18448.9"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "3"
+      ],
+      "values": [
+       "2901915.0"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "4"
+      ],
+      "values": [
+       "6661.0"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "5"
+      ],
+      "values": [
+       "6297.0"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "6"
+      ],
+      "values": [
+       "435.7"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "7"
+      ],
+      "values": [
+       "460.8"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "8"
+      ],
+      "values": [
+       "2929.6"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "0"
+      ],
+      "values": [
+       "9492514.3"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "1"
+      ],
+      "values": [
+       "24186.0"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "2"
+      ],
+      "values": [
+       "22356.9"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "3"
+      ],
+      "values": [
+       "3202279.0"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "4"
+      ],
+      "values": [
+       "8159.0"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "5"
+      ],
+      "values": [
+       "7542.0"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "6"
+      ],
+      "values": [
+       "392.5"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "7"
+      ],
+      "values": [
+       "424.6"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "8"
+      ],
+      "values": [
+       "2964.3"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "0"
+      ],
+      "values": [
+       "10193415.3"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "1"
+      ],
+      "values": [
+       "25955.3"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "2"
+      ],
+      "values": [
+       "23990.7"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "3"
+      ],
+      "values": [
+       "3360060.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "4"
+      ],
+      "values": [
+       "8556.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "5"
+      ],
+      "values": [
+       "7908.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "6"
+      ],
+      "values": [
+       "392.7"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "7"
+      ],
+      "values": [
+       "424.9"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "8"
+      ],
+      "values": [
+       "3033.7"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "0"
+      ],
+      "values": [
+       "11317508.7"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "1"
+      ],
+      "values": [
+       "29243.5"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "2"
+      ],
+      "values": [
+       "25905.3"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "3"
+      ],
+      "values": [
+       "3666540.0"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "4"
+      ],
+      "values": [
+       "9474.0"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "5"
+      ],
+      "values": [
+       "8393.0"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "6"
+      ],
+      "values": [
+       "387.0"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "7"
+      ],
+      "values": [
+       "436.9"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "8"
+      ],
+      "values": [
+       "3086.7"
+      ]
+     }
+    ],
+    "metadata": [
+     {
+      "updated": "2021-04-28T04:00:00Z",
+      "label": "GDP by years and GDP per capita by SNA 2008"
+     }
+    ]
+   }
+  },
+  {
+   "table": "1 Econnomy and finance/15 National Accounts/152 SNA 1993/1521 Annual data/EF-NA-93A.px",
+   "title": "GDP by years and GDP per capita by SNA 1993",
+   "metadata": {
+    "title": "GDP by years and GDP per capita by SNA 1993",
+    "variables": [
+     {
+      "code": "years",
+      "text": "years",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14"
+      ],
+      "valueTexts": [
+       "2000",
+       "2001",
+       "2002",
+       "2003",
+       "2004",
+       "2005",
+       "2006",
+       "2007",
+       "2008",
+       "2009",
+       "2010",
+       "2011",
+       "2012",
+       "2013",
+       "2014"
+      ]
+     },
+     {
+      "code": "GDP per capita by SNA 1993",
+      "text": "GDP per capita by SNA 1993",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "valueTexts": [
+       "GDP, mln. drams",
+       "GDP, mil.USD",
+       "GDP, per capita dram",
+       "GDP, per capita USD",
+       "Reference dram/USD average annual exchange rate",
+       "Reference average annual de jure population size of RA, ths. persons"
+      ]
+     }
+    ]
+   },
+   "query": {
+    "query": [
+     {
+      "code": "years",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+       ]
+      }
+     },
+     {
+      "code": "GDP per capita by SNA 1993",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     }
+    ],
+    "response": {
+     "format": "json"
+    }
+   },
+   "status": 200,
+   "response": {
+    "columns": [
+     {
+      "code": "years",
+      "text": "years",
+      "type": "d"
+     },
+     {
+      "code": "GDP per capita by SNA 1993",
+      "text": "GDP per capita by SNA 1993",
+      "type": "d"
+     },
+     {
+      "code": "GDP",
+      "text": "GDP",
+      "type": "c"
+     }
+    ],
+    "comments": [],
+    "data": [
+     {
+      "key": [
+       "0",
+       "0"
+      ],
+      "values": [
+       "1031338.3"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "1"
+      ],
+      "values": [
+       "1911.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "2"
+      ],
+      "values": [
+       "320182.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "3"
+      ],
+      "values": [
+       "593.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "4"
+      ],
+      "values": [
+       "539.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "5"
+      ],
+      "values": [
+       "3221.1"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "0"
+      ],
+      "values": [
+       "1175876.8"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "1"
+      ],
+      "values": [
+       "2118.4"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "2"
+      ],
+      "values": [
+       "366111.0"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "3"
+      ],
+      "values": [
+       "660.0"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "4"
+      ],
+      "values": [
+       "555.1"
+      ]
+     },
+     {
+      "key": [
+       "1",
+       "5"
+      ],
+      "values": [
+       "3211.8"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "0"
+      ],
+      "values": [
+       "1362471.7"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "1"
+      ],
+      "values": [
+       "2376.3"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "2"
+      ],
+      "values": [
+       "425799.0"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "3"
+      ],
+      "values": [
+       "743.0"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "4"
+      ],
+      "values": [
+       "573.4"
+      ]
+     },
+     {
+      "key": [
+       "2",
+       "5"
+      ],
+      "values": [
+       "3199.8"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "0"
+      ],
+      "values": [
+       "1624642.7"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "1"
+      ],
+      "values": [
+       "2807.1"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "2"
+      ],
+      "values": [
+       "510493.0"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "3"
+      ],
+      "values": [
+       "882.0"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "4"
+      ],
+      "values": [
+       "578.8"
+      ]
+     },
+     {
+      "key": [
+       "3",
+       "5"
+      ],
+      "values": [
+       "3182.5"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "0"
+      ],
+      "values": [
+       "1907945.4"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "1"
+      ],
+      "values": [
+       "3576.6"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "2"
+      ],
+      "values": [
+       "602845.0"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "3"
+      ],
+      "values": [
+       "1130.0"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "4"
+      ],
+      "values": [
+       "533.5"
+      ]
+     },
+     {
+      "key": [
+       "4",
+       "5"
+      ],
+      "values": [
+       "3164.9"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "0"
+      ],
+      "values": [
+       "2242880.9"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "1"
+      ],
+      "values": [
+       "4900.4"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "2"
+      ],
+      "values": [
+       "712840.0"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "3"
+      ],
+      "values": [
+       "1557.0"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "4"
+      ],
+      "values": [
+       "457.7"
+      ]
+     },
+     {
+      "key": [
+       "5",
+       "5"
+      ],
+      "values": [
+       "3146.4"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "0"
+      ],
+      "values": [
+       "2656189.8"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "1"
+      ],
+      "values": [
+       "6384.5"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "2"
+      ],
+      "values": [
+       "849410.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "3"
+      ],
+      "values": [
+       "2042.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "4"
+      ],
+      "values": [
+       "416.0"
+      ]
+     },
+     {
+      "key": [
+       "6",
+       "5"
+      ],
+      "values": [
+       "3127.1"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "0"
+      ],
+      "values": [
+       "3149283.4"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "1"
+      ],
+      "values": [
+       "9206.3"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "2"
+      ],
+      "values": [
+       "1013479.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "3"
+      ],
+      "values": [
+       "2963.0"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "4"
+      ],
+      "values": [
+       "342.1"
+      ]
+     },
+     {
+      "key": [
+       "7",
+       "5"
+      ],
+      "values": [
+       "3107.4"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "0"
+      ],
+      "values": [
+       "3568227.6"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "1"
+      ],
+      "values": [
+       "11662.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "2"
+      ],
+      "values": [
+       "1155851.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "3"
+      ],
+      "values": [
+       "3778.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "4"
+      ],
+      "values": [
+       "306.0"
+      ]
+     },
+     {
+      "key": [
+       "8",
+       "5"
+      ],
+      "values": [
+       "3087.1"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "0"
+      ],
+      "values": [
+       "3141651.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "1"
+      ],
+      "values": [
+       "8648.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "2"
+      ],
+      "values": [
+       "1024674.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "3"
+      ],
+      "values": [
+       "2821.0"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "4"
+      ],
+      "values": [
+       "363.3"
+      ]
+     },
+     {
+      "key": [
+       "9",
+       "5"
+      ],
+      "values": [
+       "3066.0"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "0"
+      ],
+      "values": [
+       "3460202.7"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "1"
+      ],
+      "values": [
+       "9260.3"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "2"
+      ],
+      "values": [
+       "1136430.0"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "3"
+      ],
+      "values": [
+       "3041.0"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "4"
+      ],
+      "values": [
+       "373.7"
+      ]
+     },
+     {
+      "key": [
+       "10",
+       "5"
+      ],
+      "values": [
+       "3044.8"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "0"
+      ],
+      "values": [
+       "3777945.6"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "1"
+      ],
+      "values": [
+       "10142.1"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "2"
+      ],
+      "values": [
+       "1247711.0"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "3"
+      ],
+      "values": [
+       "3350.0"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "4"
+      ],
+      "values": [
+       "372.5"
+      ]
+     },
+     {
+      "key": [
+       "11",
+       "5"
+      ],
+      "values": [
+       "3027.9"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "0"
+      ],
+      "values": [
+       "4000722.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "1"
+      ],
+      "values": [
+       "9958.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "2"
+      ],
+      "values": [
+       "1322946.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "3"
+      ],
+      "values": [
+       "3293.0"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "4"
+      ],
+      "values": [
+       "401.8"
+      ]
+     },
+     {
+      "key": [
+       "12",
+       "5"
+      ],
+      "values": [
+       "3024.1"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "0"
+      ],
+      "values": [
+       "4276200.9"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "1"
+      ],
+      "values": [
+       "10439.2"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "2"
+      ],
+      "values": [
+       "1415023.0"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "3"
+      ],
+      "values": [
+       "3454.0"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "4"
+      ],
+      "values": [
+       "409.6"
+      ]
+     },
+     {
+      "key": [
+       "13",
+       "5"
+      ],
+      "values": [
+       "3022.0"
+      ]
+     },
+     {
+      "key": [
+       "14",
+       "0"
+      ],
+      "values": [
+       "4528873.1"
+      ]
+     },
+     {
+      "key": [
+       "14",
+       "1"
+      ],
+      "values": [
+       "10888.8"
+      ]
+     },
+     {
+      "key": [
+       "14",
+       "2"
+      ],
+      "values": [
+       "1502712.0"
+      ]
+     },
+     {
+      "key": [
+       "14",
+       "3"
+      ],
+      "values": [
+       "3613.0"
+      ]
+     },
+     {
+      "key": [
+       "14",
+       "4"
+      ],
+      "values": [
+       "415.9"
+      ]
+     },
+     {
+      "key": [
+       "14",
+       "5"
+      ],
+      "values": [
+       "3013.8"
+      ]
+     }
+    ],
+    "metadata": [
+     {
+      "updated": "2021-04-28T04:00:00Z",
+      "label": "GDP by years and GDP per capita by SNA 1993"
+     }
+    ]
+   }
+  },
+  {
+   "table": "1 Econnomy and finance/15 National Accounts/151 SNA 2008/1511 Annual data/15112 Expenditure of GDP (by main consumption elements)/EF-NA-08AE03.px",
+   "title": "GDP volume indices by main  expenditure components by SNA 2008 and years",
+   "metadata": {
+    "title": "GDP volume indices by main  expenditure components by SNA 2008 and years",
+    "variables": [
+     {
+      "code": "main  expenditure components by SNA 2008",
+      "text": "main  expenditure components by SNA 2008",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13"
+      ],
+      "valueTexts": [
+       "B.1*g Domestic product (gross, market prices)",
+       "P.3 Total final consumption expenditure",
+       "Household final consumption expenditure",
+       "Final consumption expenditure of Non-profit institutions serving households",
+       "Government final consumption expenditure",
+       "Government final consumption expenditure for Individual consumption expenditure",
+       "Government final consumption expenditure for Collective consumption expenditure",
+       "P.5 Gross capital formation",
+       "P.51 Gross fixed capital formation",
+       "P.52 Changes in inventories",
+       "Net Exports of goods and services",
+       "P.6 Exports",
+       "P.7 Imports",
+       "Statistical Discrepancy"
+      ]
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12"
+      ],
+      "valueTexts": [
+       "2013",
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024",
+       "2025"
+      ]
+     }
+    ]
+   },
+   "query": {
+    "query": [
+     {
+      "code": "main  expenditure components by SNA 2008",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0"
+       ]
+      }
+     },
+     {
+      "code": "years",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ]
+      }
+     }
+    ],
+    "response": {
+     "format": "json"
+    }
+   },
+   "status": 200,
+   "response": {
+    "columns": [
+     {
+      "code": "main  expenditure components by SNA 2008",
+      "text": "main  expenditure components by SNA 2008",
+      "type": "d"
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "type": "d"
+     },
+     {
+      "code": "GDP volume indices",
+      "text": "GDP volume indices",
+      "type": "c"
+     }
+    ],
+    "comments": [],
+    "data": [
+     {
+      "key": [
+       "0",
+       "0"
+      ],
+      "values": [
+       "103.3"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "1"
+      ],
+      "values": [
+       "103.6"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "2"
+      ],
+      "values": [
+       "103.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "3"
+      ],
+      "values": [
+       "100.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "4"
+      ],
+      "values": [
+       "107.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "5"
+      ],
+      "values": [
+       "105.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "6"
+      ],
+      "values": [
+       "107.6"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "7"
+      ],
+      "values": [
+       "92.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "8"
+      ],
+      "values": [
+       "105.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "9"
+      ],
+      "values": [
+       "112.6"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "10"
+      ],
+      "values": [
+       "108.3"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "11"
+      ],
+      "values": [
+       "105.9"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "12"
+      ],
+      "values": [
+       "107.1"
+      ]
+     }
+    ],
+    "metadata": [
+     {
+      "updated": "2012-09-28T11:08:00Z",
+      "label": "GDP volume indices by main  expenditure components by SNA 2008 and years"
+     }
+    ]
+   }
+  },
+  {
+   "table": "1 Econnomy and finance/15 National Accounts/152 SNA 1993/1521 Annual data/15212 Expenditure of GDP (by main consumption elements)/EF-NA-93AE03.px",
+   "title": "Changes in Expenditure of the GDP by main consumption elements by SNA 1993 and years",
+   "metadata": {
+    "title": "Changes in Expenditure of the GDP by main consumption elements by SNA 1993 and years",
+    "variables": [
+     {
+      "code": "main consumption elements by SNA 1993",
+      "text": "main consumption elements by SNA 1993",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13"
+      ],
+      "valueTexts": [
+       "B.1*g Domestic product (gross, market prices)",
+       "P.3 Total final consumption expenditure",
+       "Household final consumption expenditure",
+       "Final consumption expenditure of Non-profit institutions serving households",
+       "Government final consumption expenditure",
+       "Government final consumption expenditure for Individual consumption expenditure",
+       "Government final consumption expenditure for Collective consumption expenditure",
+       "P.5 Gross capital formation",
+       "P.51 Gross fixed capital formation",
+       "P.52 Changes in inventories",
+       "Net Exports of goods and services",
+       "P.6 Exports",
+       "P.7 Imports",
+       "Statistical Discrepancy"
+      ]
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12"
+      ],
+      "valueTexts": [
+       "2001",
+       "2002",
+       "2003",
+       "2004",
+       "2005",
+       "2006",
+       "2007",
+       "2008",
+       "2009",
+       "2010",
+       "2011",
+       "2012",
+       "2013"
+      ]
+     }
+    ]
+   },
+   "query": {
+    "query": [
+     {
+      "code": "main consumption elements by SNA 1993",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0"
+       ]
+      }
+     },
+     {
+      "code": "years",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+       ]
+      }
+     }
+    ],
+    "response": {
+     "format": "json"
+    }
+   },
+   "status": 200,
+   "response": {
+    "columns": [
+     {
+      "code": "main consumption elements by SNA 1993",
+      "text": "main consumption elements by SNA 1993",
+      "type": "d"
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "type": "d"
+     },
+     {
+      "code": "Changes in Expenditure of the GDP",
+      "text": "Changes in Expenditure of the GDP",
+      "type": "c"
+     }
+    ],
+    "comments": [],
+    "data": [
+     {
+      "key": [
+       "0",
+       "0"
+      ],
+      "values": [
+       "109.6"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "1"
+      ],
+      "values": [
+       "113.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "2"
+      ],
+      "values": [
+       "114.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "3"
+      ],
+      "values": [
+       "110.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "4"
+      ],
+      "values": [
+       "113.9"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "5"
+      ],
+      "values": [
+       "113.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "6"
+      ],
+      "values": [
+       "113.7"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "7"
+      ],
+      "values": [
+       "106.9"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "8"
+      ],
+      "values": [
+       "85.9"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "9"
+      ],
+      "values": [
+       "102.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "10"
+      ],
+      "values": [
+       "104.7"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "11"
+      ],
+      "values": [
+       "107.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "12"
+      ],
+      "values": [
+       "103.5"
+      ]
+     }
+    ],
+    "metadata": [
+     {
+      "updated": "2012-09-28T11:08:00Z",
+      "label": "Changes in Expenditure of the GDP by main consumption elements by SNA 1993 and years"
+     }
+    ]
+   }
+  },
+  {
+   "table": "2 Population and social processes/23 Employment and unemployment/PS-eu-13-2024.px",
+   "title": "Emploment by indicators and years",
+   "metadata": {
+    "title": "Emploment by indicators and years",
+    "variables": [
+     {
+      "code": "indicators",
+      "text": "indicators",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23",
+       "24",
+       "25",
+       "26",
+       "27",
+       "28",
+       "29",
+       "30",
+       "31",
+       "32",
+       "33",
+       "34",
+       "35",
+       "36",
+       "37",
+       "38",
+       "39",
+       "40",
+       "41",
+       "42",
+       "43",
+       "44",
+       "45",
+       "46",
+       "47",
+       "48",
+       "49",
+       "50",
+       "51",
+       "52",
+       "53",
+       "54",
+       "55",
+       "56",
+       "57",
+       "58",
+       "59",
+       "60",
+       "61",
+       "62",
+       "63",
+       "64",
+       "65",
+       "66",
+       "67",
+       "68",
+       "69",
+       "70",
+       "71",
+       "72",
+       "73",
+       "74",
+       "75",
+       "76",
+       "77",
+       "78",
+       "79",
+       "80",
+       "81",
+       "82",
+       "83",
+       "84",
+       "85",
+       "86",
+       "87",
+       "88",
+       "89",
+       "90",
+       "91",
+       "92",
+       "93",
+       "94",
+       "95",
+       "96",
+       "97",
+       "98",
+       "99",
+       "100",
+       "101",
+       "102",
+       "103",
+       "104",
+       "105",
+       "106",
+       "107",
+       "108",
+       "109",
+       "110",
+       "111",
+       "112",
+       "113",
+       "114",
+       "115",
+       "116",
+       "117",
+       "118",
+       "119",
+       "120",
+       "121",
+       "122",
+       "123",
+       "124",
+       "125",
+       "126",
+       "127",
+       "128",
+       "129",
+       "130",
+       "131",
+       "132",
+       "133",
+       "134",
+       "135",
+       "136",
+       "137",
+       "138",
+       "139",
+       "140",
+       "141",
+       "142",
+       "143",
+       "144",
+       "145",
+       "146",
+       "147",
+       "148",
+       "149",
+       "150",
+       "151",
+       "152",
+       "153",
+       "154",
+       "155",
+       "156",
+       "157",
+       "158",
+       "159",
+       "160",
+       "161",
+       "162",
+       "163",
+       "164",
+       "165",
+       "166",
+       "167",
+       "168",
+       "169",
+       "170",
+       "171",
+       "172",
+       "173",
+       "174",
+       "175",
+       "176",
+       "177",
+       "178",
+       "179",
+       "180",
+       "181",
+       "182",
+       "183",
+       "184",
+       "185",
+       "186",
+       "187",
+       "188",
+       "189",
+       "190",
+       "191",
+       "192",
+       "193",
+       "194",
+       "195",
+       "196",
+       "197",
+       "198",
+       "199",
+       "200",
+       "201",
+       "202",
+       "203",
+       "204",
+       "205",
+       "206",
+       "207",
+       "208",
+       "209",
+       "210"
+      ],
+      "valueTexts": [
+       "Employed Persons-Total",
+       "Employed Persons-by sex-Male",
+       "Employed Persons-by sex-Female",
+       "Employed Persons- by urban/ rural-Urban",
+       "Employed Persons- by urban/ rural-Rural",
+       "Employed Persons- by age groups-15-19",
+       "Employed Persons- by age groups-20-24",
+       "Employed Persons- by age groups-25-29",
+       "Employed Persons- by age groups-30-34",
+       "Employed Persons- by age groups-35-39",
+       "Employed Persons- by age groups-40-44",
+       "Employed Persons- by age groups-45-49",
+       "Employed Persons- by age groups-50-54",
+       "Employed Persons- by age groups-55-59",
+       "Employed Persons- by age groups-60-64",
+       "Employed Persons- by age groups- 65-69",
+       "Employed Persons- by age groups- 70-75",
+       "Employed Persons- by education-Tertiary, post-graduate",
+       "Employed Persons- by education-Secondary specialized",
+       "Employed Persons- by education-Vocational",
+       "Employed Persons- by education-General secondary",
+       "Employed Persons- by education-General basic",
+       "Employed Persons- by education-Primary and lower",
+       "Employed Persons-  by marital status -Married",
+       "Employed Persons-  by marital status -Single",
+       "Employed Persons-  by marital status -Widow",
+       "Employed Persons-  by marital status -Divorced",
+       "Employed Persons-by RA marzes and Yerevan- Yerevan",
+       "Employed Persons-by RA marzes and Yerevan-Aragatsotn",
+       "Employed Persons-by RA marzes and Yerevan-Ararat",
+       "Employed Persons-by RA marzes and Yerevan-Armavir",
+       "Employed Persons-by RA marzes and Yerevan-Gegharkunik",
+       "Employed Persons-by RA marzes and Yerevan-Lori",
+       "Employed Persons-by RA marzes and Yerevan-Kotayk",
+       "Employed Persons-by RA marzes and Yerevan-Shirak",
+       "Employed Persons-by RA marzes and Yerevan-Syunik",
+       "Employed Persons-by RA marzes and Yerevan-Vayots Dzor",
+       "Employed Persons-by RA marzes and Yerevan-Tavush",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident) -Agriculture",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident) -Industry",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident)  -Construction",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident) -Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident)  -Information and",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident) -Financial and insurance",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident) -Real estate activities",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident)  - Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident) - Public administration;",
+       "Employed Persons-by Types of Economic Activity (resident, non-resident)  -Other services",
+       "Employed Persons-by Types of Economic Activity (resident) -Agriculture",
+       "Employed Persons-by Types of Economic Activity  (resident) -Industry",
+       "Employed Persons-by Types of Economic Activity (resident) -Construction",
+       "Employed Persons-by Types of Economic Activity (resident)  -Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity (resident) -Information and communication",
+       "Employed Persons-by Types of Economic Activity (resident)  -Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity (resident) -Real estate activities",
+       "Employed Persons-by Types of Economic Activity (resident) - Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity (resident) - Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity (resident) -Other services",
+       "Employed Persons- by Types of Economic Activity and by Sectors of Economy -Public-total",
+       "Employed Persons-by Types of Economic Activity - Public - Agriculture",
+       "Employed Persons-by Types of Economic Activity - Public - Industry",
+       "Employed Persons-by Types of Economic Activity -  Public - Construction",
+       "Employed Persons-by Types of Economic Activity - Public  - Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity - Public -Information and communication",
+       "Employed Persons-by Types of Economic Activity - Public -Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity - Public - Real estate activities",
+       "Employed Persons-by Types of Economic Activity - Public - Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity -  Public - Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity - Public - Other services",
+       "Employed Persons- by Types of Economic Activity and by Sectors of Economy -Non-Public-total",
+       "Employed Persons-by Types of Economic Activity - Non - Public - Agriculture",
+       "Employed Persons-by Types of Economic Activity - Non -Public - Industry",
+       "Employed Persons-by Types of Economic Activity -  Non-Public - Construction",
+       "Employed Persons-by Types of Economic Activity - Non-Public  - Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity - Non-Public -Information and communication",
+       "Employed Persons-by Types of Economic Activity - Non-Public -Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity - Non-Public - Real estate activities",
+       "Employed Persons-by Types of Economic Activity - Non-Public - Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity -  Non-Public - Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity - Non-Public - Other services",
+       "Employed Persons-by Sectors of Economy -Public-Total",
+       "Employed Persons-by Sectors of Economy and by Sex -Public-Male",
+       "Employed Persons-by Sectors of Economy and by Sex -Public-Female",
+       "Employed Persons-by Sectors of Economy and   by Urban/ Rural -Public-Urban",
+       "Employed Persons-by Sectors of Economy and   by Urban/ Rural -Public-Rural",
+       "Employed Persons-by Sectors of Economy -Non-Public-Total",
+       "Employed Persons-by Sectors of Economy and by Sex -Non-Public - Male",
+       "Employed Persons-by Sectors of Economy and by Sex -Non-Public - Female",
+       "Employed Persons-by Sectors of Economy and by Urban/ Rural -Non-Public - Urban",
+       "Employed Persons-by Sectors of Economy and by Urban/ Rural -Non-Public- Rural",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Total",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Agriculture",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee -Industry",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Construction",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Information and communication",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Real estate activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee- Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee- Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employee-Other services",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Total",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Agriculture",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Industry",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Construction",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Information and communication",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Real estate activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer- Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer- Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Employer-Other services",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Total",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Agriculture",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Industry",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Construction",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Information and communication",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Real estate activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker- Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker- Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Own-account worker-Other services",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Total",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Agriculture",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Industry",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Construction",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Trade, repair, Transport and storage, Accommodation and food service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Information and communication",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Financial and insurance activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Real estate activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other- Professional, scientific and technical activities; Administrative and support service activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other- Public administration; compulsory social security; Education; Human health and social work activities",
+       "Employed Persons-by Types of Economic Activity and Status in Employment-Other-Other services",
+       "Employed Persons-by Job Permanency-Permanent",
+       "Employed Persons-by Job Permanency-Temporary, seasonal",
+       "Employed Persons-by Job Permanency-Occasional, one-off",
+       "Employed Persons with Disability",
+       "Employed Persons- of which: Double Employed -Total",
+       "Employed Persons- of which: Double Employed-by Sex -Male",
+       "Employed Persons- of which: Double Employed-by Sex - Female",
+       "  Employed Persons- of which: Double Employed- by Urban/ Rural-Urban",
+       "  Employed Persons-of which: Double Employed- by Urban/ Rural - Rural",
+       "Employed Persons by Ocuppation Groups-Legislators, senior officials, managers",
+       "Employed Persons by Ocuppation Groups - Professionals",
+       "Employed Persons by Ocuppation Groups - Technicians professionals",
+       "Employed Persons by Ocuppation Groups - Clerks",
+       "Employed Persons by Ocuppation Groups - Service and sales workers",
+       "Employed Persons by Ocuppation Groups - Skilled agricultural; Craft workers, Operators & assemblers",
+       "Employed Persons by Ocuppation Groups - Elementary occupations",
+       "Employed Persons by Ocuppation Groups and by Sex - Male - Total",
+       "Employed Persons by Ocuppation Groups and by Sex - Male -Legislators, senior officials, managers",
+       "Employed Persons by Ocuppation Groups and by Sex - Male - Professionals",
+       "Employed Persons by Ocuppation Groups and by Sex - Male - Technicians professionals",
+       "Employed Persons by Ocuppation Groups and by Sex - Male - Clerks",
+       "Employed Persons by Ocuppation Groups and by Sex - Male- Service and sales workers",
+       "Employed Persons by Ocuppation Groups and by Sex - Male - Skilled agricultural; Craft workers, Operators & assemblers",
+       "Employed Persons by Ocuppation Groups and by Sex - Male - Elementary occupations",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Total",
+       "Employed Persons by Ocuppation Groups and by Sex - Female -Legislators, senior officials, managers",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Professionals",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Technicians professionals",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Clerks",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Service and sales workers",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Skilled agricultural; Craft workers, Operators & assemblers",
+       "Employed Persons by Ocuppation Groups and by Sex - Female - Elementary occupations",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban- Total",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban -Legislators, senior officials, managers",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban - Professionals",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban - Technicians professionals",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban - Clerks",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban - Service and sales workers",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban- Skilled agricultural; Craft workers, Operators & assemblers",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Urban - Elementary occupations",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural- Total",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural -Legislators, senior officials, managers",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural - Professionals",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural - Technicians professionals",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural - Clerks",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural - Service and sales workers",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural - Skilled agricultural; Craft workers, Operators & assemblers",
+       "Employed Persons by Ocuppation Groups and by urban/ rural- Rural- Elementary occupations",
+       " Employed Persons by Working Time Arrangement - Part Time",
+       " Employed Persons by Working Time Arrangement - Full Time",
+       " Employed Persons by Working Time Arrangement and by Sex - Male -Total",
+       " Employed Persons by Working Time Arrangement and by Sex - Male - Part Time",
+       " Employed Persons by Working Time Arrangement and by Sex - Male - Full Time",
+       " Employed Persons by Working Time Arrangement and by Sex - Female -Total",
+       " Employed Persons by Working Time Arrangement and by Sex -Female - Part Time",
+       " Employed Persons by Working Time Arrangement and by Sex - Female - Full Time",
+       " Employed Persons by Working Time Arrangement and by urban/ rural- Urban -Total",
+       " Employed Persons by Working Time Arrangement and by urban/ rural- Urban - Part Time",
+       " Employed Persons by Working Time Arrangement and by urban/ rural- Urban - Full Time",
+       " Employed Persons by Working Time Arrangement and by urban/ rural- Rural -Total",
+       " Employed Persons by Working Time Arrangement and by urban/ rural- Rural - Part Time",
+       " Employed Persons by Working Time Arrangement and by urban/ rural- Rural - Full Time",
+       "Informal Employment by Economic Activity - Total",
+       "Informal Employment by Economic Activity - Agriculturale - Total",
+       "Informal Employment by Economic Activity - Non-agricultural - Total",
+       "Informal Employment by Economic Activity - by sex - Male - Total",
+       "Informal Employment by Economic Activity - by sex - Male - Agriculturale",
+       "Informal Employment by Economic Activity- by sex - Male - Non-agricultural",
+       "Informal Employment by Economic Activity - by sex - Female - Total",
+       "Informal Employment by Economic Activity - by sex - Female - Agriculturale",
+       "Informal Employment by Economic Activity - by sex - Female - Non-agricultural",
+       "Informal Employment by Economic Activity - by urban/ rural - Urban - Total",
+       "Informal Employment by Economic Activity - by urban/ rural - Urban - Agriculturale",
+       "Informal Employment  by Economic Activity - by sex - Urban - Non-agricultural",
+       "Informal Employment  by Economic Activity - by urban/ rural - Rural - Total",
+       "Informal Employment by Economic Activity - by urban/ rural - Rural - Agriculturale",
+       "Informal Employment  by Economic Activity -by urban/ rural -Rural - Non-agricultural"
+      ]
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16"
+      ],
+      "valueTexts": [
+       "2008",
+       "2009",
+       "2010",
+       "2011",
+       "2012",
+       "2013",
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018*",
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024"
+      ]
+     }
+    ]
+   },
+   "query": {
+    "query": [
+     {
+      "code": "indicators",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0"
+       ]
+      }
+     },
+     {
+      "code": "years",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+       ]
+      }
+     }
+    ],
+    "response": {
+     "format": "json"
+    }
+   },
+   "status": 200,
+   "response": {
+    "columns": [
+     {
+      "code": "indicators",
+      "text": "indicators",
+      "type": "d"
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "type": "d"
+     },
+     {
+      "code": "Emploment",
+      "text": "Emploment",
+      "type": "c"
+     }
+    ],
+    "comments": [],
+    "data": [
+     {
+      "key": [
+       "0",
+       "0"
+      ],
+      "values": [
+       "1183.1"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "1"
+      ],
+      "values": [
+       "1152.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "2"
+      ],
+      "values": [
+       "1185.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "3"
+      ],
+      "values": [
+       "1175.1"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "4"
+      ],
+      "values": [
+       "1172.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "5"
+      ],
+      "values": [
+       "1163.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "6"
+      ],
+      "values": [
+       "1133.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "7"
+      ],
+      "values": [
+       "1072.6"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "8"
+      ],
+      "values": [
+       "1006.2"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "9"
+      ],
+      "values": [
+       "1011.7"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "10"
+      ],
+      "values": [
+       "1048.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "11"
+      ],
+      "values": [
+       "1077.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "12"
+      ],
+      "values": [
+       "1052.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "13"
+      ],
+      "values": [
+       "1088.3"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "14"
+      ],
+      "values": [
+       "1134.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "15"
+      ],
+      "values": [
+       "1174.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "16"
+      ],
+      "values": [
+       "1176.1"
+      ]
+     }
+    ],
+    "metadata": [
+     {
+      "updated": "2013-07-19T12:50:00Z",
+      "label": "Emploment by indicators and years"
+     }
+    ]
+   }
+  },
+  {
+   "table": "2 Population and social processes/23 Employment and unemployment/PS-eu-17-2024.px",
+   "title": "Working Hours, Hours Actually Worked by indicators and years",
+   "metadata": {
+    "title": "Working Hours, Hours Actually Worked by indicators and years",
+    "variables": [
+     {
+      "code": "indicators",
+      "text": "indicators",
+      "values": [
+       "0",
+       "1",
+       "2"
+      ],
+      "valueTexts": [
+       "Average weekly hours actually worked - Total",
+       "Average weekly hours actually worked - by Sex - Male",
+       "Average weekly hours actually worked- by Sex - Female"
+      ]
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "values": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16"
+      ],
+      "valueTexts": [
+       "2008",
+       "2009",
+       "2010",
+       "2011",
+       "2012",
+       "2013",
+       "2014",
+       "2015",
+       "2016",
+       "2017",
+       "2018*",
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024"
+      ]
+     }
+    ]
+   },
+   "query": {
+    "query": [
+     {
+      "code": "indicators",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0"
+       ]
+      }
+     },
+     {
+      "code": "years",
+      "selection": {
+       "filter": "item",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+       ]
+      }
+     }
+    ],
+    "response": {
+     "format": "json"
+    }
+   },
+   "status": 200,
+   "response": {
+    "columns": [
+     {
+      "code": "indicators",
+      "text": "indicators",
+      "type": "d"
+     },
+     {
+      "code": "years",
+      "text": "years",
+      "type": "d"
+     },
+     {
+      "code": "Working Hours, Hours Actually Worked",
+      "text": "Working Hours, Hours Actually Worked",
+      "type": "c"
+     }
+    ],
+    "comments": [],
+    "data": [
+     {
+      "key": [
+       "0",
+       "0"
+      ],
+      "values": [
+       "38.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "1"
+      ],
+      "values": [
+       "35.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "2"
+      ],
+      "values": [
+       "35.9"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "3"
+      ],
+      "values": [
+       "35.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "4"
+      ],
+      "values": [
+       "36.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "5"
+      ],
+      "values": [
+       "36.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "6"
+      ],
+      "values": [
+       "41.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "7"
+      ],
+      "values": [
+       "38.7"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "8"
+      ],
+      "values": [
+       "38.4"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "9"
+      ],
+      "values": [
+       "39.0"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "10"
+      ],
+      "values": [
+       "38.6"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "11"
+      ],
+      "values": [
+       "40.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "12"
+      ],
+      "values": [
+       "37.8"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "13"
+      ],
+      "values": [
+       "39.5"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "14"
+      ],
+      "values": [
+       "40.3"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "15"
+      ],
+      "values": [
+       "40.9"
+      ]
+     },
+     {
+      "key": [
+       "0",
+       "16"
+      ],
+      "values": [
+       "41.1"
+      ]
+     }
+    ],
+    "metadata": [
+     {
+      "updated": "2013-07-29T08:49:00Z",
+      "label": "Working Hours, Hours Actually Worked by indicators and years"
+     }
+    ]
+   }
+  }
+ ]
+}
