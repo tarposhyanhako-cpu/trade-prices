@@ -47,6 +47,13 @@ with sync_playwright() as p:
     note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#maxn"),
          pg.inner_text("#maxn") if pg.locator("#maxn").count() else "no Add button and no message")
     pg.click("#chips button[data-x=DEU]"); pg.wait_for_timeout(200)
+    titles_ok = True
+    for m in ["gdp_ph", "gdp_pw", "gdp_pc", "tfp_rel", "k_ph", "avh"]:
+        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(150)
+        name = pg.get_attribute(f"#seg button[data-m={m}]", "title")
+        titles_ok &= pg.inner_text("#tLine").startswith(name) and "1990-2025" in pg.inner_text("#tLine") and pg.inner_text("#tRank").startswith(name)
+    note(who, "every chart and ranking title names its measure and years", titles_ok, pg.inner_text("#tLine"))
+    note(who, "reads only Armenian terms: no 'TFP' on the Armenian page", "TFP" not in pg.inner_text("body"))
     pg.click("#add"); pg.wait_for_timeout(200)
     pg.click("#panel .it[data-c=KAZ]"); pg.wait_for_timeout(300)
     note(who, "removes Germany, adds Kazakhstan, sees it in the chart", "KAZ" in pg.evaluate("location.hash") and pg.locator("#chips .chip").count() == 5)
