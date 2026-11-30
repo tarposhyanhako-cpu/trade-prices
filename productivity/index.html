@@ -72,8 +72,6 @@ svg text{fill:var(--ink);font-size:16px;font-family:Inter,"Noto Sans Armenian",A
 .tip b{display:block;font-size:17px;margin-bottom:2px}
 .tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .tip i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
-.ry{display:flex;align-items:center;gap:14px;margin:4px 0 12px;font-size:17px;font-weight:600}
-.ry input{flex:1;max-width:420px;accent-color:var(--red)}
 .br{cursor:pointer}.br:hover{background:var(--pale)}
 .hint{font-size:16px;margin:0 0 8px}
 .br{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:14px;align-items:center;padding:6px 0;border-top:1px solid #EEE}
@@ -130,7 +128,7 @@ footer a{color:#fff}
       <div class="big" id="big"></div>
       <div class="chips" id="chips"></div>
       <div class="chartttl" id="tLine"></div><p class="sub" id="sLine"></p><div id="line"></div><div class="est" id="estLine"></div>
-      <div class="chartttl" id="tRank"></div><p class="sub" id="sRank"></p><div class="ry"><span id="ryL"></span><input type="range" id="ry"><span id="ryV"></span></div><div id="rank"></div>
+      <div class="chartttl" id="tRank"></div><p class="sub" id="sRank"></p><div id="rank"></div>
     </div>
   </div>
   <div class="col" id="method"></div>
@@ -180,7 +178,7 @@ dec:',',grp:' ',full:'։',
  big:{gdp_ph:'Մեկ աշխատաժամում ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած տարեկան ՀՆԱ',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
  of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
- add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',hover:'Մկնիկը կամ մատը տարեք գծապատկերի վրայով՝ տարվա թվերը տեսնելու համար։',ryL:'Տարի',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
+ add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',hover:'Մկնիկը կամ մատը տարեք գծապատկերի վրայով՝ տարվա թվերը տեսնելու համար։',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
@@ -231,7 +229,7 @@ dec:'.',grp:',',full:'.',
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
  of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
- add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',hover:'Move the mouse or your finger over the chart to see the values for each year.',ryL:'Year',rowHint:'Click a country to add it to the comparison or remove it.',
+ add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',hover:'Move the mouse or your finger over the chart to see the values for each year.',rowHint:'Click a country to add it to the comparison or remove it.',
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Hours worked start in 2005 for ${x}.`,
@@ -245,7 +243,7 @@ dec:'.',grp:',',full:'.',
  dl:'Download the full dataset (Excel)',
  groups:{}}};
 const DEF=['GEO','TUR','POL','DEU'];
-let RY=null;
+
 let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,CI={},M='gdp_ph',SEL=DEF.slice();
 const $=id=>document.getElementById(id),t=k=>T[L][k];
 const nm=i=>CI[i][L==='en'?'en':'hy'];
@@ -312,8 +310,7 @@ function lineChart(){
   hover($('line'),W,H,p,X,Y,ys,ids,(i,y)=>val(i,y),v=>money(v)+(t('unit')[M]&&t('unit')[M]!=='$'?' '+t('unit')[M]:''));
 }
 function rank(){
-  const yrs=D.years.filter(y=>val(HOME,y)!=null);const yl=yrs.at(-1);if(RY==null||!yrs.includes(RY))RY=yl;const y=RY;
-  const sl=$('ry');sl.min=yrs[0];sl.max=yl;sl.step=1;sl.value=y;$('ryL').textContent=t('ryL');$('ryV').textContent=y+(ILO_M.includes(M)&&y>=D.estimate_from?` (${t('est1')})`:'');
+  const yrs=D.years.filter(y=>val(HOME,y)!=null);const y=yrs.at(-1);
   const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
   const miss=D.countries.filter(c=>val(c.iso3,y)==null).map(c=>nm(c.iso3));
   $('tRank').textContent=t('tRank')(r.length,y);$('sRank').textContent=t('sRank')+' '+t('rowHint')+(miss.length?' '+t('miss')(miss.join(', ')):'');
@@ -334,14 +331,13 @@ function picker(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(e.target.id==='sheet'){$('sheet').classList.remove('on');return}if(!b)return;
   if(b.dataset.l){L=b.dataset.l;const q=new URLSearchParams(location.search);L==='en'?q.set('lang','en'):q.delete('lang');history.replaceState(null,'',`${location.pathname}${q.toString()?'?'+q:''}${location.hash}`);draw()}
-  else if(b.dataset.m){M=b.dataset.m;RY=null;draw()}
+  else if(b.dataset.m){M=b.dataset.m;draw()}
   else if(b.dataset.x){SEL=SEL.filter(i=>i!==b.dataset.x);draw()}
   else if(b.id==='add')picker();
   else if(b.id==='bCite')$('citeBox').classList.toggle('on');
   else if(b.id==='bShare'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent=t('copied')}).catch(()=>{b.textContent=u})}
   else if(b.dataset.c&&SEL.length<4&&!SEL.includes(b.dataset.c)){SEL.push(b.dataset.c);$('sheet').classList.remove('on');draw()}
 });
-document.addEventListener('input',e=>{if(e.target.id==='ry'){RY=+e.target.value;rank()}});
 document.addEventListener('click',e=>{const row=e.target.closest('.br');if(!row||!D)return;const i=row.dataset.r;if(i===HOME)return;
   if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else if(SEL.length<4)SEL.push(i);else return;draw()});
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>D&&draw(),150)});

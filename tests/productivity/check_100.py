@@ -132,13 +132,15 @@ with sync_playwright() as p:
     for c in GEN:
         r = v / exp("gdp_ph", c, y)
         check(f"comparison with {EN[c]}: {round(100 * r)}% computed here", f"{GEN[c]} մակարդակի {round(100 * r)}%" in s, s)
-    for yy in (2025, 2015, 2008):
-        pg.locator("#ry").fill(str(yy)); pg.wait_for_timeout(150)
+    for m in ("gdp_ph", "gdp_pc", "tfp_rel"):
+        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(150)
+        yy = max(y for y in D["years"] if exp(m, "ARM", y) is not None)
         rows = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>[x.dataset.r,x.querySelector('.bv').innerText])")
-        want = sorted([(exp("gdp_ph", c, yy), c) for c in iso if exp("gdp_ph", c, yy) is not None], reverse=True)
-        check(f"ranking {yy}: countries, order and values", [r[0] for r in rows] == [w[1] for w in want] and all(abs(num(r[1]) - round(w[0], 1)) < 0.051 for r, w in zip(rows, want)))
-    check("ranking title shows the chosen year", "2008" in pg.inner_text("#tRank"))
-    pg.locator("#ry").fill("2025"); pg.wait_for_timeout(100)
+        want = sorted([(exp(m, c, yy), c) for c in iso if exp(m, c, yy) is not None], reverse=True)
+        d = 1 if m == "gdp_ph" else 0
+        check(f"ranking {m} {yy}: countries, order and values", [r[0] for r in rows] == [w[1] for w in want] and all(abs(num(r[1]) - round(w[0], d)) <= 0.51 * 10 ** -d for r, w in zip(rows, want)))
+    pg.click("#seg button[data-m=gdp_ph]"); pg.wait_for_timeout(150)
+    check("ranking shows the latest year, with no year slider", pg.locator("#ry").count() == 0 and str(last("gdp_ph", "ARM")[0]) in pg.inner_text("#tRank"))
     check("ranking names countries without data (Moldova, Ukraine)", all(HY[c] in pg.inner_text("#sRank") for c in ["MDA", "UKR"]))
     pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
     for frac in (0.55, 0.8, 0.98):
