@@ -1,0 +1,139 @@
+# User test: 3 people use the productivity page the way real visitors would.
+# Each one clicks, reads, downloads and opens the files, and takes screenshots.
+# Every step that does not work as the person expects is written down as a problem.
+# Run: python3 user_test.py http://localhost:PORT/productivity/ OUTPUT_FOLDER
+import sys, os, csv, io, re, openpyxl
+from playwright.sync_api import sync_playwright
+
+URL, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+LOG, PROBLEMS = [], []
+
+
+def note(who, step, ok, detail=""):
+    LOG.append(f"{'OK     ' if ok else 'PROBLEM'} | {who} | {step}" + (f" | {detail}" if detail else ""))
+    if not ok:
+        PROBLEMS.append(f"{who}: {step} ({detail})")
+
+
+def num(s):
+    return float(re.sub(r"[^\d,.\-]", "", s).replace(" ", "").replace(" ", "").replace(",", "."))
+
+
+def errors(pg):
+    e = []
+    pg.on("pageerror", lambda x: e.append(str(x)))
+    return e
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+
+    # ---------- User 1: Anna, economist at the Ministry, Armenian, laptop ----------
+    who = "Anna (ministry, Armenian, laptop)"
+    ctx = b.new_context(viewport={"width": 1366, "height": 800}, accept_downloads=True)
+    pg = ctx.new_page(); err = errors(pg)
+    pg.goto(URL); pg.wait_for_selector("#big .v"); pg.wait_for_timeout(600)
+    pg.screenshot(path=f"{OUT}/1_anna_first_screen.png")
+    note(who, "sees the title in Armenian at once", pg.inner_text("#title").startswith("Արտադրողականությունը"))
+    big = pg.inner_text("#big .v")
+    note(who, "sees Armenia's GDP per hour as the first number", "$" in big, big)
+    note(who, "publishing and update dates shown only once (in the header)", pg.locator("#dates").count() == 0 and "Առաջին հրապարակում" not in pg.inner_text("body"))
+    note(who, "no label said twice in the header", pg.inner_text("header").count("Տվյալների բազա") <= 1, pg.inner_text("header")[:120])
+    for m in ["gdp_pw", "gdp_pc", "tfp_rel", "k_ph", "avh", "gdp_ph"]:
+        pg.click(f"#seg button[data-m={m}]"); pg.wait_for_timeout(200)
+        note(who, f"tab {m} changes the big number and the chart", pg.locator("#line svg path").count() > 0 and pg.inner_text("#big .v") != "")
+    note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#maxn"),
+         pg.inner_text("#maxn") if pg.locator("#maxn").count() else "no Add button and no message")
+    pg.click("#chips button[data-x=DEU]"); pg.wait_for_timeout(200)
+    pg.click("#add"); pg.wait_for_timeout(200)
+    pg.click("#panel .it[data-c=KAZ]"); pg.wait_for_timeout(300)
+    note(who, "removes Germany, adds Kazakhstan, sees it in the chart", "KAZ" in pg.evaluate("location.hash") and pg.locator("#chips .chip").count() == 5)
+    pg.locator("#rank").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+    pg.screenshot(path=f"{OUT}/2_anna_ranking.png")
+    note(who, "no year filter above the ranking", pg.locator("#ry").count() == 0 and "Տարի" not in pg.inner_text("#rank").split("\n")[0])
+    ranks = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>x.dataset.r)")
+    note(who, "finds Armenia in the ranking", "ARM" in ranks, f"place {ranks.index('ARM') + 1} of {len(ranks)}" if "ARM" in ranks else "")
+    with pg.expect_download() as d:
+        pg.click("#btns a.dl")
+    f = f"{OUT}/anna_download.xlsx"; d.value.save_as(f)
+    wb = openpyxl.load_workbook(f, data_only=True)
+    note(who, "Excel file opens", True, f"{len(wb.sheetnames)} sheets: " + ", ".join(wb.sheetnames))
+    ws = wb["GDP per hour (US$)"]
+    head = [c.value for c in ws[1]]
+    arm = next(r for r in ws.iter_rows(values_only=True) if r[0] in ("Armenia", "ARM"))
+    last_year = max(i for i, v in enumerate(arm) if isinstance(v, (int, float)) and i > 1)
+    xl = arm[last_year]
+    pg.click("#seg button[data-m=gdp_ph]"); pg.wait_for_timeout(200)
+    page_v = num(pg.inner_text("#big .v").split("ժամ")[0])
+    note(who, "Armenia's latest GDP per hour in Excel = the number on the page", abs(round(xl, 1) - page_v) < 0.051, f"Excel {head[last_year]}: {xl:.2f}, page: {page_v}")
+    pg.click("#bCite"); pg.wait_for_timeout(200)
+    note(who, "gets a citation to paste in her note", pg.is_visible("#citeBox") and len(pg.inner_text("#citeBox")) > 40, pg.inner_text("#citeBox")[:90])
+    note(who, "no script errors", not err, "; ".join(err[:2]))
+    ctx.close()
+
+    # ---------- User 2: Mark, journalist, English, phone ----------
+    who = "Mark (journalist, English, phone)"
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, accept_downloads=True,
+                        permissions=["clipboard-read", "clipboard-write"])
+    pg = ctx.new_page(); err = errors(pg)
+    pg.goto(URL); pg.wait_for_selector("#big .v"); pg.wait_for_timeout(600)
+    pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(500)
+    pg.screenshot(path=f"{OUT}/3_mark_phone_english.png")
+    note(who, "page switches to English", "Productivity" in pg.inner_text("#title"), pg.inner_text("#title"))
+    note(who, "no sideways scrolling on the phone", pg.evaluate("document.documentElement.scrollWidth") <= 390)
+    note(who, "chart subtitle reads cleanly (no text glued in)", "Up to 4" not in pg.inner_text("#sLine") and not re.search(r"[a-z][A-Z]", pg.inner_text("#sLine")), pg.inner_text("#sLine"))
+    note(who, "no instruction line above the chart", "Move the mouse" not in pg.inner_text("#line") and "Մկնիկը" not in pg.inner_text("#line"))
+    pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
+    pg.touchscreen.tap(bb["x"] + bb["width"] * 0.9, bb["y"] + bb["height"] * 0.5); pg.wait_for_timeout(300)
+    pg.screenshot(path=f"{OUT}/4_mark_taps_chart.png")
+    tip = pg.inner_text("#line .tip") if pg.is_visible("#line .tip") else ""
+    note(who, "tapping the chart shows the year and values", bool(re.match(r"\d{4}", tip)), tip.replace("\n", " | ")[:100])
+    pg.click("#seg button[data-m=gdp_pc]"); pg.wait_for_timeout(300)
+    pg.click("#bShare"); pg.wait_for_timeout(300)
+    shared = pg.evaluate("navigator.clipboard.readText()")
+    note(who, "Share copies a link", shared.startswith("http"), shared)
+    pg2 = ctx.new_page(); pg2.goto(shared); pg2.wait_for_selector("#big .v"); pg2.wait_for_timeout(500)
+    note(who, "his editor opens the link and sees the same view", "on" in pg2.get_attribute("#seg button[data-m=gdp_pc]", "class") and "lang=en" in pg2.url)
+    with pg.expect_download() as d:
+        pg.click('#btns a[href="productivity.csv"]')
+    f = f"{OUT}/mark_download.csv"; d.value.save_as(f)
+    rows = list(csv.DictReader(io.open(f, encoding="utf-8")))
+    note(who, "CSV opens and has rows", len(rows) > 1000, f"{len(rows)} rows, columns: {', '.join(list(rows[0])[:6])}")
+    note(who, "no script errors", not err, "; ".join(err[:2]))
+    ctx.close()
+
+    # ---------- User 3: Lena, researcher, English, large screen ----------
+    who = "Lena (researcher, English, big screen)"
+    ctx = b.new_context(viewport={"width": 1920, "height": 1080}, accept_downloads=True)
+    pg = ctx.new_page(); err = errors(pg)
+    pg.goto(URL + "?lang=en#tfp_rel/EST,LVA,LTU"); pg.wait_for_selector("#big .v"); pg.wait_for_timeout(600)
+    note(who, "a link with countries opens with those countries", pg.locator("#chips .chip").count() == 4, pg.inner_text("#chips").replace("\n", ", "))
+    pg.screenshot(path=f"{OUT}/5_lena_baltics_tfp.png", full_page=False)
+    pg.click("#rank .br[data-r=POL]"); pg.wait_for_timeout(300)
+    note(who, "clicking Poland in the ranking adds it", "POL" in pg.evaluate("location.hash"))
+    pg.keyboard.press("Tab"); pg.keyboard.press("Tab")
+    note(who, "keyboard: Tab moves to a control", pg.evaluate("document.activeElement.tagName") in ("A", "BUTTON", "INPUT"))
+    pg.locator("#method").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+    mt = pg.inner_text("#method")
+    note(who, "reads the method and the sources", "Method" in mt and "Sources" in mt and "How we checked" not in mt)
+    pg.screenshot(path=f"{OUT}/6_lena_method.png")
+    with pg.expect_download() as d:
+        pg.click("#btns a.dl")
+    f = f"{OUT}/lena_download.xlsx"; d.value.save_as(f)
+    wb = openpyxl.load_workbook(f, data_only=True)
+    note(who, "Excel has a Read me sheet first", wb.sheetnames[0] == "Read me", wb.sheetnames[0])
+    note(who, "Excel has the PPP sheet she needs for her paper", "PPP" in wb.sheetnames)
+    ws = wb["TFP (United States = 100)"]
+    est = next(r for r in ws.iter_rows(values_only=True) if r[0] in ("Estonia", "EST"))
+    note(who, "Estonia has TFP values in Excel", sum(isinstance(v, (int, float)) for v in est[2:]) > 20)
+    empty = [s for s in wb.sheetnames if wb[s].max_row < 2]
+    note(who, "no empty sheets", not empty, ", ".join(empty))
+    note(who, "no script errors", not err, "; ".join(err[:2]))
+    ctx.close()
+    b.close()
+
+open(f"{OUT}/user_test_log.txt", "w").write("\n".join(LOG) + "\n")
+print("\n".join(LOG))
+print(f"\n{len(LOG) - len(PROBLEMS)} of {len(LOG)} steps worked. Problems: {len(PROBLEMS)}")
+sys.exit(1 if PROBLEMS else 0)

@@ -23,8 +23,8 @@ a{color:var(--ink)}
 .lang button{border:1px solid #fff;background:none;color:#fff;font-size:16px;padding:4px 14px;border-radius:980px;cursor:pointer}
 .lang button.on{background:#fff;color:#000}
 .hero{max-width:760px;margin:0 auto;padding:40px 24px 56px}
+.maxn{font-size:16px;font-weight:600;align-self:center}
 .crumb{font-size:16px;margin-bottom:26px}
-.tag{font-size:16px;font-weight:600;margin-bottom:10px}
 .title{font-size:clamp(18px,6.1vw,48px);line-height:1.1;margin:0 0 20px;overflow-wrap:break-word}
 .stand{font-size:21px;line-height:1.5;margin:0 0 28px}
 .meta{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
@@ -36,7 +36,6 @@ a{color:var(--ink)}
 /* reading column */
 .col{max-width:760px;margin:0 auto;padding:48px 24px 10px}
 .wide{max-width:1000px;margin:0 auto;padding:0 24px}
-.box{border:1.5px solid var(--red);padding:16px 20px;margin-bottom:34px;font-size:18px}
 .box p{margin:6px 0}
 h2.head{font-size:38px;line-height:1.15;margin:56px 0 16px;overflow-wrap:anywhere}
 h3.head{font-size:27px;line-height:1.2;margin:30px 0 10px}
@@ -73,7 +72,6 @@ svg text{fill:var(--ink);font-size:16px;font-family:Inter,"Noto Sans Armenian",A
 .tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .tip i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
 .br{cursor:pointer}.br:hover{background:var(--pale)}
-.hint{font-size:16px;margin:0 0 8px}
 .br{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:14px;align-items:center;padding:6px 0;border-top:1px solid #EEE}
 .bn{font-size:17px;font-weight:600}
 .bt{height:12px;background:var(--pale)}
@@ -108,7 +106,6 @@ footer a{color:#fff}
   <header class="bar"><div class="brand" id="brand"></div><div class="lang"><button data-l="hy">ՀԱՅ</button><button data-l="en">ENG</button></div></header>
   <section class="hero">
     <div class="crumb" id="crumb"></div>
-    <div class="tag" id="tag"></div>
     <h1 class="title" id="title"></h1>
     <p class="stand serif" id="stand"></p>
     <dl class="meta" id="meta"></dl>
@@ -118,7 +115,6 @@ footer a{color:#fff}
 </div>
 <main>
   <div class="col">
-    <div class="box" id="dates"></div>
     <div id="intro"></div>
   </div>
   <div class="wide">
@@ -141,13 +137,12 @@ const gen=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ի':w.endsWith('ություն')?w.slice(0
 const abl=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ից':w.endsWith('ա')?w+'յից':w+'ից';
 const T={
 hy:{brand:'Արտադրողականություն',
- crumb:'Գլխավոր / Տվյալների բազաներ',tag:'Տվյալների բազա',
+ crumb:'Գլխավոր / Տվյալների բազաներ',
  dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990-2025',
  stand:'Որքան է Հայաստանն արտադրում մեկ բնակչի, մեկ աշխատողի և մեկ աշխատաժամի հաշվով, որքան կապիտալ է օգտագործում և որքան արագ է աճում գործոնների ընդհանուր արտադրողականությունը՝ համեմատած հարևանների, նախկին ԽՍՀՄ երկրների, ԵՄ նոր անդամների և զարգացած տնտեսությունների հետ։',
  metaL:['Հրապարակման ամսաթիվ','Վերջին թարմացում'],
  bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',copied:'Հղումը պատճենվեց',
  cite:b=>`«Արտադրողականությունը Հայաստանում և 26 երկրում, 1990-2025», տվյալների բազա, թարմացված՝ ${b}։`,
- dates:b=>`<p>Առաջին հրապարակում՝ 30.11.2026</p><p>Վերջին թարմացում՝ ${b}</p>`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3 class="head">Բազան ներառում է հետևյալ տվյալները</h3>
  <ul class="red"><li>ՀՆԱ մեկ բնակչի հաշվով, 1990-2025։</li><li>ՀՆԱ մեկ աշխատողի հաշվով, 1991-2025։</li><li>ՀՆԱ մեկ աշխատաժամում և մեկ աշխատողի տարեկան աշխատաժամերը՝ 2005-2025 (16 երկրի համար՝ 1990-ից)։</li><li>Կապիտալ (մեքենաներ և շենքեր) մեկ աշխատաժամի հաշվով։</li><li>Գործոնների ընդհանուր արտադրողականություն (TFP)՝ ԱՄՆ-ի մակարդակի համեմատ և 2005 թ․ = 100 ինդեքսով։</li></ul>
@@ -171,7 +166,7 @@ dec:',',grp:' ',full:'։',
  big:{gdp_ph:'Մեկ աշխատաժամում ստեղծված ՀՆԱ',gdp_pw:'Մեկ աշխատողի ստեղծած տարեկան ՀՆԱ',gdp_pc:'ՀՆԱ մեկ բնակչի հաշվով',tfp_rel:'TFP-ն, ԱՄՆ = 100',k_ph:'Մեքենաներ և շենքեր մեկ աշխատաժամի հաշվով',avh:'Մեկ աշխատողի տարեկան աշխատաժամերը'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'ժամ'},
  of:(c,r)=>`${gen(c)} մակարդակի ${r}-ը`,times:(c,r)=>`${abl(c)} ${r} անգամ շատ`,nod:c=>`${c}՝ տվյալներ չկան`,est1:'գնահատական',
- add:'+ Երկիր',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',hover:'Մկնիկը կամ մատը տարեք գծապատկերի վրայով՝ տարվա թվերը տեսնելու համար։',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
+ add:'+ Երկիր',maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:'Ինչպես է փոխվել 1990-ից',rowHint:'Սեղմեք երկրի վրա՝ այն համեմատությանը ավելացնելու կամ հանելու համար։',
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Աշխատաժամերի տվյալները սկսվում են 2005-ից՝ ${x}։`,
@@ -185,13 +180,12 @@ dec:',',grp:' ',full:'։',
  dl:'Ներբեռնել ամբողջ տվյալները (Excel)',
  groups:{'Neighbours':'Հարևաններ','Former USSR':'Նախկին ԽՍՀՄ','New EU members':'ԵՄ նոր անդամներ','Advanced economies':'Զարգացած տնտեսություններ'}},
 en:{brand:'Productivity',
- crumb:'Home / Datasets',tag:'Dataset',
+ crumb:'Home / Datasets',
  dtitle:'Productivity in Armenia and 26 countries, 1990-2025',
  stand:'How much Armenia produces per person, per worker and per hour of work, how much capital it uses, and how fast its total factor productivity grows, compared with its neighbours, other former Soviet countries, new EU members and advanced economies.',
  metaL:['Publishing date','Latest update'],
  bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',copied:'Link copied',
  cite:b=>`'Productivity in Armenia and 26 countries, 1990-2025', dataset, updated ${b}.`,
- dates:b=>`<p>First published: 30.11.2026</p><p>Latest update: ${b}</p>`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3 class="head">The database includes the following data</h3>
  <ul class="red"><li>GDP per person, 1990-2025.</li><li>GDP per worker, 1991-2025.</li><li>GDP per hour worked and hours worked per worker, 2005-2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2005 = 100.</li></ul>
@@ -215,7 +209,7 @@ dec:'.',grp:',',full:'.',
  big:{gdp_ph:'GDP produced in one hour of work',gdp_pw:'GDP produced per worker a year',gdp_pc:'GDP per person',tfp_rel:'TFP, United States = 100',k_ph:'Machines and buildings per hour worked',avh:'Hours worked per worker a year'},
  unit:{gdp_ph:'$',gdp_pw:'$',gdp_pc:'$',tfp_rel:'',k_ph:'$',avh:'hours'},
  of:(c,r)=>`${r} of ${c}`,times:(c,r)=>`${r} times ${c}`,nod:c=>`${c}: no data`,est1:'estimate',
- add:'+ Country',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',hover:'Move the mouse or your finger over the chart to see the values for each year.',rowHint:'Click a country to add it to the comparison or remove it.',
+ add:'+ Country',maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:'How it changed since 1990',rowHint:'Click a country to add it to the comparison or remove it.',
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Hours worked start in 2005 for ${x}.`,
@@ -246,16 +240,16 @@ function draw(){
   document.documentElement.lang=L;document.title=t('brand');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   const bd=D.built.split('-').reverse().join('.');
-  $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('tag').textContent=t('tag');$('title').textContent=t('dtitle');$('stand').textContent=t('stand');
+  $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('title').textContent=t('dtitle');$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">30.11.2026</dd><dt>${ml[1]}</dt><dd style="margin:0">${bd}</dd>`;
   $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="productivity.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
-  $('citeBox').textContent=t('cite')(bd);$('dates').innerHTML=t('dates')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
+  $('citeBox').textContent=t('cite')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
   $('seg').innerHTML=Object.keys(T.hy.m).map(k=>`<button data-m="${k}" class="${k===M?'on':''}" title="${t('m')[k]}">${t('ms')[k]}</button>`).join('');
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from;
   const cmp=SEL.map(i=>{const w=val(i,y);if(w==null)return t('nod')(nm(i));const r=v/w;return r>=1.05?t('times')(nm(i),fmt(r,1)):t('of')(nm(i),`${fmt(100*r,0)}%`)}).join(' · ');
   $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div><div class="s">${M==='tfp_rel'?t('tfpNote'):cmp}</div>`;
-  $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:'');
+  $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:`<span class="maxn" id="maxn">${t('maxN')}</span>`);
   $('tLine').textContent=t('tLine');
   const unitNote=(M==='avh'||M==='tfp_rel')?'':t('usd')+t('full');
   $('sLine').textContent=`${t('big')[M]}${t('full')} ${unitNote}`.trim();
@@ -267,6 +261,7 @@ function draw(){
 }
 function axis(mx){const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const st=[1,2,2.5,5,10].map(s=>s*step).find(s=>mx/s<=6);const tk=[];for(let v=0;;v+=st){tk.push(+v.toFixed(10));if(v>=mx-1e-9)break}return tk}
 function padL(tk,W){const w=Math.max(...tk.map(v=>fmt(v,0).length));return Math.max(W<560?40:52,w*9.6+14)}
+let HOUT=null;document.addEventListener('pointerdown',e=>{if(HOUT)HOUT(e)});
 function hover(box,W,H,p,X,Y,xs,ids,get,fv){
   const svg=box.querySelector('svg');const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
   const ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('y1',p.t);ln.setAttribute('y2',H-p.b);ln.setAttribute('stroke','#111');ln.setAttribute('stroke-width','1.5');ln.style.display='none';svg.appendChild(ln);
@@ -278,7 +273,7 @@ function hover(box,W,H,p,X,Y,xs,ids,get,fv){
     tip.innerHTML=`<b>${y}</b>`+(rows.length?rows.map(([i,v])=>`<div><span><i style="background:${colOf(i)}"></i>${nm(i)}</span><span>${fv(v)}</span></div>`).join(''):`<div>-</div>`);
     tip.style.display='block';const left=X(y)*r.width/W;tip.style.left=(left>r.width/2?Math.max(0,left-tip.offsetWidth-14):left+14)+'px'};
   const out=()=>{tip.style.display='none';ln.style.display='none';dots.forEach(c=>c.style.display='none')};
-  svg.addEventListener('mousemove',move);svg.addEventListener('touchstart',move,{passive:true});svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('mouseleave',out);
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')out()});HOUT=e=>{if(!svg.contains(e.target))out()};
 }
 function lineChart(){
   const W=Math.min(1000,$('line').clientWidth||900),H=W<560?300:380;
@@ -292,7 +287,7 @@ function lineChart(){
   ids.slice().reverse().forEach(i=>{const c=colOf(i),w=i===HOME?4:3;g+=`<path d="${path(i,1990,cut)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
     if(cut<2025)g+=`<path d="${path(i,cut,2025)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
     const [ly,lv]=last(i);if(ly)g+=`<circle cx="${X(ly)}" cy="${Y(lv)}" r="5" fill="${c}"/>`});
-  $('line').innerHTML=`<p class="hint">${t('hover')}</p><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')}">${g}</svg>`;
+  $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('tLine')}">${g}</svg>`;
   hover($('line'),W,H,p,X,Y,ys,ids,(i,y)=>val(i,y),v=>money(v)+(t('unit')[M]&&t('unit')[M]!=='$'?' '+t('unit')[M]:''));
 }
 function rank(){

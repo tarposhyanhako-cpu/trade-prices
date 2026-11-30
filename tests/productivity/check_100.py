@@ -108,7 +108,7 @@ with sync_playwright() as p:
     check("CSV button links to productivity.csv", pg.locator('#btns a[href="productivity.csv"]').count() == 1)
     pg.click("#bCite"); pg.wait_for_timeout(100)
     check("cite button shows the citation", pg.is_visible("#citeBox") and "1990-2025" in pg.inner_text("#citeBox"))
-    check("dates box: both dates in the same format (dd.mm.yyyy)", len(re.findall(r"\d{2}\.\d{2}\.\d{4}", pg.inner_text("#dates"))) == 2, pg.inner_text("#dates"))
+    check("dates shown once, in the header, same format (dd.mm.yyyy)", pg.locator("#dates").count() == 0 and len(re.findall(r"\d{2}\.\d{2}\.\d{4}", pg.inner_text("#meta"))) == 2, pg.inner_text("#meta"))
     check("intro lists the data (5 items)", pg.locator("#intro li").count() == 5, pg.locator("#intro li").count())
     check("no PPP numbers on the page (only a mention of the Excel sheet)", txt.count("PPP") <= 3, txt.count("PPP"))
     check("no en dash or em dash anywhere on the page", "\u2013" not in pg.content() and "\u2014" not in pg.content())
@@ -155,7 +155,7 @@ with sync_playwright() as p:
     check("line chart: dashed estimate lines for 5 countries", pg.locator("#line path[stroke-dasharray]").count() == 5)
     # ---------- E. interaction (13) ----------
     check("default countries: Georgia, Türkiye, Poland, Germany", pg.evaluate("location.hash") == "#gdp_ph/GEO,TUR,POL,DEU")
-    check("Add button hidden when 4 countries chosen", pg.locator("#add").count() == 0)
+    check("4 countries chosen: Add button replaced by a line saying how to add another", pg.locator("#add").count() == 0 and pg.is_visible("#maxn"))
     pg.click("#chips button[data-x=DEU]"); pg.wait_for_timeout(100)
     check("removing a country updates chips and address", pg.locator("#chips .chip").count() == 4 and "DEU" not in pg.evaluate("location.hash"))
     pg.click("#add"); pg.wait_for_timeout(150)
