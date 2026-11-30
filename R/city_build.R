@@ -77,15 +77,24 @@ if (!is.null(prev)) {
   add("jumps", if (share > 0.1) "fail" else if (share > 0.02) "warn" else "pass",
       sprintf("%.1f%% of well-reported prices moved more than x2 since %s.", 100 * share, prev$month[1]))
 }
-# Typing mistakes in the hand-entry table: a price 7 times above or below the middle price of that item.
+# Typing mistakes in the hand-entry table. A wrong decimal point makes one cell 10 times too high or too low
+# compared with the rest of that city, so each price is compared with the middle price of its item, corrected for
+# the city's own price level (some cities, such as Tehran, are cheap in euros for every item). Flagged: 8 times off.
+# A whole column typed in another currency moves the city's level itself: flagged when it is 4 times above or 6 times below.
 if (manual) {
   cur[, mid := median(amd), by = item]
-  odd <- merge(cur[.N > 0 & (amd > 7 * mid | amd < mid / 7)], cities[, .(city_id, city)], by = "city_id")
-  odd <- odd[uniqueN(cur$city_id) >= 5 & item %in% cur[, .N, by = item][N >= 5, item]]
-  add("typing", if (nrow(odd)) "fail" else "pass",
-      if (nrow(odd)) paste0("Please check these cells in the table: ", paste(sprintf("%s, row %s (%s drams, middle price of all cities %s drams)", odd$city, odd$label,
-        format(round(odd$amd), big.mark = ",", trim = TRUE), format(round(odd$mid), big.mark = ",", trim = TRUE)), collapse = "; "), ".")
-      else "No price is 7 times above or below the middle price of its item.")
+  cur[, level := median(amd / mid), by = city_id]
+  big <- uniqueN(cur$city_id) >= 5
+  odd <- merge(cur[amd / mid / level > 8 | amd / mid / level < 1 / 8], cities[, .(city_id, city)], by = "city_id")
+  odd <- odd[big & item %in% cur[, .N, by = item][N >= 5, item]]
+  lv <- merge(unique(cur[level > 4 | level < 1 / 6, .(city_id, level)]), cities[, .(city_id, city)], by = "city_id")[big]
+  msg <- c(if (nrow(odd)) sprintf("%s, row %s (%s drams; middle price of all cities %s drams; %s is %.2f times that level overall)", odd$city, odd$label,
+             format(round(odd$amd), big.mark = ",", trim = TRUE), format(round(odd$mid), big.mark = ",", trim = TRUE), odd$city, odd$level),
+           if (nrow(lv)) sprintf("%s, whole column (prices are %.2f times the middle of all cities: check the currency is euros)", lv$city, lv$level))
+  add("typing", if (length(msg)) "fail" else "pass",
+      if (length(msg)) paste0("Please check these cells in the table: ", paste(msg, collapse = "; "), ".")
+      else "No price is 8 times away from the middle price of its item after allowing for the city's price level, and no city looks like a different currency.")
+  cur[, level := NULL]
   cur[, mid := NULL]
 }
 lv <- vapply(checks, function(x) x$level, ""); ok <- !any(lv == "fail")
@@ -112,8 +121,8 @@ find_city <- function(n) {
   p <- trimws(strsplit(n, ",")[[1]])
   cities[(city == p[1] | trimws(sub(",.*$", "", city)) == p[1]) & (length(p) < 2 | country == p[length(p)]), city_id][1]
 }
-dflt <- vapply(cfg$defaults, find_city, 0)
-popular <- vapply(cfg$popular, find_city, 0)
+dflt <- vapply(cfg$defaults, find_city, 0); dflt <- dflt[dflt %in% cc$city_id]            # only cities that have prices this month
+popular <- vapply(cfg$popular, find_city, 0); popular <- popular[popular %in% cc$city_id]
 found <- items$id %in% unique(cur$item)
 js(list(month = month, built = format(Sys.Date()), home = home, defaults = unname(dflt[!is.na(dflt)]), popular = unname(popular[!is.na(popular)]), default_item = cfg$default_item, max_compare = cfg$max_compare,
         min_points = cfg$min_points, manual = manual, eur = round(cur$eur[1], 2), groups = cfg$groups,
