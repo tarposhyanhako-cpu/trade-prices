@@ -139,8 +139,18 @@ with sync_playwright() as p:
             r = round((pv[0] / h - 1) * 100)
             exp = "same" if r == 0 else ("good" if (r > 0 if pay else r < 0) else "bad")
             if x["cls"] != exp: errs41[44 if not pay else 48].append((k, x["n"]))
-            badge = re.search(r"([+−]?)(\d+)%", x["v"])
-            if r != 0 and (not badge or int(badge.group(2)) != abs(r)): errs41[45].append((k, x["n"], x["v"], r))
+            # 2 times the Yerevan price or more is shown as "N×" (1 decimal under 10), otherwise as +/-N%
+            q = pv[0] / h
+            if q >= 2:
+                want = (f"{round(q, 1):g}" if q < 10 else f"{round(q)}") + "×"
+                if want not in x["v"] or "%" in x["v"]: errs41[45].append((k, x["n"], x["v"], want))
+            else:
+                badge = re.search(r"([+−]?)(\d+)%", x["v"])
+                if r != 0 and (not badge or int(badge.group(2)) != abs(r)): errs41[45].append((k, x["n"], x["v"], r))
+            if re.search(r"\d{4,}%", x["v"]): errs41[45].append((k, x["n"], x["v"], "4-digit %"))
+        # every product shows its own picture in the button, map title and comparison title
+        ic = pg.evaluate("['#pick svg.ic','#mapT svg.ic','#barsH svg.ic'].map(q=>{const e=document.querySelector(q);return e?e.innerHTML.length:0})")
+        if min(ic) < 20: errs41[50].append((k, ic))
         mx = max(v for v in vals if v)
         if any(abs(x["w"] - max(2, (vals[i] or 0) / mx * 100)) > 0.6 for i, x in enumerate(br) if vals[i]): errs41[46].append(k)
         labels = pg.evaluate("[...document.querySelectorAll('#map g.lb text')].map(t=>t.textContent)")
@@ -150,14 +160,14 @@ with sync_playwright() as p:
     check(42, "bars sorted cheapest first for all products", not errs41[42], errs41[42][:5])
     check(43, "Yerevan bar is black for all products", not errs41[43], errs41[43][:5])
     check(44, "cheaper = green, dearer = red for all products", not errs41[44], errs41[44][:5])
-    check(45, "% difference correct for all products", not errs41[45], errs41[45][:5])
+    check(45, "difference correct for all products (+/-% under 2 times, N× from 2 times)", not errs41[45], errs41[45][:5])
     check(46, "bar lengths match prices for all products", not errs41[46], errs41[46][:5])
     check(47, "missing price shows 'No price'", not errs41[47], errs41[47][:5])
     check(48, "salary: higher = green", not errs41[48], errs41[48][:5])
     check(49, "bar prices match map labels", not errs41[49], errs41[49][:5])
     go("?lang=hy", f"{first}/")
     cn = pg.evaluate("[...document.querySelectorAll('#bars .bn span')].map(s=>s.textContent)")
-    check(50, "country under each city in Armenian", all(ARM.search(x) and not LAT.search(x) for x in cn), cn)
+    check(50, "Armenian country names under cities, and a picture for every product in button and titles", all(ARM.search(x) and not LAT.search(x) for x in cn) and not errs41[50], [cn, errs41[50][:5]])
 
     # ---------- map (51-60) ----------
     dots = pg.evaluate("document.querySelectorAll('#map g.lb circle').length")

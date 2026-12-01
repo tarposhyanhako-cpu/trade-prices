@@ -30,6 +30,13 @@ button,input{font:inherit;color:inherit}
 .pick .n{font-size:22px;font-weight:700;line-height:1.2}
 .pick .ar{margin-left:auto;font-size:22px}
 
+/* product icons */
+.ic{width:1em;height:1em;flex:none;vertical-align:-.12em}
+.pic{display:flex;width:52px;height:52px;border-radius:50%;background:var(--pale);align-items:center;justify-content:center;flex:none}
+.ic.big{width:30px;height:30px}
+.maph h2,.tile h2{display:flex;align-items:center;gap:12px}
+.it.pi{display:flex;align-items:center;gap:12px}.it.pi .ic{width:24px;height:24px}
+
 /* cities row */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chip{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:8px 10px 8px 16px;font-size:17px;font-weight:600;border:1px solid var(--line)}
@@ -142,6 +149,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 .pl .it.pi:hover{background:var(--pale);border-radius:10px}
 .pl .it .tick{color:var(--text);font-weight:700;font-size:18px}
 .pl .it.pi .nm{font-size:18px;white-space:normal}
+.pl .it.pi{justify-content:flex-start}.pl .it.pi .tick{margin-left:auto}
 </style>
 </head>
 <body>
@@ -152,7 +160,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 <div class="wrap">
   <section class="hero">
     <div class="sample" id="sample" hidden></div>
-    <button class="pick" id="pick"><div><div class="g" id="pg"></div><div class="n" id="pn"></div></div><span class="ar">▾</span></button>
+    <button class="pick" id="pick"><span id="pi" class="pic"></span><div><div class="g" id="pg"></div><div class="n" id="pn"></div></div><span class="ar">▾</span></button>
     <div class="homep" id="homep"></div>
     <div class="chips" id="chips"></div>
   </section>
@@ -193,6 +201,9 @@ let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'
 const STILL=new URLSearchParams(location.search).has('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 let M=null,C=[],CI=new Map(),P={},item='rent3o',sel=[],WORLD=null,sheetMode=null,sheetGroup='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* product icons: Tabler Icons (MIT licence, tabler.io/icons) */
+const ICN={"apple":"<path d=\"M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319\"/><path d=\"M7 12c0 -1.47 .454 -2.34 1.5 -3\"/><path d=\"M12 7c0 -1.2 .867 -4 3 -4\"/>","baby-carriage":"<path d=\"M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6\"/><path d=\"M6 9h14\"/><path d=\"M9 17l1 -3\"/><path d=\"M16 14l1 3\"/>","ball-tennis":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M6 5.3a9 9 0 0 1 0 13.4\"/><path d=\"M18 5.3a9 9 0 0 0 0 13.4\"/>","banana":"<path d=\"M20 6v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2a9.09 9.09 0 0 1 -4 8.08c-2 1.31 -5 1.57 -7 1.59a2 2 0 0 0 -2 2a2 2 0 0 0 1.16 1.81c2.69 1.2 9.46 3.44 14.35 -1.66c4.49 -4.74 1.49 -11.82 1.49 -11.82\"/>","barbell":"<path d=\"M2 12h1\"/><path d=\"M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2\"/><path d=\"M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\"/><path d=\"M9 12h6\"/><path d=\"M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\"/><path d=\"M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2\"/><path d=\"M22 12h-1\"/>","beer":"<path d=\"M9 21h6a1 1 0 0 0 1 -1v-3.625c0 -1.397 .29 -2.775 .845 -4.025l.31 -.7c.556 -1.25 .845 -2.253 .845 -3.65v-4a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v4c0 1.397 .29 2.4 .845 3.65l.31 .7a9.931 9.931 0 0 1 .845 4.025v3.625a1 1 0 0 0 1 1\"/><path d=\"M6 8h12\"/>","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\"/>","bottle":"<path d=\"M10 5h4v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2\"/><path d=\"M14 3.5c0 1.626 .507 3.212 1.45 4.537l.05 .07a8.093 8.093 0 0 1 1.5 4.694v6.199a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6.2c0 -1.682 .524 -3.322 1.5 -4.693l.05 -.07a7.823 7.823 0 0 0 1.45 -4.537\"/><path d=\"M7 14.803a2.4 2.4 0 0 0 1 -.803a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 1 -.805\"/>","bowl-chopsticks":"<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1\"/><path d=\"M19 7l-14 1\"/><path d=\"M19 2l-14 3\"/>","bread":"<path d=\"M18 4a3 3 0 0 1 2 5.235v8.765a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-8.764a3 3 0 0 1 1.824 -5.231h12.176v-.005\"/>","building":"<path d=\"M3 21l18 0\"/><path d=\"M9 8l1 0\"/><path d=\"M9 12l1 0\"/><path d=\"M9 16l1 0\"/><path d=\"M14 8l1 0\"/><path d=\"M14 12l1 0\"/><path d=\"M14 16l1 0\"/><path d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16\"/>","bus":"<path d=\"M4 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M16 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8\"/><path d=\"M16 5l1.5 7l4.5 0\"/><path d=\"M2 10l15 0\"/><path d=\"M7 5l0 5\"/><path d=\"M12 5l0 5\"/>","car":"<path d=\"M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\"/>","cheese":"<path d=\"M4.519 20.008l16.481 -.008v-3.5a2 2 0 1 1 0 -4v-3.5h-16.722\"/><path d=\"M21 9l-9.385 -4.992c-2.512 .12 -4.758 1.42 -6.327 3.425c-1.423 1.82 -2.288 4.221 -2.288 6.854c0 2.117 .56 4.085 1.519 5.721\"/><path d=\"M15 13v.01\"/><path d=\"M8 13v.01\"/><path d=\"M11 16v.01\"/>","chef-hat":"<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151\"/><path d=\"M6.161 17.009l11.839 -.009\"/>","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M12 7v5l3 3\"/>","coffee":"<path d=\"M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1\"/><path d=\"M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\"/><path d=\"M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\"/><path d=\"M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5\"/><path d=\"M16.746 16.726a3 3 0 1 0 .252 -5.555\"/>","cup":"<path d=\"M5 11h14v-3h-14l0 3\"/><path d=\"M17.5 11l-1.5 10h-8l-1.5 -10\"/><path d=\"M6 8v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1\"/><path d=\"M15 5v-2\"/>","device-mobile":"<path d=\"M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14\"/><path d=\"M11 4h2\"/><path d=\"M12 17v.01\"/>","eggs":"<path d=\"M13 22c-3 0 -4.868 -2.118 -5 -5c0 -3 2 -5 5 -5c4 0 8.01 2.5 8 5c0 2.5 -4 5 -8 5\"/><path d=\"M8 18c-3.03 -.196 -5 -2.309 -5 -5.38c0 -4.307 2.75 -8.625 5.5 -8.62c2.614 0 5.248 3.915 5.5 8\"/>","gas-station":"<path d=\"M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3\"/><path d=\"M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14\"/><path d=\"M3 20l12 0\"/><path d=\"M18 7v1a1 1 0 0 0 1 1h1\"/><path d=\"M4 11l10 0\"/>","glass":"<path d=\"M8 21h8\"/><path d=\"M12 16v5\"/><path d=\"M17 5l1 6c0 3.012 -2.686 5 -6 5s-6 -1.988 -6 -5l1 -6\"/><path d=\"M7 5a5 2 0 1 0 10 0a5 2 0 1 0 -10 0\"/>","hanger":"<path d=\"M14 6a2 2 0 1 0 -4 0c0 1.667 .67 3 2 4h-.008l7.971 4.428a2 2 0 0 1 1.029 1.749v.823a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-.823a2 2 0 0 1 1.029 -1.749l7.971 -4.428\"/>","home":"<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\"/><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\"/>","home-dollar":"<path d=\"M19 10l-7 -7l-9 9h2v7a2 2 0 0 0 2 2h6\"/><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2c.387 0 .748 .11 1.054 .3\"/><path d=\"M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5\"/><path d=\"M19 21v1m0 -8v1\"/>","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\"/><path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\"/>","lemon-2":"<path d=\"M18 4a2 2 0 0 1 1.185 3.611c1.55 2.94 .873 6.917 -1.892 9.682c-2.765 2.765 -6.743 3.442 -9.682 1.892a2 2 0 1 1 -2.796 -2.796c-1.55 -2.94 -.873 -6.917 1.892 -9.682c2.765 -2.765 6.743 -3.442 9.682 -1.892a2 2 0 0 1 1.611 -.815\"/>","meat":"<path d=\"M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821\"/><path d=\"M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071\"/><path d=\"M7.5 16l1 1\"/><path d=\"M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121\"/>","milk":"<path d=\"M8 6h8v-2a1 1 0 0 0 -1 -1h-6a1 1 0 0 0 -1 1v2\"/><path d=\"M16 6l1.094 1.759a6 6 0 0 1 .906 3.17v8.071a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8.071a6 6 0 0 1 .906 -3.17l1.094 -1.759\"/><path d=\"M10 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M10 10h4\"/>","movie":"<path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\"/><path d=\"M8 4l0 16\"/><path d=\"M16 4l0 16\"/><path d=\"M4 8l4 0\"/><path d=\"M4 16l4 0\"/><path d=\"M4 12l16 0\"/><path d=\"M16 8l4 0\"/><path d=\"M16 16l4 0\"/>","plant":"<path d=\"M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4\"/><path d=\"M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3\"/><path d=\"M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3\"/><path d=\"M12 15l0 -6\"/>","road":"<path d=\"M4 19l4 -14\"/><path d=\"M16 5l4 14\"/><path d=\"M12 8v-2\"/><path d=\"M12 13v-2\"/><path d=\"M12 18v-2\"/>","salad":"<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1\"/><path d=\"M18.5 11c.351 -1.017 .426 -2.236 .5 -3.714v-1.286h-2.256c-2.83 0 -4.616 .804 -5.64 2.076\"/><path d=\"M5.255 11.008a12.204 12.204 0 0 1 -.255 -2.008v-1h1.755c.98 0 1.801 .124 2.479 .35\"/><path d=\"M8 8l1 -4l4 2.5\"/><path d=\"M13 11v-.5a2.5 2.5 0 1 0 -5 0v.5\"/>","school":"<path d=\"M22 9l-10 -4l-10 4l10 4l10 -4v6\"/><path d=\"M6 10.6v5.4a6 3 0 0 0 12 0v-5.4\"/>","seedling":"<path d=\"M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3\"/><path d=\"M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3\"/><path d=\"M12 20l0 -10\"/>","shoe":"<path d=\"M4 6h5.426a1 1 0 0 1 .863 .496l1.064 1.823a3 3 0 0 0 1.896 1.407l4.677 1.114a4 4 0 0 1 3.074 3.89v2.27a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10a1 1 0 0 1 1 -1\"/><path d=\"M14 13l1 -2\"/><path d=\"M8 18v-1a4 4 0 0 0 -4 -4h-1\"/><path d=\"M10 12l1.5 -3\"/>","smoking":"<path d=\"M3 14a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2\"/><path d=\"M8 13l0 4\"/><path d=\"M16 5v.5a2 2 0 0 0 2 2a2 2 0 0 1 2 2v.5\"/>","ticket":"<path d=\"M15 5l0 2\"/><path d=\"M15 11l0 2\"/><path d=\"M15 17l0 2\"/><path d=\"M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2\"/>","tools-kitchen-2":"<path d=\"M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3\"/>","wallet":"<path d=\"M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12\"/><path d=\"M20 12v4h-4a2 2 0 0 1 0 -4h4\"/>","wifi":"<path d=\"M12 18l.01 0\"/><path d=\"M9.172 15.172a4 4 0 0 1 5.656 0\"/><path d=\"M6.343 12.343a8 8 0 0 1 11.314 0\"/><path d=\"M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0\"/>"},IMAP={"meal":"tools-kitchen-2","meal2":"chef-hat","cappuccino":"coffee","beer_r":"beer","impbeer_r":"beer","coke":"cup","water_r":"bottle","bread":"bread","milk":"milk","eggs":"eggs","cheese":"cheese","chicken":"meat","beef":"meat","rice":"bowl-chopsticks","apples":"apple","banana":"banana","oranges":"lemon-2","tomato":"salad","potato":"plant","onion":"seedling","lettuce":"leaf","water_m":"bottle","wine":"glass","beer_m":"beer","impbeer_m":"beer","cigarettes":"smoking","ticket":"ticket","pass":"bus","taxi_start":"car","taxi_km":"road","taxi_wait":"clock","gasoline":"gas-station","golf":"car","corolla":"car","rent1c":"building","rent1o":"building","rent3c":"home","rent3o":"home","buyc":"home-dollar","buyo":"home-dollar","utilities":"bolt","mobile":"device-mobile","internet":"wifi","gym":"barbell","tennis":"ball-tennis","cinema":"movie","preschool":"baby-carriage","school":"school","jeans":"hanger","dress":"hanger","nike":"shoe","shoes":"shoe","salary":"wallet"};
+const icon=(id,c='ic')=>IMAP[id]?`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICN[IMAP[id]]}</svg>`:'';
 const amd=x=>x==null?'-':(x<100?x.toLocaleString(t('loc'),{maximumFractionDigits:1}):Math.round(x).toLocaleString(t('loc')));
 const cname=id=>{const c=CI.get(id);return c?(L==='hy'?c[2]:c[1]):''};
 const ccountry=id=>{const c=CI.get(id);return c?(L==='hy'?c[4]:c[3]):''};
@@ -232,7 +243,7 @@ function render(){
   const it=itemOf(item),g=M.groups.find(g=>g.id===it.group);
   $('pg').textContent=g?g[L]:'';$('pn').textContent=it[L];
   const [yy,mm]=M.month.split('-'),sub=t('sub')(`${t('mon')[+mm-1]} ${yy}`,isPay());
-  $('mapT').textContent=it[L];$('mapS').textContent=sub;$('barsH').textContent=it[L];$('barsS').textContent=sub;
+  $('pi').innerHTML=icon(item,'ic big');$('mapT').innerHTML=icon(item)+`<span>${esc(it[L])}</span>`;$('mapS').textContent=sub;$('barsH').innerHTML=icon(item)+`<span>${esc(it[L])}</span>`;$('barsS').textContent=sub;
   $('chips').innerHTML=`<span class="chip home">${esc(cname(M.home))}</span>`+
     sel.map(id=>`<span class="chip">${esc(cname(id))}<button data-r="${id}" aria-label="remove">×</button></span>`).join('')+
     (sel.length<M.max_compare?`<button class="add" id="addc">${t('add')}</button>`:'');
@@ -244,7 +255,8 @@ function render(){
 function diff(v,h){
   if(v==null||h==null)return null;
   const r=Math.round((v/h-1)*100);const better=isPay()?r>0:r<0;
-  return {r,cls:r===0?'same':better?'good':'bad',word:r===0?t('same'):isPay()?(r>0?t('higher'):t('lower')):(r<0?t('cheaper'):t('dearer'))};
+  const q=v/h,txt=q>=2?`${(q<10?Math.round(q*10)/10:Math.round(q)).toLocaleString(t('loc'))}×`:`${r>0?'+':r<0?'−':''}${Math.abs(r)}%`;
+  return {r,q,txt,cls:r===0?'same':better?'good':'bad',word:r===0?t('same'):isPay()?(r>0?t('higher'):t('lower')):(r<0?t('cheaper'):t('dearer'))};
 }
 function countUp(el,to){
   if(to==null||STILL){el.textContent=amd(to);return}
@@ -268,7 +280,7 @@ function drawBars(d){
   $('bars').innerHTML=rows.map(r=>`<div class="br ${r.id===M.home?'home':''}">
       <div class="bn">${esc(cname(r.id))}<span>${esc(ccountry(r.id))}</span></div>
       <div class="bt"><i class="${r.id===M.home?'home':r.dd?r.dd.cls:'same'}" style="width:${r.p==null?0:Math.max(2,r.p/mx*100)}%"></i></div>
-      <div class="bv">${r.p==null?t('none'):`${r.few?'~ ':''}${amd(r.p)} ֏`}${r.dd?` <span class="badge ${r.dd.cls}">${r.dd.r>0?'+':r.dd.r<0?'−':''}${Math.abs(r.dd.r)}%</span>`:''}</div>
+      <div class="bv">${r.p==null?t('none'):`${r.few?'~ ':''}${amd(r.p)} ֏`}${r.dd?` <span class="badge ${r.dd.cls}">${r.dd.txt}</span>`:''}</div>
     </div>`).join('');
 }
 
@@ -316,7 +328,7 @@ function drawMap(d){
   // short lines, no label on top of another label or dot, no line through a label, lines not crossing
   const bot=narrow?($('key').offsetHeight||60)+18:48,fit=r=>r.x>=4&&r.x+r.w<=W-4&&r.y>=4&&r.y+r.h<=H-bot;
   const info=ids.map((id,k)=>{const[x,y]=dots[k],v=d[id],p=v?v[0]:null;
-    const dd=id===M.home?null:diff(p,H0),pc=dd?`${dd.r>0?'+':dd.r<0?'−':''}${Math.abs(dd.r)}%`:'';
+    const dd=id===M.home?null:diff(p,H0),pc=dd?dd.txt:'';
     const text=narrow?(id===M.home?cname(id):`${cname(id)}  ${pc}`):`${cname(id)}  ${amd(p)} ֏${pc?'  '+pc:''}`;
     const w=measure(text)+28,h=34,cand=[];
     for(const dist of [12,24,40,60,85,115,150,190])for(const a of [-90,90,-30,-150,30,150,0,180,-60,-120,60,120]){
@@ -364,7 +376,7 @@ function fillSheet(q){
     html=`<div class="gtabs">`+[{id:'',hy:'Բոլորը',en:'All'},...M.groups].map(g=>`<button data-g="${g.id}" class="${g.id===sheetGroup?'on':''}">${esc(g[L])}</button>`).join('')+`</div>`;
     for(const g of M.groups){if(sheetGroup&&g.id!==sheetGroup&&!q)continue;
       const its=M.items.filter(i=>i.group===g.id&&(!q||(i.hy+' '+i.en).toLowerCase().includes(q)));
-      if(its.length)html+=`<div class="gh">${esc(g[L])}<span>${its.length}</span></div>`+its.map(i=>`<div class="it pi ${i.id===item?'on':''}" data-i="${i.id}"><span class="nm">${esc(i[L])}</span>${i.id===item?'<span class="tick">✓</span>':''}</div>`).join('')}
+      if(its.length)html+=`<div class="gh">${esc(g[L])}<span>${its.length}</span></div>`+its.map(i=>`<div class="it pi ${i.id===item?'on':''}" data-i="${i.id}">${icon(i.id)}<span class="nm">${esc(i[L])}</span>${i.id===item?'<span class="tick">✓</span>':''}</div>`).join('')}
     if(!html.includes('data-i'))html+='';
   }else{
     // empty search: popular cities first, then all others in alphabetical order of the chosen language
