@@ -27,7 +27,8 @@ T0 <- Sys.time()
 UA <- "trade-prices research (github.com/tarposhyanhako-cpu/trade-prices)"
 
 # ---------- helpers ----------
-num <- function(x) { x <- gsub("[^0-9.,-]", "", x); x <- gsub(",", ".", x); suppressWarnings(as.numeric(x)) }
+# a rate of 0 means the bank does not trade that currency: kept as empty
+num <- function(x) { x <- gsub("[^0-9.,-]", "", x); x <- gsub(",", ".", x); v <- suppressWarnings(as.numeric(x)); v[!is.na(v) & v <= 0] <- NA; v }
 txt <- function(n) trimws(gsub("\\s+", " ", xml_text(n)))
 yerevan <- function(ts) as.POSIXct(ts, format = "%Y%m%d%H%M%S", tz = "UTC")
 
@@ -40,7 +41,8 @@ get <- function(url, query = NULL, tries = 6) {
 }
 
 # ---------- readers ----------
-`%||%` <- function(a, b) if (is.null(a) || !length(a)) b else a
+or_na <- function(a) if (is.null(a) || !length(a)) NA else a
+"%||%" <- function(a, b) if (is.null(a)) b else a
 MON <- c("Հնվ" = 1, "Փտր" = 2, "Մրտ" = 3, "Ապր" = 4, "Մյս" = 5, "Մայ" = 5, "Հնս" = 6, "Հլս" = 7, "Օգս" = 8, "Սպտ" = 9,
          "Սեպ" = 9, "Հկտ" = 10, "Նյմ" = 11, "Նոյ" = 11, "Դկտ" = 12, "Դեկ" = 12,
          "jan" = 1, "feb" = 2, "mar" = 3, "apr" = 4, "may" = 5, "jun" = 6, "jul" = 7, "aug" = 8, "sep" = 9, "oct" = 10, "nov" = 11, "dec" = 12,
@@ -91,7 +93,7 @@ read_table <- function(tb, doc) {
     v <- num(vals)
     if (all(is.na(v))) next
     out[[length(out) + 1]] <- data.table(org = name, org_code = code, updated = if (inherits(dt, "xml_missing")) NA_character_ else txt(dt),
-      currency = vapply(cc, `[[`, "", "code"), unit = vapply(cc, `[[`, 0, "unit"),
+      currency = vapply(cc, function(z) z$code, ""), unit = vapply(cc, function(z) z$unit, 0),
       buy = v[seq(1, 2 * k, 2)], sell = v[seq(2, 2 * k, 2)])
   }
   rbindlist(out)
@@ -140,8 +142,8 @@ read_next <- function(html) {
           out[[length(out) + 1]] <- data.table(org = if (!is.null(orgs[[code]])) orgs[[code]]$name else code, org_code = code,
             org_kind = if (!is.null(orgs[[code]]$organizationType)) orgs[[code]]$organizationType else NA_character_,
             updated = upd, currency = x$code, unit = 1,
-            rate_type = c(CASH = "cash", CLEARING = "non-cash", CARD = "card")[ty],
-            buy = num(z$buy %||% NA), sell = num(z$sell %||% NA))
+            rate_type = switch(ty, CASH = "cash", CLEARING = "non-cash", CARD = , CARDTRANSACTION = "card", tolower(ty)),
+            buy = num(or_na(z$buy)), sell = num(or_na(z$sell)))
         }
       }
     }
@@ -160,7 +162,7 @@ read_copy <- function(raw, row) {
   }
   doc <- tryCatch(read_html(html), error = function(e) NULL)
   if (is.null(doc)) return(list(layout = "unreadable", rows = NULL))
-  tb <- xml_find_first(doc, "//table[@id='rb']"); lay <- "rb"
+  tb <- xml_find_first(doc, "//table[@id='rb' or contains(concat(' ',normalize-space(@class),' '),' rb ')]"); lay <- "rb"
   if (inherits(tb, "xml_missing")) { tb <- xml_find_first(doc, "//table[contains(concat(' ',normalize-space(@class),' '),' list_tbl ')]"); lay <- "list_tbl" }
   if (inherits(tb, "xml_missing")) return(list(layout = "no table", rows = NULL))
   ty <- radio_type(doc)
@@ -178,17 +180,27 @@ EXACT <- c("rate.am", paste0("rate.am/", LANGS, "/"), paste0("rate.am/", LANGS))
 PREFIX <- c(paste0("rate.am/", LANGS, "/armenian-dram-exchange-rates/banks"),
             paste0("rate.am/", LANGS, "/armenian-dram-exchange-rates/exchange-points"))
 
-cdx <- function(u, match) {
-  r <- get("https://web.archive.org/cdx/search/cdx",
-           list(url = u, matchType = match, output = "json", fl = "timestamp,original,digest",
-                filter = c("statuscode:200", "mimetype:text/html"), collapse = "digest"))
-  if (is.null(r) || resp_status(r) != 200) { message("CDX failed: ", u); return(NULL) }
+# a long list (prefix) is asked in one go; when the Archive times out, it is asked again one year at a time
+cdx <- function(u, match, from = NULL, to = NULL) {
+  q <- list(url = u, matchType = match, output = "json", fl = "timestamp,original,digest",
+            filter = c("statuscode:200", "mimetype:text/html"), collapse = "digest")
+  if (!is.null(from)) q <- c(q, list(from = from, to = to))
+  t0 <- Sys.time()
+  r <- get("https://web.archive.org/cdx/search/cdx", q, tries = 4)
+  message(u, " ", from %||% "", ": ", if (is.null(r)) "no answer" else resp_status(r), ", ", round(as.numeric(difftime(Sys.time(), t0, units = "secs"))), " s")
+  if (is.null(r) || resp_status(r) != 200) { message("CDX failed: ", u, " ", from %||% ""); return(NULL) }
   j <- tryCatch(fromJSON(resp_body_string(r)), error = function(e) NULL)
-  if (is.null(j) || nrow(j) < 2) return(NULL)
+  if (is.null(j) || !is.matrix(j) || nrow(j) < 2) return(NULL)
   data.table(ts = j[-1, 1], url = j[-1, 2], digest = j[-1, 3])
 }
 message("Asking the Archive which copies exist...")
-cands <- rbindlist(c(lapply(EXACT, cdx, match = "exact"), lapply(PREFIX, cdx, match = "prefix")))
+YEARS <- 2009:as.integer(format(Sys.Date(), "%Y"))
+by_prefix <- function(p) {
+  r <- cdx(p, "prefix")
+  if (is.null(r)) r <- rbindlist(lapply(YEARS, function(y) cdx(p, "prefix", y, y)))
+  r
+}
+cands <- rbindlist(c(lapply(EXACT, cdx, match = "exact"), lapply(PREFIX, by_prefix)))
 if (!nrow(cands)) stop("The Archive gave no list of copies (CDX). Nothing changed.")
 cands <- unique(cands, by = c("ts", "url"))
 path <- sub("^https?://(www\\.)?rate\\.am(:80)?", "", cands$url)
@@ -204,7 +216,8 @@ cands[, snap_day := as.Date(format(yerevan(ts), tz = "Asia/Yerevan"))]
 cands[, day := fifelse(is.na(url_date), snap_day, url_date)]
 # one copy per day, page type and cash/non-cash: the latest one of that day
 setorder(cands, day, kind, url_type, -ts)
-pick <- cands[, .SD[1], by = .(day, kind, url_type, hist = !is.na(url_date))]
+cands[, hist := !is.na(url_date)]   # a copy of rate.am's own view of a past date
+pick <- cands[, .SD[1], by = .(day, kind, url_type, hist)]
 message(nrow(cands), " copies found, ", nrow(pick), " kept (one per day and page type), ",
         uniqueN(pick$day), " days from ", min(pick$day), " to ", max(pick$day))
 
@@ -215,6 +228,26 @@ todo <- pick[!done[status %in% c("ok", "empty")], on = .(ts, url)]
 setorder(todo, ts)
 if (LIMIT > 0 && nrow(todo) > LIMIT) todo <- todo[unique(round(seq(1, nrow(todo), length.out = LIMIT)))]
 message(nrow(todo), " copies to read in this run")
+
+# ---------- 4. save (also every 100 copies, so a stopped run loses little) ----------
+COLS <- c("rate_day", "snap_day", "snap_ts", "kind", "org", "org_code", "rate_type", "currency", "unit", "buy", "sell", "updated", "layout", "url")
+save_all <- function(new_rows, log) {
+  if (length(new_rows)) {
+    nr <- rbindlist(new_rows, fill = TRUE)[, ..COLS]
+    for (y in sort(unique(format(nr$rate_day, "%Y")))) {
+      f <- file.path(OUT, "rows", paste0(y, ".csv"))
+      old <- if (file.exists(f)) fread(f, colClasses = list(character = c("snap_ts", "org_code", "updated")), encoding = "UTF-8") else NULL
+      if (!is.null(old)) old[, c("rate_day", "snap_day") := list(as.Date(rate_day), as.Date(snap_day))]
+      all <- unique(rbind(old, nr[format(rate_day, "%Y") == y], fill = TRUE), by = c("snap_ts", "url", "org", "rate_type", "currency"))
+      setorder(all, rate_day, kind, rate_type, org, currency)
+      fwrite(all, f)
+    }
+  }
+  if (length(log)) {
+    done <<- rbind(done[!rbindlist(log), on = .(ts, url)], rbindlist(log), fill = TRUE)
+    setorder(done, ts); fwrite(done, SNAP)
+  }
+}
 
 # ---------- 3. read the new copies ----------
 new_rows <- list(); log <- list()
@@ -230,37 +263,20 @@ for (i in seq_len(nrow(todo))) {
       if (!is.null(res$rows) && nrow(res$rows)) {
         snap <- yerevan(row$ts)
         x <- res$rows
-        x[, `:=`(snap_ts = row$ts, url = row$url, layout = lay,
-                 snap_day = row$snap_day,
-                 rate_day = if (!is.na(row$url_date)) row$url_date else
+        x[, c("snap_ts", "url", "layout", "snap_day", "rate_day") := list(row$ts, row$url, lay, row$snap_day, if (!is.na(row$url_date)) row$url_date else
                    if (lay == "next") as.Date(substr(updated, 1, 10)) else upd_date(updated, as.Date(format(snap, tz = "Asia/Yerevan"))))]
         x[is.na(rate_day), rate_day := snap_day]
         new_rows[[length(new_rows) + 1]] <- x; st <- "ok"; n <- nrow(x)
-      } else st <- "empty"
+      } else st <- if (lay %in% c("no table", "unreadable")) lay else "empty"
     }
   }
   log[[length(log) + 1]] <- data.table(ts = row$ts, url = row$url, status = st, layout = lay, rows = n, read_at = format(Sys.time(), "%Y-%m-%d %H:%M"))
   if (i %% 25 == 0) message(i, "/", nrow(todo), "  ", row$ts, "  ", st, " ", lay, " ", n, " rows")
+  if (i %% 100 == 0) { save_all(new_rows, log); new_rows <- list(); log <- list() }
   Sys.sleep(PAUSE)
 }
 
-# ---------- 4. save ----------
-COLS <- c("rate_day", "snap_day", "snap_ts", "kind", "org", "org_code", "rate_type", "currency", "unit", "buy", "sell", "updated", "layout", "url")
-if (length(new_rows)) {
-  nr <- rbindlist(new_rows, fill = TRUE)[, ..COLS]
-  for (y in sort(unique(format(nr$rate_day, "%Y")))) {
-    f <- file.path(OUT, "rows", paste0(y, ".csv"))
-    old <- if (file.exists(f)) fread(f, colClasses = list(character = c("snap_ts", "org_code", "updated")), encoding = "UTF-8") else NULL
-    if (!is.null(old)) old[, `:=`(rate_day = as.Date(rate_day), snap_day = as.Date(snap_day))]
-    all <- unique(rbind(old, nr[format(rate_day, "%Y") == y], fill = TRUE), by = c("snap_ts", "url", "org", "rate_type", "currency"))
-    setorder(all, rate_day, kind, rate_type, org, currency)
-    fwrite(all, f)
-  }
-}
-if (length(log)) {
-  done <- rbind(done[!rbindlist(log), on = .(ts, url)], rbindlist(log), fill = TRUE)
-  setorder(done, ts); fwrite(done, SNAP)
-}
+save_all(new_rows, log)
 
 # coverage: days with rates, by month and page type
 fs <- list.files(file.path(OUT, "rows"), "\\.csv$", full.names = TRUE)

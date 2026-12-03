@@ -6,14 +6,14 @@ chk <- function(name, cond) { if (isTRUE(cond)) ok <<- ok + 1 else { bad <<- bad
 row <- data.table(kind = "bank", url_type = NA_character_)
 # 2012-2024 design
 rb <- '<html><body><input type="radio" id="ctl00_Content_RB_rbNonCash" checked="checked"><input type="radio" id="ctl00_Content_RB_rdH" checked="checked">
-<table id="rb" class="rb"><tr><td class="hd"></td><td class="hd">Բանկ</td><td class="hd">Մասնաճյուղեր</td><td class="hd">Ամսաթիվ</td>
+<table class="rb"><tr><td class="hd"></td><td class="hd">Բանկ</td><td class="hd">Մասնաճյուղեր</td><td class="hd">Ամսաթիվ</td>
 <td class="hd" colspan="2"><select><option selected="selected" value="1 USD">1 USD</option><option>1 EUR</option></select></td>
 <td class="hd" colspan="2"><select><option>1 USD</option><option selected="selected">1 EUR</option></select></td>
 <td class="hd" colspan="2"><select><option selected="selected">1 RUR</option></select></td>
 <td class="hd" colspan="2"><select><option selected="selected">10 JPY</option></select></td></tr>
 <tr><td class="hd">Առք</td><td class="hd">Վաճ.</td></tr>
 <tr><td>1.</td><td class="bank"><a href="/am/bank/acba">Բանկ Ա</a></td><td></td><td>55</td><td class="date">02 Հնս, 20:00</td><td>481.50</td><td>484</td><td>559.50</td><td>569.50</td><td>7.62</td><td>7.91</td><td></td><td></td></tr>
-<tr><td>2.</td><td class="bank">Բանկ Բ</td><td></td><td>33</td><td class="date">31 Դկտ, 18:00</td><td>481</td><td>484</td><td>560</td><td>567</td><td>7.71</td><td>7.89</td><td>4.1</td><td>4.4</td></tr>
+<tr><td>2.</td><td class="bank">Բանկ Բ</td><td></td><td>33</td><td class="date">31 Դկտ, 18:00</td><td>481</td><td>484</td><td>560</td><td>567</td><td>7.71</td><td>7.89</td><td>4.1</td><td>0</td></tr>
 <tr><td>Միջինը</td><td>481</td><td>484</td><td>560</td><td>567</td><td>7</td><td>7</td><td>4</td><td>4</td></tr></table></body></html>'
 x <- read_copy(charToRaw(rb), row)
 chk("rb layout", x$layout == "rb")
@@ -22,6 +22,7 @@ chk("rb currencies", identical(sort(unique(x$rows$currency)), c("EUR", "JPY", "R
 chk("rb unit 10 JPY", x$rows[currency == "JPY", unique(unit)] == 10)
 chk("rb USD bank A", x$rows[org == "Բանկ Ա" & currency == "USD", buy == 481.5 & sell == 484])
 chk("rb empty cells are NA", x$rows[org == "Բանկ Ա" & currency == "JPY", is.na(buy)])
+chk("rb zero is NA", x$rows[org == "Բանկ Բ" & currency == "JPY", buy == 4.1 & is.na(sell)])
 chk("rb non-cash", all(x$rows$rate_type == "non-cash"))
 chk("rb average row skipped", !any(grepl("Միջ", x$rows$org)))
 chk("rb org code from link", x$rows[org == "Բանկ Ա", org_code[1]] == "acba")
@@ -44,7 +45,7 @@ p <- paste0('1:HL["/a.css","style"]\n',
   '19:{"lastUpdated":1791126911000,"rates":"$1a"}\n',
   '1a:{"USD":"$1b","EUR/USD":{"CASH":{"buy":"1.10","sell":""}}}\n',
   '1b:{"CASH":"$1c","CLEARING":"$1d"}\n1c:{"buy":"381.00","sell":"386.00"}\n1d:{"buy":"382.50","sell":"385"}\n',
-  '33:{"lastUpdated":1791126900000,"rates":"$34"}\n34:{"RUR":"$35"}\n35:{"CARD":"$36"}\n36:{"buy":"4.70","sell":""}\n',
+  '33:{"lastUpdated":1791126900000,"rates":"$34"}\n34:{"RUR":"$35"}\n35:{"CARDTRANSACTION":"$36"}\n36:{"buy":"4.70","sell":"0"}\n',
   '1c0:{"name":"Acba bank","code":"acba-bank","organizationType":"BANK"}\n')
 nx <- paste0('<html><script>self.__next_f.push([1,', toJSON(substr(p, 1, 120), auto_unbox = TRUE), '])</script><script>self.__next_f.push([1,',
              toJSON(substring(p, 121), auto_unbox = TRUE), '])</script></html>')
