@@ -76,3 +76,25 @@ Armenia against 26 countries (neighbours, former USSR, new EU members, advanced 
 | `R/xlsx_save.R` | Saves Excel files so that Excel opens them without a repair message (used by all three tools). |
 
 The comparison with the Long-Term Productivity database (version 2.6) was done once, on 30 November 2026, with a script outside this repository. That database is for non-commercial use and is not republished here.
+
+## Institute website (home page and Tools menu)
+
+The published site is the think tank's website, with the three tools under a **Tools** menu at the top:
+
+| Address | What it is | Source |
+|---|---|---|
+| `/` | Home page | `web/pages/index.html` |
+| `/research/`, `/outlook/`, `/about/`, `/support/` | Other website pages | `web/pages/<name>/index.html` |
+| `/trade/` | Export and import prices | `site/index.html` (unchanged source file) |
+| `/productivity/` | Productivity | `productivity/index.html` |
+| `/city/` | City prices | `city/index.html` |
+
+- **Name:** the institute's name, email and menu are in `web/config.json`. Change the name there only.
+- **Build:** `python3 web/build.py` runs in both workflows as the last step before publishing, after every tool is built.
+  It copies the trade tool to `/trade/` (old links like `/#220421/x/...` are sent there automatically), writes the
+  website pages around the tools, and lists in the Tools menu only the tools that were built in that run.
+  If anything is missing it stops, nothing is published, and the live site stays as it was.
+- Both workflows publish the whole site, so both must build every page. When you add a page or a tool, add its step to
+  **both** `update.yml` and `compare.yml`, before `web/build.py`, and add the tool to `tools` in `web/config.json`.
+- Try it locally: build the tools as usual, then run `python3 web/build.py` from the repository root and open `site/`
+  through a local server (`python3 -m http.server -d site`). Run it on a fresh build only: it refuses to run twice.

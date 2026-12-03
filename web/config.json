@@ -1,0 +1,42 @@
+{
+  "name": "[Name] Institute",
+  "name_note": "Working name. Change it here only: every page takes the name from this file.",
+  "short": "N",
+  "tagline": "Independent evidence on how Armenia's economy can grow more productive",
+  "email": "hello@example.org",
+  "nav": [
+    {
+      "label": "Research",
+      "href": "research/"
+    },
+    {
+      "label": "Outlook",
+      "href": "outlook/"
+    },
+    {
+      "label": "About",
+      "href": "about/"
+    },
+    {
+      "label": "Support us",
+      "href": "support/"
+    }
+  ],
+  "tools": [
+    {
+      "label": "Export and import prices",
+      "href": "trade/",
+      "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
+    },
+    {
+      "label": "Productivity",
+      "href": "productivity/",
+      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries since 1990."
+    },
+    {
+      "label": "City prices",
+      "href": "city/",
+      "text": "What everyday goods and services cost in Yerevan compared with cities around the world."
+    }
+  ]
+}
