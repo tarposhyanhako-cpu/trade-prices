@@ -7,7 +7,8 @@ What it does
 1. Moves the trade prices tool from the site root to site/trade/ (a copy of
    site/index.html with <base href="../"> so it still reads site/data and
    site/vendor). site/index.html stays the trade tool's source file in git,
-   so R/build.R and R/check.R need no change.
+   so R/build.R and R/check.R need no change. Every tool page also gets a
+   thin bar at the top that links back to the institute site.
 2. Writes the institute pages (web/pages/**) into site/, with the shared
    header (with the Tools menu) and footer, and the name from web/config.json.
    Charts, figures and the list of data releases are computed here from the
@@ -51,6 +52,27 @@ if 'name="x-site-page"' in trade:
 if trade.count("<head>") != 1:
     fail("site/index.html: expected exactly one <head> tag.")
 trade = trade.replace("<head>", '<head>\n<base href="../">', 1)
+
+
+def with_bar(page, root, home):
+    """Thin institute bar at the top of a tool page, so a reader can get back to the site."""
+    if 'id="itp-bar"' in page:
+        return page
+    bar = ('<style>#itp-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:0 16px;min-height:40px;'
+           'background:#14294A;font-size:14px;line-height:1.2;font-weight:600}'
+           '#itp-bar a{color:#fff;text-decoration:none;padding:11px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
+           '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
+           '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
+           f'<nav id="itp-bar" lang="en" aria-label="{E(CFG["name"])}"><a href="{home}"><span aria-hidden="true">‹ </span>'
+           f'<span class="f">{E(CFG["name"])}</span><span class="s" aria-hidden="true">{E(CFG["short"])} home</span></a>'
+           f'<a href="{root}tools/">All tools</a></nav>')
+    out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
+    if n != 1:
+        fail("a tool page has no <body> tag to put the institute bar in.")
+    return out
+
+
+trade = with_bar(trade, "", "./")
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
@@ -59,6 +81,16 @@ left_out = [t["label"] for t in CFG["tools"] if t not in tools]
 if left_out:
     note("not built in this run, left out of the Tools menu: " + ", ".join(left_out))
 has = {t["href"] for t in tools}
+for t in tools:   # the other tool pages were copied into site/ by their own build steps
+    if t["href"] != "trade/":
+        tp = os.path.join(SITE, t["href"], "index.html")
+        patched = with_bar(open(tp, encoding="utf-8").read(), "../", "../")   # read before the file is opened for writing
+        open(tp, "w", encoding="utf-8").write(patched)
+
+
+def tool_url(root, t):
+    """The institute pages are in English, so their links open the tools in English."""
+    return f'{root}{t["href"]}?lang=en'
 
 
 # ---------- data (never stops the site) ----------
@@ -135,13 +167,13 @@ def nice_top(v, step):
     return (int(v / step) + 1) * step
 
 
-def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=None):
+def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=None, label="", cls=""):
     """series: list of (label, colour, width, [y values]) all of equal length."""
     L, R, T, B = 52, (pad_r if pad_r is not None else 84), 10, 26
     n = len(series[0][3])
     x = lambda i: L + (w - L - R) * i / (n - 1)
     y = lambda v: T + (h - T - B) * (1 - v / ymax)
-    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img" aria-hidden="false">']
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch{" " + cls if cls else ""}" role="img" aria-label="{E(label)}">']
     for g in range(0, int(ymax) + 1, ystep):
         out.append(f'<line x1="{L}" x2="{w - R + 4}" y1="{y(g):.1f}" y2="{y(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
                    f'<text x="{L - 8}" y="{y(g) + 4:.1f}" class="t-ax" text-anchor="end">{yfmt(g)}</text>')
@@ -157,14 +189,17 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
     return "".join(out)
 
 
-def chart_ratio():
+def chart_ratio(w=640, h=300, cls=""):
     d = PF["ratio"]
     top = nice_top(max(v for _, v in d), 10)
-    svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], 640, 300, top, 10, lambda g: f"{g}%",
-                     [(0, d[0][0]), (len(d) - 1, d[-1][0])], end_labels=False, pad_r=20)
-    lx, lv = d[-1]
-    return svg.replace("</svg>", f'<circle cx="{640 - 20:.1f}" cy="{10 + (300 - 36) * (1 - lv / top):.1f}" r="4" fill="{RED}"/>'
-                       f'<text x="{640 - 26:.1f}" y="{10 + (300 - 36) * (1 - lv / top) - 10:.1f}" class="t-lab" fill="{RED}" text-anchor="end">{lv:.0f}%</text></svg>')
+    (y0, v0), (y1, v1) = d[0], d[-1]
+    label = (f"Line chart. Armenia's output per hour worked as a share of the United States level: "
+             f"{v0:.0f}% in {y0} and {v1:.0f}% in {y1}.")
+    svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], w, h, top, 10, lambda g: f"{g}%",
+                     [(0, y0), (len(d) - 1, y1)], end_labels=False, pad_r=20, label=label, cls=cls)
+    cy = 10 + (h - 36) * (1 - v1 / top)
+    return svg.replace("</svg>", f'<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" fill="{RED}"/>'
+                       f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" fill="{RED}" text-anchor="end">{v1:.0f}%</text></svg>')
 
 
 def chart_prod_thumb():
@@ -197,7 +232,9 @@ def chart_trade_years(w=400, h=230):
     L, T, B = 40, 10, 26
     y_ = lambda v: T + (h - T - B) * (1 - v / top)
     gw = (w - L) / len(yrs)
-    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img">']
+    label = (f"Bar chart. Armenia's exports and imports of goods by year, {yrs[0]} to {yrs[-1]}. "
+             f"In {yrs[-1]} exports were ${X[-1]:.1f} billion and imports ${M[-1]:.1f} billion.")
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img" aria-label="{E(label)}">']
     for g in range(0, int(top) + 1, 5):
         out.append(f'<line x1="{L}" x2="{w}" y1="{y_(g):.1f}" y2="{y_(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
                    f'<text x="{L - 8}" y="{y_(g) + 4:.1f}" class="t-ax" text-anchor="end">${g}bn</text>')
@@ -218,7 +255,7 @@ def chart_city(w=400, h=230):
     pick = sorted({others[round(i * (len(others) - 1) / 6)] for i in range(7)} | {p for p in pts if p[1] == home})
     top = max(v for v, _ in pick)
     bh = (h - 10) / len(pick)
-    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img">']
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" aria-hidden="true">']
     for i, (v, c) in enumerate(pick):
         yy = 4 + i * bh
         col = RED if c == home else "#B8C2CF"
@@ -250,37 +287,40 @@ def tool_updated(t):
 
 
 def header(root, here):
-    cols = "".join(
-        f'<div class="mm-col"><a class="mm-t" href="{root}{t["href"]}">{E(t["label"])} <span aria-hidden="true">›</span></a>'
-        f'<p>{E(t["text"])}</p>{f"<span class=mm-u>{E(tool_updated(t))}</span>" if tool_updated(t) else ""}</div>' for t in tools)
+    def col(t):
+        u = tool_updated(t)
+        return (f'<a class="mm-col" href="{tool_url(root, t)}"><span class="mm-t">{E(t["label"])}</span>'
+                f'<span class="mm-d">{E(t["text"])}</span>{f"<span class=mm-u>{E(u)}</span>" if u else ""}</a>')
     nav = []
     for n in CFG["nav"]:
+        cur = ' aria-current="page"' if here == n["href"] else ""
         if n.get("menu") == "tools":
-            nav.append('<li class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="tools-menu">Tools</button>'
+            # Without JavaScript the plain link shows; with it, the button that opens the panel.
+            nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
+                       f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
                        f'<p>Interactive data on Armenia\'s economy.</p>'
-                       f'<a class="btn-sq" href="{root}#tools">View all</a></div>{cols}</div></div></li>')
+                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in tools)}</div></div></li>')
             continue
-        cur = ' aria-current="page"' if here == n["href"] else ""
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
         '<a class="skip" href="#main">Skip to content</a>'
-        '<header class="hd"><div class="in">' + wordmark().replace("{root}", root) +
+        '<header class="hd"><div class="in">' + wordmark().replace("{root}", root or "./") +
         '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>'
         f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support {E(CFG["short"])}</a></li></ul></nav>'
         '</div></header>')
 
 
 def footer(root):
-    tl = "".join(f'<li><a href="{root}{t["href"]}">{E(t["label"])}</a></li>' for t in tools)
+    tl = "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a></li>' for t in tools)
     nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
     return (
         '<footer class="ft"><div class="in ft-top">'
-        f'<div>{wordmark("logo-inv").replace("{root}", root)}</div>'
+        f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
         f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(CFG["short"])}</a></li></ul></div>'
         f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
-        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">GitHub</a></p></div>'
+        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
         f'</div><div class="in ft-base">© {datetime.date.today().year} {E(CFG["name"])}</div></footer>')
 
 
@@ -290,17 +330,19 @@ def lead(root):
         return ""
     d = PF["ratio"]
     (y0, v0), (y1, v1) = d[0], d[-1]
+    prod = f"{root}productivity/?lang=en"
     return (
         '<section class="lead"><div class="in lead-g">'
         f'<figure class="lead-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
-        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>{chart_ratio()}'
+        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
+        f'{chart_ratio(640, 300, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
         f'<p class="src">Source: {E(CFG["short"])} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
         f'<div class="lead-txt"><p class="lab">{E(CFG["short"])} chart</p>'
-        f'<h1><a href="{root}productivity/">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
+        f'<h1><a href="{prod}">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
         f'By {y1} the figure was {v1:.0f}%. Our productivity dataset covers Armenia and {PF["countries"] - 1} other economies, '
         f'and every number can be downloaded.</p>'
-        f'<a class="lead-more" href="{root}productivity/">Explore the productivity data</a></div>'
+        f'<a class="lead-more" href="{prod}">Explore the productivity data</a></div>'
         '</div></section>')
 
 
@@ -321,7 +363,7 @@ def releases(root):
     items.sort(key=lambda r: r[0], reverse=True)
     return "".join(
         f'<li><p class="meta"><span class="lab">{E(k)}</span>{f" <time>{fmt_date(d)}</time>" if d else ""}</p>'
-        f'<h3><a href="{root}{h}">{E(t)}</a></h3><p>{E(s)}</p></li>' for d, k, h, t, s in items)
+        f'<h3><a href="{root}{h}?lang=en">{E(t)}</a></h3><p>{E(s)}</p></li>' for d, k, h, t, s in items)
 
 
 def charts_side():
@@ -335,7 +377,7 @@ def charts_side():
     return "".join(out)
 
 
-def tool_list(root):
+def tool_list(root, hn="h3"):
     thumbs = {"productivity/": chart_prod_thumb() if PF else "", "trade/": chart_trade() if TR else "", "city/": chart_city() if CT else ""}
     caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
             "city/": (CT["label"] + ", thousand dram a month") if CT else ""}
@@ -345,12 +387,13 @@ def tool_list(root):
         th = thumbs.get(t["href"], "")
         u = tool_updated(t)
         cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
+        url = tool_url(root, t)
         out.append(
-            f'<article class="ds"><a class="ds-img" href="{root}{t["href"]}" tabindex="-1" aria-hidden="true">'
+            f'<article class="ds"><a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">'
             f'{cap_html + th if th else ""}</a>'
-            f'<p class="lab">Tool</p><h3><a href="{root}{t["href"]}">{E(t["label"])}</a></h3><p>{E(t["text"])}</p>'
+            f'<p class="lab">Tool</p><{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
             f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
-            f'<ul class="tags">{"".join(f"<li>{E(g)}</li>" for g in tags.get(t["href"], []))}</ul></article>')
+            f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></article>')
     return "".join(out)
 
 
@@ -371,8 +414,11 @@ for dirpath, _, files in os.walk(PAGES):
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
         full_title = f"{CFG['name']} ({CFG['short']})" if title == "{{name}}" else f"{title} | {CFG['name']}"
         if rel == "index.html":
-            body = (body.replace("{{lead}}", lead(root)).replace("{{releases}}", releases(root))
+            body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(CFG["name"])}</h1>').replace("{{releases}}", releases(root))
                         .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root)))
+        body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
+        for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
+            body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
         body = (body.replace("{{name}}", E(CFG["name"])).replace("{{short}}", E(CFG["short"]))
                     .replace("{{email}}", E(CFG["email"])).replace("{{root}}", root))
         page = (
@@ -381,8 +427,10 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="x-site-page" content="institute">\n'
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
-            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-            '<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+Armenian:wght@400;600&display=swap" rel="stylesheet">\n'
+            '<meta name="theme-color" content="#14294A">\n'
+            "<script>document.documentElement.className='js'</script>\n"
+            f'<link rel="preload" href="{root}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             f'<script src="{root}assets/site.js" defer></script>\n</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
@@ -395,7 +443,9 @@ for dirpath, _, files in os.walk(PAGES):
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
 
 # ---------- 4. checks ----------
-need = ["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js"] + [n["href"] + "index.html" for n in CFG["nav"] if n.get("menu") != "tools"]
+need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js",
+         "assets/fonts/source-sans-3-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"]
+        + [n["href"] + "index.html" for n in CFG["nav"]])
 missing = [p for p in need if not os.path.exists(os.path.join(SITE, p))]
 if missing:
     fail("missing after build: " + ", ".join(missing))
@@ -403,5 +453,8 @@ for rel in written:
     s = open(os.path.join(SITE, rel), encoding="utf-8").read()
     if "{{" in s:
         fail(f"{rel}: a {{{{...}}}} placeholder was not filled in.")
+for t in tools:
+    if 'id="itp-bar"' not in open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read():
+        fail(f'{t["href"]}: the bar that links back to the institute site is missing.')
 note(f"institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "
      f"data: trade {'yes' if TR else 'no'}, productivity {'yes' if PF else 'no'}, city {'yes' if CT else 'no'}).")

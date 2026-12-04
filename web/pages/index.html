@@ -13,7 +13,7 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
       <ul class="list">{{releases}}</ul>
     </div>
     <div>
-      <div class="sh"><h2>{{short}} charts</h2><a href="{{root}}trade/">Trade data</a></div>
+      <div class="sh"><h2>{{short}} charts</h2><a href="{{tool:trade/}}">Trade data</a></div>
       {{charts_side}}
     </div>
   </div>
@@ -21,7 +21,7 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
 
 <section class="sec paper" id="tools">
   <div class="in">
-    <div class="sh"><h2>Tools</h2></div>
+    <div class="sh"><h2>Tools</h2><a href="{{root}}tools/">All tools</a></div>
     <div class="dsg">{{tool_list}}</div>
   </div>
 </section>
@@ -32,8 +32,8 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
     <table class="prog">
       <thead><tr><th>Product</th><th>What it will contain</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td><a href="{{root}}outlook/" style="color:inherit;text-decoration:none">Short-term outlook</a></td><td>Monthly and yearly forecasts with three scenarios, shown next to forecasts from the IMF, the OECD, the Central Bank of Armenia and others, with a record of which forecasts did better.</td><td>Coming soon</td></tr>
-        <tr><td><a href="{{root}}outlook/#long-term" style="color:inherit;text-decoration:none">Long-term scenarios</a></td><td>Three or four scenarios for the economy over the next five years, such as population change or the opening of the border with Turkey.</td><td>Coming soon</td></tr>
+        <tr><td><a href="{{root}}outlook/">Short-term outlook</a></td><td>Monthly and yearly forecasts with three scenarios, shown next to forecasts from the IMF, the OECD, the Central Bank of Armenia and others, with a record of which forecasts did better.</td><td>Coming soon</td></tr>
+        <tr><td><a href="{{root}}outlook/#long-term">Long-term scenarios</a></td><td>Three or four scenarios for the economy over the next five years, such as population change or the opening of the border with Turkey.</td><td>Coming soon</td></tr>
       </tbody>
     </table>
   </div>
