@@ -90,7 +90,7 @@ The published site is the think tank's website, with the three tools under a **T
 | `/city/` | City prices | `city/index.html` |
 
 - **Name:** Institute for Trade and Productivity (ITP). The name, email and menu are in `web/config.json`; change them there only.
-- **Figures:** the key figures and the home page chart are computed by `web/build.py` from `data/productivity/productivity.csv` and `data/city/published/`. If that data is missing, those blocks are left out.
+- **Charts and releases:** the home page charts, the tool thumbnails and the "Latest releases" list are computed by `web/build.py` from the checked data: `data/qc/last_good.json` (trade), `data/productivity/productivity.csv` and `data/city/published/`. If some data is missing, the blocks that need it are left out.
 - **Build:** `python3 web/build.py` runs in both workflows as the last step before publishing, after every tool is built.
   It copies the trade tool to `/trade/` (old links like `/#220421/x/...` are sent there automatically), writes the
   website pages around the tools, and lists in the Tools menu only the tools that were built in that run.

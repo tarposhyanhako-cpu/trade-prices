@@ -10,9 +10,10 @@ What it does
    so R/build.R and R/check.R need no change.
 2. Writes the institute pages (web/pages/**) into site/, with the shared
    header (with the Tools menu) and footer, and the name from web/config.json.
-   Key figures and the home page chart are computed here from the checked
-   data in the repository (data/productivity, data/city/published). If that
-   data is missing, those blocks are simply left out.
+   Charts, figures and the list of data releases are computed here from the
+   checked data in the repository (data/qc/last_good.json,
+   data/productivity/productivity.csv, data/city/published/). If some data is
+   missing, the blocks that need it are left out.
 3. Copies web/assets/ to site/assets/.
 4. Checks the result and stops with an error if something is missing, so a
    broken site is never published (the live site then stays as it was).
@@ -20,18 +21,24 @@ What it does
 Tools that a run did not build (for example city prices before its first
 checked month) are left out of the Tools menu automatically.
 """
-import csv, html, json, os, re, shutil, sys
+import csv, datetime, html, json, os, re, shutil, sys
 
 ROOT = os.getcwd()
 WEB = os.path.join(ROOT, "web")
 SITE = os.path.join(ROOT, "site")
+DATA = os.path.join(ROOT, "data")
 CFG = json.load(open(os.path.join(WEB, "config.json"), encoding="utf-8"))
 E = html.escape
+MONTHS = "January February March April May June July August September October November December".split()
 
 
 def fail(msg):
     print("web/build.py: " + msg, file=sys.stderr)
     sys.exit(1)
+
+
+def note(msg):
+    print("web/build.py: " + msg)
 
 
 # ---------- 1. trade tool to site/trade/ ----------
@@ -47,164 +54,305 @@ trade = trade.replace("<head>", '<head>\n<base href="../">', 1)
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
-# Only list the tools this run actually built.
 tools = [t for t in CFG["tools"] if os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
 left_out = [t["label"] for t in CFG["tools"] if t not in tools]
 if left_out:
-    print("web/build.py: not built in this run, left out of the Tools menu: " + ", ".join(left_out))
+    note("not built in this run, left out of the Tools menu: " + ", ".join(left_out))
 has = {t["href"] for t in tools}
 
-# ---------- icons ----------
-ICON = {
-    "trade": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "productivity": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M10 20V10M16 20V6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 3h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "city": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M13 10h3M13 14h3M7 12h1M7 16h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-}
-ARROW = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-MARK = ('<svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="var(--navy)"/>'
-        '<rect x="9" y="22" width="5" height="9" rx="1" fill="#fff" opacity=".55"/><rect x="17.5" y="16" width="5" height="15" rx="1" fill="#fff" opacity=".8"/>'
-        '<rect x="26" y="9" width="5" height="22" rx="1" fill="var(--accent)"/></svg>')
+
+# ---------- data (never stops the site) ----------
+def fmt_date(s):
+    try:
+        d = datetime.date.fromisoformat(s[:10])
+        return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+    except Exception:
+        return ""
 
 
-def wordmark():
-    n = CFG["name"]
-    if n.lower().startswith("institute for "):
-        return f'<span class="wm"><small>{E(n[:13])}</small><b>{E(n[14:])}</b></span>'
-    return f'<span class="wm"><b>{E(n)}</b></span>'
+def fmt_month(ym):  # "202608" or "2026-08"
+    ym = ym.replace("-", "")
+    return f"{MONTHS[int(ym[4:6]) - 1]} {ym[:4]}"
 
 
-# ---------- figures from checked data ----------
-def productivity_figures():
-    p = os.path.join(ROOT, "data", "productivity", "productivity.csv")
-    if not os.path.exists(p):
+def load_trade():
+    try:
+        q = json.load(open(os.path.join(DATA, "qc", "last_good.json"), encoding="utf-8"))
+        months = sorted(q["months"])
+        return {"built": q["built"], "latest": q["latest"], "first": q["first"], "n": q["n_products"],
+                "x": [(m, q["months"][m]["X"] / 1e6) for m in months if q["months"][m].get("X")],
+                "m": [(m, q["months"][m]["M"] / 1e6) for m in months if q["months"][m].get("M")]}
+    except Exception as e:
+        note("trade figures skipped: " + str(e))
         return None
+
+
+def load_prod():
+    p = os.path.join(DATA, "productivity", "productivity.csv")
     try:
         rows = list(csv.DictReader(open(p, encoding="utf-8")))
+        names = {r["iso3"]: r["country"] for r in rows}
 
         def series(iso, var):
-            out = {}
-            for r in rows:
-                if r["iso3"] == iso and r["variable"] == var and r["value"] not in ("", "NA"):
-                    out[int(r["year"])] = float(r["value"])
-            return out
-        arm, usa = series("ARM", "gdp_per_hour_ppp"), series("USA", "gdp_per_hour_ppp")
-        yrs = sorted(y for y in arm if y in usa)
+            return {int(r["year"]): float(r["value"]) for r in rows
+                    if r["iso3"] == iso and r["variable"] == var and r["value"] not in ("", "NA")}
+        ph = {c: series(c, "gdp_per_hour_ppp") for c in ("ARM", "USA", "GEO", "POL", "TUR")}
+        yrs = sorted(y for y in ph["ARM"] if y in ph["USA"])
         if len(yrs) < 5:
             return None
-        ratio = [(y, 100 * arm[y] / usa[y]) for y in yrs]
-        countries = len({r["iso3"] for r in rows})
-        first = min(int(r["year"]) for r in rows)
-        return {"ratio": ratio, "countries": countries, "first": first, "arm": arm[yrs[-1]], "year": yrs[-1]}
-    except Exception as e:  # never stop the site for a figure
-        print("web/build.py: productivity figures skipped: " + str(e))
+        return {"ph": ph, "names": names, "ratio": [(y, 100 * ph["ARM"][y] / ph["USA"][y]) for y in yrs],
+                "countries": len(names), "first": min(int(r["year"]) for r in rows), "last": max(int(r["year"]) for r in rows)}
+    except Exception as e:
+        note("productivity figures skipped: " + str(e))
         return None
 
 
-def city_figures():
-    p = os.path.join(ROOT, "data", "city", "published")
+def load_city():
+    p = os.path.join(DATA, "city", "published")
     try:
         meta = json.load(open(os.path.join(p, "meta.json"), encoding="utf-8"))
-        cities = json.load(open(os.path.join(p, "cities.json"), encoding="utf-8"))
-        return {"cities": len(cities), "month": meta["month"]}
-    except Exception:
+        cities = {c[0]: c[1] for c in json.load(open(os.path.join(p, "cities.json"), encoding="utf-8"))}
+        item = meta["default_item"]
+        vals = json.load(open(os.path.join(p, "p", item + ".json"), encoding="utf-8"))
+        label = next(i["en"] for i in meta["items"] if i["id"] == item)
+        pts = sorted((v[0], int(k)) for k, v in vals.items() if v and v[0])
+        return {"built": meta["built"], "month": meta["month"], "n": len(cities), "home": meta["home"],
+                "cities": cities, "label": label, "pts": pts}
+    except Exception as e:
+        note("city figures skipped: " + str(e))
         return None
 
 
-PF, CF = productivity_figures(), city_figures()
-MONTHS = "January February March April May June July August September October November December".split()
+TR = load_trade() if "trade/" in has else None
+PF = load_prod() if "productivity/" in has else None
+CT = load_city() if "city/" in has else None
+
+# ---------- charts (flat SVG) ----------
+INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#D9D6CF", "#B1252E", "#1F4E8C", "#9AA3AF"
 
 
-def hero_chart(root):
-    if not PF or "productivity/" not in has:
+def nice_top(v, step):
+    return (int(v / step) + 1) * step
+
+
+def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=None):
+    """series: list of (label, colour, width, [y values]) all of equal length."""
+    L, R, T, B = 52, (pad_r if pad_r is not None else 84), 10, 26
+    n = len(series[0][3])
+    x = lambda i: L + (w - L - R) * i / (n - 1)
+    y = lambda v: T + (h - T - B) * (1 - v / ymax)
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img" aria-hidden="false">']
+    for g in range(0, int(ymax) + 1, ystep):
+        out.append(f'<line x1="{L}" x2="{w - R + 4}" y1="{y(g):.1f}" y2="{y(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
+                   f'<text x="{L - 8}" y="{y(g) + 4:.1f}" class="t-ax" text-anchor="end">{yfmt(g)}</text>')
+    for i, lab in xlabels:
+        out.append(f'<text x="{x(i):.1f}" y="{h - 6}" class="t-ax" text-anchor="{"start" if i == 0 else "end" if i == n - 1 else "middle"}">{lab}</text>')
+    for lab, col, sw, vals in series:
+        pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals) if v is not None)
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"/>')
+        if end_labels:
+            last = max(i for i, v in enumerate(vals) if v is not None)
+            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" fill="{col}">{E(lab)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def chart_ratio():
+    d = PF["ratio"]
+    top = nice_top(max(v for _, v in d), 10)
+    svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], 640, 300, top, 10, lambda g: f"{g}%",
+                     [(0, d[0][0]), (len(d) - 1, d[-1][0])], end_labels=False, pad_r=20)
+    lx, lv = d[-1]
+    return svg.replace("</svg>", f'<circle cx="{640 - 20:.1f}" cy="{10 + (300 - 36) * (1 - lv / top):.1f}" r="4" fill="{RED}"/>'
+                       f'<text x="{640 - 26:.1f}" y="{10 + (300 - 36) * (1 - lv / top) - 10:.1f}" class="t-lab" fill="{RED}" text-anchor="end">{lv:.0f}%</text></svg>')
+
+
+def chart_prod_thumb():
+    ph, nm = PF["ph"], PF["names"]
+    yrs = [y for y in range(2000, PF["last"] + 1) if y in ph["ARM"]]
+    if len(yrs) < 5:
         return ""
-    data = PF["ratio"]
-    W, H, L, R, T, B = 560, 300, 8, 64, 24, 36
-    y0, y1 = 0, max(40, (int(max(v for _, v in data)) // 10 + 1) * 10)
-    x = lambda i: L + (W - L - R) * i / (len(data) - 1)
-    y = lambda v: T + (H - T - B) * (1 - (v - y0) / (y1 - y0))
-    pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, (_, v) in enumerate(data))
-    area = f"M{x(0):.1f},{y(y0):.1f} L" + pts.replace(" ", " L") + f" L{x(len(data) - 1):.1f},{y(y0):.1f} Z"
-    grid = "".join(f'<line x1="{L}" x2="{W - R}" y1="{y(g):.1f}" y2="{y(g):.1f}"/><text x="{W - R + 10}" y="{y(g) + 4:.1f}">{g}%</text>'
-                   for g in range(y0, y1 + 1, 10))
-    ly, lv = data[-1]
-    return (
-        f'<a class="fc" href="{root}productivity/">'
-        '<div class="fc-top"><span class="kicker">From our data</span><span class="fc-tag">Productivity tool</span></div>'
-        f'<p class="fc-big"><span class="count" data-to="{lv:.0f}">{lv:.0f}</span><span>%</span></p>'
-        f'<p class="fc-cap">Armenia\'s output per hour worked, as a share of the United States, {ly} (at purchasing power parity)</p>'
-        f'<svg class="fc-chart" viewBox="0 0 {W} {H}" role="img" aria-label="Armenia output per hour as a share of the United States, {data[0][0]} to {ly}: from {data[0][1]:.0f}% to {lv:.0f}%">'
-        '<defs><linearGradient id="fcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F08A4B" stop-opacity=".45"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></linearGradient></defs>'
-        f'<g class="fc-grid">{grid}</g><path class="fc-area" d="{area}" fill="url(#fcg)"/>'
-        f'<polyline class="fc-line" points="{pts}" pathLength="1"/>'
-        f'<circle cx="{x(len(data) - 1):.1f}" cy="{y(lv):.1f}" r="5.5" class="fc-dot"/>'
-        f'<text class="fc-yr" x="{L}" y="{H - 8}">{data[0][0]}</text><text class="fc-yr" x="{W - R}" y="{H - 8}" text-anchor="end">{ly}</text></svg>'
-        f'<span class="fc-go">Explore 27 economies {ARROW}</span></a>')
+    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", "#6B7A8F", 1.4)]
+    top = nice_top(max(ph[c].get(y, 0) for c, _, _ in cs for y in yrs), 20)
+    return line_chart([(nm.get(c, c), col, sw, [ph[c].get(y) for y in yrs]) for c, col, sw in cs],
+                      400, 230, top, 20, lambda g: f"${g}", [(0, yrs[0]), (len(yrs) - 1, yrs[-1])])
 
 
-def stats():
-    items = []
-    if PF and "productivity/" in has:
-        items.append((f'{PF["ratio"][-1][1]:.0f}%', f'Armenia\'s output per hour relative to the US, {PF["year"]}'))
-        items.append((str(PF["countries"]), f'Economies compared on productivity since {PF["first"]}'))
-    if "trade/" in has:
-        items.append(("6-digit", "Every product Armenia trades, priced by partner country"))
-    if CF and "city/" in has:
-        y, m = CF["month"].split("-")
-        items.append((str(CF["cities"]), f'Cities compared with Yerevan, {MONTHS[int(m) - 1]} {y}'))
-    if len(items) < 2:
+def chart_trade(w=400, h=230, months=48):
+    x, m = dict(TR["x"]), dict(TR["m"])
+    ks = sorted(set(x) & set(m))[-months:]
+    top = nice_top(max(max(x[k], m[k]) for k in ks), 500)
+    return line_chart([("Imports", BLUE, 1.8, [m[k] for k in ks]), ("Exports", RED, 1.8, [x[k] for k in ks])],
+                      w, h, top, 500, lambda g: f"${g:,}m", [(0, fmt_month(ks[0])[:3] + " " + ks[0][:4]), (len(ks) - 1, fmt_month(ks[-1])[:3] + " " + ks[-1][:4])])
+
+
+def chart_trade_years(w=400, h=230):
+    x, m = dict(TR["x"]), dict(TR["m"])
+    yrs = sorted({k[:4] for k in x if sum(1 for q in x if q[:4] == k[:4]) == 12 and sum(1 for q in m if q[:4] == k[:4]) == 12})
+    if len(yrs) < 3:
         return ""
-    cells = "".join(f'<div class="st"><b>{E(v)}</b><span>{E(t)}</span></div>' for v, t in items)
-    return f'<section class="stats" aria-label="Key figures"><div class="in">{cells}</div></section>'
+    X = [sum(v for k, v in x.items() if k[:4] == y) / 1000 for y in yrs]
+    M = [sum(v for k, v in m.items() if k[:4] == y) / 1000 for y in yrs]
+    top = nice_top(max(M + X), 5)
+    L, T, B = 40, 10, 26
+    y_ = lambda v: T + (h - T - B) * (1 - v / top)
+    gw = (w - L) / len(yrs)
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img">']
+    for g in range(0, int(top) + 1, 5):
+        out.append(f'<line x1="{L}" x2="{w}" y1="{y_(g):.1f}" y2="{y_(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
+                   f'<text x="{L - 8}" y="{y_(g) + 4:.1f}" class="t-ax" text-anchor="end">${g}bn</text>')
+    for i, yr in enumerate(yrs):
+        x0 = L + i * gw + gw * .14
+        bw = gw * .34
+        out.append(f'<rect x="{x0:.1f}" y="{y_(X[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(X[i]):.1f}" fill="{RED}"/>'
+                   f'<rect x="{x0 + bw:.1f}" y="{y_(M[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(M[i]):.1f}" fill="{BLUE}"/>')
+        if i % 2 == 0 or i == len(yrs) - 1:
+            out.append(f'<text x="{x0 + bw:.1f}" y="{h - 6}" class="t-ax" text-anchor="middle">{yr}</text>')
+    out.append("</svg>")
+    return "".join(out)
 
 
-# ---------- shared header and footer ----------
+def chart_city(w=400, h=230):
+    pts, home, cities = CT["pts"], CT["home"], CT["cities"]
+    others = [p for p in pts if p[1] != home]
+    pick = sorted({others[round(i * (len(others) - 1) / 6)] for i in range(7)} | {p for p in pts if p[1] == home})
+    top = max(v for v, _ in pick)
+    bh = (h - 10) / len(pick)
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img">']
+    for i, (v, c) in enumerate(pick):
+        yy = 4 + i * bh
+        col = RED if c == home else "#B8C2CF"
+        bw = (w - 190) * v / top
+        out.append(f'<text x="0" y="{yy + bh * .62:.1f}" class="t-lab" fill="{INK if c == home else MUTE}"{" font-weight=\"700\"" if c == home else ""}>{E(cities[c])}</text>'
+                   f'<rect x="92" y="{yy + bh * .18:.1f}" width="{bw:.1f}" height="{bh * .64:.1f}" fill="{col}"/>'
+                   f'<text x="{96 + bw:.1f}" y="{yy + bh * .62:.1f}" class="t-ax">{v / 1000:,.0f}k</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+# ---------- shared parts ----------
+def wordmark(cls=""):
+    n = CFG["name"]
+    mark = '<span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>'
+    if n.lower().startswith("institute for "):
+        return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(n[:13])}</span><span>{E(n[14:])}</span></span></a>'
+    return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(n)}</span></span></a>'
+
+
+def tool_updated(t):
+    if t["href"] == "trade/" and TR:
+        return f"Data to {fmt_month(TR['latest'])}"
+    if t["href"] == "city/" and CT:
+        return f"Prices for {fmt_month(CT['month'])}"
+    if t["href"] == "productivity/" and PF:
+        return f"{PF['first']} to {PF['last']}"
+    return ""
+
+
 def header(root, here):
-    tool_items = "".join(
-        f'<li><a href="{root}{t["href"]}"><i class="ic">{ICON.get(t.get("icon"), "")}</i>'
-        f'<span><b>{E(t["label"])}</b><small>{E(t["text"])}</small></span></a></li>' for t in tools)
-    nav = [
-        '<li class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="tools-menu">'
-        'Tools<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'
-        f'<div class="dd-menu" id="tools-menu"><div class="dd-head"><span class="kicker">Live data tools</span>'
-        f'<p>Free, interactive, updated automatically. Every chart downloads as Excel or CSV.</p>'
-        f'<a href="{root}#tools">See all tools {ARROW}</a></div><ul>{tool_items}</ul></div></li>']
+    cols = "".join(
+        f'<div class="mm-col"><a class="mm-t" href="{root}{t["href"]}">{E(t["label"])} <span aria-hidden="true">›</span></a>'
+        f'<p>{E(t["text"])}</p>{f"<span class=mm-u>{E(tool_updated(t))}</span>" if tool_updated(t) else ""}</div>' for t in tools)
+    nav = []
     for n in CFG["nav"]:
+        if n.get("menu") == "tools":
+            nav.append('<li class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="tools-menu">Tools</button>'
+                       f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
+                       f'<p>Interactive data on Armenia\'s economy, updated automatically from official sources. Every chart downloads as Excel or CSV.</p>'
+                       f'<a class="btn-sq" href="{root}#tools">View all</a></div>{cols}</div></div></li>')
+            continue
         cur = ' aria-current="page"' if here == n["href"] else ""
-        cls = ' class="nav-cta"' if n["href"] == "support/" else ""
-        nav.append(f'<li{cls}><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
+        nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
         '<a class="skip" href="#main">Skip to content</a>'
-        f'<div class="util"><div class="in"><span>{E(CFG["city"])} · Independent · Open data</span>'
-        f'<a href="mailto:{E(CFG["email"])}?subject=Newsletter">Get our newsletter</a></div></div>'
-        '<header class="hd"><div class="in">'
-        f'<a class="logo" href="{root}" aria-label="{E(CFG["name"])}, home">{MARK}{wordmark()}</a>'
-        '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><em>Menu</em></button>'
-        f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}</ul></nav>'
+        f'<div class="util"><div class="in"><a href="mailto:{E(CFG["email"])}?subject=Newsletter">Newsletter</a>'
+        f'<a href="{root}about/#contact">Contact</a><a href="{root}support/">Support {E(CFG["short"])}</a></div></div>'
+        '<header class="hd"><div class="in">' + wordmark().replace("{root}", root) +
+        '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>'
+        f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support {E(CFG["short"])}</a></li></ul></nav>'
         '</div></header>')
 
 
 def footer(root):
     tl = "".join(f'<li><a href="{root}{t["href"]}">{E(t["label"])}</a></li>' for t in tools)
-    nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"])
+    nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
     return (
         '<footer class="ft"><div class="in ft-top">'
-        f'<div class="ft-brand"><a class="logo logo-inv" href="{root}">{MARK}{wordmark()}</a>'
-        f'<p>{E(CFG["tagline"])}.</p><p class="ft-mail"><a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a></p></div>'
+        f'<div>{wordmark("logo-inv").replace("{root}", root)}<p>{E(CFG["tagline"])}.</p><p>{E(CFG["city"])}<br><a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a></p></div>'
         f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
-        f'<div><p class="ft-h">Institute</p><ul>{nl}</ul></div>'
-        f'<div><p class="ft-h">Open by default</p><p>All data, code and models behind our work are public.</p>'
-        f'<p><a class="ft-gh" href="https://github.com/tarposhyanhako-cpu/trade-prices">Source on GitHub {ARROW}</a></p></div>'
-        f'</div><div class="in ft-base"><span>© {E(CFG["name"])} ({E(CFG["short"])})</span><span>{E(CFG["city"])}</span></div></footer>')
+        f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(CFG["short"])}</a></li></ul></div>'
+        f'<div><p class="ft-h">Open data</p><p>The data, code and methods behind every chart on this site are public.</p>'
+        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Source code and data on GitHub</a></p></div>'
+        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(CFG["name"])}</div></footer>')
 
 
-def tool_cards(root):
+# ---------- home page blocks ----------
+def lead(root):
+    if not PF:
+        return ""
+    d = PF["ratio"]
+    (y0, v0), (y1, v1) = d[0], d[-1]
+    return (
+        '<section class="lead"><div class="in lead-g">'
+        f'<figure class="lead-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
+        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>{chart_ratio()}'
+        f'<p class="src">Source: {E(CFG["short"])} productivity dataset, from Armstat, the ILO, the World Bank and the Penn World Table.</p></figure>'
+        f'<div class="lead-txt"><p class="lab">{E(CFG["short"])} chart</p>'
+        f'<h1><a href="{root}productivity/">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
+        f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
+        f'By {y1} the figure was {v1:.0f}%. Our productivity dataset compares Armenia with {PF["countries"] - 1} other economies '
+        f'from {PF["first"]}, and every number can be downloaded.</p>'
+        f'<a class="lead-more" href="{root}productivity/">Explore the productivity data</a></div>'
+        '</div></section>')
+
+
+def releases(root):
+    items = []
+    if TR:
+        items.append((TR["built"], "Data update", "trade/",
+                      f"Export and import prices: UN Comtrade data to {fmt_month(TR['latest'])}",
+                      f"Average prices for {TR['n']:,} products, by partner country, monthly from {fmt_month(TR['first'])}."))
+    if CT:
+        items.append((CT["built"], "Data update", "city/",
+                      f"City prices for {fmt_month(CT['month'])}: Yerevan and {CT['n'] - 1} other cities",
+                      "Restaurants, groceries, transport, rent and leisure, compared item by item."))
+    if PF:
+        items.append(("", "Dataset", "productivity/",
+                      f"Productivity in Armenia and {PF['countries'] - 1} economies, {PF['first']} to {PF['last']}",
+                      "Output per hour, per worker and per person, capital per hour and total factor productivity."))
+    items.sort(key=lambda r: r[0], reverse=True)
+    return "".join(
+        f'<li><p class="meta"><span class="lab">{E(k)}</span>{f" <time>{fmt_date(d)}</time>" if d else ""}</p>'
+        f'<h3><a href="{root}{h}">{E(t)}</a></h3><p>{E(s)}</p></li>' for d, k, h, t, s in items)
+
+
+def charts_side():
     out = []
-    for i, t in enumerate(tools):
+    if TR:
+        c = chart_trade_years(400, 240)
+        if c:
+            out.append(f'<figure class="mini"><figcaption><b>Armenia\'s exports and imports of goods, by year</b><span>US$ billion; '
+                       f'<i class="key" style="background:{RED}"></i>exports <i class="key" style="background:{BLUE}"></i>imports</span></figcaption>'
+                       f'{c}<p class="src">Source: UN Comtrade, via the {E(CFG["short"])} trade prices tool.</p></figure>')
+    return "".join(out)
+
+
+def tool_list(root):
+    thumbs = {"productivity/": chart_prod_thumb() if PF else "", "trade/": chart_trade() if TR else "", "city/": chart_city() if CT else ""}
+    caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
+            "city/": (CT["label"] + ", thousand dram a month") if CT else ""}
+    tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living", "monthly"]}
+    out = []
+    for t in tools:
+        th = thumbs.get(t["href"], "")
+        u = tool_updated(t)
+        cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
         out.append(
-            f'<a class="tool reveal" style="--d:{i * 80}ms" href="{root}{t["href"]}">'
-            f'<span class="tool-ic">{ICON.get(t.get("icon"), "")}</span>'
-            f'<span class="tool-k">Live tool</span><h3>{E(t["label"])}</h3><p>{E(t["text"])}</p>'
-            f'<span class="go">Open the tool {ARROW}</span></a>')
+            f'<article class="ds"><a class="ds-img" href="{root}{t["href"]}" tabindex="-1" aria-hidden="true">'
+            f'{cap_html + th if th else ""}</a>'
+            f'<p class="lab">Tool</p><h3><a href="{root}{t["href"]}">{E(t["label"])}</a></h3><p>{E(t["text"])}</p>'
+            f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
+            f'<ul class="tags">{"".join(f"<li>{E(g)}</li>" for g in tags.get(t["href"], []))}</ul></article>')
     return "".join(out)
 
 
@@ -223,26 +371,21 @@ for dirpath, _, files in os.walk(PAGES):
         if not m:
             fail(f"web/pages/{rel}: first lines must be <!-- title: ... / description: ... -->")
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
-        full_title = f"{CFG['name']} ({CFG['short']})" if title == "{{name}}" else f"{title} · {CFG['short']}"
-        body = (body.replace("{{tool_cards}}", tool_cards(root))
-                    .replace("{{hero_chart}}", hero_chart(root))
-                    .replace("{{stats}}", stats())
-                    .replace("{{arrow}}", ARROW)
-                    .replace("{{name}}", E(CFG["name"]))
-                    .replace("{{short}}", E(CFG["short"]))
-                    .replace("{{email}}", E(CFG["email"]))
-                    .replace("{{root}}", root))
+        full_title = f"{CFG['name']} ({CFG['short']})" if title == "{{name}}" else f"{title} | {CFG['name']}"
+        if rel == "index.html":
+            body = (body.replace("{{lead}}", lead(root)).replace("{{releases}}", releases(root))
+                        .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root)))
+        body = (body.replace("{{name}}", E(CFG["name"])).replace("{{short}}", E(CFG["short"]))
+                    .replace("{{email}}", E(CFG["email"])).replace("{{root}}", root))
         page = (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<meta name="x-site-page" content="institute">\n<meta name="theme-color" content="#0B1E3A">\n'
+            '<meta name="x-site-page" content="institute">\n'
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
-            f'<meta property="og:title" content="{E(full_title)}"><meta property="og:description" content="{E(desc)}">\n'
             f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-            '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;600&display=swap" rel="stylesheet">\n'
+            '<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+Armenian:wght@400;600&display=swap" rel="stylesheet">\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
-            '<script>document.documentElement.classList.add("js")</script>\n'
             f'<script src="{root}assets/site.js" defer></script>\n</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
@@ -254,7 +397,7 @@ for dirpath, _, files in os.walk(PAGES):
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
 
 # ---------- 4. checks ----------
-need = ["index.html", "trade/index.html", "assets/site.css", "assets/site.js"] + [n["href"] + "index.html" for n in CFG["nav"]]
+need = ["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js"] + [n["href"] + "index.html" for n in CFG["nav"] if n.get("menu") != "tools"]
 missing = [p for p in need if not os.path.exists(os.path.join(SITE, p))]
 if missing:
     fail("missing after build: " + ", ".join(missing))
@@ -262,5 +405,5 @@ for rel in written:
     s = open(os.path.join(SITE, rel), encoding="utf-8").read()
     if "{{" in s:
         fail(f"{rel}: a {{{{...}}}} placeholder was not filled in.")
-print(f"web/build.py: institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "
-      f"figures: {'yes' if PF else 'no'}).")
+note(f"institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "
+     f"data: trade {'yes' if TR else 'no'}, productivity {'yes' if PF else 'no'}, city {'yes' if CT else 'no'}).")

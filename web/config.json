@@ -6,14 +6,42 @@
   "city": "Yerevan, Armenia",
   "email": "hello@example.org",
   "nav": [
-    {"label": "Research", "href": "research/"},
-    {"label": "Outlook", "href": "outlook/"},
-    {"label": "About", "href": "about/"},
-    {"label": "Support us", "href": "support/"}
+    {
+      "label": "Research",
+      "href": "research/"
+    },
+    {
+      "label": "Tools",
+      "href": "#tools",
+      "menu": "tools"
+    },
+    {
+      "label": "Outlook",
+      "href": "outlook/"
+    },
+    {
+      "label": "About",
+      "href": "about/"
+    }
   ],
   "tools": [
-    {"label": "Export and import prices", "href": "trade/", "icon": "trade", "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."},
-    {"label": "Productivity", "href": "productivity/", "icon": "productivity", "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries since 1990."},
-    {"label": "City prices", "href": "city/", "icon": "city", "text": "What everyday goods and services cost in Yerevan compared with cities around the world."}
+    {
+      "label": "Export and import prices",
+      "href": "trade/",
+      "icon": "trade",
+      "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
+    },
+    {
+      "label": "Productivity",
+      "href": "productivity/",
+      "icon": "productivity",
+      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries since 1990."
+    },
+    {
+      "label": "City prices",
+      "href": "city/",
+      "icon": "city",
+      "text": "What everyday goods and services cost in Yerevan compared with cities around the world."
+    }
   ]
 }

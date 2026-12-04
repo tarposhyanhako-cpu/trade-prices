@@ -1,106 +1,56 @@
 <!-- title: {{name}}
-description: The Institute for Trade and Productivity is an independent Armenian think tank. Open data tools, forecasts with scenarios, and research on trade, productivity and prices. -->
+description: The Institute for Trade and Productivity is an independent Armenian think tank. Open data tools, forecasts and research on trade, productivity and prices in Armenia. -->
 <script>
 // Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
 if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
 </script>
-<section class="hero">
-  <div class="in">
+{{lead}}
+
+<section class="sec">
+  <div class="in two">
     <div>
-      <span class="kicker">Independent economic research on Armenia</span>
-      <h1>Clear numbers on where Armenia's economy is heading, and how it can <em>grow more productive.</em></h1>
-      <p class="lead">Open data tools, forecasts with scenarios, and research on trade, productivity and prices. Every number comes with its source and its method, so anyone can check it and reuse it.</p>
-      <div class="btns">
-        <a class="btn pri" href="#tools">Explore the tools {{arrow}}</a>
-        <a class="btn ghost" href="outlook/">The Armenia outlook</a>
-      </div>
+      <div class="sh"><h2>Latest releases</h2></div>
+      <ul class="list">{{releases}}</ul>
     </div>
-    <div>{{hero_chart}}</div>
-  </div>
-</section>
-{{stats}}
-
-<section class="sec tight" id="tools">
-  <div class="in">
-    <div class="sec-h reveal">
-      <div><span class="kicker">Data tools</span><h2>Ask the data yourself</h2><p>Free and interactive, updated automatically from official sources. Every chart downloads as Excel or CSV.</p></div>
+    <div>
+      <div class="sh"><h2>{{short}} charts</h2><a href="{{root}}trade/">Trade data</a></div>
+      {{charts_side}}
     </div>
-    <div class="grid g3">{{tool_cards}}</div>
   </div>
 </section>
 
-<section class="sec ol">
+<section class="sec paper" id="tools">
   <div class="in">
-    <div class="reveal">
-      <span class="kicker">Coming next · Armenia outlook</span>
-      <h2>Every forecast of Armenia's economy, on one page</h2>
-      <p>Banks, embassies and international organisations each build their own view of where Armenia is going. We will put the published forecasts side by side, next to our own, with three scenarios built on real social and political developments.</p>
-      <div class="chips"><span>IMF</span><span>World Bank</span><span>Central Bank of Armenia</span><span>{{short}} forecast</span><span>Track record</span></div>
-      <a class="more" href="outlook/">How the outlook will work {{arrow}}</a>
-    </div>
-    <figure class="fan reveal" style="margin:0;--d:120ms">
-      <svg viewBox="0 0 560 320" role="img" aria-label="Illustration of three scenario paths fanning out from one history line">
-        <defs><linearGradient id="fang" x1="0" x2="1"><stop offset="0" stop-color="#E8692E" stop-opacity=".05"/><stop offset="1" stop-color="#E8692E" stop-opacity=".28"/></linearGradient></defs>
-        <g class="grid-l"><line x1="20" y1="50" x2="540" y2="50"/><line x1="20" y1="120" x2="540" y2="120"/><line x1="20" y1="190" x2="540" y2="190"/><line x1="20" y1="260" x2="540" y2="260"/></g>
-        <line x1="320" y1="30" x2="320" y2="280" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 5"/>
-        <text x="330" y="44" fill="#FFB48A" font-family="Inter, sans-serif" font-size="13" font-weight="600">Forecast</text>
-        <text x="20" y="44" fill="#94A3BA" font-family="Inter, sans-serif" font-size="13" font-weight="600">History</text>
-        <path d="M320,170 L540,70 L540,250 Z" fill="url(#fang)"/>
-        <polyline points="20,230 60,212 100,222 140,190 180,200 220,168 260,176 290,160 320,170" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-        <polyline points="320,170 380,140 440,112 500,88 540,74" fill="none" stroke="#3FC1B5" stroke-width="3" stroke-dasharray="8 6"/>
-        <polyline points="320,170 380,160 440,150 500,142 540,136" fill="none" stroke="#FF9A5E" stroke-width="3.5"/>
-        <polyline points="320,170 380,190 440,208 500,226 540,240" fill="none" stroke="#B9C4D6" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
-        <circle cx="320" cy="170" r="6" fill="#fff"/>
-      </svg>
-      <div class="legend"><span style="--c:#3FC1B5">Upside scenario</span><span style="--c:#FF9A5E">Baseline</span><span style="--c:#B9C4D6">Downside scenario</span></div>
-      <figcaption class="note">Illustration only. It shows the format, not a forecast.</figcaption>
-    </figure>
+    <div class="sh"><h2>Tools</h2></div>
+    <div class="dsg">{{tool_list}}</div>
   </div>
 </section>
 
 <section class="sec">
   <div class="in">
-    <div class="sec-h reveal">
-      <div><span class="kicker">Research</span><h2>What we work on</h2></div>
-      <a class="more" href="research/">All research areas {{arrow}}</a>
-    </div>
-    <div class="topics reveal">
-      <div class="topic"><span class="n">01</span><h3>Productivity</h3><p>Why output per hour in Armenia is where it is, and what would raise it, compared with 26 economies.</p><span class="st-l">Tool live</span></div>
-      <div class="topic"><span class="n">02</span><h3>Trade</h3><p>What Armenia sells and buys, at what prices, and how re-exports and new routes change the picture.</p><span class="st-l">Tool live</span></div>
-      <div class="topic"><span class="n">03</span><h3>Short-term outlook</h3><p>Monthly and yearly forecasts of growth, inflation, the dram and credit, next to other forecasters.</p><span class="st-l soon">In preparation</span></div>
-      <div class="topic"><span class="n">04</span><h3>Long-term scenarios</h3><p>Five-year paths for the economy under different shocks, from population change to an open Turkish border.</p><span class="st-l soon">In preparation</span></div>
-    </div>
+    <div class="sh"><h2>Research programme</h2><a href="{{root}}research/">All research areas</a></div>
+    <table class="prog">
+      <thead><tr><th>Area</th><th>What we publish</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><a href="{{root}}productivity/" style="color:inherit;text-decoration:none">Productivity</a></td><td>Output per hour, per worker and per person in Armenia against 26 economies since 1990; capital and total factor productivity.</td><td><span class="st-live">Data live</span></td></tr>
+        <tr><td><a href="{{root}}trade/" style="color:inherit;text-decoration:none">Trade and prices</a></td><td>Export and import prices for every product and partner, monthly; prices in Yerevan against other cities.</td><td><span class="st-live">Data live</span></td></tr>
+        <tr><td><a href="{{root}}outlook/" style="color:inherit;text-decoration:none">Short-term outlook</a></td><td>Forecasts of growth, inflation, the dram and credit with three scenarios, next to the IMF, World Bank and Central Bank of Armenia.</td><td>In preparation</td></tr>
+        <tr><td><a href="{{root}}outlook/#long-term" style="color:inherit;text-decoration:none">Long-term scenarios</a></td><td>Five-year scenarios for the economy under shocks such as population change, remittances or an open border with Turkey.</td><td>In preparation</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="sec alt">
-  <div class="in">
-    <div class="sec-h reveal"><div><span class="kicker">Who it is for</span><h2>Built for people who plan</h2><p>The same numbers, arranged for the decision in front of you.</p></div></div>
-    <div class="aud">
-      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Banks and investors</h3><p>Growth, inflation, exchange rate and credit risk paths you can plug straight into your own models.</p></div>
-      <div class="reveal" style="--d:80ms"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><h3>Embassies and international organisations</h3><p>Scenarios for the country with the political and social assumptions spelled out, ready for planning.</p></div>
-      <div class="reveal" style="--d:160ms"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a3 3 0 013 3v11H7a3 3 0 01-3-3z M8 9h6M8 13h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span><h3>Government, researchers and journalists</h3><p>Open data and code for every chart, so findings can be checked, cited and built on.</p></div>
+<section class="sec paper">
+  <div class="in about">
+    <div>
+      <div class="sh"><h2>About {{short}}</h2><a href="{{root}}about/">More about us</a></div>
+      <p class="big">The {{name}} is an independent research institute in Yerevan. We publish data, forecasts and analysis on Armenia's economy, with the sources, code and methods open so that anyone can check and reuse them.</p>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="in">
-    <div class="quote reveal"><p>Good decisions about Armenia's economy start from numbers everyone can see, check and argue about.</p></div>
-    <div class="pr reveal">
-      <div><h3>Open data</h3><p>Every figure links to its source and downloads in full.</p></div>
-      <div><h3>Open code</h3><p>Models and scripts are public, in R, so anyone can rerun them.</p></div>
-      <div><h3>Side by side</h3><p>Our forecasts sit next to others', with a public record of accuracy.</p></div>
-      <div><h3>Independent</h3><p>Our conclusions are our own. Funding never buys a result.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="in">
-    <div class="box reveal">
-      <div><h2>Keep the research free and independent</h2><p>Become a supporter from $3 a month. Supporters keep every tool free for everyone.</p></div>
-      <a class="btn" href="support/">Become a supporter {{arrow}}</a>
+    <div class="box">
+      <h3>Support independent research</h3>
+      <p>Supporters keep every tool on this site free. Membership starts at $3 a month.</p>
+      <a class="btn-sq" href="{{root}}support/">Support {{short}}</a>
     </div>
   </div>
 </section>

@@ -2,58 +2,49 @@
 description: Short-term forecasts and long-term scenarios for Armenia's economy, side by side with the IMF, World Bank, Central Bank of Armenia and other forecasters. -->
 <section class="ph">
   <div class="in">
-    <div class="crumb"><a href="{{root}}">Home</a> / Outlook</div>
-    <span class="kicker">In preparation</span>
+    <div class="crumb"><a href="{{root}}">Home</a> › Outlook</div>
+    <p class="lab">In preparation</p>
     <h1>Armenia outlook</h1>
-    <p class="lead">Every published forecast of Armenia's economy in one place, our own forecast and scenarios next to them, and a public scorecard of who has been right.</p>
+    <p class="intro">Every published forecast of Armenia's economy in one place, our own forecast and scenarios next to them, and a record of how accurate each forecaster has been.</p>
   </div>
 </section>
 
-<section class="sec">
-  <div class="in">
-    <div class="grid g2">
-      <div class="card reveal">
-        <span class="num">01</span>
-        <h3>Short-term outlook</h3>
-        <p>Monthly and yearly forecasts for the next one to two years, with three scenarios.</p>
-        <ul>
-          <li>Forecasts from the IMF, World Bank, Central Bank of Armenia and other institutions, side by side with ours</li>
-          <li>Baseline, upside and downside paths tied to concrete social and political developments</li>
-          <li>A track record: past forecasts against what happened, for every forecaster</li>
-          <li>GDP growth, inflation, the dram exchange rate, remittances, credit and more</li>
-        </ul>
-      </div>
-      <div class="card reveal" style="--d:100ms">
-        <span class="num">02</span>
-        <h3>Long-term scenarios</h3>
-        <p>Three or four five-year scenarios for the economy, the ones most discussed in Armenia today.</p>
-        <ul>
-          <li>Shocks such as population change, remittance flows, export demand or an open border with Turkey</li>
-          <li>Built on a model of the whole economy, starting from Armenia's official statistics</li>
-          <li>Each scenario summarised on one clear page of charts and numbers</li>
-          <li>Model, data and code published in full, in R, for anyone to rerun</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="in art">
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ul>
+    <li><a href="#short-term">Short-term outlook</a></li>
+    <li><a href="#sources">Forecasts compared</a></li>
+    <li><a href="#long-term">Long-term scenarios</a></li>
+    <li><a href="#profiles">Views by reader</a></li>
+  </ul></nav>
+  <div class="body">
+    <h2 id="short-term">Short-term outlook</h2>
+    <p>Monthly and yearly forecasts for the next one to two years. Each forecast has a baseline and two alternative scenarios, and each scenario is tied to a concrete social or political development, so readers can see what has to happen for it to come true.</p>
+    <p>We will also publish a track record: past forecasts from every source against the outcome, so readers can judge whose numbers to rely on.</p>
 
-<section class="sec alt">
-  <div class="in">
-    <div class="sec-h reveal"><div><span class="kicker">Profiles</span><h2>Views for different readers</h2><p>One set of forecasts, arranged so each reader sees the indicators that matter to them first.</p></div></div>
-    <div class="aud">
-      <div class="reveal"><h3>Banking</h3><p>Rates, exchange rate, credit growth and credit risk scenarios.</p></div>
-      <div class="reveal" style="--d:80ms"><h3>Diplomatic and international</h3><p>Growth, trade, migration and the political assumptions behind each scenario.</p></div>
-      <div class="reveal" style="--d:160ms"><h3>Business</h3><p>Demand, prices, wages and import costs for planning the year ahead.</p></div>
-    </div>
-  </div>
-</section>
+    <h2 id="sources">Forecasts compared</h2>
+    <p>The planned first release covers these indicators and sources.</p>
+    <div class="tw"><table class="tbl">
+      <thead><tr><th>Indicator</th><th>IMF</th><th>World Bank</th><th>Central Bank of Armenia</th><th>{{short}}</th></tr></thead>
+      <tbody>
+        <tr><td>Real GDP growth</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>Inflation</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>Dram exchange rate</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c">●</td></tr>
+        <tr><td>Remittances</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c">●</td></tr>
+        <tr><td>Credit growth and credit risk</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c">●</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The coverage of each outside source will be confirmed against its latest publication before release.</p>
 
-<section class="band" style="padding-top:112px">
-  <div class="in">
-    <div class="box reveal">
-      <div><h2>Want the outlook when it launches?</h2><p>Tell us what you would use it for, and we will build the first views around it.</p></div>
-      <a class="btn" href="mailto:{{email}}?subject=Armenia%20outlook">Get in touch {{arrow}}</a>
-    </div>
+    <h2 id="long-term">Long-term scenarios</h2>
+    <p>Three or four five-year scenarios for the economy, chosen from the ones most discussed in Armenia today: population change, remittance flows, export demand, and the opening of the border with Turkey. Each scenario is set out on one page of charts and numbers.</p>
+    <p>The scenarios are built on a model of the whole economy that starts from Armenia's official statistics. The model, data and code will be published in full, in R, so that anyone can rerun them.</p>
+
+    <h2 id="profiles">Views by reader</h2>
+    <ul>
+      <li><strong>Banking:</strong> rates, exchange rate, credit growth and credit risk scenarios.</li>
+      <li><strong>Diplomatic and international:</strong> growth, trade, migration and the political assumptions behind each scenario.</li>
+      <li><strong>Business:</strong> demand, prices, wages and import costs for planning the year ahead.</li>
+    </ul>
+    <p>To tell us what you would use the outlook for, write to <a href="mailto:{{email}}?subject=Armenia%20outlook">{{email}}</a>.</p>
   </div>
-</section>
+</div>
