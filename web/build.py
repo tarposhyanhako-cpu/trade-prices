@@ -258,15 +258,13 @@ def header(root, here):
         if n.get("menu") == "tools":
             nav.append('<li class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="tools-menu">Tools</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
-                       f'<p>Interactive data on Armenia\'s economy, updated automatically from official sources. Every chart downloads as Excel or CSV.</p>'
+                       f'<p>Interactive data on Armenia\'s economy.</p>'
                        f'<a class="btn-sq" href="{root}#tools">View all</a></div>{cols}</div></div></li>')
             continue
         cur = ' aria-current="page"' if here == n["href"] else ""
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
         '<a class="skip" href="#main">Skip to content</a>'
-        f'<div class="util"><div class="in"><a href="mailto:{E(CFG["email"])}?subject=Newsletter">Newsletter</a>'
-        f'<a href="{root}about/#contact">Contact</a><a href="{root}support/">Support {E(CFG["short"])}</a></div></div>'
         '<header class="hd"><div class="in">' + wordmark().replace("{root}", root) +
         '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>'
         f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support {E(CFG["short"])}</a></li></ul></nav>'
@@ -278,11 +276,11 @@ def footer(root):
     nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
     return (
         '<footer class="ft"><div class="in ft-top">'
-        f'<div>{wordmark("logo-inv").replace("{root}", root)}<p>{E(CFG["tagline"])}.</p><p>{E(CFG["city"])}<br><a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a></p></div>'
+        f'<div>{wordmark("logo-inv").replace("{root}", root)}</div>'
         f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(CFG["short"])}</a></li></ul></div>'
-        f'<div><p class="ft-h">Open data</p><p>The data, code and methods behind every chart on this site are public.</p>'
-        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Source code and data on GitHub</a></p></div>'
+        f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
+        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">GitHub</a></p></div>'
         f'</div><div class="in ft-base">© {datetime.date.today().year} {E(CFG["name"])}</div></footer>')
 
 
@@ -296,12 +294,12 @@ def lead(root):
         '<section class="lead"><div class="in lead-g">'
         f'<figure class="lead-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
         f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>{chart_ratio()}'
-        f'<p class="src">Source: {E(CFG["short"])} productivity dataset, from Armstat, the ILO, the World Bank and the Penn World Table.</p></figure>'
+        f'<p class="src">Source: {E(CFG["short"])} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
         f'<div class="lead-txt"><p class="lab">{E(CFG["short"])} chart</p>'
         f'<h1><a href="{root}productivity/">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
-        f'By {y1} the figure was {v1:.0f}%. Our productivity dataset compares Armenia with {PF["countries"] - 1} other economies '
-        f'from {PF["first"]}, and every number can be downloaded.</p>'
+        f'By {y1} the figure was {v1:.0f}%. Our productivity dataset covers Armenia and {PF["countries"] - 1} other economies, '
+        f'and every number can be downloaded.</p>'
         f'<a class="lead-more" href="{root}productivity/">Explore the productivity data</a></div>'
         '</div></section>')
 
@@ -315,7 +313,7 @@ def releases(root):
     if CT:
         items.append((CT["built"], "Data update", "city/",
                       f"City prices for {fmt_month(CT['month'])}: Yerevan and {CT['n'] - 1} other cities",
-                      "Restaurants, groceries, transport, rent and leisure, compared item by item."))
+                      "Restaurants, shops, transport, home and bills, sport and leisure, children, clothes and salaries, item by item."))
     if PF:
         items.append(("", "Dataset", "productivity/",
                       f"Productivity in Armenia and {PF['countries'] - 1} economies, {PF['first']} to {PF['last']}",
@@ -341,7 +339,7 @@ def tool_list(root):
     thumbs = {"productivity/": chart_prod_thumb() if PF else "", "trade/": chart_trade() if TR else "", "city/": chart_city() if CT else ""}
     caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
             "city/": (CT["label"] + ", thousand dram a month") if CT else ""}
-    tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living", "monthly"]}
+    tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living"]}
     out = []
     for t in tools:
         th = thumbs.get(t["href"], "")

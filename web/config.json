@@ -2,8 +2,6 @@
   "name": "Institute for Trade and Productivity",
   "short": "ITP",
   "name_note": "Change the name here only: every page takes it from this file.",
-  "tagline": "Independent research on how Armenia trades, works and grows",
-  "city": "Yerevan, Armenia",
   "email": "hello@example.org",
   "nav": [
     {
@@ -35,13 +33,14 @@
       "label": "Productivity",
       "href": "productivity/",
       "icon": "productivity",
-      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries since 1990."
+      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries."
     },
     {
       "label": "City prices",
       "href": "city/",
       "icon": "city",
-      "text": "What everyday goods and services cost in Yerevan compared with cities around the world."
+      "text": "What everyday goods and services cost in Yerevan compared with 31 other cities."
     }
-  ]
+  ],
+  "email_note": "Placeholder: not shown on the site until a real address exists."
 }

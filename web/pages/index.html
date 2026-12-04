@@ -1,5 +1,5 @@
 <!-- title: {{name}}
-description: The Institute for Trade and Productivity is an independent Armenian think tank. Open data tools, forecasts and research on trade, productivity and prices in Armenia. -->
+description: Institute for Trade and Productivity (ITP): data tools on Armenia's trade, productivity and prices. -->
 <script>
 // Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
 if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
@@ -28,29 +28,13 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
 
 <section class="sec">
   <div class="in">
-    <div class="sh"><h2>Research programme</h2><a href="{{root}}research/">All research areas</a></div>
+    <div class="sh"><h2>Coming soon</h2><a href="{{root}}outlook/">About the outlook</a></div>
     <table class="prog">
-      <thead><tr><th>Area</th><th>What we publish</th><th>Status</th></tr></thead>
+      <thead><tr><th>Product</th><th>What it will contain</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td><a href="{{root}}productivity/" style="color:inherit;text-decoration:none">Productivity</a></td><td>Output per hour, per worker and per person in Armenia against 26 economies since 1990; capital and total factor productivity.</td><td><span class="st-live">Data live</span></td></tr>
-        <tr><td><a href="{{root}}trade/" style="color:inherit;text-decoration:none">Trade and prices</a></td><td>Export and import prices for every product and partner, monthly; prices in Yerevan against other cities.</td><td><span class="st-live">Data live</span></td></tr>
-        <tr><td><a href="{{root}}outlook/" style="color:inherit;text-decoration:none">Short-term outlook</a></td><td>Forecasts of growth, inflation, the dram and credit with three scenarios, next to the IMF, World Bank and Central Bank of Armenia.</td><td>In preparation</td></tr>
-        <tr><td><a href="{{root}}outlook/#long-term" style="color:inherit;text-decoration:none">Long-term scenarios</a></td><td>Five-year scenarios for the economy under shocks such as population change, remittances or an open border with Turkey.</td><td>In preparation</td></tr>
+        <tr><td><a href="{{root}}outlook/" style="color:inherit;text-decoration:none">Short-term outlook</a></td><td>Monthly and yearly forecasts with three scenarios, shown next to forecasts from the IMF, the OECD, the Central Bank of Armenia and others, with a record of which forecasts did better.</td><td>Coming soon</td></tr>
+        <tr><td><a href="{{root}}outlook/#long-term" style="color:inherit;text-decoration:none">Long-term scenarios</a></td><td>Three or four scenarios for the economy over the next five years, such as population change or the opening of the border with Turkey.</td><td>Coming soon</td></tr>
       </tbody>
     </table>
-  </div>
-</section>
-
-<section class="sec paper">
-  <div class="in about">
-    <div>
-      <div class="sh"><h2>About {{short}}</h2><a href="{{root}}about/">More about us</a></div>
-      <p class="big">The {{name}} is an independent research institute in Yerevan. We publish data, forecasts and analysis on Armenia's economy, with the sources, code and methods open so that anyone can check and reuse them.</p>
-    </div>
-    <div class="box">
-      <h3>Support independent research</h3>
-      <p>Supporters keep every tool on this site free. Membership starts at $3 a month.</p>
-      <a class="btn-sq" href="{{root}}support/">Support {{short}}</a>
-    </div>
   </div>
 </section>
