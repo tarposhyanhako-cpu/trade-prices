@@ -2,7 +2,8 @@
 description: Short-term forecasts and long-term scenarios for Armenia's economy, side by side with the IMF, World Bank, Central Bank of Armenia and other forecasters. -->
 <section class="ph">
   <div class="in">
-    <span class="eyebrow">Product in preparation</span>
+    <div class="crumb"><a href="{{root}}">Home</a> / Outlook</div>
+    <span class="kicker">In preparation</span>
     <h1>Armenia outlook</h1>
     <p class="lead">Every published forecast of Armenia's economy in one place, our own forecast and scenarios next to them, and a public scorecard of who has been right.</p>
   </div>
@@ -11,7 +12,7 @@ description: Short-term forecasts and long-term scenarios for Armenia's economy,
 <section class="sec">
   <div class="in">
     <div class="grid g2">
-      <div class="card">
+      <div class="card reveal">
         <span class="num">01</span>
         <h3>Short-term outlook</h3>
         <p>Monthly and yearly forecasts for the next one to two years, with three scenarios.</p>
@@ -19,17 +20,17 @@ description: Short-term forecasts and long-term scenarios for Armenia's economy,
           <li>Forecasts from the IMF, World Bank, Central Bank of Armenia and other institutions, side by side with ours</li>
           <li>Baseline, upside and downside paths tied to concrete social and political developments</li>
           <li>A track record: past forecasts against what happened, for every forecaster</li>
-          <li>Indicators: GDP growth, inflation, the dram exchange rate, remittances, credit and more</li>
+          <li>GDP growth, inflation, the dram exchange rate, remittances, credit and more</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card reveal" style="--d:100ms">
         <span class="num">02</span>
         <h3>Long-term scenarios</h3>
         <p>Three or four five-year scenarios for the economy, the ones most discussed in Armenia today.</p>
         <ul>
           <li>Shocks such as population change, remittance flows, export demand or an open border with Turkey</li>
           <li>Built on a model of the whole economy, starting from Armenia's official statistics</li>
-          <li>Each scenario summarised in one clear page of charts and numbers</li>
+          <li>Each scenario summarised on one clear page of charts and numbers</li>
           <li>Model, data and code published in full, in R, for anyone to rerun</li>
         </ul>
       </div>
@@ -39,18 +40,20 @@ description: Short-term forecasts and long-term scenarios for Armenia's economy,
 
 <section class="sec alt">
   <div class="in">
-    <div class="sec-h"><div><h2>Views for different readers</h2><p>One set of forecasts, arranged by profile so each reader sees the indicators that matter to them first.</p></div></div>
-    <div class="grid g3">
-      <div class="card"><h3>Banking</h3><p>Rates, exchange rate, credit growth and credit risk scenarios.</p></div>
-      <div class="card"><h3>Diplomatic and international</h3><p>Growth, trade, migration and the political assumptions behind each scenario.</p></div>
-      <div class="card"><h3>Business</h3><p>Demand, prices, wages and import costs for planning the year ahead.</p></div>
+    <div class="sec-h reveal"><div><span class="kicker">Profiles</span><h2>Views for different readers</h2><p>One set of forecasts, arranged so each reader sees the indicators that matter to them first.</p></div></div>
+    <div class="aud">
+      <div class="reveal"><h3>Banking</h3><p>Rates, exchange rate, credit growth and credit risk scenarios.</p></div>
+      <div class="reveal" style="--d:80ms"><h3>Diplomatic and international</h3><p>Growth, trade, migration and the political assumptions behind each scenario.</p></div>
+      <div class="reveal" style="--d:160ms"><h3>Business</h3><p>Demand, prices, wages and import costs for planning the year ahead.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" style="padding-top:112px">
   <div class="in">
-    <div><h2>Want the outlook when it launches?</h2><p>Tell us what you would use it for, and we will build the first views around it.</p></div>
-    <a class="btn pri" href="mailto:{{email}}?subject=Armenia%20outlook">Get in touch</a>
+    <div class="box reveal">
+      <div><h2>Want the outlook when it launches?</h2><p>Tell us what you would use it for, and we will build the first views around it.</p></div>
+      <a class="btn" href="mailto:{{email}}?subject=Armenia%20outlook">Get in touch {{arrow}}</a>
+    </div>
   </div>
 </section>
