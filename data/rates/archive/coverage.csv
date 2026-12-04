@@ -1,0 +1,575 @@
+month,kind,rate_type,days,organisations,currencies,rates
+2009-08,bank,non-cash,1,17,4,68
+2009-09,bank,"",1,22,7,154
+2009-12,bank,non-cash,1,21,4,84
+2010-01,bank,"",3,22,7,441
+2010-01,bank,non-cash,1,17,4,68
+2010-02,bank,non-cash,1,17,4,68
+2010-03,bank,non-cash,1,17,4,68
+2010-04,bank,"",2,22,7,301
+2010-05,bank,non-cash,1,17,4,68
+2010-06,bank,"",1,21,7,147
+2010-06,bank,non-cash,1,17,4,68
+2010-07,bank,"",2,22,7,294
+2010-07,bank,non-cash,2,21,4,136
+2010-08,bank,"",4,22,7,616
+2010-09,bank,"",5,22,7,770
+2010-10,bank,non-cash,1,17,4,68
+2010-11,bank,"",3,22,7,462
+2010-12,bank,"",3,31,7,392
+2011-01,bank,non-cash,3,21,4,204
+2011-02,bank,"",3,21,4,248
+2011-03,bank,"",4,21,4,316
+2011-04,bank,"",2,21,4,164
+2011-04,bank,cash,2,25,4,100
+2011-04,exchange point,cash,2,1,4,8
+2011-05,bank,"",3,21,4,244
+2011-05,bank,non-cash,1,19,4,76
+2011-05,exchange point,cash,1,4,4,16
+2011-06,bank,cash,1,13,4,52
+2011-07,bank,"",2,21,4,168
+2011-07,bank,non-cash,3,21,4,248
+2011-08,bank,"",2,21,4,164
+2011-08,bank,cash,1,14,4,56
+2011-08,exchange point,cash,2,7,4,44
+2011-09,bank,"",1,21,4,84
+2011-09,bank,card,1,1,4,4
+2011-09,bank,cash,1,14,4,56
+2011-09,bank,non-cash,2,42,4,168
+2011-09,exchange point,cash,4,14,4,120
+2011-10,bank,"",3,21,4,240
+2011-10,bank,cash,1,14,4,56
+2011-10,exchange point,cash,3,11,4,92
+2011-11,bank,"",4,21,4,336
+2011-11,bank,cash,1,14,4,56
+2011-11,exchange point,cash,4,15,4,124
+2011-12,bank,"",3,21,4,252
+2011-12,bank,cash,1,14,4,56
+2011-12,exchange point,cash,2,2,4,12
+2012-01,bank,"",1,21,4,84
+2012-01,bank,cash,1,11,4,44
+2012-01,bank,non-cash,2,42,4,168
+2012-01,exchange point,cash,1,14,4,56
+2012-02,bank,"",1,21,4,84
+2012-02,bank,cash,1,14,4,56
+2012-02,exchange point,cash,2,19,4,116
+2012-03,bank,card,1,2,4,8
+2012-03,bank,non-cash,1,17,4,68
+2012-04,bank,non-cash,3,46,4,232
+2012-05,bank,"",1,20,4,80
+2012-05,bank,cash,1,15,4,60
+2012-05,bank,non-cash,2,21,4,168
+2012-05,exchange point,cash,3,9,4,64
+2012-06,bank,"",1,21,4,84
+2012-06,bank,cash,1,12,4,48
+2012-06,bank,non-cash,1,21,4,84
+2012-06,exchange point,cash,1,13,4,52
+2012-07,bank,"",1,21,4,84
+2012-07,bank,non-cash,1,21,4,84
+2012-08,bank,"",2,21,4,164
+2012-08,bank,cash,2,30,4,120
+2012-08,bank,non-cash,1,21,4,84
+2012-08,exchange point,cash,4,17,4,120
+2012-09,bank,"",2,21,4,168
+2012-09,bank,cash,2,30,4,120
+2012-09,exchange point,cash,3,15,4,80
+2012-10,bank,"",3,42,4,252
+2012-10,bank,cash,2,32,4,128
+2012-10,exchange point,cash,3,20,4,168
+2012-11,bank,cash,4,32,4,256
+2012-11,exchange point,cash,2,17,4,116
+2012-12,bank,"",1,21,4,84
+2012-12,bank,non-cash,3,23,4,220
+2012-12,exchange point,cash,2,31,4,128
+2013-01,bank,"",1,21,4,84
+2013-01,bank,cash,1,16,4,64
+2013-01,exchange point,cash,2,18,4,104
+2013-02,bank,cash,1,13,4,52
+2013-03,bank,"",1,21,4,84
+2013-03,bank,non-cash,2,23,4,152
+2013-04,bank,"",1,21,4,84
+2013-04,bank,non-cash,1,16,4,64
+2013-04,exchange point,cash,1,16,4,64
+2013-05,bank,"",1,20,4,80
+2013-05,bank,cash,2,18,4,144
+2013-05,exchange point,cash,2,21,4,120
+2013-06,bank,"",2,21,4,164
+2013-06,bank,cash,3,36,4,216
+2013-06,exchange point,cash,3,34,4,212
+2013-07,bank,"",1,20,4,156
+2013-07,bank,cash,1,18,4,72
+2013-07,bank,non-cash,1,17,4,68
+2013-08,bank,"",1,19,4,76
+2013-08,bank,cash,1,14,4,56
+2013-08,bank,non-cash,1,21,4,84
+2013-08,exchange point,cash,2,16,4,88
+2013-09,bank,non-cash,3,23,4,220
+2013-10,bank,non-cash,4,45,4,300
+2013-10,exchange point,cash,1,11,4,44
+2013-11,bank,cash,2,15,4,112
+2013-11,bank,non-cash,2,23,4,152
+2013-12,bank,"",1,21,4,84
+2013-12,bank,cash,1,15,4,60
+2013-12,bank,non-cash,1,17,4,68
+2013-12,exchange point,cash,1,25,4,100
+2014-01,bank,"",1,21,4,84
+2014-01,bank,cash,1,15,4,60
+2014-01,bank,non-cash,1,21,4,84
+2014-01,exchange point,cash,1,34,4,136
+2014-02,bank,"",4,21,4,328
+2014-02,bank,cash,1,19,4,76
+2014-02,exchange point,cash,2,20,4,116
+2014-03,bank,"",4,21,4,336
+2014-03,exchange point,cash,1,14,4,56
+2014-04,bank,"",4,21,4,332
+2014-05,bank,"",4,21,4,312
+2014-05,bank,non-cash,1,21,4,84
+2014-05,exchange point,cash,1,20,4,80
+2014-06,bank,non-cash,4,21,4,336
+2014-06,exchange point,cash,1,20,4,80
+2014-07,bank,non-cash,5,21,4,420
+2014-07,exchange point,cash,1,8,4,32
+2014-08,bank,non-cash,4,21,4,336
+2014-08,exchange point,cash,2,39,4,248
+2014-09,bank,cash,1,19,4,76
+2014-09,bank,non-cash,3,21,4,252
+2014-10,bank,non-cash,5,21,4,420
+2014-10,exchange point,cash,4,60,4,576
+2014-11,bank,cash,1,19,4,76
+2014-11,bank,non-cash,3,22,4,248
+2014-11,exchange point,cash,2,47,4,268
+2014-12,bank,cash,1,19,4,76
+2014-12,bank,non-cash,3,21,4,236
+2014-12,exchange point,cash,5,51,4,448
+2015-01,bank,cash,3,19,4,228
+2015-01,bank,non-cash,2,21,4,168
+2015-01,exchange point,cash,2,28,4,188
+2015-02,bank,cash,3,38,4,228
+2015-02,bank,non-cash,1,21,4,84
+2015-02,exchange point,cash,4,28,4,172
+2015-03,bank,cash,3,38,4,220
+2015-03,bank,non-cash,1,19,4,76
+2015-03,exchange point,cash,3,29,4,180
+2015-04,bank,card,1,3,4,12
+2015-04,bank,cash,3,57,4,228
+2015-04,exchange point,cash,2,28,4,148
+2015-05,bank,cash,1,19,4,76
+2015-05,bank,non-cash,1,21,4,84
+2015-05,exchange point,cash,3,46,4,284
+2015-06,bank,cash,2,19,4,152
+2015-06,bank,non-cash,2,21,4,152
+2015-06,exchange point,cash,1,17,4,68
+2015-07,bank,cash,3,19,4,208
+2015-07,bank,non-cash,1,21,4,84
+2015-07,exchange point,cash,3,38,4,248
+2015-08,bank,cash,3,57,4,228
+2015-08,bank,non-cash,1,21,4,84
+2015-08,exchange point,cash,4,36,4,228
+2015-09,bank,cash,4,19,4,304
+2015-09,bank,non-cash,1,21,4,84
+2015-09,exchange point,cash,5,30,4,248
+2015-10,bank,non-cash,4,22,4,304
+2015-10,exchange point,cash,2,56,4,308
+2015-11,bank,cash,2,18,4,128
+2015-11,bank,non-cash,1,17,4,68
+2015-11,exchange point,cash,1,40,4,160
+2015-12,bank,cash,3,15,4,180
+2015-12,bank,non-cash,2,20,4,144
+2015-12,exchange point,cash,1,39,4,156
+2016-01,bank,non-cash,4,21,4,328
+2016-01,exchange point,cash,3,51,4,388
+2016-02,bank,cash,2,16,4,120
+2016-02,bank,non-cash,1,17,4,68
+2016-02,exchange point,cash,3,56,4,468
+2016-03,bank,cash,2,38,4,152
+2016-03,bank,non-cash,2,21,4,168
+2016-03,exchange point,cash,5,47,4,412
+2016-04,bank,cash,4,38,4,304
+2016-04,bank,non-cash,1,21,4,84
+2016-04,exchange point,cash,4,39,4,260
+2016-05,bank,cash,2,19,4,148
+2016-05,bank,non-cash,2,21,4,148
+2016-05,exchange point,cash,2,30,4,192
+2016-06,bank,cash,3,34,4,192
+2016-06,bank,non-cash,1,17,4,68
+2016-06,exchange point,cash,3,65,4,400
+2016-07,bank,cash,3,36,4,204
+2016-07,bank,non-cash,1,17,4,68
+2016-07,exchange point,cash,4,60,4,464
+2016-08,bank,cash,1,15,4,60
+2016-08,bank,non-cash,3,19,4,212
+2016-08,exchange point,cash,3,60,4,372
+2016-09,bank,cash,3,17,4,188
+2016-09,bank,non-cash,2,21,4,136
+2016-09,exchange point,cash,4,57,4,464
+2016-10,bank,cash,1,15,4,60
+2016-10,bank,non-cash,3,38,4,228
+2016-10,exchange point,cash,3,56,4,480
+2016-11,bank,cash,4,35,4,276
+2016-11,bank,non-cash,1,19,4,76
+2016-11,exchange point,cash,4,58,4,536
+2016-12,bank,cash,1,18,4,72
+2016-12,bank,non-cash,3,57,4,228
+2016-12,exchange point,cash,5,67,4,700
+2017-01,bank,cash,2,34,4,136
+2017-01,bank,non-cash,2,35,4,140
+2017-01,exchange point,cash,4,64,4,456
+2017-02,bank,card,1,3,4,12
+2017-02,bank,cash,1,16,4,64
+2017-02,bank,non-cash,3,21,4,204
+2017-02,exchange point,cash,3,56,4,480
+2017-03,bank,cash,1,16,4,64
+2017-03,bank,non-cash,3,21,4,204
+2017-03,exchange point,cash,5,65,4,840
+2017-04,bank,cash,3,47,4,188
+2017-04,bank,non-cash,1,17,4,68
+2017-04,exchange point,cash,4,64,4,464
+2017-05,bank,cash,3,17,4,192
+2017-05,bank,non-cash,1,17,4,68
+2017-05,exchange point,cash,4,59,4,432
+2017-06,bank,cash,5,32,4,320
+2017-06,exchange point,cash,4,47,4,392
+2017-07,bank,cash,4,32,4,256
+2017-07,exchange point,cash,5,53,4,464
+2017-08,bank,cash,4,32,4,256
+2017-08,exchange point,cash,4,57,4,352
+2017-09,bank,cash,4,33,4,256
+2017-09,exchange point,cash,5,102,4,744
+2017-10,bank,cash,6,49,4,384
+2017-10,exchange point,cash,4,89,4,476
+2017-11,bank,cash,4,32,4,256
+2017-11,exchange point,cash,4,81,4,508
+2017-12,bank,cash,4,32,4,252
+2017-12,bank,non-cash,1,17,4,68
+2017-12,exchange point,cash,4,111,4,584
+2018-01,bank,cash,2,16,4,128
+2018-01,bank,non-cash,1,17,4,68
+2018-01,exchange point,cash,4,106,4,704
+2018-02,bank,cash,3,32,4,192
+2018-02,bank,non-cash,1,17,4,68
+2018-02,exchange point,cash,4,59,4,652
+2018-03,bank,cash,5,48,4,316
+2018-03,exchange point,cash,5,84,4,756
+2018-04,bank,cash,3,32,4,192
+2018-04,bank,non-cash,1,17,4,68
+2018-04,exchange point,cash,4,104,4,704
+2018-05,bank,cash,4,16,4,256
+2018-05,exchange point,cash,4,91,4,492
+2018-06,bank,card,1,2,4,8
+2018-06,bank,cash,2,32,4,128
+2018-06,bank,non-cash,1,17,4,68
+2018-06,exchange point,cash,3,50,4,328
+2018-07,bank,cash,5,16,4,320
+2018-07,exchange point,cash,5,67,4,508
+2018-08,bank,cash,4,32,4,256
+2018-08,exchange point,cash,4,76,4,480
+2018-09,bank,cash,5,48,4,316
+2018-09,exchange point,cash,5,89,4,724
+2018-10,bank,cash,4,32,4,256
+2018-10,exchange point,cash,4,80,4,628
+2018-11,bank,cash,4,16,4,256
+2018-11,bank,non-cash,1,17,4,68
+2018-11,exchange point,cash,4,71,4,940
+2018-12,bank,cash,2,16,4,128
+2018-12,bank,non-cash,2,17,4,136
+2018-12,exchange point,cash,3,73,4,740
+2019-01,bank,cash,2,16,4,128
+2019-01,bank,non-cash,3,17,4,204
+2019-01,exchange point,cash,4,71,4,984
+2019-02,bank,cash,1,16,4,64
+2019-02,bank,non-cash,2,17,4,136
+2019-02,exchange point,cash,2,68,4,508
+2019-03,bank,cash,1,16,4,64
+2019-03,bank,non-cash,4,17,4,272
+2019-03,exchange point,cash,2,101,4,460
+2019-04,bank,cash,1,16,4,64
+2019-04,bank,non-cash,3,17,4,204
+2019-04,exchange point,cash,3,74,4,776
+2019-05,bank,non-cash,4,17,4,272
+2019-05,exchange point,cash,2,75,4,496
+2019-06,bank,non-cash,5,17,4,340
+2019-06,exchange point,cash,3,74,4,752
+2019-07,bank,cash,3,31,4,188
+2019-07,bank,non-cash,1,17,4,68
+2019-07,exchange point,cash,3,51,4,340
+2019-08,bank,cash,4,32,4,256
+2019-08,bank,non-cash,1,17,4,68
+2019-08,exchange point,cash,5,68,4,444
+2019-09,bank,cash,2,48,4,192
+2019-09,bank,non-cash,1,17,4,68
+2019-09,exchange point,cash,1,56,4,224
+2019-10,bank,cash,4,48,4,256
+2019-10,exchange point,cash,4,102,4,568
+2019-11,bank,cash,5,32,4,320
+2019-11,exchange point,cash,5,99,4,864
+2019-12,bank,cash,4,47,4,252
+2019-12,bank,non-cash,1,17,4,68
+2019-12,exchange point,cash,5,93,4,608
+2020-01,bank,cash,3,32,4,192
+2020-01,bank,non-cash,1,17,4,68
+2020-01,exchange point,cash,4,105,4,592
+2020-02,bank,cash,4,48,4,256
+2020-02,exchange point,cash,4,83,4,592
+2020-03,bank,cash,3,16,4,184
+2020-03,bank,non-cash,1,16,4,64
+2020-03,exchange point,cash,4,50,4,396
+2020-04,bank,cash,4,32,4,252
+2020-04,bank,non-cash,1,17,4,68
+2020-04,exchange point,cash,4,56,4,488
+2020-05,bank,cash,3,16,4,192
+2020-05,bank,non-cash,1,16,4,64
+2020-05,exchange point,cash,5,76,4,740
+2020-06,bank,cash,3,30,4,180
+2020-06,bank,non-cash,1,16,4,64
+2020-06,exchange point,cash,4,86,4,748
+2020-07,bank,cash,4,32,4,252
+2020-07,bank,non-cash,1,16,4,64
+2020-07,exchange point,cash,4,92,4,636
+2020-08,bank,cash,2,16,4,124
+2020-08,bank,non-cash,1,17,4,68
+2020-08,exchange point,cash,3,74,4,460
+2020-09,bank,cash,4,16,4,244
+2020-09,exchange point,cash,1,71,4,284
+2020-10,bank,non-cash,2,17,4,136
+2020-10,exchange point,cash,3,106,4,600
+2020-11,bank,cash,1,17,4,68
+2020-11,bank,non-cash,1,17,4,68
+2020-11,exchange point,cash,2,51,4,244
+2020-12,bank,cash,2,17,4,136
+2020-12,exchange point,cash,1,46,4,184
+2021-01,bank,cash,2,17,4,136
+2021-01,bank,non-cash,1,17,4,68
+2021-01,exchange point,cash,2,86,4,440
+2021-02,bank,cash,1,17,4,68
+2021-02,exchange point,cash,1,50,4,200
+2021-03,bank,cash,1,17,4,68
+2021-03,exchange point,cash,1,22,4,88
+2021-04,bank,cash,3,34,4,204
+2021-04,exchange point,cash,3,67,4,344
+2021-05,bank,cash,3,34,4,204
+2021-05,exchange point,cash,3,107,4,624
+2021-06,bank,cash,2,34,4,136
+2021-06,exchange point,cash,1,59,4,236
+2021-07,bank,cash,1,17,4,68
+2021-07,exchange point,cash,1,35,4,140
+2021-08,bank,cash,1,17,4,68
+2021-08,bank,non-cash,1,17,4,68
+2021-08,exchange point,cash,1,36,4,144
+2021-09,bank,cash,2,17,4,136
+2021-09,bank,non-cash,1,17,4,68
+2021-09,exchange point,cash,2,59,4,264
+2021-10,bank,cash,3,51,4,204
+2021-10,exchange point,cash,3,76,4,484
+2021-11,bank,cash,2,34,4,136
+2021-11,exchange point,cash,2,49,4,196
+2021-12,bank,non-cash,1,17,4,68
+2022-01,bank,cash,1,17,4,68
+2022-01,bank,non-cash,1,17,4,68
+2022-01,exchange point,cash,1,49,4,196
+2022-02,bank,non-cash,1,17,4,68
+2022-02,exchange point,cash,1,50,4,200
+2022-03,bank,cash,1,17,4,68
+2022-03,bank,non-cash,1,17,4,68
+2022-04,bank,cash,1,17,4,68
+2022-04,bank,non-cash,3,34,4,204
+2022-04,exchange point,cash,1,47,4,188
+2022-05,bank,cash,3,51,4,204
+2022-05,bank,non-cash,1,17,4,68
+2022-05,exchange point,cash,3,78,4,436
+2022-06,bank,non-cash,3,17,4,204
+2022-07,bank,cash,4,34,4,268
+2022-07,exchange point,cash,4,64,4,364
+2022-08,bank,cash,3,34,4,192
+2022-08,exchange point,cash,3,62,4,420
+2022-09,bank,cash,3,34,4,204
+2022-09,exchange point,cash,3,30,4,172
+2022-10,bank,cash,3,34,4,204
+2022-10,exchange point,cash,1,45,4,180
+2022-11,bank,cash,3,33,4,200
+2022-11,exchange point,cash,1,1,4,4
+2022-12,bank,cash,2,18,4,140
+2022-12,exchange point,cash,2,57,4,300
+2023-01,bank,cash,2,36,4,144
+2023-01,bank,non-cash,1,18,4,72
+2023-02,bank,cash,3,35,4,212
+2023-02,exchange point,cash,2,35,4,144
+2023-03,bank,cash,3,35,4,212
+2023-03,exchange point,cash,3,43,4,188
+2023-04,bank,cash,1,18,4,72
+2023-04,exchange point,cash,1,2,4,8
+2023-05,bank,cash,2,18,4,144
+2023-06,bank,cash,2,36,4,144
+2023-06,exchange point,cash,2,48,4,312
+2023-07,bank,cash,2,18,4,144
+2023-07,exchange point,cash,1,36,4,144
+2023-08,bank,cash,2,18,4,144
+2023-09,bank,cash,5,36,4,360
+2023-09,exchange point,cash,1,5,4,20
+2023-10,bank,cash,3,36,4,216
+2023-10,exchange point,cash,1,16,4,64
+2023-11,bank,cash,1,18,4,72
+2023-12,bank,cash,1,18,4,72
+2023-12,bank,non-cash,1,18,4,72
+2023-12,exchange point,cash,3,54,4,304
+2024-01,bank,non-cash,3,18,4,216
+2024-01,exchange point,cash,2,42,4,288
+2024-02,bank,cash,2,36,4,144
+2024-02,exchange point,cash,1,8,4,32
+2024-03,bank,cash,1,18,4,72
+2024-03,exchange point,-,1,1,3,3
+2024-03,exchange point,cash,1,37,4,148
+2024-03,exchange point,corporate,1,37,13,175
+2024-03,exchange point,retail,1,37,13,175
+2024-04,bank,card,2,3,6,24
+2024-04,bank,cash,3,22,12,280
+2024-04,bank,non-cash,2,18,16,266
+2024-04,exchange point,-,2,1,3,6
+2024-04,exchange point,corporate,4,47,13,384
+2024-04,exchange point,retail,4,47,13,384
+2024-05,bank,card,2,3,6,24
+2024-05,bank,cash,2,18,12,207
+2024-05,bank,non-cash,2,18,16,267
+2024-05,exchange point,cash,1,37,4,148
+2024-06,bank,card,2,3,6,24
+2024-06,bank,cash,3,36,11,278
+2024-06,bank,non-cash,2,18,16,274
+2024-06,exchange point,-,2,1,3,5
+2024-06,exchange point,cash,1,6,4,24
+2024-06,exchange point,corporate,3,49,16,439
+2024-06,exchange point,retail,3,49,16,439
+2024-07,bank,card,3,4,6,45
+2024-07,bank,cash,4,34,11,373
+2024-07,bank,non-cash,3,18,16,415
+2024-07,exchange point,corporate,4,48,16,483
+2024-07,exchange point,retail,4,48,16,483
+2024-08,bank,card,5,4,6,75
+2024-08,bank,cash,5,18,11,515
+2024-08,bank,non-cash,5,18,16,694
+2024-08,exchange point,corporate,2,46,16,251
+2024-08,exchange point,retail,2,46,16,251
+2024-09,bank,card,4,4,6,60
+2024-09,bank,cash,4,18,11,412
+2024-09,bank,non-cash,4,18,16,553
+2024-09,exchange point,corporate,2,67,16,479
+2024-09,exchange point,retail,2,67,16,479
+2024-10,bank,card,3,4,6,45
+2024-10,bank,cash,3,18,11,309
+2024-10,bank,non-cash,3,18,16,416
+2024-11,bank,card,1,4,6,15
+2024-11,bank,cash,1,18,10,98
+2024-11,bank,non-cash,1,18,16,139
+2024-11,exchange point,corporate,3,55,16,445
+2024-11,exchange point,retail,3,55,16,445
+2024-12,bank,card,4,8,6,60
+2024-12,bank,cash,4,36,10,392
+2024-12,bank,non-cash,4,36,15,541
+2024-12,exchange point,corporate,1,41,16,224
+2024-12,exchange point,retail,1,41,16,224
+2025-01,bank,card,4,4,6,60
+2025-01,bank,cash,4,18,10,394
+2025-01,bank,non-cash,4,18,15,538
+2025-01,exchange point,corporate,2,57,16,287
+2025-01,exchange point,retail,2,57,16,287
+2025-02,bank,card,2,8,6,30
+2025-02,bank,cash,2,36,10,198
+2025-02,bank,non-cash,2,36,15,269
+2025-02,exchange point,corporate,2,67,16,355
+2025-02,exchange point,retail,2,66,16,354
+2025-03,bank,card,1,4,6,15
+2025-03,bank,cash,1,18,10,99
+2025-03,bank,non-cash,1,18,15,134
+2025-04,bank,card,4,4,6,60
+2025-04,bank,cash,5,18,10,377
+2025-04,bank,non-cash,5,18,15,499
+2025-04,exchange point,corporate,4,105,16,696
+2025-04,exchange point,retail,4,104,16,692
+2025-05,bank,card,3,4,6,45
+2025-05,bank,cash,3,17,10,282
+2025-05,bank,non-cash,3,17,15,372
+2025-05,exchange point,corporate,2,66,16,346
+2025-05,exchange point,retail,2,65,16,344
+2025-06,bank,card,3,4,6,45
+2025-06,bank,cash,3,18,11,296
+2025-06,bank,non-cash,3,18,14,375
+2025-06,exchange point,corporate,2,59,17,336
+2025-06,exchange point,retail,2,58,17,335
+2025-07,bank,card,3,4,6,45
+2025-07,bank,cash,3,17,11,291
+2025-07,bank,non-cash,3,17,14,368
+2025-07,exchange point,corporate,2,62,15,351
+2025-07,exchange point,retail,2,61,15,350
+2025-08,bank,card,2,4,6,30
+2025-08,bank,cash,2,17,11,194
+2025-08,bank,non-cash,2,17,14,246
+2025-09,bank,card,2,4,6,30
+2025-09,bank,cash,2,17,11,198
+2025-09,bank,non-cash,2,17,14,246
+2025-09,exchange point,corporate,1,67,17,388
+2025-09,exchange point,retail,1,66,17,387
+2025-10,bank,card,2,4,6,30
+2025-10,bank,cash,2,17,11,198
+2025-10,bank,non-cash,2,17,14,246
+2025-10,exchange point,corporate,1,63,17,370
+2025-10,exchange point,retail,1,62,17,369
+2025-11,bank,card,2,4,6,30
+2025-11,bank,cash,2,17,11,198
+2025-11,bank,non-cash,2,17,14,246
+2025-11,exchange point,corporate,2,77,16,449
+2025-11,exchange point,retail,2,76,16,448
+2025-12,bank,card,3,4,6,60
+2025-12,bank,cash,3,17,11,396
+2025-12,bank,non-cash,3,17,14,489
+2025-12,exchange point,corporate,2,74,16,428
+2025-12,exchange point,retail,2,73,16,427
+2026-01,bank,card,3,4,6,45
+2026-01,bank,cash,3,17,11,297
+2026-01,bank,non-cash,3,17,14,371
+2026-01,exchange point,corporate,2,74,16,425
+2026-01,exchange point,retail,2,73,16,424
+2026-02,bank,card,2,4,7,31
+2026-02,bank,cash,2,17,11,198
+2026-02,bank,non-cash,2,17,14,248
+2026-02,exchange point,corporate,1,75,17,426
+2026-02,exchange point,retail,1,74,17,425
+2026-03,bank,card,3,8,7,48
+2026-03,bank,cash,3,34,11,297
+2026-03,bank,non-cash,3,34,14,374
+2026-03,exchange point,corporate,2,59,13,344
+2026-03,exchange point,retail,2,59,13,344
+2026-04,bank,card,3,4,7,48
+2026-04,bank,cash,3,17,11,297
+2026-04,bank,non-cash,3,17,14,375
+2026-04,exchange point,corporate,2,72,16,418
+2026-04,exchange point,retail,2,71,16,417
+2026-05,bank,card,4,4,7,64
+2026-05,bank,cash,4,17,11,396
+2026-05,bank,non-cash,4,17,14,499
+2026-05,exchange point,corporate,4,70,16,785
+2026-05,exchange point,retail,4,69,16,783
+2026-06,bank,card,2,4,7,32
+2026-06,bank,cash,2,17,11,198
+2026-06,bank,non-cash,2,17,14,249
+2026-06,exchange point,corporate,2,68,17,402
+2026-06,exchange point,retail,2,67,17,401
+2026-07,bank,card,2,8,7,32
+2026-07,bank,cash,2,34,11,198
+2026-07,bank,non-cash,2,34,14,249
+2026-07,exchange point,corporate,2,61,17,374
+2026-07,exchange point,retail,2,61,17,374
+2026-08,bank,card,2,4,7,32
+2026-08,bank,cash,2,17,11,198
+2026-08,bank,non-cash,2,17,14,252
+2026-08,exchange point,corporate,1,66,17,400
+2026-08,exchange point,retail,1,65,17,399
+2026-09,bank,card,2,4,7,32
+2026-09,bank,cash,2,18,11,198
+2026-09,bank,non-cash,2,18,14,251
+2026-10,bank,card,3,8,7,48
+2026-10,bank,cash,3,33,11,291
+2026-10,bank,non-cash,3,33,14,371
+2026-11,bank,card,2,4,7,32
+2026-11,bank,cash,2,17,11,194
+2026-11,bank,non-cash,2,17,14,247
+2026-12,bank,card,1,4,7,16
+2026-12,bank,cash,1,17,11,97
+2026-12,bank,non-cash,1,17,14,124
