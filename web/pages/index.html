@@ -1,0 +1,40 @@
+<!-- title: {{name}}
+description: Institute for Export and Productivity (IEP): data tools on Armenia's trade, productivity and prices. -->
+<script>
+// Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
+if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
+</script>
+{{lead}}
+
+<section class="sec">
+  <div class="in two">
+    <div>
+      <div class="sh"><h2>Latest releases</h2></div>
+      <ul class="list">{{releases}}</ul>
+    </div>
+    <div>
+      <div class="sh"><h2>{{short}} charts</h2><a href="{{tool:trade/}}">Trade data</a></div>
+      {{charts_side}}
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="tools">
+  <div class="in">
+    <div class="sh"><h2>Tools</h2><a href="{{root}}tools/">All tools</a></div>
+    <div class="dsg">{{tool_list}}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="in">
+    <div class="sh"><h2>Coming soon</h2><a href="{{root}}outlook/">About the outlook</a></div>
+    <table class="prog">
+      <thead><tr><th>Product</th><th>What it will contain</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><a href="{{root}}outlook/">Short-term outlook</a></td><td>Monthly and yearly forecasts with three scenarios, shown next to forecasts from the IMF, the OECD, the Central Bank of Armenia and others, with a record of which forecasts did better.</td><td>Coming soon</td></tr>
+        <tr><td><a href="{{root}}outlook/#long-term">Long-term scenarios</a></td><td>Three or four scenarios for the economy over the next five years, such as population change or the opening of the border with Turkey.</td><td>Coming soon</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
