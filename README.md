@@ -89,7 +89,7 @@ The published site is the think tank's website, with the three tools under a **T
 | `/productivity/` | Productivity | `productivity/index.html` |
 | `/city/` | City prices | `city/index.html` |
 
-- **Name:** Institute for Export and Productivity (IEP). The name, email and menu are in `web/config.json`; change them there only.
+- **Name:** Institute for Export and Productivity (no abbreviation for now). The name, email and menu are in `web/config.json`; change them there only.
 - **Charts and releases:** the home page charts, the tool thumbnails and the "Latest releases" list are computed by `web/build.py` from the checked data: `data/qc/last_good.json` (trade), `data/productivity/productivity.csv` and `data/city/published/`. If some data is missing, the blocks that need it are left out.
 - **Build:** `python3 web/build.py` runs in both workflows as the last step before publishing, after every tool is built.
   It copies the trade tool to `/trade/` (old links like `/#220421/x/...` are sent there automatically), writes the

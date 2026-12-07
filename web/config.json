@@ -1,6 +1,7 @@
 {
   "name": "Institute for Export and Productivity",
-  "short": "IEP",
+  "short": "",
+  "short_note": "Abbreviation, if there is one. Empty: the site says \"the Institute\".",
   "name_note": "Change the name here only: every page takes it from this file.",
   "email": "hello@example.org",
   "nav": [

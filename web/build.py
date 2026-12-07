@@ -30,6 +30,11 @@ SITE = os.path.join(ROOT, "site")
 DATA = os.path.join(ROOT, "data")
 CFG = json.load(open(os.path.join(WEB, "config.json"), encoding="utf-8"))
 E = html.escape
+# Short forms of the name. With no abbreviation in web/config.json ("short": ""), the site says "the Institute".
+ABBR = CFG.get("short", "").strip()
+SHORT = ABBR or "the Institute"                           # Support ...
+ADJ = ABBR or "Institute"                                 # ... chart, ... home
+OWN = f"the {ABBR}" if ABBR else "the Institute's"        # ... productivity dataset
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -64,7 +69,7 @@ def with_bar(page, root, home):
            '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
            '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
            f'<nav id="itp-bar" lang="en" aria-label="{E(CFG["name"])}"><a href="{home}"><span aria-hidden="true">‹ </span>'
-           f'<span class="f">{E(CFG["name"])}</span><span class="s" aria-hidden="true">{E(CFG["short"])} home</span></a>'
+           f'<span class="f">{E(CFG["name"])}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
            f'<a href="{root}tools/">All tools</a></nav>')
     out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
     if n != 1:
@@ -307,7 +312,7 @@ def header(root, here):
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="hd"><div class="in">' + wordmark().replace("{root}", root or "./") +
         '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>'
-        f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support {E(CFG["short"])}</a></li></ul></nav>'
+        f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support {E(SHORT)}</a></li></ul></nav>'
         '</div></header>')
 
 
@@ -318,7 +323,7 @@ def footer(root):
         '<footer class="ft"><div class="in ft-top">'
         f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
         f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
-        f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(CFG["short"])}</a></li></ul></div>'
+        f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
         f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
         f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
         f'</div><div class="in ft-base">© {datetime.date.today().year} {E(CFG["name"])}</div></footer>')
@@ -336,8 +341,8 @@ def lead(root):
         f'<figure class="lead-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
         f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
         f'{chart_ratio(640, 300, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
-        f'<p class="src">Source: {E(CFG["short"])} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
-        f'<div class="lead-txt"><p class="lab">{E(CFG["short"])} chart</p>'
+        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
+        f'<div class="lead-txt"><p class="lab">{E(ADJ)} chart</p>'
         f'<h1><a href="{prod}">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
         f'By {y1} the figure was {v1:.0f}%. Our productivity dataset covers Armenia and {PF["countries"] - 1} other economies, '
@@ -373,7 +378,7 @@ def charts_side():
         if c:
             out.append(f'<figure class="mini"><figcaption><b>Armenia\'s exports and imports of goods, by year</b><span>US$ billion; '
                        f'<i class="key" style="background:{RED}"></i>exports <i class="key" style="background:{BLUE}"></i>imports</span></figcaption>'
-                       f'{c}<p class="src">Source: UN Comtrade, via the {E(CFG["short"])} trade prices tool.</p></figure>')
+                       f'{c}<p class="src">Source: UN Comtrade, via {E(OWN)} trade prices tool.</p></figure>')
     return "".join(out)
 
 
@@ -412,14 +417,15 @@ for dirpath, _, files in os.walk(PAGES):
         if not m:
             fail(f"web/pages/{rel}: first lines must be <!-- title: ... / description: ... -->")
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
-        full_title = f"{CFG['name']} ({CFG['short']})" if title == "{{name}}" else f"{title} | {CFG['name']}"
+        title = title.replace("{{short}}", SHORT)
+        full_title = (CFG["name"] + (f" ({ABBR})" if ABBR else "")) if title == "{{name}}" else f"{title} | {CFG['name']}"
         if rel == "index.html":
             body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(CFG["name"])}</h1>').replace("{{releases}}", releases(root))
                         .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root)))
         body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
-        body = (body.replace("{{name}}", E(CFG["name"])).replace("{{short}}", E(CFG["short"]))
+        body = (body.replace("{{name}}", E(CFG["name"])).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
                     .replace("{{email}}", E(CFG["email"])).replace("{{root}}", root))
         page = (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
