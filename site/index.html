@@ -278,7 +278,7 @@ const T={
 if((new URLSearchParams(location.search)).get('shot'))document.documentElement.classList.add('noanim');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const YEREVAN=[44.51,40.18];
-let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
+let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='hy')return q;try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
 let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null,RC=null,cmpY=0,CMP=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];

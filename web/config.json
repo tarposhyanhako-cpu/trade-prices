@@ -1,0 +1,51 @@
+{
+  "name": "Productica",
+  "descriptor": "Institute for Competitiveness and Productivity",
+  "short": "Productica",
+  "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
+  "email": "hello@example.org",
+  "nav": [
+    {
+      "label": "Tools",
+      "href": "tools/",
+      "menu": "tools"
+    },
+    {
+      "label": "Data",
+      "href": "data/"
+    },
+    {
+      "label": "Research",
+      "href": "research/"
+    },
+    {
+      "label": "Outlook",
+      "href": "outlook/"
+    },
+    {
+      "label": "About",
+      "href": "about/"
+    }
+  ],
+  "tools": [
+    {
+      "label": "Export and import prices",
+      "href": "trade/",
+      "icon": "trade",
+      "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
+    },
+    {
+      "label": "Productivity",
+      "href": "productivity/",
+      "icon": "productivity",
+      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries."
+    },
+    {
+      "label": "City prices",
+      "href": "city/",
+      "icon": "city",
+      "text": "What everyday goods and services cost in Yerevan compared with 31 other cities."
+    }
+  ],
+  "email_note": "Placeholder: not shown on the site until a real address exists."
+}
