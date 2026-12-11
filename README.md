@@ -77,6 +77,24 @@ Armenia against 26 countries (neighbours, former USSR, new EU members, advanced 
 
 The comparison with the Long-Term Productivity database (version 2.6) was done once, on 30 November 2026, with a script outside this repository. That database is for non-commercial use and is not republished here.
 
+## Dram exchange rates (`/rates/`)
+
+Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks and exchange points, from 2009,
+rebuilt from the copies of rate.am that the Internet Archive saved. rate.am does not keep past rates, so the archive copies are
+the only record. About one copy a week is read for banks and one for exchange points, so a month's figure is the average of the
+days of that month that have a copy; months without a copy stay empty and are never filled in.
+
+| File | What it does |
+|---|---|
+| `R/rates_archive.R` | Every Sunday (`rates_archive.yml`): asks the Internet Archive which rate.am copies exist, reads the new ones (three page designs: 2009-2011, 2012-2024, 2024 on) and saves every rate in `data/rates/archive/rows/<year>.csv`. |
+| `R/rates_cba.R` | Same workflow: the official rate of the Central Bank of Armenia for every day that has market rates, saved in `data/rates/cba.csv`. Uses the CBA service of `R/city_fx.R`. |
+| `R/rates_build.R` | Builds three series (banks cash, banks non-cash, exchange points cash): per day the median rate across organisations (at least 3; a rate more than 10% from the day's median is dropped), per month the average of the days, and the CBA rate on the same days. Runs the checks, writes `data/rates/report.md`, then `site/rates/` (page, `rates.json`, `months.csv`, `days.csv`, `rates.xlsx`). Stops and leaves the page out if a check fails. |
+| `rates/index.html` | The page (Armenian and English). |
+
+Checks: at least 300 days; the three US dollar series present; monthly sell never below buy; no month more than 15% away from the CBA
+rate. Warnings: months without the CBA rate, latest copy older than 45 days, a monthly move above 25% (real in December 2014 and
+March 2022), more than 5% of rates dropped. Both publishing workflows run `R/rates_build.R` before `web/build.py`.
+
 ## Institute website (home page and Tools menu)
 
 The published site is the think tank's website, with the three tools under a **Tools** menu at the top:

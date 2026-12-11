@@ -7,3 +7,6 @@ tests/city/fixtures/
 data/city/candidate/
 site/city/
 site/productivity/
+data/rates/published/
+data/rates/report.md
+site/rates/

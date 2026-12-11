@@ -36,6 +36,9 @@ jobs:
           RATES_LIMIT: ${{ github.event.inputs.limit || '0' }}
           RATES_MAX_MINUTES: "300"
         run: Rscript R/rates_archive.R
+      - name: Official Central Bank rates for the same days
+        continue-on-error: true   # the market rates are saved even if the Central Bank service does not answer
+        run: Rscript R/rates_cba.R
       - name: Save data
         if: always()
         run: |
