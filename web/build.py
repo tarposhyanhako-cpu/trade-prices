@@ -30,11 +30,16 @@ SITE = os.path.join(ROOT, "site")
 DATA = os.path.join(ROOT, "data")
 CFG = json.load(open(os.path.join(WEB, "config.json"), encoding="utf-8"))
 E = html.escape
-# Short forms of the name. With no abbreviation in web/config.json ("short": ""), the site says "the Institute".
+# Names, all from web/config.json. "name" is the short name people say (Productica); "descriptor" is the line
+# under it in the logo. "short" is used in phrases such as "Support ..."; left empty, the site says "the Institute".
+NAME = CFG["name"]
+DESC = CFG.get("descriptor", "").strip()
+FULL = f"{NAME}, {DESC}" if DESC else NAME
 ABBR = CFG.get("short", "").strip()
-SHORT = ABBR or "the Institute"                           # Support ...
-ADJ = ABBR or "Institute"                                 # ... chart, ... home
-OWN = f"the {ABBR}" if ABBR else "the Institute's"        # ... productivity dataset
+SHORT = ABBR or "the Institute"                                   # Support ...
+ADJ = ABBR or "Institute"                                         # ... chart, ... home
+# ... productivity dataset: "the ITP" for letters, "Productica's" for a name
+OWN = (f"the {ABBR}" if ABBR.isupper() else f"{ABBR}'s") if ABBR else "the Institute's"
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -68,8 +73,8 @@ def with_bar(page, root, home):
            '#itp-bar a{color:#fff;text-decoration:none;padding:11px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
            '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
            '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
-           f'<nav id="itp-bar" lang="en" aria-label="{E(CFG["name"])}"><a href="{home}"><span aria-hidden="true">‹ </span>'
-           f'<span class="f">{E(CFG["name"])}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
+           f'<nav id="itp-bar" lang="en" aria-label="{E(NAME)}"><a href="{home}"><span aria-hidden="true">‹ </span>'
+           f'<span class="f">{E(FULL)}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
            f'<a href="{root}tools/">All tools</a></nav>')
     out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
     if n != 1:
@@ -153,7 +158,7 @@ def load_city():
         vals = json.load(open(os.path.join(p, "p", item + ".json"), encoding="utf-8"))
         label = next(i["en"] for i in meta["items"] if i["id"] == item)
         pts = sorted((v[0], int(k)) for k, v in vals.items() if v and v[0])
-        return {"built": meta["built"], "month": meta["month"], "n": len(cities), "home": meta["home"],
+        return {"built": meta["built"], "month": meta["month"], "n": len(cities), "home": meta["home"], "items": len(meta["items"]),
                 "cities": cities, "label": label, "pts": pts}
     except Exception as e:
         note("city figures skipped: " + str(e))
@@ -274,11 +279,13 @@ def chart_city(w=400, h=230):
 
 # ---------- shared parts ----------
 def wordmark(cls=""):
-    n = CFG["name"]
     mark = '<span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>'
-    if n.lower().startswith("institute for "):
-        return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(n[:13])}</span><span>{E(n[14:])}</span></span></a>'
-    return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(n)}</span></span></a>'
+    if DESC:   # name on the first line, what it is on the second
+        return (f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm wm2"><span class="wm-n">{E(NAME)}</span>'
+                f'<span class="wm-d">{E(DESC)}</span></span></a>')
+    if NAME.lower().startswith("institute for "):
+        return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(NAME[:13])}</span><span>{E(NAME[14:])}</span></span></a>'
+    return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(NAME)}</span></span></a>'
 
 
 def tool_updated(t):
@@ -326,7 +333,7 @@ def footer(root):
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
         f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
         f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
-        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(CFG["name"])}</div></footer>')
+        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
 
 
 # ---------- home page blocks ----------
@@ -402,6 +409,36 @@ def tool_list(root, hn="h3"):
     return "".join(out)
 
 
+def data_table(root):
+    """One row per dataset: what it covers, its source and the latest data. All from the checked data."""
+    rows = []
+    if PF:
+        dl = "".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
+                     if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f)))
+        rows.append((f"{root}productivity/?lang=en", "Productivity",
+                     f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
+                     f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<br>Download:{dl}' if dl else ''}",
+                     "Armstat, ILO, World Bank, Penn World Table and Maddison Project", f"{PF['first']} to {PF['last']}"))
+    if TR:
+        rows.append((f"{root}trade/?lang=en", "Export and import prices",
+                     f"Average prices (value divided by quantity) for {TR['n']:,} six-digit products that Armenia exports or imports, "
+                     f"by partner country, monthly from {fmt_month(TR['first'])}.<br>Excel and CSV downloads are in the tool.",
+                     "UN Comtrade", f"{fmt_month(TR['latest'])}"))
+    if CT:
+        rows.append((f"{root}city/?lang=en", "City prices",
+                     f"Prices of {CT['items']} everyday products and services in Yerevan and {CT['n'] - 1} other cities, in drams.",
+                     "Numbeo, converted at the official rate of the Central Bank of Armenia", fmt_month(CT["month"])))
+    if not rows:
+        return '<p class="empty">Coming soon.</p>'
+    return ('<table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'
+            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td>{c}</td><td>{E(src)}</td><td>{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
+            + "</tbody></table>")
+
+
+def about_tools(root):
+    return "<ul>" + "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a>. {E(t["text"])}</li>' for t in tools) + "</ul>"
+
+
 # ---------- 2. pages ----------
 PAGES = os.path.join(WEB, "pages")
 written = []
@@ -418,14 +455,18 @@ for dirpath, _, files in os.walk(PAGES):
             fail(f"web/pages/{rel}: first lines must be <!-- title: ... / description: ... -->")
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
         title = title.replace("{{short}}", SHORT)
-        full_title = (CFG["name"] + (f" ({ABBR})" if ABBR else "")) if title == "{{name}}" else f"{title} | {CFG['name']}"
+        full_title = FULL if title == "{{name}}" else f"{title} | {NAME}"
         if rel == "index.html":
-            body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(CFG["name"])}</h1>').replace("{{releases}}", releases(root))
+            body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(FULL)}</h1>').replace("{{releases}}", releases(root))
                         .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root)))
         body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
+        if "{{data_table}}" in body:
+            body = body.replace("{{data_table}}", data_table(root))
+        if "{{about_tools}}" in body:
+            body = body.replace("{{about_tools}}", about_tools(root))
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
-        body = (body.replace("{{name}}", E(CFG["name"])).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
+        body = (body.replace("{{name}}", E(NAME)).replace("{{full}}", E(FULL)).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
                     .replace("{{email}}", E(CFG["email"])).replace("{{root}}", root))
         page = (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'

@@ -1,4 +1,4 @@
-/* Institute for Export and Productivity: website styles. Flat, editorial, content first. */
+/* Productica, Institute for Competitiveness and Productivity: website styles. Flat, editorial, content first. */
 :root{
   --ink:#1D2733;--text:#2B323C;--mute:#5B6573;--rule:#D9D6CF;--rule-d:#1D2733;
   --paper:#F3F1EC;--bg:#FFFFFF;--navy:#14294A;--navy-d:#0E1E37;--blue:#1F4E8C;--red:#B1252E;
@@ -55,6 +55,11 @@ ul{margin:0}
 .mk i{display:block;flex:1;background:#fff}
 .mk i:nth-child(1){height:40%}.mk i:nth-child(2){height:68%}.mk i:nth-child(3){height:100%;background:#E06A3B}
 .wm{display:flex;flex-direction:column;font:700 13.5px/1.25 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+/* name with a descriptor line under it */
+.wm2 .wm-n{font-size:19px;line-height:1.1;letter-spacing:.09em}
+.wm2 .wm-d{font:400 13px/1.25 var(--sans);letter-spacing:0;text-transform:none;margin-top:3px;color:var(--mute)}
+.logo-inv .wm2 .wm-d{color:#B9C4D3}
+@media (min-width:981px) and (max-width:1120px){.hd .wm2 .wm-d{display:none}}
 #nav{margin-left:auto;align-self:stretch;display:flex}
 #nav>ul{list-style:none;padding:0;display:flex;align-items:stretch;gap:4px}
 #nav>ul>li{display:flex;align-items:center}
@@ -120,6 +125,8 @@ ul{margin:0}
 @media (max-width:560px){
   .in{padding:0 16px}
   .wm{font-size:12px}
+  .wm2 .wm-n{font-size:17px}
+  .wm2 .wm-d{font-size:12px;max-width:190px}
   .mk{width:30px;height:30px;padding:5px}
   h1{font-size:32px}
 }
@@ -270,3 +277,12 @@ ul{margin:0}
 .key{display:inline-block;width:10px;height:10px;margin:0 4px 0 6px;vertical-align:-1px}
 
 @media print{.hd nav,.menu-btn,.skip,.ft ul,.ft-h{display:none}.lead-txt,.ft{background:none;color:#000}.lead-txt h1 a,.lead-more,.ft a{color:#000}}
+
+/* data page: four columns; plain lists in sections */
+.prog4 td:first-child{width:20%}
+.prog4 td:nth-child(3){width:24%;font-size:15.5px}
+.plain{padding-left:20px;max-width:760px}
+.plain li{margin-bottom:8px}
+.box a{font-weight:600}
+.box a::after{content:" ›"}
+.body .empty{font-family:var(--sans)}

@@ -1,18 +1,22 @@
 {
-  "name": "Institute for Export and Productivity",
-  "short": "",
-  "short_note": "Abbreviation, if there is one. Empty: the site says \"the Institute\".",
-  "name_note": "Change the name here only: every page takes it from this file.",
+  "name": "Productica",
+  "descriptor": "Institute for Competitiveness and Productivity",
+  "short": "Productica",
+  "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
   "email": "hello@example.org",
   "nav": [
-    {
-      "label": "Research",
-      "href": "research/"
-    },
     {
       "label": "Tools",
       "href": "tools/",
       "menu": "tools"
+    },
+    {
+      "label": "Data",
+      "href": "data/"
+    },
+    {
+      "label": "Research",
+      "href": "research/"
     },
     {
       "label": "Outlook",

@@ -1,5 +1,5 @@
 <!-- title: {{name}}
-description: Institute for Export and Productivity: data tools on Armenia's trade, productivity and prices. -->
+description: Productica, Institute for Competitiveness and Productivity: data tools on Armenia's trade, productivity and prices. -->
 <script>
 // Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
 if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
@@ -36,5 +36,19 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
         <tr><td><a href="{{root}}outlook/#long-term">Long-term scenarios</a></td><td>Three or four scenarios for the economy over the next five years, such as population change or the opening of the border with Turkey.</td><td>Coming soon</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="in about">
+    <div>
+      <div class="sh"><h2>About</h2><a href="{{root}}about/">About {{name}}</a></div>
+      <p class="big">{{full}} is a think tank on Armenia's economy, focused on competitiveness and productivity.</p>
+    </div>
+    <div class="box">
+      <h3>Support {{short}}</h3>
+      <p>Membership for $3 a month. Coming soon.</p>
+      <a href="{{root}}support/">Support {{short}}</a>
+    </div>
   </div>
 </section>
