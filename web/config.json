@@ -45,6 +45,12 @@
       "href": "city/",
       "icon": "city",
       "text": "What everyday goods and services cost in Yerevan compared with 31 other cities."
+    },
+    {
+      "label": "Dram exchange rates",
+      "href": "rates/",
+      "icon": "rates",
+      "text": "Buy and sell rates of the dram at banks and exchange points since 2009, rebuilt from copies of rate.am saved by the Internet Archive."
     }
   ],
   "email_note": "Placeholder: not shown on the site until a real address exists."

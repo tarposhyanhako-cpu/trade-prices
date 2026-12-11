@@ -73,6 +73,10 @@ jobs:
           Rscript R/prod_armstat.R
           Rscript R/prod_build.R
           python3 tests/productivity/recompute.py . || { rm -rf site/productivity; exit 1; }
+      - name: Dram rates page (bank and exchange point rates from rate.am copies, with the Central Bank rate)
+        if: steps.qc.outcome == 'success'
+        continue-on-error: true   # a problem here never stops the other pages; the page is then left out of this run
+        run: Rscript R/rates_build.R || { rm -rf site/rates; exit 1; }
       - name: Add the city prices page (last checked month)
         if: steps.qc.outcome == 'success'
         run: Rscript R/city_site.R
