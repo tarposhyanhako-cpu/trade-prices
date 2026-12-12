@@ -28,7 +28,7 @@ a{color:var(--ink)}
 .stand{font-size:21px;line-height:1.5;margin:0 0 28px}
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;border-radius:980px;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
 .pill:hover{background:#fff;color:#000}
 .cite{display:none;margin-top:18px;border:1.5px solid #fff;padding:14px 18px;font-size:17px}
 .cite.on{display:block}
@@ -44,7 +44,7 @@ ul.red li{position:relative;padding-left:28px;margin:0 0 12px}
 ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
 /* explorer */
 .ex{border-top:3px solid var(--ink);margin-top:20px;padding-top:22px}
-.big{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:8px 0 20px}
+.big{padding:4px 0;margin:8px 0 20px}
 .big .l{font-size:18px;font-weight:600}
 .big .v{font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
 .big .v small{font-size:.4em;margin-left:8px}
@@ -217,13 +217,13 @@ function draw(){
   const a=D.first.slice(0,4),z=D.last.slice(0,4),bd=day(D.built);
   $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('title').textContent=t('dtitle')(a,z);$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">${bd}</dd><dt>${ml[1]}</dt><dd style="margin:0">${day(D.last)}</dd>`;
-  $('btns').innerHTML=`<a class="pill dl" href="data/rates.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="data/months.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
+  $('btns').innerHTML=`<a class="pill dl" href="data/rates.xlsx" download>${t('bDl')}</a><a class="pill" href="data/months.csv" download>${t('bCsv')}</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
   $('citeBox').textContent=t('cite')(bd,a,z);$('intro').innerHTML=t('intro')(fmt(D.days,0),fmt(D.copies,0));$('tEx').textContent=t('tEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd,a,z)}</p>`;
   $('segC').innerHTML=`<span class="lb">${t('cur')}</span>`+D.cur.map(c=>`<button data-c="${c}" class="${c===C?'on':''}" title="${t('cn')[c]}">${c}</button>`).join('');
   $('segS').innerHTML=`<span class="lb">${t('ser')}</span>`+D.series.map(s=>`<button data-s="${s}" class="${s===S?'on':''}">${t('sn')[s]}</button>`).join('');
   const r=ser(S,C),l=r.at(-1);
-  $('big').innerHTML=l?[['buy',l[1]],['sell',l[2]]].map(([k,v])=>`<div class="big"><div class="l">${t(k)} · ${t('bigL')(mon(l[0]),l[3])}</div><div class="v">${fmt(v)}<small>֏</small></div></div>`).join(''):'';
+  $('big').innerHTML=l?[['buy',l[1]],['sell',l[2]]].map(([k,v])=>`<div class="big"><div class="l">${t(k)}, ${t('bigL')(mon(l[0]),l[3])}</div><div class="v">${fmt(v)}<small>֏</small></div></div>`).join(''):'';
   lineChart();spread();latest();writeHash();
 }
 function axis(lo,hi){const span=hi-lo,step0=Math.pow(10,Math.floor(Math.log10(span/4)));const st=[1,2,5,10].map(s=>s*step0).find(s=>span/s<=6);const tk=[];for(let v=Math.floor(lo/st)*st;;v+=st){tk.push(+v.toFixed(10));if(v>=hi-1e-9)break}return tk}
