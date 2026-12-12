@@ -96,7 +96,7 @@ footer a{color:var(--text);font-weight:600}
 :root{--bg:#FFFFFF;--card:#FFFFFF;--text:#1D1D1F;--line:#D2D2D7;--fill:#E8E8ED;--pale:#F5F5F7;
   --home:#1D1D1F;--home-l:#F5F5F7;--good:#248A3D;--bad:#D70015;--land:#E8E8ED;--sea:#FFFFFF}
 html,body{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Noto Sans","Noto Sans Armenian","Arial Armenian",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
-.top{display:block;position:sticky;top:0;z-index:15;background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);padding:0}
+.top{display:block;position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:0}
 .top .in{max-width:1100px;margin:0 auto;padding:0 18px;height:52px;display:flex;align-items:center;gap:14px}
 .brand{font-size:21px;font-weight:600;letter-spacing:.011em}
 .lang{margin-left:auto;border:0;padding:0;gap:4px;background:transparent}
@@ -150,6 +150,11 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 .pl .it .tick{color:var(--text);font-weight:700;font-size:18px}
 .pl .it.pi .nm{font-size:18px;white-space:normal}
 .pl .it.pi{justify-content:flex-start}.pl .it.pi .tick{margin-left:auto}
+/* Flat sections, no floating cards (Productica house style) */
+html .mapcard,html .tile{border-radius:0;box-shadow:none}
+html .mapcard{border:1px solid var(--line)}
+html .tile{padding:24px 0 0;border-top:3px solid var(--text)}
+html .chip{box-shadow:none;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -181,18 +186,18 @@ const st=document.createElement('style');
 st.textContent=['400','600','700'].map(w=>`@font-face{font-family:Inter;src:url(${V}fonts/inter-latin-${w}-normal.woff2) format('woff2');font-weight:${w}}`).join('');
 document.head.appendChild(st);
 const T={
- hy:{brand:"Գները Երևանում և աշխարհում",ladder:"Համեմատություն",sub:(m,pay)=>`${pay?"Դրամով":"Գինը դրամով"}, ${m} · Աղբյուր՝ Numbeo`,inYer:c=>`Գինը ${c}ում`,findP:"Գտնել ապրանք",findC:"Գտնել քաղաք",add:"+ Քաղաք",
+ hy:{brand:"Գները Երևանում և աշխարհում",ladder:"Համեմատություն",sub:(m,pay)=>`${pay?"Դրամով":"Գինը դրամով"}, ${m}։ Աղբյուր՝ Numbeo`,inYer:c=>`Գինը ${c}ում`,findP:"Գտնել ապրանք",findC:"Գտնել քաղաք",add:"+ Քաղաք",
   cheaper:"էժան",dearer:"թանկ",higher:"բարձր",lower:"ցածր",same:"նույնն է",few:"Քիչ տվյալ",none:"Գին չկա",
   keyGood:"Էժան է, քան Երևանում",keyBad:"Թանկ է, քան Երևանում",keyGoodS:"Բարձր է, քան Երևանում",keyBadS:"Ցածր է, քան Երևանում",
   nothing:"Ոչինչ չի գտնվել",sample:"Նմուշ․ թվերը հորինված են դիզայնը ստուգելու համար, իրական գներ չեն։",
-  foot:(m,b,e)=>`Թարմացվել է ${b} · Գները՝ <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · 1 եվրո = ${e} դրամ (ՀՀ Կենտրոնական բանկ)`,
+  foot:(m,b,e)=>`Թարմացվել է ${b}։ Գները՝ <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m}։ 1 եվրո = ${e} դրամ (ՀՀ Կենտրոնական բանկ)`,
   method:n=>`Մեթոդ՝ Numbeo-ի միջին գինը քաղաքում՝ եվրոյով, վերահաշվարկված դրամի ՀՀ ԿԲ փոխարժեքով։ «~»՝ ${n}-ից պակաս մուտքագրում։`,
   loc:"hy-AM",mon:['հունվար','փետրվար','մարտ','ապրիլ','մայիս','հունիս','հուլիս','օգոստոս','սեպտեմբեր','հոկտեմբեր','նոյեմբեր','դեկտեմբեր']},
- en:{brand:"Prices in Yerevan and the world",ladder:"Comparison",sub:(m,pay)=>`${pay?"In drams":"Price in drams"}, ${m} · Source: Numbeo`,inYer:c=>`Price in ${c}`,findP:"Find a product",findC:"Find a city",add:"+ City",
+ en:{brand:"Prices in Yerevan and the world",ladder:"Comparison",sub:(m,pay)=>`${pay?"In drams":"Price in drams"}, ${m}. Source: Numbeo`,inYer:c=>`Price in ${c}`,findP:"Find a product",findC:"Find a city",add:"+ City",
   cheaper:"cheaper",dearer:"dearer",higher:"higher",lower:"lower",same:"the same",few:"Few reports",none:"No price",
   keyGood:"Cheaper than Yerevan",keyBad:"Dearer than Yerevan",keyGoodS:"Higher than Yerevan",keyBadS:"Lower than Yerevan",
-  nothing:"Nothing found",sample:"Sample: invented numbers for checking the design, not real prices.",
-  foot:(m,b,e)=>`Updated ${b} · Prices: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m} · 1 euro = ${e} drams (Central Bank of Armenia)`,
+  nothing:"Nothing found",sample:"Sample: invented numbers for checking the design, not actual prices.",
+  foot:(m,b,e)=>`Updated ${b}. Prices: <a href="https://www.numbeo.com/cost-of-living/" target="_blank" rel="noopener">Numbeo</a>, ${m}. 1 euro = ${e} drams (Central Bank of Armenia)`,
   method:n=>`Method: Numbeo average price in the city, in euros, converted to drams at the Central Bank of Armenia rate. "~": fewer than ${n} entries.`,
   loc:"en-GB",mon:['January','February','March','April','May','June','July','August','September','October','November','December']}
 };
