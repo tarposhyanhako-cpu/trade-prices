@@ -73,7 +73,7 @@ def with_bar(page, root, home):
            '#itp-bar a{color:#fff;text-decoration:none;padding:11px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
            '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
            '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
-           f'<nav id="itp-bar" lang="en" aria-label="{E(NAME)}"><a href="{home}"><span aria-hidden="true">‹ </span>'
+           f'<nav id="itp-bar" lang="en" aria-label="{E(NAME)}"><a href="{home}">'
            f'<span class="f">{E(FULL)}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
            f'<a href="{root}tools/">All tools</a></nav>')
     out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
@@ -182,7 +182,7 @@ CT = load_city() if "city/" in has else None
 RT = load_rates() if "rates/" in has else None
 
 # ---------- charts (flat SVG) ----------
-INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#D9D6CF", "#B1252E", "#1F4E8C", "#9AA3AF"
+INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#D6DADF", "#B1252E", "#1F4E8C", "#9AA3AF"
 
 
 def nice_top(v, step):
@@ -215,7 +215,7 @@ def chart_ratio(w=640, h=300, cls=""):
     d = PF["ratio"]
     top = nice_top(max(v for _, v in d), 10)
     (y0, v0), (y1, v1) = d[0], d[-1]
-    label = (f"Line chart. Armenia's output per hour worked as a share of the United States level: "
+    label = (f"Line chart of Armenia's output per hour worked as a share of the United States level: "
              f"{v0:.0f}% in {y0} and {v1:.0f}% in {y1}.")
     svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], w, h, top, 10, lambda g: f"{g}%",
                      [(0, y0), (len(d) - 1, y1)], end_labels=False, pad_r=20, label=label, cls=cls)
@@ -254,7 +254,7 @@ def chart_trade_years(w=400, h=230):
     L, T, B = 40, 10, 26
     y_ = lambda v: T + (h - T - B) * (1 - v / top)
     gw = (w - L) / len(yrs)
-    label = (f"Bar chart. Armenia's exports and imports of goods by year, {yrs[0]} to {yrs[-1]}. "
+    label = (f"Bar chart of Armenia's exports and imports of goods by year, {yrs[0]} to {yrs[-1]}. "
              f"In {yrs[-1]} exports were ${X[-1]:.1f} billion and imports ${M[-1]:.1f} billion.")
     out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img" aria-label="{E(label)}">']
     for g in range(0, int(top) + 1, 5):
@@ -380,7 +380,7 @@ def lead(root):
         f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
         f'{chart_ratio(640, 300, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
         f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
-        f'<div class="lead-txt"><p class="lab">{E(ADJ)} chart</p>'
+        f'<div class="lead-txt">'
         f'<h1><a href="{prod}">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
         f'By {y1} the figure was {v1:.0f}%. Our productivity dataset covers Armenia and {PF["countries"] - 1} other economies, '
@@ -409,7 +409,7 @@ def releases(root):
                       f"Buy and sell rates for {RT['days']:,} days, rebuilt from copies of rate.am saved by the Internet Archive."))
     items.sort(key=lambda r: r[0], reverse=True)
     return "".join(
-        f'<li><p class="meta"><span class="lab">{E(k)}</span>{f" <time>{fmt_date(d)}</time>" if d else ""}</p>'
+        f'<li><p class="meta">{E(k)}{f", <time>{fmt_date(d)}</time>" if d else ""}</p>'
         f'<h3><a href="{root}{h}?lang=en">{E(t)}</a></h3><p>{E(s)}</p></li>' for d, k, h, t, s in items)
 
 
@@ -439,10 +439,10 @@ def tool_list(root, hn="h3"):
         url = tool_url(root, t)
         out.append(
             f'<article class="ds"><a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">'
-            f'{cap_html + th if th else ""}</a>'
-            f'<p class="lab">Tool</p><{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
+            f'{cap_html + th if th else ""}</a><div class="ds-t">'
+            f'<{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
             f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
-            f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></article>')
+            f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></div></article>')
     return "".join(out)
 
 
@@ -474,7 +474,7 @@ def data_table(root):
                      f"{f'<br>Download:{dl}' if dl else ''}",
                      "rate.am copies in the Internet Archive; Central Bank of Armenia", fmt_date(RT["last"])))
     if not rows:
-        return '<p class="empty">Coming soon.</p>'
+        return '<p class="empty">The datasets will be listed here soon.</p>'
     return ('<table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'
             + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td>{c}</td><td>{E(src)}</td><td>{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
             + "</tbody></table>")

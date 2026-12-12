@@ -28,7 +28,7 @@ a{color:var(--ink)}
 .stand{font-size:21px;line-height:1.5;margin:0 0 28px}
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;border-radius:980px;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
 .pill:hover{background:#fff;color:#000}
 .cite{display:none;margin-top:18px;border:1.5px solid #fff;padding:14px 18px;font-size:17px}
 .cite.on{display:block}
@@ -44,7 +44,7 @@ ul.red li{position:relative;padding-left:28px;margin:0 0 12px}
 ul.red li:before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
 /* explorer */
 .ex{border-top:3px solid var(--ink);margin-top:20px;padding-top:22px}
-.big{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:8px 0 20px}
+.big{padding:4px 0;margin:8px 0 20px}
 .big .l{font-size:18px;font-weight:600}
 .big .v{font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-size:64px;font-weight:600;line-height:1.05}
 .big .v small{font-size:.4em;margin-left:8px}
@@ -238,11 +238,11 @@ function draw(){
   const bd=D.built.split('-').reverse().join('.');
   $('brand').textContent=t('brand');$('crumb').textContent=t('crumb');$('title').textContent=t('dtitle');$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd style="margin:0">30.11.2026</dd><dt>${ml[1]}</dt><dd style="margin:0">${bd}</dd>`;
-  $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')} ↓</a><a class="pill" href="productivity.csv" download>${t('bCsv')} ↓</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
+  $('btns').innerHTML=`<a class="pill dl" href="productivity.xlsx" download>${t('bDl')}</a><a class="pill" href="productivity.csv" download>${t('bCsv')}</a><button class="pill" id="bCite">${t('bCite')}</button><button class="pill" id="bShare">${t('bShare')}</button>`;
   $('citeBox').textContent=t('cite')(bd);$('intro').innerHTML=t('intro');$('tEx').textContent=t('tEx');$('sEx').textContent=t('sEx');
   $('method').innerHTML=t('method')+`<p>${t('cite')(bd)}</p>`;
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
-  $('big').innerHTML=`<div class="l">${t('big')[M]} · ${nm(HOME)} ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div>`;
+  $('big').innerHTML=`<div class="l">${t('big')[M]}, ${nm(HOME)}, ${y}${est?` (${t('est1')})`:''}</div><div class="v">${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</div>`;
   $('chips').innerHTML=`<span class="chip home">${nm(HOME)}</span>`+SEL.map(i=>`<span class="chip"><i style="background:${colOf(i)}"></i>${nm(i)}<button data-x="${i}" aria-label="${t('remove')}">×</button></span>`).join('')+(SEL.length<4?`<button class="add" id="add">${t('add')}</button>`:`<span class="maxn" id="maxn">${t('maxN')}</span>`);
   $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));
   const unitNote=(M==='avh'||M==='tfp_rel')?t('sub')[M]:t('usd')+t('full');
