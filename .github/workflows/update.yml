@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_fx.R", "R/city_manual.R", "R/city_build.R", "R/city_site.R", "R/prod_build.R", "R/prod_armstat.R", "R/xlsx_save.R", "productivity/**", "data/productivity/**", "tests/productivity/**", "data/city/manual/**", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**"]
+    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/city_fetch.R", "R/city_fx.R", "R/city_manual.R", "R/city_build.R", "R/city_site.R", "R/prod_build.R", "R/prod_armstat.R", "R/xlsx_save.R", "productivity/**", "data/productivity/**", "tests/productivity/**", "data/city/manual/**", "city/**", "data/city/config.json", ".github/workflows/update.yml", "site/**", "data/ref/**", "web/**"]
 
 permissions:
   contents: write
@@ -109,6 +109,9 @@ jobs:
       - name: Add the city prices page (last checked month)
         if: steps.qc.outcome == 'success'
         run: Rscript R/city_site.R
+      - name: Institute website around the tools (home page, Tools menu; trade prices moves to /trade/)
+        if: steps.qc.outcome == 'success'
+        run: python3 web/build.py
       - uses: actions/configure-pages@v5
         if: steps.qc.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3

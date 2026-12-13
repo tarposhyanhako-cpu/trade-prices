@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Արտահանման և ներմուծման գներ · Հայաստան</title>
+<title>Արտահանման և ներմուծման գներ, Հայաստան</title>
 <style>
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Inter;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
@@ -154,7 +154,7 @@ footer a{color:var(--accent);font-weight:600}
 :root{--bg:#FFFFFF;--card:#FFFFFF;--text:#1D1D1F;--line:#D2D2D7;--pale:#F5F5F7;--accent:#0071E3;--accent-d:#0071E3;--accent-l:#CCE4FF;
   --land:#E8E8ED;--ramp0:#BFDCFF;--ramp1:#0040A0;--arc:#1D1D1F;--arc-hi:#0071E3;--sea:#FFFFFF}
 html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Noto Sans Armenian","Arial Armenian",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
-.top{background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--text);border-bottom:1px solid rgba(0,0,0,.08)}
+.top{background:#fff;color:var(--text);border-bottom:1px solid rgba(0,0,0,.08)}
 .top .in{height:52px}
 .brand{font-size:21px;font-weight:600;letter-spacing:.011em}
 .brand .mark{display:none}
@@ -196,6 +196,11 @@ h2{font-size:40px;font-weight:600;letter-spacing:-.01em}
 footer{border-top:1px solid var(--line);margin-top:56px}
 @media(max-width:900px){.price{font-size:72px}}
 @media(max-width:520px){.top .in{height:auto;min-height:52px;padding:8px 16px}.brand{font-size:16px}.hero{padding:24px calc(50vw - 50%) 32px}.price{font-size:60px}.price small{font-size:22px}h2{font-size:28px}.card{padding:22px 16px;border-radius:28px}.mapbox{border-radius:28px;margin-top:24px}.facts>div{min-width:0;flex:1;padding:14px 16px}.facts b{font-size:28px}.answer{margin-top:24px}.btn{height:56px;padding:0 18px}}
+/* Flat sections, no floating cards (Productica house style) */
+html .card,html .mapbox,html .morepanel,html .facts>div{border-radius:0;box-shadow:none}
+html .card{padding:24px 0 0;border-top:3px solid var(--text)}
+html .mapbox,html .morepanel{border:1px solid var(--line)}
+html .facts>div{background:none;border-top:1px solid var(--line);padding:12px 0 0}
 </style>
 </head>
 <body>
@@ -248,12 +253,12 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 <script src="vendor/topojson-client.min.js"></script>
 <script>
 const T={
- hy:{brand:"Արտահանման և ներմուծման գներ · Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
+ hy:{brand:"Արտահանման և ներմուծման գներ, Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
   avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
   value:"Արժեք, $",qty:"Քաշ, կգ",country:"Երկիր",price:"$/կգ",share:"Բաժին",
   p3:"3 ամիս",p6:"6 ամիս",p9:"9 ամիս",p12:"12 ամիս",pytd:"Տարեսկզբից",pall:"Բոլորը",endm:"Վերջին ամիսը",cmp:"Համեմատել",cmp0:"Չհամեմատել",cmp1:"1 տարի առաջվա նույն ամիսների հետ",cmp2:"2 տարի առաջվա նույն ամիսների հետ",chgcol:"Փոփոխ.",newm:"նոր",nocmp:"Այդքան վաղ տվյալներ չկան, համեմատել հնարավոր չէ։",gapc:(a,b)=>`ՄԱԿ-ը դեռ չունի ${a}-ի տվյալները։ Արդար համեմատության համար ${b}-ն էլ հանված է։`,only:(m)=>`Այս ժամանակահատվածում առևտուր եղել է միայն՝ ${m}։`,onlyn:(n,k)=>`Առևտուր եղել է ${k} ամսից միայն ${n}-ում։`,outliers:"Առանց ծայրահեղ գների",more_f:"Ավելին",
   period:"Ժամանակահատված",from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
-  k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` · ×${k}`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
+  k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` (×${k})`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
   yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, $",
   ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",
   showall:n=>`Բոլորը (${n})`,showless:"Քիչ",nodata:"Տվյալներ չկան",gap:m=>`ՄԱԿ-ը դեռ չունի այս ամիսների տվյալները՝ ${m}։ Դրանք հաշվարկում չկան։`,noprice:"Քաշ չկա",excl:"Բացառված է",
@@ -261,12 +266,12 @@ const T={
   vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":Math.round(x).toLocaleString('hy-AM'),
   kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
- en:{brand:"Export and import prices · Armenia",ph:"Product or HS code",export:"Export",import:"Import",
+ en:{brand:"Export and import prices, Armenia",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
   value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
   p3:"3 months",p6:"6 months",p9:"9 months",p12:"12 months",pytd:"Since January",pall:"All",endm:"Last month",cmp:"Compare",cmp0:"Do not compare",cmp1:"Same months 1 year earlier",cmp2:"Same months 2 years earlier",chgcol:"Change",newm:"new",nocmp:"No data that far back, so no comparison.",gapc:(a,b)=>`The UN has no data yet for ${a}. For a fair comparison, ${b} is left out too.`,only:(m)=>`In this period there was trade only in ${m}.`,onlyn:(n,k)=>`There was trade in only ${n} of ${k} months.`,outliers:"Without extreme prices",more_f:"More",
   period:"Period",from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
-  k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` · ×${k}`,none:"All",below:x=>`Without < ${x}/month`,
+  k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` (×${k})`,none:"All",below:x=>`Without < ${x}/month`,
   yearly:"Yearly",monthly:"Monthly",tsval:"Value, $",
   ct_X:"Destinations",ct_M:"Origins",
   showall:n=>`All (${n})`,showless:"Fewer",nodata:"No data",gap:m=>`The UN has no data yet for ${m}. These months are not in the numbers.`,noprice:"No weight",excl:"Excluded",
@@ -278,7 +283,7 @@ const T={
 if((new URLSearchParams(location.search)).get('shot'))document.documentElement.classList.add('noanim');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const YEREVAN=[44.51,40.18];
-let L=(()=>{try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
+let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='hy')return q;try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
 let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null,RC=null,cmpY=0,CMP=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
@@ -321,7 +326,7 @@ function setLang(l){
 $('lhy').onclick=()=>setLang('hy');$('len').onclick=()=>setLang('en');
 
 /* ---------- search: the box also shows the full product name ---------- */
-function showName(){$('qbox').textContent=`${rec.hs} · ${prodName(rec)}`;$('q').value='';$('qbox').parentNode.classList.remove('typing')}
+function showName(){$('qbox').textContent=`${rec.hs}: ${prodName(rec)}`;$('q').value='';$('qbox').parentNode.classList.remove('typing')}
 $('qbox').onclick=()=>{$('qbox').parentNode.classList.add('typing');$('q').focus()};
 let hi=0;
 function search(s){
@@ -381,7 +386,7 @@ function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;$('fX').classList.toggle('on',flow==='X');$('fM').classList.toggle('on',flow==='M');
   const b=META.built.split('-');
-  $('foot').innerHTML=`${t('updated')} ${b[2]}.${b[1]}.${b[0]} · ${t('src')} · <a href="#" id="dlx">Excel</a> · <a href="#" id="dlc">CSV</a><div class="method">${t('method')}</div>`;
+  $('foot').innerHTML=`${t('updated')} ${b[2]}.${b[1]}.${b[0]}<br>${t('src')}<br><a href="#" id="dlx">Excel</a>, <a href="#" id="dlc">CSV</a><div class="method">${t('method')}</div>`;
   $('dlx').onclick=e=>{e.preventDefault();download('xlsx')};$('dlc').onclick=e=>{e.preventDefault();download('csv')};
   history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}${cmpY?'/c'+cmpY:''}`);
   syncFilters();
@@ -404,7 +409,7 @@ function render(fit){
   const fact=(v,lab,cv)=>`<div><b>${t('vfmt')(v)}</b>${lab}${C?`<span class="was">${pyr()}${L==='hy'?'՝':':'} ${t('vfmt')(cv)} ${chg(v,cv)}</span>`:''}</div>`;
   $('answer').innerHTML=`<div>
       <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small>${C?chg(tot.pkg,C.pkg):''}</div>
-      <div class="plabel">${t('avg_'+flow)} · ${mname(from)} - ${mname(to)}${tot.pq?` · ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
+      <div class="plabel">${t('avg_'+flow)}, ${mname(from)} - ${mname(to)}${tot.pq?`: ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
       ${C?`<div class="cmpline">${mname(CMP.a)} - ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
       ${noC?`<div class="gap">${t('nocmp')}</div>`:''}</div>
       <div class="facts">${fact(tot.v,t('value'),C&&C.v)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
