@@ -382,6 +382,7 @@ def lead(root):
         f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
         f'<div class="lead-txt">'
         f'<h1><a href="{prod}">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
+        '<p>Productivity is the value an economy produces for each hour of work. Over the long run it decides how much wages and living standards can grow.</p>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
         f'By {y1} the figure was {v1:.0f}%. Our productivity dataset covers Armenia and {PF["countries"] - 1} other economies, '
         f'and every number can be downloaded.</p>'
@@ -397,6 +398,7 @@ def home_why(root):
     return (
         '<section class="hw"><div class="in hw-g"><div class="hw-t">'
         '<h2>Why productivity</h2>'
+        '<p>Productivity is the value an economy produces for each hour of work. Over the long run it decides how much wages and living standards can grow.</p>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
         f'By {y1} the figure was {v1:.0f}%.</p>'
         f'<p><a href="{root}data/">Productivity data for Armenia and {PF["countries"] - 1} other countries</a></p></div>'
@@ -530,6 +532,13 @@ for dirpath, _, files in os.walk(PAGES):
         body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
         if "{{data_table}}" in body:
             body = body.replace("{{data_table}}", data_table(root))
+        if PF:
+            (ry0, rv0), (ry1, rv1) = PF["ratio"][0], PF["ratio"][-1]
+            body = (body.replace("{{prod_others}}", str(PF["countries"] - 1)).replace("{{prod_first}}", str(PF["first"]))
+                        .replace("{{about_prod}}", f"<p>In {ry0} an hour of work in Armenia produced {rv0:.0f}% of what it produced in the United States, "
+                                 f"adjusted for prices. By {ry1} the figure was {rv1:.0f}%.</p>"))
+        else:
+            body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool

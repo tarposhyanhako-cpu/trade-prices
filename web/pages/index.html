@@ -1,5 +1,5 @@
 <!-- title: {{name}}
-description: Productica, Institute for Competitiveness and Productivity: an independent think tank on Armenia's economy. -->
+description: Productica, Institute for Competitiveness and Productivity, is an independent think tank on Armenia's economy, focused on productivity. -->
 <script>
 // Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
 if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
@@ -7,7 +7,7 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
 <section class="hero">
   <div class="in">
     <h1>{{name}} is an independent think tank on Armenia's economy.</h1>
-    <p>We produce evidence to evaluate, design and improve public policy, with a focus on competitiveness and productivity.</p>
+    <p>We measure how productive Armenia is, compare it with other countries and look for ways to raise it. We publish our data, methods and code openly, so anyone can check our work and use it.</p>
     <p class="hero-l"><a class="btn-sq" href="{{root}}about/">About {{name}}</a> <a class="btn-sq line" href="{{root}}support/">Support {{short}}</a></p>
   </div>
 </section>
@@ -18,10 +18,11 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
   <div class="in">
     <h2 class="h-plain">What we do</h2>
     <dl class="wwd">
-      <div><dt><a href="{{root}}reports/">Reports</a></dt><dd>Analysis of Armenia's competitiveness and productivity, written to inform public policy. The first reports are coming soon.</dd></div>
-      <div><dt><a href="{{root}}data/">Data and tools</a></dt><dd>Datasets and tools that anyone can use and download, with their sources named and their code public. Tools so far: {{tool_links}}.</dd></div>
-      <div><dt><a href="{{root}}events/">Events</a></dt><dd>Events on data-driven policymaking. Dates will be announced here.</dd></div>
-      <div><dt><a href="{{root}}support/">Membership</a></dt><dd>Membership for $3 a month will open soon.</dd></div>
+      <div><dt><a href="{{root}}reports/">Reports</a></dt><dd>Studies of productivity in Armenia, by country comparison and by industry. One series will follow the supply chain of one industry at a time, such as brandy, to show what it buys, whom it employs and what it imports. The first reports are coming soon.</dd></div>
+      <div><dt><a href="{{root}}data/">Long-run productivity data</a></dt><dd>Productivity figures for Armenia before 1990 are not available today. We are rebuilding them back to 1960 from Soviet statistical yearbooks and linking them to Armstat data. Until that series is ready, the Data page has productivity for Armenia and {{prod_others}} other countries from {{prod_first}}.</dd></div>
+      <div><dt><a href="{{root}}tools/">Tools</a></dt><dd>Free tools on prices, trade and productivity, each with its sources named and its data ready to download: {{tool_links}}.</dd></div>
+      <div><dt><a href="{{root}}events/">Events</a></dt><dd>Events on productivity and on using data in policymaking. Dates will be announced on the Events page.</dd></div>
+      <div><dt><a href="{{root}}support/">Membership</a></dt><dd>Anyone who wants to support our work will be able to become a member for $3 a month. Membership will open soon.</dd></div>
     </dl>
   </div>
 </section>
