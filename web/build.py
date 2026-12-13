@@ -456,16 +456,16 @@ def data_table(root):
                      f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
                      f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<br>Download:{dl}' if dl else ''}",
                      "Armstat, ILO, World Bank, Penn World Table and Maddison Project", f"{PF['first']} to {PF['last']}"))
-    if TR:
+    if TR and False:   # Jigyar, 13 Dec 2026: the Data page lists only the productivity data for now
         rows.append((f"{root}trade/?lang=en", "Export and import prices",
                      f"Average prices (value divided by quantity) for {TR['n']:,} six-digit products that Armenia exports or imports, "
                      f"by partner country, monthly from {fmt_month(TR['first'])}.<br>Excel and CSV downloads are in the tool.",
                      "UN Comtrade", f"{fmt_month(TR['latest'])}"))
-    if CT:
+    if CT and False:
         rows.append((f"{root}city/?lang=en", "City prices",
                      f"Prices of {CT['items']} everyday products and services in Yerevan and {CT['n'] - 1} other cities, in drams.",
                      "Numbeo, converted at the official rate of the Central Bank of Armenia", fmt_month(CT["month"])))
-    if RT:
+    if RT and False:
         dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
         rows.append((f"{root}rates/?lang=en", "Dram exchange rates",

@@ -11,16 +11,16 @@
       "menu": "tools"
     },
     {
+      "label": "Reports",
+      "href": "reports/"
+    },
+    {
       "label": "Data",
       "href": "data/"
     },
     {
-      "label": "Research",
-      "href": "research/"
-    },
-    {
-      "label": "Outlook",
-      "href": "outlook/"
+      "label": "Events",
+      "href": "events/"
     },
     {
       "label": "About",
