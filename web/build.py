@@ -389,6 +389,28 @@ def lead(root):
         '</div></section>')
 
 
+def home_why(root):
+    """Home page: the one productivity finding, in words and a chart. All numbers come from the productivity data."""
+    if not PF:
+        return ""
+    (y0, v0), (y1, v1) = PF["ratio"][0], PF["ratio"][-1]
+    return (
+        '<section class="hw"><div class="in hw-g"><div class="hw-t">'
+        '<h2>Why productivity</h2>'
+        f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
+        f'By {y1} the figure was {v1:.0f}%.</p>'
+        f'<p><a href="{root}data/">Productivity data for Armenia and {PF["countries"] - 1} other countries</a></p></div>'
+        '<figure class="hw-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
+        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
+        f'{chart_ratio(640, 280, "ch-wide")}{chart_ratio(360, 240, "ch-narrow")}'
+        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
+        '</div></section>')
+
+
+def tool_links(root):
+    return ", ".join(f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' for t in tools)
+
+
 def releases(root):
     items = []
     if TR:
@@ -503,7 +525,8 @@ for dirpath, _, files in os.walk(PAGES):
         full_title = FULL if title == "{{name}}" else f"{title} | {NAME}"
         if rel == "index.html":
             body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(FULL)}</h1>').replace("{{releases}}", releases(root))
-                        .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root)))
+                        .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root))
+                        .replace("{{home_why}}", home_why(root)).replace("{{tool_links}}", tool_links(root)))
         body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
         if "{{data_table}}" in body:
             body = body.replace("{{data_table}}", data_table(root))

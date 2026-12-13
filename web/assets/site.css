@@ -280,3 +280,26 @@ ul{margin:0}
 .plain li{margin-bottom:8px}
 .box a{font-weight:600}
 .body .empty{font-family:var(--sans)}
+
+/* home page: who we are first, the tools after */
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:52px;line-height:1.12;max-width:21ch;margin-bottom:22px;letter-spacing:-.005em}
+.hero p{font:400 23px/1.5 var(--serif);color:var(--text);max-width:46ch;margin-bottom:28px}
+.hero .hero-l{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.hw{background:var(--paper);padding:56px 0}
+.hw-g{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+.hw-t h2,.h-plain{font-size:30px;margin-bottom:14px}
+.hw-t p{font:400 19px/1.55 var(--serif);max-width:38ch}
+.hw-t a{font-family:var(--sans);font-weight:600;font-size:17px}
+.hw-fig{margin:0}
+.hw-fig figcaption b{display:block;font:600 18px/1.3 var(--serif);color:var(--ink)}
+.hw-fig figcaption span{display:block;font-size:14.5px;color:var(--mute);margin-bottom:8px}
+.wwd{margin:8px 0 0}
+.wwd>div{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--rule)}
+.wwd>div:last-child{border-bottom:1px solid var(--rule)}
+.wwd dt{font:600 22px/1.3 var(--serif)}
+.wwd dt a{color:var(--ink);text-decoration:none}
+.wwd dt a:hover{color:var(--blue);text-decoration:underline}
+.wwd dd{margin:0;font-size:18px;max-width:62ch}
+@media (max-width:980px){.hw-g{grid-template-columns:1fr;gap:24px}.wwd>div{grid-template-columns:1fr;gap:6px}}
+@media (max-width:560px){.hero{padding:40px 0}.hero h1{font-size:34px}.hero p{font-size:19px}}
