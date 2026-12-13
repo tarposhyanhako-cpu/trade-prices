@@ -303,3 +303,6 @@ ul{margin:0}
 .wwd dd{margin:0;font-size:18px;max-width:62ch}
 @media (max-width:980px){.hw-g{grid-template-columns:1fr;gap:24px}.wwd>div{grid-template-columns:1fr;gap:6px}}
 @media (max-width:560px){.hero{padding:40px 0}.hero h1{font-size:34px}.hero p{font-size:19px}}
+.qs{list-style:none;padding:0;margin:8px 0 0;max-width:860px}
+.qs li{font:400 21px/1.45 var(--serif);color:var(--ink);padding:16px 0;border-top:1px solid var(--rule)}
+.qs li:last-child{border-bottom:1px solid var(--rule)}

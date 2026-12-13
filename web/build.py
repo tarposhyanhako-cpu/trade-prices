@@ -398,7 +398,7 @@ def home_why(root):
     return (
         '<section class="hw"><div class="in hw-g"><div class="hw-t">'
         '<h2>Why productivity</h2>'
-        '<p>Productivity is the value an economy produces for each hour of work. Over the long run it decides how much wages and living standards can grow.</p>'
+        '<p>Productivity measures how well an economy turns work and capital into goods and services. Over the long run it decides how fast wages and living standards can rise.</p>'
         f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
         f'By {y1} the figure was {v1:.0f}%.</p>'
         f'<p><a href="{root}data/">Productivity data for Armenia and {PF["countries"] - 1} other countries</a></p></div>'
