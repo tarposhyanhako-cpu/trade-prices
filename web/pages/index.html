@@ -1,5 +1,5 @@
 <!-- title: {{name}}
-description: Productica, Institute for Competitiveness and Productivity, is an independent think tank on Armenia's economy, focused on productivity. -->
+description: Productica, Institute for Competitiveness and Productivity, is an independent think tank on Armenia's competitiveness and productivity. -->
 <script>
 // Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
 if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
@@ -7,34 +7,34 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
 <section class="hero">
   <div class="in">
     <h1>Research on Armenia's competitiveness and productivity</h1>
-    <p>{{name}} is an independent think tank. Our mission is to help Armenia raise its productivity and compete in world markets, through open, fact-based research, data and debate.</p>
+    <p>{{name}} is an independent think tank. Our mission is to help Armenia raise its productivity and compete in world markets, through open, fact-based research and debate.</p>
     <p class="hero-l"><a class="btn-sq" href="{{root}}about/">About {{name}}</a> <a class="btn-sq line" href="{{root}}support/">Support {{short}}</a></p>
   </div>
 </section>
 
-{{home_why}}
+<section class="sec paper">
+  <div class="in plainsec">
+    <h2 class="h-plain">Why it matters</h2>
+    <p>A country grows richer when its people and firms produce more with the time and resources they have. That is what productivity means. It is what allows wages to rise, firms to sell abroad, and families to plan for a better future.</p>
+    <p>Armenia's economy has changed a great deal over the past three decades, but it is still hard to find clear answers to simple questions. How productive is Armenia? Where does it stand next to its neighbours? What would help its firms compete? These are the questions we work on.</p>
+  </div>
+</section>
 
 <section class="sec">
   <div class="in">
-    <h2 class="h-plain">Questions we work on</h2>
-    <ul class="qs">
-      <li>How productive is Armenia's economy, and how does it compare with its neighbours and with other markets?</li>
-      <li>How did productivity in Armenia develop over the long run, back to the Soviet period?</li>
-      <li>Which industries drive productivity growth, and which hold it back?</li>
-      <li>How do the prices Armenian exporters receive compare with those of their competitors?</li>
-      <li>Which policies would raise productivity and help Armenian firms compete?</li>
-    </ul>
+    <h2 class="h-plain">What we do</h2>
+    <dl class="wwd">
+      <div><dt><a href="{{root}}reports/">Research</a></dt><dd>We study what drives productivity in Armenia and what holds it back, across the whole economy and industry by industry. The first reports are coming soon.</dd></div>
+      <div><dt><a href="{{root}}data/">Data</a></dt><dd>We build data that is missing today, starting with a long history of productivity in Armenia, and we share it freely.</dd></div>
+      <div><dt><a href="{{root}}events/">Events</a></dt><dd>We will bring together policymakers, firms and researchers to discuss how Armenia can become more productive and competitive. Dates will be announced on the Events page.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="sec paper">
-  <div class="in">
-    <h2 class="h-plain">What we do</h2>
-    <dl class="wwd">
-      <div><dt><a href="{{root}}reports/">Research</a></dt><dd>Reports on Armenia's productivity and competitiveness, including studies of single industries and their supply chains. The first reports are coming soon.</dd></div>
-      <div><dt><a href="{{root}}data/">Data</a></dt><dd>A long-run productivity dataset for Armenia. Figures for Armenia and {{prod_others}} other countries from {{prod_first}} are available now, and we are extending the series back to 1960.</dd></div>
-      <div><dt><a href="{{root}}tools/">Tools</a></dt><dd>Free tools that support our research, each with its sources named and its data ready to download: {{tool_links}}.</dd></div>
-      <div><dt><a href="{{root}}events/">Events</a></dt><dd>Discussions on productivity and competitiveness with policymakers, firms and researchers. Dates will be announced on the Events page.</dd></div>
-    </dl>
+  <div class="in plainsec">
+    <h2 class="h-plain">Support independent research</h2>
+    <p>Our work is free for everyone to read and use. Membership will open soon, for anyone who wants to support it.</p>
+    <p><a href="{{root}}support/">Support {{short}}</a></p>
   </div>
 </section>

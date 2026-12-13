@@ -50,12 +50,11 @@ ul{margin:0}
 .hd{background:#fff;border-bottom:1px solid var(--rule);position:relative;z-index:50}
 .hd>.in{display:flex;align-items:center;gap:24px;height:84px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
-.mk{display:flex;align-items:flex-end;gap:3px;width:34px;height:34px;padding:6px;background:var(--navy);flex:none}
-.mk i{display:block;flex:1;background:#fff}
-.mk i:nth-child(1){height:40%}.mk i:nth-child(2){height:68%}.mk i:nth-child(3){height:100%;background:#E06A3B}
+.mk{display:block;width:40px;height:40px;flex:none}
+.mk-r{stroke:var(--navy)}.mk-w{fill:#3346F5}
 .wm{display:flex;flex-direction:column;font:700 13.5px/1.25 var(--sans);letter-spacing:.07em;text-transform:uppercase}
 /* name with a descriptor line under it */
-.wm2 .wm-n{font-size:19px;line-height:1.1;letter-spacing:.09em}
+.wm2 .wm-n{font-size:23px;line-height:1.05;letter-spacing:0;text-transform:none;font-weight:700}
 .wm2 .wm-d{font:400 13px/1.25 var(--sans);letter-spacing:0;text-transform:none;margin-top:3px;color:var(--mute)}
 .logo-inv .wm2 .wm-d{color:#B9C4D3}
 @media (min-width:981px) and (max-width:1120px){.hd .wm2 .wm-d{display:none}}
@@ -124,7 +123,7 @@ ul{margin:0}
   .wm{font-size:12px}
   .wm2 .wm-n{font-size:17px}
   .wm2 .wm-d{font-size:12px;max-width:190px}
-  .mk{width:30px;height:30px;padding:5px}
+  .mk{width:34px;height:34px}
   h1{font-size:32px}
 }
 
@@ -265,9 +264,7 @@ ul{margin:0}
 .ft li a:hover{text-decoration:underline}
 .ft-h{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:12px}
 .logo-inv{color:#fff;margin-bottom:16px}
-.logo-inv .mk{background:#fff}
-.logo-inv .mk i{background:var(--navy)}
-.logo-inv .mk i:nth-child(3){background:#E06A3B}
+.logo-inv .mk-r{stroke:#fff}.logo-inv .mk-w{fill:#6F80FF}
 .ft-base{border-top:1px solid #2E4366;padding-top:16px;padding-bottom:20px;font-size:14px;color:#93A3BA}
 .key{display:inline-block;width:10px;height:10px;margin:0 4px 0 6px;vertical-align:-1px}
 
@@ -306,3 +303,5 @@ ul{margin:0}
 .qs{list-style:none;padding:0;margin:8px 0 0;max-width:860px}
 .qs li{font:400 21px/1.45 var(--serif);color:var(--ink);padding:16px 0;border-top:1px solid var(--rule)}
 .qs li:last-child{border-bottom:1px solid var(--rule)}
+.plainsec p{font:400 20px/1.6 var(--serif);color:var(--text);max-width:68ch}
+.plainsec a{font-family:var(--sans);font-weight:600;font-size:18px}
