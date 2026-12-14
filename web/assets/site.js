@@ -1,12 +1,15 @@
 // Tools menu and mobile menu. Mouse, touch and keyboard.
 (function () {
-  var hd = document.querySelector('.hd');
+  // On a tool page the header sits in a shadow root (#pq-hd), so the tool's own CSS is not touched.
+  var host = document.getElementById('pq-hd');
+  var hd = (host && host.shadowRoot ? host.shadowRoot : document).querySelector('.hd');
   if (!hd) return;
   var dd = hd.querySelector('.dd'), btn = hd.querySelector('.dd-btn'), menuBtn = hd.querySelector('.menu-btn');
   if (!dd || !btn || !menuBtn) return;
   var wide = window.matchMedia('(min-width: 981px)');
   var hover = window.matchMedia('(hover: hover) and (min-width: 981px)');
   var t;
+  function inside(e, el) { return (e.composedPath ? e.composedPath() : [e.target]).indexOf(el) >= 0 || el.contains(e.target); }
   function setDD(open) { clearTimeout(t); dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
   function setNav(open) {
     hd.classList.toggle('nav-open', open); menuBtn.setAttribute('aria-expanded', open);
@@ -28,8 +31,8 @@
   dd.addEventListener('mouseenter', function () { if (hover.matches) { clearTimeout(t); t = setTimeout(function () { setDD(true); }, 120); } });
   dd.addEventListener('mouseleave', function () { if (hover.matches) { clearTimeout(t); t = setTimeout(function () { setDD(false); }, 250); } });
   document.addEventListener('click', function (e) {
-    if (wide.matches) { if (!dd.contains(e.target)) setDD(false); }
-    else if (!hd.contains(e.target) && hd.classList.contains('nav-open')) setNav(false);
+    if (wide.matches) { if (!inside(e, dd)) setDD(false); }
+    else if (!inside(e, hd) && hd.classList.contains('nav-open')) setNav(false);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

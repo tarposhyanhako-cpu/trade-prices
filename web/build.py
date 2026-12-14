@@ -64,25 +64,39 @@ if trade.count("<head>") != 1:
 trade = trade.replace("<head>", '<head>\n<base href="../">', 1)
 
 
-def with_bar(page, root, home):
-    """Thin institute bar at the top of a tool page, so a reader can get back to the site."""
-    if 'id="itp-bar"' in page:
+def with_bar(page, root, home, dark=False, here="tools/"):
+    """Put the site header (logo and menu) at the top of a tool page. The tool keeps its own look:
+    the header sits in a shadow root, so the site's CSS and the tool's CSS do not touch each other.
+    On the tools with a black top block (productivity, rates) the header is black too, as on Bruegel's dataset pages."""
+    if 'id="pq-hd"' in page:
         return page
-    bar = ('<style>#itp-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:0 16px;min-height:40px;'
-           'background:#14294A;font-size:14px;line-height:1.2;font-weight:600}'
-           '#itp-bar a{color:#fff;text-decoration:none;padding:11px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
-           '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
-           '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
-           f'<nav id="itp-bar" lang="en" aria-label="{E(NAME)}"><a href="{home}">'
-           f'<span class="f">{E(FULL)}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
-           f'<a href="{root}tools/">All tools</a></nav>')
-    out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
+    css = open(os.path.join(WEB, "assets", "site.css"), encoding="utf-8").read()
+    host_vars = re.search(r":root\s*\{[^}]*\}", css).group(0).replace(":root", ":host", 1)
+    extra = (":host{display:block;position:relative;z-index:100;font-family:var(--sans)}"
+             ".dd-link{display:none}")
+    if dark:
+        extra += (".hd{background:#000;border-bottom:0}.logo,.wm-n{color:#fff}.wm2 .wm-d{color:#C7CCD3}.mk-r{stroke:#fff}"
+                  ".menu-btn{background:#000;color:#fff;border-color:#fff}"
+                  "@media (min-width:981px){#nav>ul>li>a,.dd-btn,#nav>ul>li>a[aria-current=page]{color:#fff}#nav>ul>li>a:hover,.dd-btn:hover,.dd-btn.cur,.dd.open .dd-btn{color:#fff}"
+                  "#nav .nav-sup a{color:#fff;border-left-color:#3A3F47}}")
+    hdr = header(root, here).split('<header', 1)[1]
+    fonts = (f'<style>@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
+             f'src:url({root}assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}}'
+             f'@font-face{{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;'
+             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}</style>')
+    bar = (f'{fonts}<div id="pq-hd" lang="en"><template shadowrootmode="open">'
+           f'<link rel="stylesheet" href="{root}assets/site.css"><style>{host_vars}{extra}</style>'
+           f'<div class="js"><header{hdr}</div></template></div>'
+           f'<script src="{root}assets/site.js" defer></script>')
+    if dark:
+        out, n = re.subn(r'<div class="dark">', lambda m: m.group(0) + "\n" + bar, page, count=1)
+    else:
+        out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
     if n != 1:
-        fail("a tool page has no <body> tag to put the institute bar in.")
+        fail("a tool page has no place to put the site header in.")
     return out
 
 
-trade = with_bar(trade, "", "./")
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
@@ -91,12 +105,9 @@ left_out = [t["label"] for t in CFG["tools"] if t not in tools]
 if left_out:
     note("not built in this run, left out of the Tools menu: " + ", ".join(left_out))
 has = {t["href"] for t in tools}
-for t in tools:   # the other tool pages were copied into site/ by their own build steps
-    if t["href"] != "trade/":
-        tp = os.path.join(SITE, t["href"], "index.html")
-        patched = with_bar(open(tp, encoding="utf-8").read(), "../", "../")   # read before the file is opened for writing
-        open(tp, "w", encoding="utf-8").write(patched)
-
+# Jigyar, 14 Dec 2026: only Export and import prices is a tool. Productivity and dram rates are datasets: they sit under Data,
+# not in the Tools menu, the Tools page or the footer's Tools list ("kind": "dataset" in web/config.json).
+menu_tools = [t for t in tools if t.get("kind", "tool") == "tool"]
 
 def tool_url(root, t):
     """The institute pages are in English, so their links open the tools in English."""
@@ -345,7 +356,7 @@ def header(root, here):
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
                        f'<p>Interactive data on Armenia\'s economy.</p>'
-                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in tools)}</div></div></li>')
+                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in menu_tools)}</div></div></li>')
             continue
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
@@ -357,7 +368,7 @@ def header(root, here):
 
 
 def footer(root):
-    tl = "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a></li>' for t in tools)
+    tl = "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a></li>' for t in menu_tools)
     nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
     return (
         '<footer class="ft"><div class="in ft-top">'
@@ -367,6 +378,15 @@ def footer(root):
         f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
         f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
         f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
+
+
+# ---------- the site header on every tool page ----------
+for t in tools:   # the tool pages were copied into site/ by their own build steps (trade above)
+    tp = os.path.join(SITE, t["href"], "index.html")
+    page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
+    root = "" if t["href"] == "trade/" else "../"   # the trade page has <base href="../">
+    open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", dark='<div class="dark">' in page,
+                                                                 here="data/" if t.get("kind") == "dataset" else "tools/"))
 
 
 # ---------- home page blocks ----------
@@ -412,7 +432,7 @@ def home_why(root):
 
 
 def tool_links(root):
-    return ", ".join(f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' for t in tools)
+    return ", ".join(f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' for t in menu_tools)
 
 
 def releases(root):
@@ -458,7 +478,7 @@ def tool_list(root, hn="h3"):
     tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living"],
             "rates/": ["exchange rates", "banks", "weekly"]}
     out = []
-    for t in tools:
+    for t in menu_tools:
         th = thumbs.get(t["href"], "")
         u = tool_updated(t)
         cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
@@ -507,7 +527,7 @@ def data_table(root):
 
 
 def about_tools(root):
-    return "<ul>" + "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a>. {E(t["text"])}</li>' for t in tools) + "</ul>"
+    return "<ul>" + "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a>. {E(t["text"])}</li>' for t in menu_tools) + "</ul>"
 
 
 # ---------- 2. pages ----------
@@ -580,7 +600,7 @@ for rel in written:
     if "{{" in s:
         fail(f"{rel}: a {{{{...}}}} placeholder was not filled in.")
 for t in tools:
-    if 'id="itp-bar"' not in open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read():
-        fail(f'{t["href"]}: the bar that links back to the institute site is missing.')
+    if 'id="pq-hd"' not in open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read():
+        fail(f'{t["href"]}: the site header is missing.')
 note(f"institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "
      f"data: trade {'yes' if TR else 'no'}, productivity {'yes' if PF else 'no'}, city {'yes' if CT else 'no'}, rates {'yes' if RT else 'no'}).")
