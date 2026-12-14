@@ -318,3 +318,79 @@ ul{margin:0}
 .hero-cr{position:absolute;z-index:2;right:16px;bottom:10px;margin:0;font:400 12px/1.4 var(--sans,inherit)!important;color:rgba(255,255,255,.85)!important;max-width:none!important}
 .hero-cr a{color:inherit}
 @media (max-width:760px){.hero-ph{min-height:0;padding:48px 0 104px}.hero-ph::before{background:linear-gradient(180deg,rgba(14,30,55,.72) 0%,rgba(14,30,55,.5) 100%)}.hero-cr{left:16px;right:16px}}
+
+/* ======================================================================
+   Hairline version (branch alt-hairline). The page is redrawn in the grammar
+   of the Hairline figures (lucasmarkes/hairline): one highlight, the logo's
+   blue, used only as a stroke that says "this one"; thin grey lines, dark
+   outside and light inside; rounded corners; no fills, shadows or glows; no
+   uppercase labels; motion only on input, on the figures' own curves.
+   ====================================================================== */
+:root{
+  --hi:#3346F5;--line:#DFE3E8;--edge:#9AA3AF;--ease:cubic-bezier(.5,0,.1,1);--lift:cubic-bezier(.32,.72,0,1);
+  --hairline-hi:#3346F5;--hairline-edge:#8E97A4;--hairline-mid:#B8BFC9;--hairline-lo:#DCE0E6;--hairline-plate:#FFFFFF;--hairline-stroke:1;
+}
+:focus-visible{outline:1.5px solid var(--hi);outline-offset:3px}
+a{transition:color 260ms var(--ease),text-decoration-color 260ms var(--ease)}
+a:hover{color:var(--hi)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* header: one hairline under it; the current page is underlined by the bright stroke */
+.hd{border-bottom-color:var(--line)}
+#nav>ul>li>a:hover,.dd-btn:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:1px;text-underline-offset:9px}
+#nav>ul>li>a[aria-current=page],.dd.open .dd-btn,.dd-btn.cur{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:1.5px;text-underline-offset:9px}
+#nav .nav-sup a{border-left-color:var(--line)}
+.menu-btn{border:1px solid var(--edge);border-radius:8px;font:600 15px var(--sans);letter-spacing:0;text-transform:none;transition:border-color 260ms var(--ease)}
+.menu-btn:hover{border-color:var(--hi)}
+
+/* the Tools panel: white, a hairline under it, opening on the figures' lift curve */
+.mm{background:#fff;color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.js .dd .mm{display:block;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 700ms var(--lift),visibility 0s 700ms}
+.js .dd.open .mm{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path 700ms var(--lift),visibility 0s}
+.mm-intro{border-right-color:var(--line)}
+.mm-h{color:var(--ink)}
+.mm-intro .btn-sq,.mm-intro .btn-sq:hover{background:none;color:var(--ink)}
+.mm-t{font:600 19px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.mm-col:hover .mm-t,.mm-col:focus-visible .mm-t{text-decoration-color:var(--hi);text-decoration-thickness:1px}
+.mm-u{color:var(--mute)}
+
+/* buttons: an outline with round corners; hovering moves the stroke to the bright one */
+.btn-sq,.btn-sq.line{padding:11px 18px;border-radius:8px;font:600 16px/1 var(--sans);letter-spacing:0;text-transform:none;background:none;color:var(--ink);border:1px solid var(--ink);box-shadow:none;transition:border-color 260ms var(--ease),color 260ms var(--ease)}
+.btn-sq:hover,.btn-sq.line:hover{background:none;color:var(--hi);border-color:var(--hi)}
+.btn-sq[aria-disabled=true]{background:none;color:var(--mute);border-color:var(--edge);border-style:dashed;cursor:default}
+.hero-ph .btn-sq,.hero-ph .btn-sq.line{background:none;color:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:none}
+.hero-ph .btn-sq:hover,.hero-ph .btn-sq.line:hover{background:none;color:#fff;border-color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* sections: white ground everywhere, divided by hairlines instead of grey bands and heavy rules */
+.sec.paper,.hw{background:#fff;border-top:1px solid var(--line)}
+.sec+.sec{border-top:1px solid var(--line)}
+.sh{border-top:1px solid var(--edge);padding-top:14px}
+.sh h2{font:600 24px/1.25 var(--serif);letter-spacing:0;text-transform:none}
+.box{border-top:1px solid var(--edge)}
+.toc p{font:600 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);border-top:1px solid var(--edge)}
+.toc li{border-bottom-color:var(--line)}
+.toc a:hover{color:var(--ink);text-decoration-color:var(--hi)}
+.prog th,.tbl th{font:600 14px var(--sans);letter-spacing:0;text-transform:none;border-bottom:1px solid var(--edge)}
+.prog td,.tbl td{border-bottom-color:var(--line)}
+.prog td:first-child a{text-decoration-color:var(--hi);text-decoration-thickness:1px}
+.wwd>div,.wwd>div:last-child,.qs li,.qs li:last-child,.list li,.ds{border-color:var(--line)}
+.wwd dt a:hover,.list h3 a:hover,.ds h2 a:hover,.ds h3 a:hover{color:var(--ink);text-decoration-color:var(--hi);text-decoration-thickness:1px}
+.ds:has(.fig:hover) :is(h2,h3) a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hi)}
+.ph{border-bottom-color:var(--line)}
+
+/* a figure: a plate with a hairline edge and round corners, as on Hairline's bench; the read-out in its corner */
+.fig{position:relative;margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.fig-stage{display:block}
+.fig-read{position:absolute;top:12px;right:14px;font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums;pointer-events:none}
+/* inner page header: the text on the left, the figure on the right (as Bruegel, Chatham and CIFS put a picture) */
+.ph-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.ph-f .fig{max-width:440px;width:100%;justify-self:end}
+@media (max-width:860px){.ph-g{grid-template-columns:1fr;gap:20px}.ph-f .fig{justify-self:start;max-width:420px}}
+/* tools list: the figure where the chart thumbnail was */
+.ds{grid-template-columns:340px 1fr;align-items:center}
+.ds-img .fig{width:100%}
+@media (max-width:760px){.ds{grid-template-columns:1fr}.ds-img .fig{max-width:420px}}
+
+/* footer: the same navy, hairlines and sentence-case headings */
+.ft-h{font:600 16px var(--sans);letter-spacing:0;text-transform:none}
+.ft-base{border-top-color:#2E4366}

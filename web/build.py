@@ -98,6 +98,16 @@ for t in tools:   # the other tool pages were copied into site/ by their own bui
         open(tp, "w", encoding="utf-8").write(patched)
 
 
+# Hairline figures (lucasmarkes/hairline): line drawings that answer the pointer. Each lives in
+# web/assets/hairline/<name>.js; a page that shows one loads the kernel, the host and that file.
+FIG_FOR_TOOL = {"productivity/": "stairs", "trade/": "yard", "city/": "towers", "rates/": "coins"}
+
+
+def fig(name, cls=""):
+    return (f'<figure class="fig{" " + cls if cls else ""}" data-hl="{name}"><div class="fig-stage"></div>'
+            f'<output class="fig-read" aria-live="polite"></output></figure>')
+
+
 def tool_url(root, t):
     """The institute pages are in English, so their links open the tools in English."""
     return f'{root}{t["href"]}?lang=en'
@@ -451,21 +461,15 @@ def charts_side():
 
 
 def tool_list(root, hn="h3"):
-    thumbs = {"productivity/": chart_prod_thumb() if PF else "", "trade/": chart_trade() if TR else "", "city/": chart_city() if CT else "",
-              "rates/": chart_rates() if RT else ""}
-    caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
-            "city/": (CT["label"] + ", thousand dram a month") if CT else "", "rates/": "US dollar sell rate at banks, cash, dram, monthly"}
     tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living"],
             "rates/": ["exchange rates", "banks", "weekly"]}
     out = []
     for t in tools:
-        th = thumbs.get(t["href"], "")
         u = tool_updated(t)
-        cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
         url = tool_url(root, t)
+        name = FIG_FOR_TOOL.get(t["href"])
         out.append(
-            f'<article class="ds"><a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">'
-            f'{cap_html + th if th else ""}</a><div class="ds-t">'
+            f'<article class="ds"><div class="ds-img">{fig(name) if name else ""}</div><div class="ds-t">'
             f'<{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
             f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
             f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></div></article>')
@@ -543,6 +547,11 @@ for dirpath, _, files in os.walk(PAGES):
             body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
+        body = re.sub(r"\{\{fig:([a-z-]+)\}\}", lambda m: fig(m.group(1), "fig-ph"), body)
+        figs = sorted(set(re.findall(r'data-hl="([a-z-]+)"', body)))
+        # the kernel and host are plain scripts; each figure is a module, so two figures on one page keep their own names
+        fig_js = ("".join(f'<script src="{root}assets/hairline/{n}.js" defer></script>\n' for n in ["kernel", "host"])
+                  + "".join(f'<script type="module" src="{root}assets/hairline/{n}.js"></script>\n' for n in figs)) if figs else ""
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
         body = (body.replace("{{name}}", E(NAME)).replace("{{full}}", E(FULL)).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
@@ -558,7 +567,7 @@ for dirpath, _, files in os.walk(PAGES):
             f'<link rel="preload" href="{root}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
-            f'<script src="{root}assets/site.js" defer></script>\n</head>\n<body>\n'
+            f'<script src="{root}assets/site.js" defer></script>\n{fig_js}</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
