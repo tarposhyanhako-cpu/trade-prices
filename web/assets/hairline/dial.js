@@ -46,7 +46,7 @@ function sector(a0, sw, r, e) {
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
-  const C = Cam(45, 0.5, 2.3);
+  const C = Cam(45, 0.5, 2.7);
   fit(C, [[-RB, -RB, 0], [RB, RB, 0], [RB, -RB, 0], [-RB, RB, 0], [-24, -24, HW]], 200, 166);
   const P = proj(C), front = facing(C);
   let sweep = value;
@@ -118,7 +118,7 @@ hairline({
   name: "dial",
   means: "The Productica mark as a dial: the wedge inside the ring turns to face the pointer.",
   rules: [1, 4, 5, 8],
-  range: [30, 44, 70],
+  range: [30, 52, 70],
   tour: [[300, 170], [200, 250], [110, 150], null],
   mount,
 });

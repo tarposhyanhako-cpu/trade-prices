@@ -107,7 +107,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "towers",
-  means: "Six towers on a city block: the tower under the pointer lifts off its plot, its neighbours less.",
+  means: "Towers on a city block: the tower under the pointer lifts off its plot, its neighbours less.",
   rules: [1, 2, 6, 9],
   range: [8, 15, 22],
   tour: [[150, 110], [215, 120], [262, 175], null],

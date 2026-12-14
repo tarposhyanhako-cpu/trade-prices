@@ -135,7 +135,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "files",
-  means: "Five empty magazine files on a shelf: the one under the pointer tips forward to show it holds nothing.",
+  means: "Empty magazine files on a shelf: the one under the pointer tips forward to show it holds nothing.",
   rules: [1, 2, 5, 9],
   range: [0, 45, 90],
   tour: [[150, 150], [230, 190], [290, 215], null],

@@ -1,6 +1,6 @@
 /**
  * Table: the Board, shown without names or faces. A long table with rounded
- * ends and six chairs round it, each pushed in. The chair under
+ * ends and chairs round it, each pushed in. The chair under
  * the pointer is pulled out from the table, and the chairs beside it, round
  * the table, come out less, staggered outwards. At rest the chair at the head
  * of the table is the bright mark. The slider is the pull, in world units.

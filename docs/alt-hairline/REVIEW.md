@@ -35,3 +35,18 @@ A separate agent, the "Hairline master", reviews each round against Hairline's t
 | 7 | Low: the dial stayed turned when the pointer moved far away | It returns to rest when the pointer leaves or goes out of reach |
 | 8 | Low: the navy footer is a fill | Kept on purpose from the live site, written into the plan as the second exception |
 | 9 | Low: the tool plates held much empty space | The drawing is drawn 14% larger inside each tool plate |
+
+## Round 3 (8 findings: 1 high, 3 medium, 4 low)
+
+The reviewer confirmed that the round 2 fixes are in the code and screenshots. Two of them were not complete: the dataset fix covered only one kind of link, and the larger tool drawings pushed the coins past the plate's edge.
+
+| # | Finding | Fix |
+| --- | --- | --- |
+| 1 | High: on Tools, the coin counter ran past the bottom of its plate, and the towers nearly touched it (caused by round 2's larger drawings) | Coins and towers keep their own size; only the containers and stairs are drawn larger |
+| 2 | Medium: the stairs were flat at rest (rule 05: rest is composed) | Two steps stand a little proud at rest, with no trend, and the flight returns to that pose |
+| 3 | Medium: in the phone menu, "All tools" sat in a box with no side padding | A plain link line, no box |
+| 4 | Medium: body links (Excel, CSV, GitHub, "Our work", Support) used a second blue | Ink with a grey underline at rest, the one accent blue on hover |
+| 5 | Low: two blue strokes in the menu at once; the phone Menu button kept its hover border after a tap | The current page's underline goes to ink while Tools is open; hover colours only on devices with a mouse |
+| 6 | Low: the Support dial was small in its plate and answered weakly | Drawn larger (scale 2.7) with a wider turn |
+| 7 | Low: on phones the tool plates were narrower than the other plates | Full width, like the rest |
+| 8 | Low: "Five" and "Six" in screen-reader labels, and "six chairs" in a code comment | Removed |

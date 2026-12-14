@@ -25,11 +25,13 @@ function mount({ stage, svg, read }, value) {
   const [pr, pi] = rings(X0, Y0, X1, Y1, 7, 1.8);
   put(solid(g), prism(P, front, pr, pi, -PB, 0));
 
+  // rest is composed, not flat: two steps stand a little proud, with no trend
+  const REST = [0, 0, 1.5, 0, 0, 3, 0, 0];
   // back to front: the top step is the farthest
   const steps = [];
   for (let i = N - 1; i >= 0; i--) {
     const y0 = -i * D, [ring, inner] = rings(0, y0, W, y0 + D, 2.2, B);
-    steps[i] = { i, ring, inner, el: solid(g), z: tween(0), drawn: NaN };
+    steps[i] = { i, ring, inner, el: solid(g), z: tween(REST[i]), drawn: NaN };
   }
 
   // the near stringer: a thin board along the flight's open side, its top edge following the nosings
@@ -74,7 +76,7 @@ function mount({ stage, svg, read }, value) {
     if (a === act) return;
     const now = performance.now(), from = a >= 0 ? a : act;
     act = a;
-    for (const s of steps) tset(s.z, a < 0 ? 0 : lift * FALL[Math.abs(s.i - a)], now, Math.abs(s.i - from) * STAG);
+    for (const s of steps) tset(s.z, a < 0 ? REST[s.i] : lift * FALL[Math.abs(s.i - a)], now, Math.abs(s.i - from) * STAG);
     light(steps[a < 0 ? N - 1 : a]);
     read.textContent = a < 0 ? "rest" : `step ${a + 1}`;
     L.wake();
