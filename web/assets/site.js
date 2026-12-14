@@ -46,7 +46,7 @@
 // Home: the header sits on the photo; it turns white once the page scrolls.
 (function () {
   var hd = document.querySelector('.hd'), hero = document.querySelector('.hero-ph');
-  if (!hd || !hero) return;
-  function on() { hd.classList.toggle('hd-solid', window.scrollY > 24); }
+  if (!hd) return;
+  function on() { var s = window.scrollY > 24; hd.classList.toggle('hd-small', s); if (hero) hd.classList.toggle('hd-solid', s); }
   window.addEventListener('scroll', on, { passive: true }); on();
 })();

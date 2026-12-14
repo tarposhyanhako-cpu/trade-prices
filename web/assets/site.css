@@ -426,3 +426,10 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 .toc p,.ft-h,.tbl th,.prog th,.mm-t,.lab{letter-spacing:0;text-transform:none;font-weight:600;font-size:15px}
 .menu-btn{letter-spacing:0;text-transform:none;font-weight:600;font-size:16px}
 #nav .nav-sup a{font-weight:600}
+
+/* Header gets compact once the page scrolls (as Bruegel and Chatham House do) */
+.hd>.in{transition:height .2s}
+.hd.hd-small>.in{height:64px}
+.hd.hd-small{box-shadow:0 1px 0 var(--rule)}
+.hd.hd-small .wm2 .wm-d{display:none}
+@media (prefers-reduced-motion:reduce){.hd>.in{transition:none}}
