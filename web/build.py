@@ -350,7 +350,7 @@ def header(root, here):
     nav = []
     for n in CFG["nav"]:
         cur = ' aria-current="page"' if here == n["href"] else ""
-        if n.get("menu") == "tools":
+        if n.get("menu") == "tools" and len(menu_tools) > 1:
             # Without JavaScript the plain link shows; with it, the button that opens the panel.
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
@@ -369,11 +369,12 @@ def header(root, here):
 
 def footer(root):
     tl = "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a></li>' for t in menu_tools)
-    nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
+    one = len(menu_tools) <= 1   # a single tool: no Tools column, the Tools page sits in the Institute list
+    nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if one or n.get("menu") != "tools")
     return (
-        '<footer class="ft"><div class="in ft-top">'
+        f'<footer class="ft"><div class="in ft-top{" ft-2" if one else ""}">'
         f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
-        f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
+        + ("" if one else f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>') +
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
         f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
 
