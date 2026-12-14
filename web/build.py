@@ -191,7 +191,7 @@ def nice_top(v, step):
 
 def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=None, label="", cls=""):
     """series: list of (label, colour, width, [y values]) all of equal length."""
-    L, R, T, B = 62, (pad_r if pad_r is not None else 84), 10, 26
+    L, R, T, B = 84, (pad_r if pad_r is not None else 84), 10, 26
     n = len(series[0][3])
     x = lambda i: L + (w - L - R) * i / (n - 1)
     y = lambda v: T + (h - T - B) * (1 - v / ymax)
@@ -201,12 +201,19 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
                    f'<text x="{L - 8}" y="{y(g) + 4:.1f}" class="t-ax" text-anchor="end">{yfmt(g)}</text>')
     for i, lab in xlabels:
         out.append(f'<text x="{x(i):.1f}" y="{h - 6}" class="t-ax" text-anchor="{"start" if i == 0 else "end" if i == n - 1 else "middle"}">{lab}</text>')
+    ends = []
     for lab, col, sw, vals in series:
         pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals) if v is not None)
         out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"/>')
         if end_labels:
             last = max(i for i, v in enumerate(vals) if v is not None)
-            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" fill="{col}">{E(lab)}</text>')
+            ends.append([y(vals[last]) + 4, x(last) + 6, col, lab])
+    # end labels never overlap: each sits at least 18 units below the one above it
+    ends.sort()
+    for k in range(1, len(ends)):
+        ends[k][0] = max(ends[k][0], ends[k - 1][0] + 18)
+    for yy, xx, col, lab in ends:
+        out.append(f'<text x="{xx:.1f}" y="{yy:.1f}" class="t-lab" fill="{col}">{E(lab)}</text>')
     out.append("</svg>")
     return "".join(out)
 
