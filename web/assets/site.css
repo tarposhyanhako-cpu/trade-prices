@@ -358,16 +358,18 @@ ul{margin:0}
 .dc-d{display:block;font:400 17px/1.6 var(--sans)}
 @media(max-width:760px){.dcg{grid-template-columns:1fr}}
 
-/* Home: header merges into the photo (navy band, white type), as Bruegel does */
-body:has(.hero-ph) .hd{background:var(--navy-d);border-bottom:0}
+/* Home: header sits on the photo itself (transparent, white type) */
+body:has(.hero-ph) .hd{position:absolute;left:0;right:0;top:0;background:transparent;border-bottom:0}
+body:has(.hero-ph) .hero-ph{padding-top:172px;min-height:640px}
+body:has(.hero-ph) .hero-ph::after{content:"";position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(14,30,55,.55) 0%,rgba(14,30,55,0) 100%);z-index:1;pointer-events:none}
 body:has(.hero-ph) .hd .logo{color:#fff}
 body:has(.hero-ph) .hd .mk-r{stroke:#fff}
-body:has(.hero-ph) .hd .mk-w{fill:#6F80FF}
-body:has(.hero-ph) .hd .wm2 .wm-d{color:#B9C4D3}
+body:has(.hero-ph) .hd .mk-w{fill:#8D9BFF}
+body:has(.hero-ph) .hd .wm2 .wm-d{color:rgba(255,255,255,.8)}
 body:has(.hero-ph) .menu-btn{background:transparent;color:#fff;border-color:#fff}
 @media (min-width:981px){
   body:has(.hero-ph) #nav>ul>li>a,body:has(.hero-ph) .dd-btn{color:#fff}
   body:has(.hero-ph) #nav>ul>li>a:hover,body:has(.hero-ph) .dd-btn:hover,body:has(.hero-ph) .dd.open .dd-btn{color:#fff}
-  body:has(.hero-ph) #nav .nav-sup a{color:#fff;border-left-color:rgba(255,255,255,.3)}
+  body:has(.hero-ph) #nav .nav-sup a{color:#fff;border-left-color:rgba(255,255,255,.35)}
 }
-.hero-ph{border-top:0}
+@media (max-width:760px){body:has(.hero-ph) .hero-ph{padding-top:120px;min-height:0}}
