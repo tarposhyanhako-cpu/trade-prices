@@ -68,11 +68,10 @@ def with_bar(page, root, home):
     """Thin institute bar at the top of a tool page, so a reader can get back to the site."""
     if 'id="itp-bar"' in page:
         return page
-    bar = ('<style>#itp-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:0 16px;min-height:40px;'
-           'background:#14294A;font-size:14px;line-height:1.2;font-weight:600}'
-           '#itp-bar a{color:#fff;text-decoration:none;padding:11px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
-           '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
-           '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
+    bar = ('<style>#itp-bar{--bar-field:#14294A;--bar-ink:#F6F7FA;--bar-focus:#B9C2FF;--bar-s:8px;--bar-m:16px;display:flex;justify-content:space-between;align-items:center;gap:var(--bar-m);margin:0;padding:0 var(--bar-m);min-height:44px;background:var(--bar-field);font:600 14px/1.2 "Source Sans 3",system-ui,sans-serif}'
+           '#itp-bar a{color:var(--bar-ink);text-decoration:none;padding:var(--bar-s) 0}#itp-bar a:hover{text-decoration:underline}'
+           '#itp-bar a:focus-visible{outline:2px solid var(--bar-focus);outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
+           '@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
            f'<nav id="itp-bar" lang="en" aria-label="{E(NAME)}"><a href="{home}">'
            f'<span class="f">{E(FULL)}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
            f'<a href="{root}tools/">All tools</a></nav>')
@@ -182,7 +181,9 @@ CT = load_city() if "city/" in has else None
 RT = load_rates() if "rates/" in has else None
 
 # ---------- charts (flat SVG) ----------
-INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#D6DADF", "#B1252E", "#1F4E8C", "#9AA3AF"
+# Colours are CSS tokens (web/assets/tokens.css), written as inline styles so the SVG follows the site's palette.
+INK, MUTE, RULE, RED, BLUE, GREY = "var(--color-ink)", "var(--color-muted)", "var(--color-rule)", "var(--color-chart-home)", "var(--color-chart-2)", "var(--color-chart-3)"
+SLATE, BAR = "var(--color-chart-4)", "var(--color-chart-bar)"
 
 
 def nice_top(v, step):
@@ -197,16 +198,16 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
     y = lambda v: T + (h - T - B) * (1 - v / ymax)
     out = [f'<svg viewBox="0 0 {w} {h}" class="ch{" " + cls if cls else ""}" role="img" aria-label="{E(label)}">']
     for g in range(0, int(ymax) + 1, ystep):
-        out.append(f'<line x1="{L}" x2="{w - R + 4}" y1="{y(g):.1f}" y2="{y(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
+        out.append(f'<line x1="{L}" x2="{w - R + 4}" y1="{y(g):.1f}" y2="{y(g):.1f}" style="stroke:{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
                    f'<text x="{L - 8}" y="{y(g) + 4:.1f}" class="t-ax" text-anchor="end">{yfmt(g)}</text>')
     for i, lab in xlabels:
         out.append(f'<text x="{x(i):.1f}" y="{h - 6}" class="t-ax" text-anchor="{"start" if i == 0 else "end" if i == n - 1 else "middle"}">{lab}</text>')
     for lab, col, sw, vals in series:
         pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals) if v is not None)
-        out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"/>')
+        out.append(f'<polyline points="{pts}" fill="none" style="stroke:{col}" stroke-width="{sw}" stroke-linejoin="round"/>')
         if end_labels:
             last = max(i for i, v in enumerate(vals) if v is not None)
-            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" fill="{col}">{E(lab)}</text>')
+            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" style="fill:{col}">{E(lab)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -220,8 +221,8 @@ def chart_ratio(w=640, h=300, cls=""):
     svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], w, h, top, 10, lambda g: f"{g}%",
                      [(0, y0), (len(d) - 1, y1)], end_labels=False, pad_r=20, label=label, cls=cls)
     cy = 10 + (h - 36) * (1 - v1 / top)
-    return svg.replace("</svg>", f'<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" fill="{RED}"/>'
-                       f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" fill="{RED}" text-anchor="end">{v1:.0f}%</text></svg>')
+    return svg.replace("</svg>", f'<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" style="fill:{RED}"/>'
+                       f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" style="fill:{RED}" text-anchor="end">{v1:.0f}%</text></svg>')
 
 
 def chart_prod_thumb():
@@ -229,7 +230,7 @@ def chart_prod_thumb():
     yrs = [y for y in range(2000, PF["last"] + 1) if y in ph["ARM"]]
     if len(yrs) < 5:
         return ""
-    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", "#6B7A8F", 1.4)]
+    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", SLATE, 1.4)]
     top = nice_top(max(ph[c].get(y, 0) for c, _, _ in cs for y in yrs), 20)
     return line_chart([(nm.get(c, c), col, sw, [ph[c].get(y) for y in yrs]) for c, col, sw in cs],
                       400, 230, top, 20, lambda g: f"${g}", [(0, yrs[0]), (len(yrs) - 1, yrs[-1])])
@@ -258,13 +259,13 @@ def chart_trade_years(w=400, h=230):
              f"In {yrs[-1]} exports were ${X[-1]:.1f} billion and imports ${M[-1]:.1f} billion.")
     out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img" aria-label="{E(label)}">']
     for g in range(0, int(top) + 1, 5):
-        out.append(f'<line x1="{L}" x2="{w}" y1="{y_(g):.1f}" y2="{y_(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
+        out.append(f'<line x1="{L}" x2="{w}" y1="{y_(g):.1f}" y2="{y_(g):.1f}" style="stroke:{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
                    f'<text x="{L - 8}" y="{y_(g) + 4:.1f}" class="t-ax" text-anchor="end">${g}bn</text>')
     for i, yr in enumerate(yrs):
         x0 = L + i * gw + gw * .14
         bw = gw * .34
-        out.append(f'<rect x="{x0:.1f}" y="{y_(X[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(X[i]):.1f}" fill="{RED}"/>'
-                   f'<rect x="{x0 + bw:.1f}" y="{y_(M[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(M[i]):.1f}" fill="{BLUE}"/>')
+        out.append(f'<rect x="{x0:.1f}" y="{y_(X[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(X[i]):.1f}" style="fill:{RED}"/>'
+                   f'<rect x="{x0 + bw:.1f}" y="{y_(M[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(M[i]):.1f}" style="fill:{BLUE}"/>')
         if i % 2 == 0 or i == len(yrs) - 1:
             out.append(f'<text x="{x0 + bw:.1f}" y="{h - 6}" class="t-ax" text-anchor="middle">{yr}</text>')
     out.append("</svg>")
@@ -280,10 +281,10 @@ def chart_city(w=400, h=230):
     out = [f'<svg viewBox="0 0 {w} {h}" class="ch" aria-hidden="true">']
     for i, (v, c) in enumerate(pick):
         yy = 4 + i * bh
-        col = RED if c == home else "#B8C2CF"
+        col = RED if c == home else BAR
         bw = (w - 190) * v / top
-        out.append(f'<text x="0" y="{yy + bh * .62:.1f}" class="t-lab" fill="{INK if c == home else MUTE}"{" font-weight=\"700\"" if c == home else ""}>{E(cities[c])}</text>'
-                   f'<rect x="92" y="{yy + bh * .18:.1f}" width="{bw:.1f}" height="{bh * .64:.1f}" fill="{col}"/>'
+        out.append(f'<text x="0" y="{yy + bh * .62:.1f}" class="t-lab" style="fill:{INK if c == home else MUTE}"{" font-weight=\"700\"" if c == home else ""}>{E(cities[c])}</text>'
+                   f'<rect x="92" y="{yy + bh * .18:.1f}" width="{bw:.1f}" height="{bh * .64:.1f}" style="fill:{col}"/>'
                    f'<text x="{96 + bw:.1f}" y="{yy + bh * .62:.1f}" class="t-ax">{v / 1000:,.0f}k</text>')
     out.append("</svg>")
     return "".join(out)
@@ -343,7 +344,7 @@ def header(root, here):
             # Without JavaScript the plain link shows; with it, the button that opens the panel.
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
-                       f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
+                       f'<div class="mm on-dark" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
                        f'<p>Interactive data on Armenia’s economy.</p>'
                        f'<a class="btn" href="{root}{n["href"]}">All tools</a></div><div class="mm-cols">{"".join(col(t) for t in tools)}</div></div></div></li>')
             continue

@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Marquee Hero",
+  "theme": "brand",
+  "axes": "light/roman-serif/chromatic-blue",
+  "hero": "Poster",
+  "nav": "slab",
+  "footer": "index columns under a mast wordmark",
+  "imagery": "photographs, user 1 (Yerevan and Ararat, self-hosted), natural · charts of real data on /tools/",
+  "photos": [
+   "Mount_Ararat_and_the_Yerevan_skyline_in_spring_(50mm).jpg"
+  ],
+  "entry": "none",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|Full-bleed|None",
+  "sections": [
+   "Poster hero",
+   "Statement",
+   "Grid of three (the questions)",
+   "Rows (what we do)",
+   "Offer",
+   "Footer"
+  ],
+  "signature": "the full-width photograph of Yerevan under Mount Ararat",
+  "waived": [
+   "77",
+   "49b"
+  ],
+  "prompt": "an independent think tank on Armenia's competitiveness and productivity",
+  "date": "2026-12-14"
+ }
+]

@@ -31,7 +31,7 @@
   --color-focus-on-field: oklch(86% 0.09 269);
   --color-disabled: oklch(89% 0.01 259); --color-disabled-ink: oklch(42% 0.02 259);
   /* Chart colours used by the tool thumbnails (the build writes them as SVG attributes). */
-  --color-chart-1: oklch(51.1% 0.256 269); --color-chart-2: oklch(50% 0.17 25);
+  --color-chart-home: oklch(49.9% 0.175 23); --color-chart-2: oklch(42.6% 0.115 257); --color-chart-3: oklch(71.2% 0.02 256); --color-chart-4: oklch(57.5% 0.037 257); --color-chart-bar: oklch(81% 0.021 255);
 
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "Source Sans 3", "Noto Sans Armenian", ui-sans-serif, system-ui, sans-serif;
