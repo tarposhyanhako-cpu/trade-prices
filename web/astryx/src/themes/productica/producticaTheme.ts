@@ -34,7 +34,9 @@ export const producticaTheme = defineTheme({
   },
   // Phones (below the theme's sm point): the home headline steps down a size so "competitiveness" fits on one line.
   adaptations: {
-    rules: [{when: {width: {below: 'sm'}}, value: {tokens: {'--text-display-2-size': 'var(--font-size-2xl)'}}}],
+    rules: [{when: {width: {below: 'sm'}}, value: {tokens: {'--text-display-2-size': 'var(--font-size-2xl)'}}},
+    // The neutral base makes large text semibold on touch screens below 1024px; keep it normal weight (bigger, not bolder).
+    {when: {pointer: 'coarse'}, value: {tokens: {'--text-large-weight': 'var(--font-weight-normal)', '--text-large-leading': '1.5'}}}],
   },
   // On the photo and the navy footer: white main button with navy text, white links, and a white focus ring.
   onDark: {

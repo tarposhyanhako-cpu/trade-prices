@@ -621,6 +621,17 @@ export const producticaTheme = {
             "--text-display-2-size": "var(--font-size-2xl)"
           }
         }
+      },
+      {
+        "when": {
+          "pointer": "coarse"
+        },
+        "value": {
+          "tokens": {
+            "--text-large-weight": "var(--font-weight-normal)",
+            "--text-large-leading": "1.5"
+          }
+        }
       }
     ]
   },

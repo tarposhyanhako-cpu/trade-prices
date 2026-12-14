@@ -3,11 +3,10 @@ import * as stylex from '@stylexjs/stylex';
 import {Theme, MediaTheme} from '@astryxdesign/core/theme';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {TopNav, TopNavHeading, TopNavItem, TopNavMegaMenu, TopNavMegaMenuItem, useTopNavRenderMode} from '@astryxdesign/core/TopNav';
-import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {Button} from '@astryxdesign/core/Button';
 import {Section} from '@astryxdesign/core/Section';
 import {Grid} from '@astryxdesign/core/Grid';
-import {VStack} from '@astryxdesign/core/Stack';
+import {HStack, VStack} from '@astryxdesign/core/Stack';
 import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {List, ListItem} from '@astryxdesign/core/List';
@@ -27,12 +26,17 @@ const s = stylex.create({
   logo: {width: 'var(--size-element-md)', height: 'var(--size-element-md)', display: 'block'},
   // The footer band takes the theme's inverted surface (navy).
   footer: {backgroundColor: 'var(--color-background-inverted)'},
-  // The bar's items sit on the page's content line: the content width plus the bar's own inline padding on each side.
   // AppShell keeps min-height 100dvh even with height auto; the footer sits outside it, so short pages would show a white gap.
   shell: {minHeight: 'auto'},
   // The mega panel lays its children on a 2-column grid; the tool list spans both so it gets two columns of its own.
   megaItems: {gridColumn: '1 / -1'},
-  bar: {maxWidth: `calc(${CONTENT_WIDTH}px + 2 * var(--spacing-4))`, marginInlineStart: 'auto', marginInlineEnd: 'auto', width: '100%'},
+  // Width switches for the bar, picked by CSS at first paint (lg is the theme's 1024px point).
+  fromLg: {display: {default: 'none', '@media (min-width: 1024px)': 'flex'}},
+  belowLg: {display: {default: 'flex', '@media (min-width: 1024px)': 'none'}},
+  from360: {display: {default: 'none', '@media (min-width: 360px)': 'flex'}},
+  // The bar's items sit on the page's content line: the content width plus the bar's own inline padding on each side.
+  // Its inline padding matches the Band's (spacing-5), so brand and button line up with the page text.
+  bar: {paddingInlineStart: 'var(--spacing-5)', paddingInlineEnd: 'var(--spacing-5)', maxWidth: `calc(${CONTENT_WIDTH}px + 2 * var(--spacing-5))`, marginInlineStart: 'auto', marginInlineEnd: 'auto', width: '100%'},
 });
 
 /** One full-width band of the page, with its content centred on the site's content line. */
@@ -46,27 +50,31 @@ export function Band({children, isMuted = false, padding = 10}: {children: React
   );
 }
 
-// The descriptor needs the theme's lg width (1024px): below it the bar would wrap. The phone bar and drawer show the name only.
+// The descriptor needs the theme's lg width (1024px): below it the bar would wrap. Both headings are rendered and a CSS
+// display rule picks one, so the server-rendered bar is already right at first paint (no jump on hydration).
+// The phone bar and the drawer (render mode other than 'default') show the name only.
 function Brand({ctx, root}: {ctx: Ctx; root: string}) {
-  const isWide = useMediaQuery('(min-width: 1024px)', true);
-  const isFull = useTopNavRenderMode() === 'default' && isWide;
+  const isFull = useTopNavRenderMode() === 'default';
+  const logo = <img src={`${root}assets/icon.svg`} alt="" {...stylex.props(s.logo)} />;
+  const short = <TopNavHeading heading={ctx.name} headingHref={root || './'} logo={logo} />;
+  if (!isFull) return short;
   return (
-    <TopNavHeading
-      heading={ctx.name}
-      subheading={isFull ? ctx.descriptor : undefined}
-      headingHref={root || './'}
-      logo={<img src={`${root}assets/icon.svg`} alt="" {...stylex.props(s.logo)} />}
-    />
+    <>
+      <HStack xstyle={s.fromLg}><TopNavHeading heading={ctx.name} subheading={ctx.descriptor} headingHref={root || './'} logo={logo} /></HStack>
+      <HStack xstyle={s.belowLg}>{short}</HStack>
+    </>
   );
 }
 
-// On the narrowest phones (below 360px) the name and the button do not both fit, so the button is left out of the bar;
-// Support Productica stays in the footer and in the Home page.
+// On the narrowest phones (below 360px) the name and the button do not both fit, so a CSS rule leaves the button out
+// of the bar; Support Productica stays in the footer and on the Home page.
 function SupportAction({ctx, root}: {ctx: Ctx; root: string}) {
   const isFull = useTopNavRenderMode() === 'default';
-  const hasRoom = useMediaQuery('(min-width: 360px)', true);
-  if (!hasRoom) return null;
-  return <Button label={`Support ${ctx.short}`} variant="primary" size={isFull ? 'md' : 'sm'} href={`${root}support/`} />;
+  return (
+    <HStack xstyle={s.from360}>
+      <Button label={`Support ${ctx.short}`} variant="primary" size={isFull ? 'md' : 'sm'} href={`${root}support/`} />
+    </HStack>
+  );
 }
 
 function Header({ctx, page, root}: {ctx: Ctx; page: PageInfo; root: string}) {

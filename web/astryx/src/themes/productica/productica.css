@@ -1394,6 +1394,15 @@
   }
   }
 }
+
+@media (pointer: coarse) {
+  @scope ([data-astryx-theme="productica"]) to ([data-astryx-theme]) {
+    :scope:where([data-astryx-theme]) {
+    --text-large-weight: var(--font-weight-normal);
+    --text-large-leading: 1.5;
+  }
+  }
+}
 }
 
 @layer astryx-theme {
