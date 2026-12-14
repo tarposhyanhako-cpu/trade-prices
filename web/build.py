@@ -344,8 +344,8 @@ def header(root, here):
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
-                       f'<p>Interactive data on Armenia\'s economy.</p>'
-                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in tools)}</div></div></li>')
+                       f'<p>Interactive data on Armenia’s economy.</p>'
+                       f'<a class="btn" href="{root}{n["href"]}">All tools</a></div><div class="mm-cols">{"".join(col(t) for t in tools)}</div></div></div></li>')
             continue
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
@@ -356,17 +356,19 @@ def header(root, here):
         '</div></header>')
 
 
-def footer(root):
+def footer(root, credits=""):
     tl = "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a></li>' for t in tools)
     nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
+    cr = f'<p data-credits>{credits}</p>' if credits else ""
     return (
-        '<footer class="ft"><div class="in ft-top">'
-        f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
-        f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
+        '<footer class="ft"><div class="in">'
+        f'<div class="ft-mast">{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
+        '<div class="ft-top">'
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
+        f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
         f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
         f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
-        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
+        f'</div><div class="ft-base"><p>© {datetime.date.today().year} {E(FULL)}</p>{cr}</div></div></footer>')
 
 
 # ---------- home page blocks ----------
@@ -464,11 +466,11 @@ def tool_list(root, hn="h3"):
         cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
         url = tool_url(root, t)
         out.append(
-            f'<article class="ds"><a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">'
-            f'{cap_html + th if th else ""}</a><div class="ds-t">'
+            f'<article class="ds"><div class="ds-t">'
             f'<{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
             f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
-            f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></div></article>')
+            f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></div>'
+            + (f'<a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">{cap_html}{th}</a>' if th else "") + '</article>')
     return "".join(out)
 
 
@@ -501,9 +503,10 @@ def data_table(root):
                      "rate.am copies in the Internet Archive; Central Bank of Armenia", fmt_date(RT["last"])))
     if not rows:
         return '<p class="empty">The datasets will be listed here soon.</p>'
-    return ('<table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'
-            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td>{c}</td><td>{E(src)}</td><td>{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
-            + "</tbody></table>")
+    return ('<div class="tbl-wrap"><table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'
+            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td data-h="What it covers">{c}</td><td data-h="Source">{E(src)}</td>'
+                      f'<td data-h="Latest data">{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
+            + "</tbody></table></div>")
 
 
 def about_tools(root):
@@ -525,6 +528,10 @@ for dirpath, _, files in os.walk(PAGES):
         if not m:
             fail(f"web/pages/{rel}: first lines must be <!-- title: ... / description: ... -->")
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
+        credits = ""
+        mc = re.search(r"<!--\s*credits:\s*(.*?)\s*-->\s*\n?", body, re.S)
+        if mc:   # a photo credit for the footer (Hallmark: credits go in the footer, not on the picture)
+            credits, body = mc.group(1), body[:mc.start()] + body[mc.end():]
         title = title.replace("{{short}}", SHORT)
         full_title = FULL if title == "{{name}}" else f"{title} | {NAME}"
         if rel == "index.html":
@@ -559,7 +566,7 @@ for dirpath, _, files in os.walk(PAGES):
             f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             f'<script src="{root}assets/site.js" defer></script>\n</head>\n<body>\n'
-            f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
+            f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root, credits.replace("{{root}}", root))}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(page)
