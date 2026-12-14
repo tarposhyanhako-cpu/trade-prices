@@ -353,7 +353,7 @@ def header(root, here):
     def col(t):
         u = tool_updated(t)
         return (f'<a class="mm-col" href="{tool_url(root, t)}"><span class="mm-t">{E(t["label"])}</span>'
-                f'<span class="mm-d">{E(t["text"])}</span>{f"<span class=mm-u>{E(u)}</span>" if u else ""}</a>')
+                f'<span class="mm-d">{E(t["text"].rstrip("."))}</span>{f"<span class=mm-u>{E(u)}</span>" if u else ""}</a>')
     nav = []
     for n in CFG["nav"]:
         cur = ' aria-current="page"' if here == n["href"] else ""
