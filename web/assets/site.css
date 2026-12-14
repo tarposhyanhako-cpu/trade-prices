@@ -254,7 +254,7 @@ ul{margin:0}
 
 /* footer */
 .ft{background:var(--navy);color:#B9C4D3;font-size:15.5px;margin-top:0}
-.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px;padding-top:44px;padding-bottom:36px}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-top:44px;padding-bottom:36px}
 @media (max-width:980px){.ft-top{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ft-top{grid-template-columns:1fr;gap:24px}}
 .ft a{color:#fff}
@@ -318,3 +318,10 @@ ul{margin:0}
 .hero-cr{position:absolute;z-index:2;right:16px;bottom:10px;margin:0;font:400 12px/1.4 var(--sans,inherit)!important;color:rgba(255,255,255,.85)!important;max-width:none!important}
 .hero-cr a{color:inherit}
 @media (max-width:760px){.hero-ph{min-height:0;padding:48px 0 104px}.hero-ph::before{background:linear-gradient(180deg,rgba(14,30,55,.72) 0%,rgba(14,30,55,.5) 100%)}.hero-cr{left:16px;right:16px}}
+
+/* Board: hidden faces until members are named */
+.board,.body ul.board{list-style:none;padding:0;margin:20px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:720px}
+.board li{margin:0}
+.board svg{display:block;width:100%;height:auto}
+.bd-bg{fill:#E3E7EC}.bd-fg{fill:#B7C0CC}
+@media(max-width:600px){.board,.body ul.board{grid-template-columns:repeat(2,1fr);gap:12px}}

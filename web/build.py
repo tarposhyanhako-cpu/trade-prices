@@ -364,8 +364,6 @@ def footer(root):
         f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
         f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
-        f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
-        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
         f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
 
 
