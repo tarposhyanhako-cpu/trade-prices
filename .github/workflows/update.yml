@@ -110,9 +110,6 @@ jobs:
         if: steps.qc.outcome == 'success'
         continue-on-error: true   # a problem here never stops the other pages; the page is then left out of this run
         run: Rscript R/rates_build.R || { rm -rf site/rates; exit 1; }
-      - name: Add the city prices page (last checked month)
-        if: steps.qc.outcome == 'success'
-        run: Rscript R/city_site.R
       - name: Institute website around the tools (home page, Tools menu; trade prices moves to /trade/)
         if: steps.qc.outcome == 'success'
         run: python3 web/build.py
