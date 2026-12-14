@@ -452,3 +452,11 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
   .hd>.in{gap:16px}
 }
 @media (min-width:981px) and (max-width:1240px){.hd .wm2 .wm-d{display:none}}
+
+/* small-screen pass: nothing breaks onto a second line by accident */
+.wm2 .wm-d{white-space:nowrap;max-width:none}
+@media (max-width:420px){.hd .wm2 .wm-d{display:none}}
+.btn-sq,.menu-btn,.bd-n,.bd-r{white-space:nowrap}
+@media (max-width:600px){.bd-n{font-size:17px;margin-top:12px}.bd-r{font-size:14px}}
+@media (min-width:620px) and (max-width:860px){.tools4.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tools4.t3 span{font-size:17px}}
+@media (min-width:561px) and (max-width:980px){.ft-top>:first-child{grid-column:1/-1}}
