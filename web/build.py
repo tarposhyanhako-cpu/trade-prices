@@ -69,10 +69,10 @@ def with_bar(page, root, home):
     if 'id="itp-bar"' in page:
         return page
     bar = ('<style>#itp-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:0 16px;min-height:40px;'
-           'background:#14294A;font-size:14px;line-height:1.2;font-weight:600}'
-           '#itp-bar a{color:#fff;text-decoration:none;padding:11px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
+           'background:#14294A;font-size:15px;line-height:1.2;font-weight:500}'
+           '#itp-bar a{color:#fff;text-decoration:none;padding:12px 0}#itp-bar a:hover,#itp-bar a:focus-visible{text-decoration:underline}'
            '#itp-bar a:focus-visible{outline:2px solid #fff;outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
-           '#itp-bar b{font-weight:600}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
+           '#itp-bar b{font-weight:500}@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
            f'<nav id="itp-bar" lang="en" aria-label="{E(NAME)}"><a href="{home}">'
            f'<span class="f">{E(FULL)}</span><span class="s" aria-hidden="true">{E(ADJ)} home</span></a>'
            f'<a href="{root}tools/">All tools</a></nav>')
@@ -183,7 +183,7 @@ RT = load_rates() if "rates/" in has else None
 
 # ---------- charts (flat SVG) ----------
 # Unslop alternative: one accent (the logo blue) for the series that matters, neutral steps for the rest.
-INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#E3E6EA", "#3346F5", "#7B8696", "#B4BCC8"
+INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#66707E", "#E3E6EA", "#3346F5", "#7B8696", "#B4BCC8"
 
 
 def nice_top(v, step):
@@ -362,7 +362,7 @@ def header(root, here):
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
-                       f'<p>Interactive data on Armenia\'s economy.</p>'
+                       f'<p>Interactive data on Armenia\'s economy</p>'
                        f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in tools)}</div></div></li>')
             continue
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
