@@ -42,3 +42,11 @@
   var reset = function () { setNav(false); };
   if (wide.addEventListener) wide.addEventListener('change', reset); else if (wide.addListener) wide.addListener(reset);
 })();
+
+// Home: the header sits on the photo; it turns white once the page scrolls.
+(function () {
+  var hd = document.querySelector('.hd'), hero = document.querySelector('.hero-ph');
+  if (!hd || !hero) return;
+  function on() { hd.classList.toggle('hd-solid', window.scrollY > 24); }
+  window.addEventListener('scroll', on, { passive: true }); on();
+})();
