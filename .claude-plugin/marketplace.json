@@ -1,0 +1,16 @@
+{
+  "name": "productica-design",
+  "owner": { "name": "Productica" },
+  "plugins": [
+    {
+      "name": "hairline",
+      "description": "Hairline skills by Lucas Markes: draw isometric line figures that answer the pointer (hairline-create) and turn an SVG into one (hairline-adopt).",
+      "source": { "source": "github", "repo": "lucasmarkes/hairline" },
+      "strict": false,
+      "skills": ["./skills/hairline-create", "./skills/hairline-adopt"],
+      "homepage": "https://github.com/lucasmarkes/hairline",
+      "license": "MIT",
+      "category": "design"
+    }
+  ]
+}
