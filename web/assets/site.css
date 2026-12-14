@@ -2,7 +2,7 @@
  * paper: oklch(98.4% 0.005 259) · accent: oklch(51.1% 0.256 269) · display: Source Serif 4 · body: Source Sans 3 · hero: Poster (/), Banner (inner pages) · nav: slab · footer: index columns under a mast wordmark · signature: the full-width photograph of Yerevan under Mount Ararat, the place the institute works on, with the headline on its city side
  * axes: light/roman-serif/chromatic-blue · posture: Committed (the brand navy carries the nav, page heads, the questions band and the footer; the blue stays a signal) · job: listen (read the institute's work), the action in the hero and the support offer at the close · draw: cbe4d5 (Bento Grid swapped for Marquee Hero: one photograph only) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, the site has no argument of its own yet beyond its mission; led with the three questions it asks, the most specific thing it says */
-/* Hallmark · waive 77 · Reports holds one empty-state row and two report series · Productica has published no reports yet and has two series, its true count; padding them would mean made-up content */
+/* Hallmark · waive 77 · Reports, Events, Support, Tools and Data are thin pages: honest empty states (no reports, no events, membership not open) and fixed counts (two report series, one dataset, four tools) · Productica has no more content yet, and the owner's rule forbids padding pages with made-up items */
 /* Hallmark · waive 49b · tool titles wrap to two lines at 320px · "Export and import prices" and "Dram exchange rates" are the tools' own names and cannot shorten */
 /* Hallmark · reworded "Productica is an independent think tank. Our mission is to help Armenia raise its productivity and compete in world markets, through open, fact-based research and debate." to "Productica is an independent think tank on Armenia’s economy." in the home hero · 58 names a hero sentence over twelve words; the mission sentence moved, word for word, to What we do */
 /* Hallmark · reworded "These are the questions we work on." to the heading "The questions we work on" · the plain line becomes the heading, craft.md § 7 */
@@ -13,7 +13,6 @@
 /* Hallmark · dismissed kept · the home h1 is unchanged but for a typographic apostrophe (F1) */
 /* Hallmark · dismissed kept · the Commons photo of Yerevan and Ararat is the same picture, now self-hosted as assets/img/ararat-*.jpg */
 /* Hallmark · dismissed render · fonts fail only on file:// renders; the --url renders show Source Serif 4 and Source Sans 3 */
-/* Hallmark · added the line "$3 a month" to the home support offer · the price is stated on the About and Support pages; no new fact */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -67,7 +66,7 @@ ul, ol { margin: 0; padding: 0; }
 .mk-w { fill: var(--color-accent); }
 .hd .mk-w, .ft .mk-w { fill: var(--color-focus-on-field); }
 .wm { display: flex; flex-direction: column; }
-.wm-n { font: 600 1.5rem/1 var(--font-display); letter-spacing: -0.01em; }
+.wm-n { font: 600 1.5rem/1 var(--font-body); letter-spacing: 0; }
 .wm-d { margin-top: var(--space-2xs); font-size: var(--text-sm); line-height: 1.2; color: var(--color-on-field-2); }
 #nav { margin-left: auto; align-self: stretch; display: flex; }
 #nav > ul { list-style: none; display: flex; align-items: stretch; gap: var(--space-2xs); }
@@ -130,6 +129,7 @@ ul, ol { margin: 0; padding: 0; }
   .mm-t { font: 400 var(--text-md)/1.3 var(--font-body); margin: 0; }
   .mm-d { display: none; }
 }
+@media (max-width: 22rem) { .hd .wm-d { display: none; } }
 @media (max-width: 35rem) {
   .wm-n { font-size: 1.25rem; }
   .wm-d { font-size: var(--text-xs); max-width: none; }
@@ -140,7 +140,7 @@ ul, ol { margin: 0; padding: 0; }
 .hero { position: relative; display: grid; align-items: end; min-height: calc(100svh - var(--nav-h)); max-height: 1080px; overflow: hidden; background: var(--color-field); color: var(--color-on-field); }
 .hero-ph { position: absolute; inset: 0; margin: 0; z-index: var(--z-base); }
 .hero-ph > img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 46%; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim) 30%, var(--color-scrim-0) 66%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim) 56%, var(--color-scrim-0) 82%); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 2; background: linear-gradient(0deg, var(--color-scrim) 0%, var(--color-scrim-0) 100%); }
 .hero > .in { position: relative; z-index: 3; padding-block: var(--space-3xl) var(--space-3xl); }
 .hero h1 { max-width: 22ch; font-size: var(--text-display); line-height: 1.02; }
@@ -157,7 +157,7 @@ ul, ol { margin: 0; padding: 0; }
 /* why it matters: one sentence set large */
 .why h2 { grid-column: 1 / -1; margin-bottom: var(--space-2xl); }
 .why-body { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
-.why .stmt { grid-column: 1 / span 10; font: 400 var(--text-section)/1.15 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: none; text-wrap: balance; }
+.why .stmt { grid-column: 1 / span 10; font: 400 var(--text-display-s)/1.12 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: none; text-wrap: balance; }
 .why .stmt-2 { grid-column: 7 / -1; margin-top: var(--space-xl); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 52ch; }
 
 /* the questions: the signature, on the navy field */
@@ -186,7 +186,6 @@ ul, ol { margin: 0; padding: 0; }
 .price { display: block; font: 600 clamp(4rem, 8vw, 7rem)/0.95 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .price-u { display: block; margin-top: var(--space-sm); font-size: var(--text-lead); color: var(--color-ink-2); }
 .offer-p p + p { margin-top: var(--space-xl); }
-.offer-p .btn[aria-disabled="true"] { opacity: 1; }
 .offer-p .note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- inner pages: a navy head band ---------- */
@@ -267,7 +266,6 @@ ul, ol { margin: 0; padding: 0; }
 .dsg { border-bottom: 1px solid var(--color-rule); }
 .dsg .ds:first-child { border-top: 0; padding-top: 0; }
 .ds:nth-child(even) .ds-t { grid-column: 1 / span 5; }
-.ds:nth-child(even) .ds-img { grid-column: 7 / -1; }
 .ds { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; padding-block: var(--space-2xl); border-top: 1px solid var(--color-rule); }
 .ds-t { grid-column: 1 / span 6; }
 .ds-t h2, .ds-t h3 { font-size: var(--text-section); line-height: 1.05; max-width: 16ch; }
@@ -276,7 +274,7 @@ ul, ol { margin: 0; padding: 0; }
 .ds-t p { margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 46ch; }
 .ds-t .meta, .ds-t .kw { font-size: var(--text-sm); color: var(--color-muted); }
 .ds-t .kw { margin-top: var(--space-2xs); }
-.ds-img { grid-column: 8 / -1; display: block; padding: var(--space-lg); background: var(--color-paper-2); text-decoration: none; color: var(--color-muted); }
+.ds-img { grid-column: 7 / -1; display: block; padding: var(--space-lg); background: var(--color-paper-2); text-decoration: none; color: var(--color-muted); }
 .ds-img:hover { color: var(--color-muted); }
 .ds-cap { display: block; margin-bottom: var(--space-sm); font-size: var(--text-sm); }
 .ch { width: 100%; height: auto; overflow: visible; }
@@ -288,20 +286,21 @@ ul, ol { margin: 0; padding: 0; }
 .ft a { color: var(--color-on-field); text-decoration: none; }
 .ft a:hover { color: var(--color-on-field); text-decoration: underline; text-underline-offset: 0.2em; }
 .ft :focus-visible { outline: 2px solid var(--color-focus-on-field); outline-offset: 2px; }
-.ft-mast { padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-field-rule); }
+.ft-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.ft-mast { grid-column: 1 / span 3; padding-bottom: var(--space-xl); }
 .ft-mast .logo { gap: var(--space-md); }
 .ft-mast .mk { width: 48px; height: 48px; }
-.ft-mast .wm-n { font-size: var(--text-2xl); }
+.ft-mast .wm-n { font-size: var(--text-xl); }
+.ft-base p[data-credits] { text-wrap: pretty; max-width: 72ch; }
 .ft-mast .wm-d { font-size: var(--text-md); margin-top: var(--space-2xs); }
-.ft-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); padding-block: var(--space-xl); }
-.ft-top > div { grid-column: span 4; }
+.ft-top { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); padding-bottom: var(--space-xl); }
 .ft-h { margin-bottom: var(--space-md); font-size: var(--text-sm); color: var(--color-on-field-2); }
 .ft ul { list-style: none; }
 .ft li + li { margin-top: var(--space-xs); }
 .ft-top li a, .ft-top p a { font-size: var(--text-md); }
 .ft-top p { max-width: 36ch; }
 .ft-top p + p { margin-top: var(--space-sm); }
-.ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-field-rule); font-size: var(--text-sm); }
+.ft-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-field-rule); font-size: var(--text-sm); }
 .ft-base a { color: var(--color-on-field-2); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); }
 
 
@@ -323,7 +322,13 @@ ul, ol { margin: 0; padding: 0; }
 .pub-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); }
 .pub-row h2 { grid-column: 1 / span 6; font-size: var(--text-2xl); }
 .pub-row .empty { grid-column: 7 / -1; }
-.offer-t .stmt { font: 400 var(--text-3xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 24ch; text-wrap: balance; }
+:is(.offer-t, .offer-p) .stmt { font: 400 var(--text-3xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); max-width: 24ch; text-wrap: balance; }
+
+/* links inside running text take the logo blue, as on the old site */
+:is(.doc-b, .doc-r, .defs, .princ, .cols3, .rows dd, .checks, .prog td:not(:first-child), .series) a { color: var(--color-accent); }
+:is(.doc-b, .doc-r, .defs, .princ, .cols3, .rows dd, .checks, .prog td:not(:first-child), .series) a:hover { color: var(--color-ink); }
+/* events: the empty state on paper, between the band and the footer */
+.ev { padding-block: var(--section-gap-s); border-bottom: 1px solid var(--color-rule); }
 
 /* ---------- under 60rem everything stacks in reading order ---------- */
 @media (max-width: 60rem) {
@@ -337,8 +342,11 @@ ul, ol { margin: 0; padding: 0; }
   .steps li > span { grid-column: 1 / -1; }
   .cols3 { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
   .princ > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
+  .ds-img, .ds:nth-child(even) .ds-t { grid-column: 1 / -1; }
   .ds-img { margin-top: var(--space-lg); }
-  .ft-top > div { grid-column: 1 / -1; }
+  .ft-mast, .ft-top { grid-column: 1 / -1; }
+  .ft-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft-top > div:last-child { grid-column: 1 / -1; }
   .prog thead { display: none; }
   .prog, .prog tbody, .prog tr, .prog td { display: block; width: auto; }
   .prog tr { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
@@ -347,6 +355,7 @@ ul, ol { margin: 0; padding: 0; }
   .prog td[data-h]::before { content: attr(data-h); display: block; font-size: var(--text-sm); color: var(--color-muted); }
 }
 @media (max-width: 40rem) {
+  .ch .t-ax, .ch .t-lab { font-size: 14px; }
   .hero > .in { padding-block: var(--space-2xl); }
   .hero::before { background: linear-gradient(0deg, var(--color-scrim) 0%, var(--color-scrim) 45%, var(--color-scrim-0) 85%); }
   .ph { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }

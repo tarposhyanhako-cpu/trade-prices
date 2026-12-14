@@ -68,7 +68,7 @@ def with_bar(page, root, home):
     """Thin institute bar at the top of a tool page, so a reader can get back to the site."""
     if 'id="itp-bar"' in page:
         return page
-    bar = ('<style>#itp-bar{--bar-field:#14294A;--bar-ink:#F6F7FA;--bar-focus:#B9C2FF;--bar-s:8px;--bar-m:16px;display:flex;justify-content:space-between;align-items:center;gap:var(--bar-m);margin:0;padding:0 var(--bar-m);min-height:44px;background:var(--bar-field);font:600 14px/1.2 "Source Sans 3",system-ui,sans-serif}'
+    bar = ('<style>#itp-bar{--bar-field:#14294A;--bar-ink:#F6F7FA;--bar-focus:#B9C2FF;--bar-s:8px;--bar-m:16px;--bar-font:"Source Sans 3",system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:var(--bar-m);margin:0;padding:0 var(--bar-m);min-height:44px;background:var(--bar-field);font:600 14px/1.2 var(--bar-font)}'
            '#itp-bar a{color:var(--bar-ink);text-decoration:none;padding:var(--bar-s) 0}#itp-bar a:hover{text-decoration:underline}'
            '#itp-bar a:focus-visible{outline:2px solid var(--bar-focus);outline-offset:2px}#itp-bar a+a{white-space:nowrap}'
            '@media(max-width:480px){#itp-bar .f{display:none}}@media(min-width:481px){#itp-bar .s{display:none}}</style>'
@@ -196,7 +196,8 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
     n = len(series[0][3])
     x = lambda i: L + (w - L - R) * i / (n - 1)
     y = lambda v: T + (h - T - B) * (1 - v / ymax)
-    out = [f'<svg viewBox="0 0 {w} {h}" class="ch{" " + cls if cls else ""}" role="img" aria-label="{E(label)}">']
+    aria = f'role="img" aria-label="{E(label)}"' if label else 'aria-hidden="true"'
+    out = [f'<svg viewBox="0 0 {w} {h}" class="ch{" " + cls if cls else ""}" {aria}>']
     for g in range(0, int(ymax) + 1, ystep):
         out.append(f'<line x1="{L}" x2="{w - R + 4}" y1="{y(g):.1f}" y2="{y(g):.1f}" style="stroke:{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
                    f'<text x="{L - 8}" y="{y(g) + 4:.1f}" class="t-ax" text-anchor="end">{yfmt(g)}</text>')
@@ -362,7 +363,7 @@ def footer(root, credits=""):
     nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if n.get("menu") != "tools")
     cr = f'<p data-credits>{credits}</p>' if credits else ""
     return (
-        '<footer class="ft"><div class="in">'
+        '<footer class="ft"><div class="in ft-in">'
         f'<div class="ft-mast">{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
         '<div class="ft-top">'
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
