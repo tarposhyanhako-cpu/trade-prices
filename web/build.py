@@ -191,7 +191,7 @@ def nice_top(v, step):
 
 def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=None, label="", cls=""):
     """series: list of (label, colour, width, [y values]) all of equal length."""
-    L, R, T, B = 52, (pad_r if pad_r is not None else 84), 10, 26
+    L, R, T, B = 62, (pad_r if pad_r is not None else 84), 10, 26
     n = len(series[0][3])
     x = lambda i: L + (w - L - R) * i / (n - 1)
     y = lambda v: T + (h - T - B) * (1 - v / ymax)
@@ -365,8 +365,8 @@ def footer(root):
         f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>'
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
         f'<div><p class="ft-h">Code and data</p><p>The code and data behind the tools are public.</p>'
-        f'<p><a href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
-        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
+        f'<p><a class="ft-gh" href="https://github.com/tarposhyanhako-cpu/trade-prices">Code and data on GitHub</a></p></div>'
+        f'</div><div class="in ft-base"><p>© {datetime.date.today().year} {E(FULL)}</p></div></footer>')
 
 
 # ---------- home page blocks ----------
@@ -464,8 +464,9 @@ def tool_list(root, hn="h3"):
         cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
         url = tool_url(root, t)
         out.append(
-            f'<article class="ds"><a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">'
-            f'{cap_html + th if th else ""}</a><div class="ds-t">'
+            f'<article class="ds">'
+            + (f'<a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">{cap_html + th}</a>' if th else '<div class="ds-img" aria-hidden="true"></div>')
+            + '<div class="ds-t">'
             f'<{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
             f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
             f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></div></article>')
@@ -476,11 +477,11 @@ def data_table(root):
     """One row per dataset: what it covers, its source and the latest data. All from the checked data."""
     rows = []
     if PF:
-        dl = "".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
+        dl = ", ".join(f'<a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
                      if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f)))
         rows.append((f"{root}productivity/?lang=en", "Productivity",
                      f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
-                     f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<br>Download:{dl}' if dl else ''}",
+                     f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<span class=dl>Download: {dl}</span>' if dl else ''}",
                      "Armstat, ILO, World Bank, Penn World Table and Maddison Project", f"{PF['first']} to {PF['last']}"))
     if TR and False:   # Jigyar, 13 Dec 2026: the Data page lists only the productivity data for now
         rows.append((f"{root}trade/?lang=en", "Export and import prices",
