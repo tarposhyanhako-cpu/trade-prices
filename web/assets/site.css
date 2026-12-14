@@ -336,3 +336,13 @@ ul{margin:0}
 .wwd3 h3 a:hover{text-decoration:underline}
 .wwd3 p.t{font:400 17px/1.6 var(--sans);color:var(--text);margin:0}
 @media(max-width:860px){.wwd3{grid-template-columns:1fr;gap:36px}}
+
+/* Home: the four tools side by side, each with a screenshot */
+.tools4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:28px}
+.tools4 a{display:block;color:var(--navy);text-decoration:none}
+.tools4 img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top left;border:1px solid var(--rule);background:#fff}
+.tools4 span{display:block;font:600 20px/1.3 var(--serif);margin-top:14px}
+.tools4 a:hover span{text-decoration:underline}
+.bd-l{font:400 18px/1.6 var(--sans);color:var(--text);margin:12px 0 0}
+@media(max-width:980px){.tools4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tools4{grid-template-columns:1fr}}

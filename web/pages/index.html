@@ -34,9 +34,21 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
 </section>
 
 <section class="sec paper">
-  <div class="in plainsec">
-    <h2 class="h-plain">Support independent research</h2>
-    <p>Our work is free for everyone to read and use. Membership will open soon, for anyone who wants to support it.</p>
-    <p><a href="{{root}}support/">Support {{short}}</a></p>
+  <div class="in">
+    <h2 class="h-plain">Our tools</h2>
+    <div class="tools4">
+      <a href="{{tool:trade/}}"><img src="{{root}}assets/tools/trade.jpg" alt="" loading="lazy"><span>Export and import prices</span></a>
+      <a href="{{tool:productivity/}}"><img src="{{root}}assets/tools/productivity.jpg" alt="" loading="lazy"><span>Productivity</span></a>
+      <a href="{{tool:city/}}"><img src="{{root}}assets/tools/city.jpg" alt="" loading="lazy"><span>City prices</span></a>
+      <a href="{{tool:rates/}}"><img src="{{root}}assets/tools/rates.jpg" alt="" loading="lazy"><span>Dram exchange rates</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="in">
+    <h2 class="h-plain">Board</h2>
+    <p class="bd-l">{{short}} has a Board of four members. Their names will be added here soon.</p>
+    <ul class="board" aria-label="Board members, to be named"><li><svg viewBox="0 0 160 200" aria-hidden="true"><rect width="160" height="200" class="bd-bg"/><circle cx="80" cy="78" r="30" class="bd-fg"/><path d="M22,200 C24,148 50,126 80,126 C110,126 136,148 138,200 Z" class="bd-fg"/></svg></li><li><svg viewBox="0 0 160 200" aria-hidden="true"><rect width="160" height="200" class="bd-bg"/><circle cx="80" cy="78" r="30" class="bd-fg"/><path d="M22,200 C24,148 50,126 80,126 C110,126 136,148 138,200 Z" class="bd-fg"/></svg></li><li><svg viewBox="0 0 160 200" aria-hidden="true"><rect width="160" height="200" class="bd-bg"/><circle cx="80" cy="78" r="30" class="bd-fg"/><path d="M22,200 C24,148 50,126 80,126 C110,126 136,148 138,200 Z" class="bd-fg"/></svg></li><li><svg viewBox="0 0 160 200" aria-hidden="true"><rect width="160" height="200" class="bd-bg"/><circle cx="80" cy="78" r="30" class="bd-fg"/><path d="M22,200 C24,148 50,126 80,126 C110,126 136,148 138,200 Z" class="bd-fg"/></svg></li></ul>
   </div>
 </section>
