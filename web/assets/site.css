@@ -442,3 +442,13 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 .body .mvv ul{list-style:none;padding:0;margin:0}
 .mvv li{font:400 21px/1.45 var(--serif);color:var(--ink);margin:0 0 6px}
 @media(max-width:900px){.mvv{grid-template-columns:1fr;gap:24px}}
+
+/* menu items never break onto two lines (the Tools arrow stays beside its word) */
+#nav>ul>li>a,.dd-btn{white-space:nowrap}
+@media (min-width:981px) and (max-width:1320px){
+  #nav>ul{gap:0}
+  #nav>ul>li>a,.dd-btn{padding:10px 9px;font-size:16px}
+  #nav .nav-sup{margin-left:4px}#nav .nav-sup a{padding-left:14px}
+  .hd>.in{gap:16px}
+}
+@media (min-width:981px) and (max-width:1240px){.hd .wm2 .wm-d{display:none}}
