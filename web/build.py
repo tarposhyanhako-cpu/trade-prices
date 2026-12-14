@@ -208,7 +208,7 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
         out.append(f'<polyline points="{pts}" fill="none" style="stroke:{col}" stroke-width="{sw}" stroke-linejoin="round"/>')
         if end_labels:
             last = max(i for i, v in enumerate(vals) if v is not None)
-            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" style="fill:{col}">{E(lab)}</text>')
+            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" style="fill:var(--color-ink-2)">{E(lab)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -223,7 +223,7 @@ def chart_ratio(w=640, h=300, cls=""):
                      [(0, y0), (len(d) - 1, y1)], end_labels=False, pad_r=20, label=label, cls=cls)
     cy = 10 + (h - 36) * (1 - v1 / top)
     return svg.replace("</svg>", f'<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" style="fill:{RED}"/>'
-                       f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" style="fill:{RED}" text-anchor="end">{v1:.0f}%</text></svg>')
+                       f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" style="fill:var(--color-ink)" text-anchor="end">{v1:.0f}%</text></svg>')
 
 
 def chart_prod_thumb():
@@ -480,7 +480,7 @@ def data_table(root):
     """One row per dataset: what it covers, its source and the latest data. All from the checked data."""
     rows = []
     if PF:
-        dl = "".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
+        dl = ",".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
                      if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f)))
         rows.append((f"{root}productivity/?lang=en", "Productivity",
                      f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
@@ -496,7 +496,7 @@ def data_table(root):
                      f"Prices of {CT['items']} everyday products and services in Yerevan and {CT['n'] - 1} other cities, in drams.",
                      "Numbeo, converted at the official rate of the Central Bank of Armenia", fmt_month(CT["month"])))
     if RT and False:
-        dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
+        dl = ",".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
         rows.append((f"{root}rates/?lang=en", "Dram exchange rates",
                      f"Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks (cash and non-cash) "

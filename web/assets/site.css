@@ -2,7 +2,7 @@
  * paper: oklch(98.4% 0.005 259) · accent: oklch(51.1% 0.256 269) · display: Source Serif 4 · body: Source Sans 3 · hero: Poster (/), Banner (inner pages) · nav: slab · footer: index columns under a mast wordmark · signature: the full-width photograph of Yerevan under Mount Ararat, the place the institute works on, with the headline on its city side
  * axes: light/roman-serif/chromatic-blue · posture: Committed (the brand navy carries the nav, page heads, the questions band and the footer; the blue stays a signal) · job: listen (read the institute's work), the action in the hero and the support offer at the close · draw: cbe4d5 (Bento Grid swapped for Marquee Hero: one photograph only) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, the site has no argument of its own yet beyond its mission; led with the three questions it asks, the most specific thing it says */
-/* Hallmark · waive 77 · Reports, Events, Support, Tools and Data are thin pages: honest empty states (no reports, no events, membership not open) and fixed counts (two report series, one dataset, four tools) · Productica has no more content yet, and the owner's rule forbids padding pages with made-up items */
+/* Hallmark · waive 77 · Reports, Events, Support, Tools, Data and About are thin pages: honest empty states (no reports, no events, membership not open) and fixed counts (two report series, one dataset, four tools; About has no team or contact yet) · Productica has no more content yet, and the owner's rule forbids padding pages with made-up items */
 /* Hallmark · waive 49b · tool titles wrap to two lines at 320px · "Export and import prices" and "Dram exchange rates" are the tools' own names and cannot shorten */
 /* Hallmark · reworded "Productica is an independent think tank. Our mission is to help Armenia raise its productivity and compete in world markets, through open, fact-based research and debate." to "Productica is an independent think tank on Armenia’s economy." in the home hero · 58 names a hero sentence over twelve words; the mission sentence moved, word for word, to What we do */
 /* Hallmark · reworded "These are the questions we work on." to the heading "The questions we work on" · the plain line becomes the heading, craft.md § 7 */
@@ -10,9 +10,10 @@
 /* Hallmark · moved "No events are scheduled yet." into the Events head band and dropped the added heading "Upcoming events" · 77 asks to merge a one-line section */
 /* Hallmark · set "Our research, data and tools are free to read and use, whether or not you are a member." as the Support statement with no added heading · nothing new on the page */
 /* Hallmark · reworded the About list items "Research: reports on..." to a title and a line ("Research" / "Reports on...") · same words, set as rows */
-/* Hallmark · dismissed kept · the home h1 is unchanged but for a typographic apostrophe (F1) */
-/* Hallmark · dismissed kept · the Commons photo of Yerevan and Ararat is the same picture, now self-hosted as assets/img/ararat-*.jpg */
-/* Hallmark · dismissed render · fonts fail only on file:// renders; the --url renders show Source Serif 4 and Source Sans 3 */
+/* Hallmark · reworded "Research on Armenia's competitiveness and productivity" to "Research on Armenia’s competitiveness and productivity" · F1, typographic apostrophe only */
+/* Hallmark · reworded "1920px-Mount_Ararat_and_the_Yerevan_skyline_in_spring_%2850mm%29.jpg" to "assets/img/ararat-1920.jpg" · the same Commons photograph, now self-hosted */
+/* Hallmark · hero-review: subagent · ship · 2 findings · 0 open (scrim edge noted, not owed; owner photo of Yerevan's working economy asked for) */
+/* Hallmark · finish-review: subagent · fix · 13 findings · 13 resolved · gap: tools take about 550px each, so all four no longer fit one screen */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -182,7 +183,7 @@ ul, ol { margin: 0; padding: 0; }
 .offer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
 .offer-t { grid-column: 1 / span 6; }
 .offer-t p { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 46ch; }
-.offer-p { grid-column: 7 / -1; padding-left: var(--space-xl); border-left: 1px solid var(--color-rule); }
+.offer-p { grid-column: 7 / -1; padding-left: var(--space-xl); }
 .price { display: block; font: 600 clamp(4rem, 8vw, 7rem)/0.95 var(--font-display); letter-spacing: -0.02em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .price-u { display: block; margin-top: var(--space-sm); font-size: var(--text-lead); color: var(--color-ink-2); }
 .offer-p p + p { margin-top: var(--space-xl); }
@@ -232,7 +233,9 @@ ul, ol { margin: 0; padding: 0; }
 .series > div { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .steps { list-style: none; border-bottom: 1px solid var(--color-rule); }
 .steps li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
-.steps li > span { grid-column: 1 / span 9; max-width: 60ch; }
+.steps { margin-left: calc(50% + var(--gap-columns) / 2); }
+.steps li { display: block; }
+.steps li > span { display: block; max-width: 60ch; }
 .checks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
 .checks h2 { grid-column: 1 / span 5; }
 .checks ul { grid-column: 7 / -1; list-style: none; }
@@ -269,8 +272,8 @@ ul, ol { margin: 0; padding: 0; }
 .ds { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; padding-block: var(--space-2xl); border-top: 1px solid var(--color-rule); }
 .ds-t { grid-column: 1 / span 6; }
 .ds-t h2, .ds-t h3 { font-size: var(--text-section); line-height: 1.05; max-width: 16ch; }
-.ds-t h2 a, .ds-t h3 a { text-decoration: none; }
-.ds-t h2 a:hover, .ds-t h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.ds-t h2 a, .ds-t h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.ds-t h2 a:hover, .ds-t h3 a:hover { text-decoration-thickness: 2px; }
 .ds-t p { margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 46ch; }
 .ds-t .meta, .ds-t .kw { font-size: var(--text-sm); color: var(--color-muted); }
 .ds-t .kw { margin-top: var(--space-2xs); }
@@ -278,6 +281,7 @@ ul, ol { margin: 0; padding: 0; }
 .ds-img:hover { color: var(--color-muted); }
 .ds-cap { display: block; margin-bottom: var(--space-sm); font-size: var(--text-sm); }
 .ch { width: 100%; height: auto; overflow: visible; }
+.ch text { font-variant-numeric: tabular-nums; }
 .ch .t-ax { font: 400 11px var(--font-body); fill: var(--color-muted); }
 .ch .t-lab { font: 600 12px var(--font-body); }
 
@@ -339,7 +343,7 @@ ul, ol { margin: 0; padding: 0; }
   .qs { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); margin-top: var(--space-2xl); }
   .rows > div { padding-block: var(--space-lg); }
   .offer-p { margin-top: var(--space-xl); padding: var(--space-xl) 0 0; border-left: 0; border-top: 1px solid var(--color-rule); }
-  .steps li > span { grid-column: 1 / -1; }
+  .steps { margin-left: 0; }
   .cols3 { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
   .princ > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
   .ds-img, .ds:nth-child(even) .ds-t { grid-column: 1 / -1; }
@@ -355,10 +359,9 @@ ul, ol { margin: 0; padding: 0; }
   .prog td[data-h]::before { content: attr(data-h); display: block; font-size: var(--text-sm); color: var(--color-muted); }
 }
 @media (max-width: 40rem) {
-  .ch .t-ax, .ch .t-lab { font-size: 14px; }
+  .ch .t-ax, .ch .t-lab { font-size: 18px; }
   .hero > .in { padding-block: var(--space-2xl); }
   .hero::before { background: linear-gradient(0deg, var(--color-scrim) 0%, var(--color-scrim) 45%, var(--color-scrim-0) 85%); }
   .ph { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
-  .toc ul { flex-wrap: nowrap; gap: 0 var(--space-lg); overflow-x: auto; scroll-snap-type: x proximity; }
-  .toc li { flex: none; scroll-snap-align: start; }
+  .toc ul { flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 }

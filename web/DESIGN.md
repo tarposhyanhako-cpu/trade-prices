@@ -17,6 +17,7 @@ Written from `web/assets/tokens.css` on branch `alt-hallmark`, 14 December 2026.
   --color-ink: oklch(23% 0.04 259);  --color-ink-2: oklch(37% 0.035 259);  --color-muted: oklch(49% 0.028 259);  --color-rule: oklch(86% 0.014 259);
   --color-field: oklch(28.3% 0.067 259);  /* navy #14294A */  --color-on-field: oklch(97.5% 0.006 259);
   --color-accent: oklch(51.1% 0.256 269); /* blue #3346F5 */  --color-accent-ink: oklch(98.4% 0.005 269);  --color-focus: oklch(52% 0.22 269);
+  --color-chart-home: oklch(49.9% 0.175 23);  --color-chart-2: oklch(42.6% 0.115 257);  --color-chart-3: oklch(60% 0.03 256);  --color-chart-4: oklch(57.5% 0.037 257);  --color-chart-bar: oklch(81% 0.021 255);  /* chart marks only; chart text is ink-2 or muted */
   --font-display: "Source Serif 4", Georgia, serif;  --font-body: "Source Sans 3", system-ui, sans-serif;  --font-outlier: var(--font-body);
   --radius-card: 2px;  --radius-pill: 999px;  --rule-hair: 1px;  --shadow-card: none;
 }
@@ -26,7 +27,7 @@ The spacing scale, the type scale, the easings and the durations are the scaffol
 ## Chrome
 - Nav: a navy slab, the ring logo and name left, the menu right, Support Productica set apart by a rule
 - Inner pages: a navy head band (breadcrumb, title at display size, one lead line), then the page
-- Footer: the logo over three index columns (Institute, Tools, Code and data) and a base line with the photo credit
+- Footer: one grid, the logo in a mast column (1–3) beside three index columns (Institute, Tools, Code and data; two across on phones) and a base line with the photo credit
 
 ## Controls
 - Primary: ink fill (paper fill on navy) · 2px radius · 48px tall · one per page
