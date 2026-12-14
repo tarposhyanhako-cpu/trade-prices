@@ -568,10 +568,46 @@ for dirpath, _, files in os.walk(PAGES):
 # ---------- 3. assets ----------
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
 
+# ---------- 3b. Astryx version of the institute pages (branch alt-astryx) ----------
+# The pages written above from web/pages/ are replaced by the same pages built with the Astryx design system
+# (web/astryx/). This script hands over only facts it has already computed from the checked data.
+def astryx_ctx():
+    prod = None
+    if PF:
+        (y0, v0), (y1, v1) = PF["ratio"][0], PF["ratio"][-1]
+        prod = {"first": PF["first"], "last": PF["last"], "countries": PF["countries"],
+                "y0": y0, "v0": round(v0), "y1": y1, "v1": round(v1)}
+    rows = []
+    if PF:
+        dls = [{"label": lab, "href": f"../productivity/{f}"} for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
+               if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f))]
+        rows.append({"href": "../productivity/?lang=en", "name": "Productivity",
+                     "covers": f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
+                               f"for Armenia and {PF['countries'] - 1} other countries, yearly.",
+                     "source": "Armstat, ILO, World Bank, Penn World Table and Maddison Project",
+                     "latest": f"{PF['first']} to {PF['last']}", "downloads": dls})
+    return {"name": NAME, "descriptor": DESC, "full": FULL, "short": SHORT, "year": datetime.date.today().year,
+            "nav": CFG["nav"], "tools": [dict(label=t["label"], href=t["href"], text=t["text"], updated=tool_updated(t)) for t in tools],
+            "prod": prod, "dataRows": rows}
+
+
+if os.environ.get("PRODUCTICA_DESIGN", "astryx") == "astryx":
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
+        json.dump(astryx_ctx(), fh)
+    r = subprocess.run(["node", os.path.join(WEB, "astryx", "build.mjs"), fh.name, SITE])
+    os.unlink(fh.name)
+    if r.returncode != 0:
+        fail("the Astryx pages could not be built (run: npm ci --prefix web/astryx).")
+    need_astryx = ["assets/astryx/site.css", "assets/astryx/client.js"]
+else:
+    need_astryx = []
+
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js",
          "assets/fonts/source-sans-3-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"]
         + [n["href"] + "index.html" for n in CFG["nav"]])
+need += need_astryx
 missing = [p for p in need if not os.path.exists(os.path.join(SITE, p))]
 if missing:
     fail("missing after build: " + ", ".join(missing))
