@@ -10,10 +10,12 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = join(here, 'dist');
+// classNamePrefix: the site's own StyleX classes must never share a name with Core's prebuilt ones (an unlayered
+// site rule would override Core's layered rule of the same name; that hid the Tools mega menu).
 // Each bundle gets its own empty folder: the StyleX plugin writes its CSS into the first .css file it finds next to the bundle.
 rmSync(dist, {recursive: true, force: true});
 for (const d of ['render', 'client']) mkdirSync(join(dist, d), {recursive: true});
-const sx = () => stylex({dev: false, runtimeInjection: false, useCSSLayers: false, unstable_moduleResolution: {type: 'commonJS'}});
+const sx = () => stylex({dev: false, runtimeInjection: false, useCSSLayers: false, classNamePrefix: 'pr', unstable_moduleResolution: {type: 'commonJS'}});
 const common = {absWorkingDir: here, bundle: true, jsx: 'automatic', loader: {'.css': 'empty'}, logLevel: 'warning', legalComments: 'none'};
 
 // 1. The page renderer (node). Its StyleX rules are written to dist/render/stylex.css.

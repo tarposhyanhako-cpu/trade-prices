@@ -61,11 +61,11 @@ export function Reports({ctx, root}: Props) {
   );
 }
 
-// Responsive contract (Table docs, "Phone-first page"): from the theme's md point (768px) the datasets are a Table;
-// below it the same rows are a List with dividers. Both are rendered; a StyleX display rule picks one at first paint.
+// Responsive contract (Table docs, "Phone-first page"): from the theme's lg point (1024px) the datasets are a Table;
+// (the four column floors need about 800px, so md would scroll); below it the same rows are a List with dividers. Both are rendered; a StyleX display rule picks one at first paint.
 const dt = stylex.create({
-  wide: {display: {default: 'none', '@media (min-width: 768px)': 'block'}},
-  narrow: {display: {default: 'block', '@media (min-width: 768px)': 'none'}},
+  wide: {display: {default: 'none', '@media (min-width: 1024px)': 'block'}},
+  narrow: {display: {default: 'block', '@media (min-width: 1024px)': 'none'}},
 });
 
 function Downloads({row}: {row: DataRow}) {

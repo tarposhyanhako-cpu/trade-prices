@@ -56,11 +56,13 @@ export function Home({ctx, root}: {ctx: Ctx; root: string}) {
                     <Button label={`Support ${ctx.short}`} variant="ghost" size="lg" href={`${root}support/`} />
                   </HStack>
                 </VStack>
-                <Text type="supporting" as="p">
+                <VStack maxWidth={620}>
+                <Text type="supporting" as="p" color="primary">
                   Yerevan and Mount Ararat. Photo:{' '}
                   <Link href={`https://commons.wikimedia.org/wiki/File:${FILE}`} color="inherit" type="inherit" hasUnderline>Serouj Ourishian</Link>,{' '}
                   <Link href="https://creativecommons.org/licenses/by/4.0/" color="inherit" type="inherit" hasUnderline>CC BY 4.0</Link>, via Wikimedia Commons
                 </Text>
+                </VStack>
               </VStack>
           </Section>
         </MediaTheme>

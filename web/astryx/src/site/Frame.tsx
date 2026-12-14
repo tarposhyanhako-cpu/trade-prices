@@ -3,6 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import {Theme, MediaTheme} from '@astryxdesign/core/theme';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {TopNav, TopNavHeading, TopNavItem, TopNavMegaMenu, TopNavMegaMenuItem, useTopNavRenderMode} from '@astryxdesign/core/TopNav';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {Button} from '@astryxdesign/core/Button';
 import {Section} from '@astryxdesign/core/Section';
 import {Grid} from '@astryxdesign/core/Grid';
@@ -26,8 +27,11 @@ const s = stylex.create({
   logo: {width: 'var(--size-element-md)', height: 'var(--size-element-md)', display: 'block'},
   // The footer band takes the theme's inverted surface (navy).
   footer: {backgroundColor: 'var(--color-background-inverted)'},
-  megaItems: {gridColumn: '1 / -1'},
   // The bar's items sit on the page's content line: the content width plus the bar's own inline padding on each side.
+  // AppShell keeps min-height 100dvh even with height auto; the footer sits outside it, so short pages would show a white gap.
+  shell: {minHeight: 'auto'},
+  // The mega panel lays its children on a 2-column grid; the tool list spans both so it gets two columns of its own.
+  megaItems: {gridColumn: '1 / -1'},
   bar: {maxWidth: `calc(${CONTENT_WIDTH}px + 2 * var(--spacing-4))`, marginInlineStart: 'auto', marginInlineEnd: 'auto', width: '100%'},
 });
 
@@ -42,9 +46,10 @@ export function Band({children, isMuted = false, padding = 10}: {children: React
   );
 }
 
-// The phone bar and the drawer have room for the name but not the long descriptor; the Support button takes the small size there.
+// The descriptor needs the theme's lg width (1024px): below it the bar would wrap. The phone bar and drawer show the name only.
 function Brand({ctx, root}: {ctx: Ctx; root: string}) {
-  const isFull = useTopNavRenderMode() === 'default';
+  const isWide = useMediaQuery('(min-width: 1024px)', true);
+  const isFull = useTopNavRenderMode() === 'default' && isWide;
   return (
     <TopNavHeading
       heading={ctx.name}
@@ -55,8 +60,12 @@ function Brand({ctx, root}: {ctx: Ctx; root: string}) {
   );
 }
 
+// On the narrowest phones (below 360px) the name and the button do not both fit, so the button is left out of the bar;
+// Support Productica stays in the footer and in the Home page.
 function SupportAction({ctx, root}: {ctx: Ctx; root: string}) {
   const isFull = useTopNavRenderMode() === 'default';
+  const hasRoom = useMediaQuery('(min-width: 360px)', true);
+  if (!hasRoom) return null;
   return <Button label={`Support ${ctx.short}`} variant="primary" size={isFull ? 'md' : 'sm'} href={`${root}support/`} />;
 }
 
@@ -141,7 +150,7 @@ function Footer({ctx, root}: {ctx: Ctx; root: string}) {
 export function Frame({ctx, page, root, children}: {ctx: Ctx; page: PageInfo; root: string; children: React.ReactNode}) {
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={(themeModes as Record<string, 'light' | 'dark' | 'system'>)[defaultThemeSlug] ?? 'system'}>
-      <AppShell height="auto" variant="section" contentPadding={0} topNav={<Header ctx={ctx} page={page} root={root} />}>
+      <AppShell xstyle={s.shell} height="auto" variant="section" contentPadding={0} topNav={<Header ctx={ctx} page={page} root={root} />}>
         {children}
       </AppShell>
       <Footer ctx={ctx} root={root} />
