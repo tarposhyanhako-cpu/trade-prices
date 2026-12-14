@@ -191,8 +191,11 @@ def nice_top(v, step):
 
 
 def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=None, label="", cls=""):
-    """series: list of (label, colour, width, [y values]) all of equal length."""
-    L, R, T, B = 52, (pad_r if pad_r is not None else 84), 10, 26
+    """series: list of (label, colour, width, [y values]) all of equal length.
+    Unslop pass: the left margin fits the widest axis label; end labels of grey series are set in the muted
+    text colour (legible at 13px), only the accent series keeps its colour; end labels never overlap."""
+    widest = max(len(str(yfmt(g))) for g in range(0, int(ymax) + 1, ystep))
+    L, R, T, B = max(52, 12 + 7 * widest), (pad_r if pad_r is not None else 84), 10, 26
     n = len(series[0][3])
     x = lambda i: L + (w - L - R) * i / (n - 1)
     y = lambda v: T + (h - T - B) * (1 - v / ymax)
@@ -202,26 +205,40 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
                    f'<text x="{L - 8}" y="{y(g) + 4:.1f}" class="t-ax" text-anchor="end">{yfmt(g)}</text>')
     for i, lab in xlabels:
         out.append(f'<text x="{x(i):.1f}" y="{h - 6}" class="t-ax" text-anchor="{"start" if i == 0 else "end" if i == n - 1 else "middle"}">{lab}</text>')
+    labs = []
     for lab, col, sw, vals in series:
         pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals) if v is not None)
-        out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"/>')
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"/>')
         if end_labels:
             last = max(i for i, v in enumerate(vals) if v is not None)
-            out.append(f'<text x="{x(last) + 6:.1f}" y="{y(vals[last]) + 4:.1f}" class="t-lab" fill="{col}">{E(lab)}</text>')
+            labs.append([y(vals[last]) + 4, x(last) + 6, lab, col if col == RED else MUTE])
+    labs.sort()
+    for k in range(1, len(labs)):   # push labels apart so they never overlap
+        if labs[k][0] - labs[k - 1][0] < 14:
+            labs[k][0] = labs[k - 1][0] + 14
+    for ty, tx, lab, fill in labs:
+        out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" class="t-lab" fill="{fill}">{E(lab)}</text>')
     out.append("</svg>")
     return "".join(out)
 
 
-def chart_ratio(w=640, h=300, cls=""):
+def chart_ratio(w=640, h=300, cls="", every=0):
     d = PF["ratio"]
     top = nice_top(max(v for _, v in d), 10)
     (y0, v0), (y1, v1) = d[0], d[-1]
     label = (f"Line chart of Armenia's output per hour worked as a share of the United States level: "
              f"{v0:.0f}% in {y0} and {v1:.0f}% in {y1}.")
+    xl = [(0, y0), (len(d) - 1, y1)]
+    if every:
+        xl = [(i, yr) for i, (yr, _) in enumerate(d) if (yr - y0) % every == 0 or i == len(d) - 1]
     svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], w, h, top, 10, lambda g: f"{g}%",
-                     [(0, y0), (len(d) - 1, y1)], end_labels=False, pad_r=20, label=label, cls=cls)
+                     xl, end_labels=False, pad_r=20, label=label, cls=cls)
+    L = max(52, 12 + 7 * len(f"{top}%"))
     cy = 10 + (h - 36) * (1 - v1 / top)
-    return svg.replace("</svg>", f'<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" fill="{RED}"/>'
+    cy0 = 10 + (h - 36) * (1 - v0 / top)
+    start = (f'<circle cx="{L:.1f}" cy="{cy0:.1f}" r="3" fill="{MUTE}"/>'
+             f'<text x="{L + 6:.1f}" y="{cy0 - 10:.1f}" class="t-lab" fill="{MUTE}">{v0:.0f}%</text>') if every else ""
+    return svg.replace("</svg>", f'{start}<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" fill="{RED}"/>'
                        f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" fill="{RED}" text-anchor="end">{v1:.0f}%</text></svg>')
 
 
@@ -230,7 +247,7 @@ def chart_prod_thumb():
     yrs = [y for y in range(2000, PF["last"] + 1) if y in ph["ARM"]]
     if len(yrs) < 5:
         return ""
-    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", "#6B7A8F", 1.4)]
+    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", GREY, 1.4)]
     top = nice_top(max(ph[c].get(y, 0) for c, _, _ in cs for y in yrs), 20)
     return line_chart([(nm.get(c, c), col, sw, [ph[c].get(y) for y in yrs]) for c, col, sw in cs],
                       400, 230, top, 20, lambda g: f"${g}", [(0, yrs[0]), (len(yrs) - 1, yrs[-1])])
@@ -382,7 +399,7 @@ def lead(root):
         f'<figure class="lead-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
         f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
         f'{chart_ratio(640, 300, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
-        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
+        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data</p></figure>'
         f'<div class="lead-txt">'
         f'<h1><a href="{prod}">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
         '<p>Productivity is the value an economy produces for each hour of work. Over the long run it decides how much wages and living standards can grow.</p>'
@@ -408,7 +425,7 @@ def home_why(root):
         '<figure class="hw-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
         f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
         f'{chart_ratio(640, 280, "ch-wide")}{chart_ratio(360, 240, "ch-narrow")}'
-        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
+        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data</p></figure>'
         '</div></section>')
 
 
@@ -447,7 +464,7 @@ def charts_side():
         if c:
             out.append(f'<figure class="mini"><figcaption><b>Armenia\'s exports and imports of goods, by year</b><span>US$ billion; '
                        f'<i class="key" style="background:{RED}"></i>exports <i class="key" style="background:{BLUE}"></i>imports</span></figcaption>'
-                       f'{c}<p class="src">Source: UN Comtrade, via {E(OWN)} trade prices tool.</p></figure>')
+                       f'{c}<p class="src">Source: UN Comtrade, via {E(OWN)} trade prices tool</p></figure>')
     return "".join(out)
 
 
@@ -456,6 +473,9 @@ def tool_list(root, hn="h3"):
               "rates/": chart_rates() if RT else ""}
     caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
             "city/": (CT["label"] + ", thousand dram a month") if CT else "", "rates/": "US dollar sell rate at banks, cash, dram, monthly"}
+    srcs = {"productivity/": f"Source: {OWN} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data",
+            "trade/": "Source: UN Comtrade", "city/": "Source: Numbeo, converted at the official rate of the Central Bank of Armenia",
+            "rates/": "Source: rate.am copies in the Internet Archive"}
     tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living"],
             "rates/": ["exchange rates", "banks", "weekly"]}
     out = []
@@ -464,9 +484,10 @@ def tool_list(root, hn="h3"):
         u = tool_updated(t)
         cap_html = f'<span class="ds-cap">{E(caps.get(t["href"], ""))}</span>'
         url = tool_url(root, t)
+        vis = (f'<a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">{cap_html + th}</a>'
+               f'<p class="src">{E(srcs.get(t["href"], ""))}</p>') if th else ""
         out.append(
-            f'<article class="ds"><a class="ds-img" href="{url}" tabindex="-1" aria-hidden="true">'
-            f'{cap_html + th if th else ""}</a><div class="ds-t">'
+            f'<article class="ds"><div class="ds-v">{vis}</div><div class="ds-t">'
             f'<{hn}><a href="{url}">{E(t["label"])}</a></{hn}><p>{E(t["text"])}</p>'
             f'{f"<p class=meta>{E(u)}</p>" if u else ""}'
             f'<p class="kw"><span class="vh">Topics: </span>{E(", ".join(tags.get(t["href"], [])))}</p></div></article>')
@@ -477,7 +498,7 @@ def data_table(root):
     """One row per dataset: what it covers, its source and the latest data. All from the checked data."""
     rows = []
     if PF:
-        dl = "".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
+        dl = ",".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
                      if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f)))
         rows.append((f"{root}productivity/?lang=en", "Productivity",
                      f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
@@ -503,7 +524,7 @@ def data_table(root):
     if not rows:
         return '<p class="empty">The datasets will be listed here soon.</p>'
     return ('<table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'
-            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td>{c}</td><td>{E(src)}</td><td>{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
+            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td>{c}</td><td data-label="Source">{E(src)}</td><td data-label="Latest data">{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
             + "</tbody></table>")
 
 
@@ -516,8 +537,8 @@ def data_chart(root):
         '<figure class="fig fig-data">'
         '<figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
         f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
-        f'{chart_ratio(760, 320, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
-        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>')
+        f'{chart_ratio(1120, 360, "ch-wide", 4)}{chart_ratio(360, 260, "ch-narrow", 8)}'
+        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data</p></figure>')
 
 
 def about_tools(root):
@@ -554,7 +575,8 @@ for dirpath, _, files in os.walk(PAGES):
             (ry0, rv0), (ry1, rv1) = PF["ratio"][0], PF["ratio"][-1]
             body = (body.replace("{{prod_others}}", str(PF["countries"] - 1)).replace("{{prod_first}}", str(PF["first"]))
                         .replace("{{about_prod}}", f"<p>In {ry0} an hour of work in Armenia produced {rv0:.0f}% of what it produced in the United States, "
-                                 f"adjusted for prices. By {ry1} the figure was {rv1:.0f}%.</p>"))
+                                 f"adjusted for prices. By {ry1} the figure was {rv1:.0f}%.</p>"
+                                 f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data</p>'))
         else:
             body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
         if "{{about_tools}}" in body:
