@@ -211,18 +211,6 @@ def line_chart(series, w, h, ymax, ystep, yfmt, xlabels, end_labels=True, pad_r=
     return "".join(out)
 
 
-def chart_ratio(w=640, h=300, cls=""):
-    d = PF["ratio"]
-    top = nice_top(max(v for _, v in d), 10)
-    (y0, v0), (y1, v1) = d[0], d[-1]
-    label = (f"Line chart of Armenia's output per hour worked as a share of the United States level: "
-             f"{v0:.0f}% in {y0} and {v1:.0f}% in {y1}.")
-    svg = line_chart([("Armenia", RED, 2.6, [v for _, v in d])], w, h, top, 10, lambda g: f"{g}%",
-                     [(0, y0), (len(d) - 1, y1)], end_labels=False, pad_r=20, label=label, cls=cls)
-    cy = 10 + (h - 36) * (1 - v1 / top)
-    return svg.replace("</svg>", f'<circle cx="{w - 20:.1f}" cy="{cy:.1f}" r="4" fill="{RED}"/>'
-                       f'<text x="{w - 26:.1f}" y="{cy - 10:.1f}" class="t-lab" fill="{RED}" text-anchor="end">{v1:.0f}%</text></svg>')
-
 
 def chart_prod_thumb():
     ph, nm = PF["ph"], PF["names"]
@@ -242,33 +230,6 @@ def chart_trade(w=400, h=230, months=48):
     return line_chart([("Imports", BLUE, 1.8, [m[k] for k in ks]), ("Exports", RED, 1.8, [x[k] for k in ks])],
                       w, h, top, 500, lambda g: f"${g:,}m", [(0, fmt_month(ks[0])[:3] + " " + ks[0][:4]), (len(ks) - 1, fmt_month(ks[-1])[:3] + " " + ks[-1][:4])])
 
-
-def chart_trade_years(w=400, h=230):
-    x, m = dict(TR["x"]), dict(TR["m"])
-    yrs = sorted({k[:4] for k in x if sum(1 for q in x if q[:4] == k[:4]) == 12 and sum(1 for q in m if q[:4] == k[:4]) == 12})
-    if len(yrs) < 3:
-        return ""
-    X = [sum(v for k, v in x.items() if k[:4] == y) / 1000 for y in yrs]
-    M = [sum(v for k, v in m.items() if k[:4] == y) / 1000 for y in yrs]
-    top = nice_top(max(M + X), 5)
-    L, T, B = 40, 10, 26
-    y_ = lambda v: T + (h - T - B) * (1 - v / top)
-    gw = (w - L) / len(yrs)
-    label = (f"Bar chart of Armenia's exports and imports of goods by year, {yrs[0]} to {yrs[-1]}. "
-             f"In {yrs[-1]} exports were ${X[-1]:.1f} billion and imports ${M[-1]:.1f} billion.")
-    out = [f'<svg viewBox="0 0 {w} {h}" class="ch" role="img" aria-label="{E(label)}">']
-    for g in range(0, int(top) + 1, 5):
-        out.append(f'<line x1="{L}" x2="{w}" y1="{y_(g):.1f}" y2="{y_(g):.1f}" stroke="{RULE}" stroke-width="{1.2 if g == 0 else 0.8}"/>'
-                   f'<text x="{L - 8}" y="{y_(g) + 4:.1f}" class="t-ax" text-anchor="end">${g}bn</text>')
-    for i, yr in enumerate(yrs):
-        x0 = L + i * gw + gw * .14
-        bw = gw * .34
-        out.append(f'<rect x="{x0:.1f}" y="{y_(X[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(X[i]):.1f}" fill="{RED}"/>'
-                   f'<rect x="{x0 + bw:.1f}" y="{y_(M[i]):.1f}" width="{bw:.1f}" height="{y_(0) - y_(M[i]):.1f}" fill="{BLUE}"/>')
-        if i % 2 == 0 or i == len(yrs) - 1:
-            out.append(f'<text x="{x0 + bw:.1f}" y="{h - 6}" class="t-ax" text-anchor="middle">{yr}</text>')
-    out.append("</svg>")
-    return "".join(out)
 
 
 def chart_city(w=400, h=230):
@@ -370,84 +331,9 @@ def footer(root):
 
 
 # ---------- home page blocks ----------
-def lead(root):
-    if not PF:
-        return ""
-    d = PF["ratio"]
-    (y0, v0), (y1, v1) = d[0], d[-1]
-    prod = f"{root}productivity/?lang=en"
-    return (
-        '<section class="lead"><div class="in lead-g">'
-        f'<figure class="lead-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
-        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
-        f'{chart_ratio(640, 300, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
-        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
-        f'<div class="lead-txt">'
-        f'<h1><a href="{prod}">Armenia\'s output per hour has reached {v1:.0f}% of the US level</a></h1>'
-        '<p>Productivity is the value an economy produces for each hour of work. Over the long run it decides how much wages and living standards can grow.</p>'
-        f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
-        f'By {y1} the figure was {v1:.0f}%. Our productivity dataset covers Armenia and {PF["countries"] - 1} other economies, '
-        f'and every number can be downloaded.</p>'
-        f'<a class="lead-more" href="{prod}">Explore the productivity data</a></div>'
-        '</div></section>')
 
 
-def home_why(root):
-    """Home page: the one productivity finding, in words and a chart. All numbers come from the productivity data."""
-    if not PF:
-        return ""
-    (y0, v0), (y1, v1) = PF["ratio"][0], PF["ratio"][-1]
-    return (
-        '<section class="hw"><div class="in hw-g"><div class="hw-t">'
-        '<h2>Why productivity</h2>'
-        '<p>Productivity measures how well an economy turns work and capital into goods and services. Over the long run it decides how fast wages and living standards can rise.</p>'
-        f'<p>In {y0} an hour of work in Armenia produced {v0:.0f}% of what it produced in the United States, adjusted for prices. '
-        f'By {y1} the figure was {v1:.0f}%.</p>'
-        f'<p><a href="{root}data/">Productivity data for Armenia and {PF["countries"] - 1} other countries</a></p></div>'
-        '<figure class="hw-fig"><figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
-        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
-        f'{chart_ratio(640, 280, "ch-wide")}{chart_ratio(360, 240, "ch-narrow")}'
-        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>'
-        '</div></section>')
 
-
-def tool_links(root):
-    return ", ".join(f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' for t in tools)
-
-
-def releases(root):
-    items = []
-    if TR:
-        items.append((TR["built"], "Data update", "trade/",
-                      f"Export and import prices: UN Comtrade data to {fmt_month(TR['latest'])}",
-                      f"Average prices for {TR['n']:,} products, by partner country, monthly from {fmt_month(TR['first'])}."))
-    if CT:
-        items.append((CT["built"], "Data update", "city/",
-                      f"City prices for {fmt_month(CT['month'])}: Yerevan and {CT['n'] - 1} other cities",
-                      "Restaurants, shops, transport, home and bills, sport and leisure, children, clothes and salaries, item by item."))
-    if PF:
-        items.append(("", "Dataset", "productivity/",
-                      f"Productivity in Armenia and {PF['countries'] - 1} economies, {PF['first']} to {PF['last']}",
-                      "Output per hour, per worker and per person, capital per hour and total factor productivity."))
-    if RT:
-        items.append((RT["built"], "Dataset", "rates/",
-                      f"Dram exchange rates at banks and exchange points, {RT['first'][:4]} to {RT['last'][:4]}",
-                      f"Buy and sell rates for {RT['days']:,} days, rebuilt from copies of rate.am saved by the Internet Archive."))
-    items.sort(key=lambda r: r[0], reverse=True)
-    return "".join(
-        f'<li><p class="meta">{E(k)}{f", <time>{fmt_date(d)}</time>" if d else ""}</p>'
-        f'<h3><a href="{root}{h}?lang=en">{E(t)}</a></h3><p>{E(s)}</p></li>' for d, k, h, t, s in items)
-
-
-def charts_side():
-    out = []
-    if TR:
-        c = chart_trade_years(400, 240)
-        if c:
-            out.append(f'<figure class="mini"><figcaption><b>Armenia\'s exports and imports of goods, by year</b><span>US$ billion; '
-                       f'<i class="key" style="background:{RED}"></i>exports <i class="key" style="background:{BLUE}"></i>imports</span></figcaption>'
-                       f'{c}<p class="src">Source: UN Comtrade, via {E(OWN)} trade prices tool.</p></figure>')
-    return "".join(out)
 
 
 def tool_list(root, hn="h3"):
@@ -501,9 +387,10 @@ def data_table(root):
                      f"{f'<br>Download:{dl}' if dl else ''}",
                      "rate.am copies in the Internet Archive; Central Bank of Armenia", fmt_date(RT["last"])))
     if not rows:
-        return '<p class="empty">The datasets will be listed here soon.</p>'
+        return '<div class="none"><p>The datasets will be listed here soon.</p></div>'
     return ('<table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'
-            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td>{c}</td><td>{E(src)}</td><td>{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
+            + "".join(f'<tr><td><a href="{u}">{E(n)}</a></td><td data-label="What it covers">{c}</td><td data-label="Source">{E(src)}</td>'
+                      f'<td data-label="Latest data">{E(lat)}</td></tr>' for u, n, c, src, lat in rows)
             + "</tbody></table>")
 
 
@@ -528,10 +415,6 @@ for dirpath, _, files in os.walk(PAGES):
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
         title = title.replace("{{short}}", SHORT)
         full_title = FULL if title == "{{name}}" else f"{title} | {NAME}"
-        if rel == "index.html":
-            body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(FULL)}</h1>').replace("{{releases}}", releases(root))
-                        .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root))
-                        .replace("{{home_why}}", home_why(root)).replace("{{tool_links}}", tool_links(root)))
         body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
         if "{{data_table}}" in body:
             body = body.replace("{{data_table}}", data_table(root))
