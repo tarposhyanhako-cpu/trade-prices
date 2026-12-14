@@ -182,7 +182,8 @@ CT = load_city() if "city/" in has else None
 RT = load_rates() if "rates/" in has else None
 
 # ---------- charts (flat SVG) ----------
-INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#D6DADF", "#B1252E", "#1F4E8C", "#9AA3AF"
+# Unslop alternative: one accent (the logo blue) for the series that matters, neutral steps for the rest.
+INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#E3E6EA", "#3346F5", "#7B8696", "#B4BCC8"
 
 
 def nice_top(v, step):
@@ -506,6 +507,19 @@ def data_table(root):
             + "</tbody></table>")
 
 
+def data_chart(root):
+    """Data page: the one chart of the site, drawn from the checked productivity data."""
+    if not PF:
+        return ""
+    (y0, v0), (y1, v1) = PF["ratio"][0], PF["ratio"][-1]
+    return (
+        '<figure class="fig fig-data">'
+        '<figcaption><b>Armenia\'s output per hour worked, % of the United States level</b>'
+        f'<span>GDP per hour at purchasing power parity, {y0} to {y1}</span></figcaption>'
+        f'{chart_ratio(760, 320, "ch-wide")}{chart_ratio(360, 250, "ch-narrow")}'
+        f'<p class="src">Source: {E(OWN)} productivity dataset, built from Armstat, ILO, World Bank, Penn World Table and Maddison Project data.</p></figure>')
+
+
 def about_tools(root):
     return "<ul>" + "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a>. {E(t["text"])}</li>' for t in tools) + "</ul>"
 
@@ -532,6 +546,8 @@ for dirpath, _, files in os.walk(PAGES):
                         .replace("{{charts_side}}", charts_side()).replace("{{tool_list}}", tool_list(root))
                         .replace("{{home_why}}", home_why(root)).replace("{{tool_links}}", tool_links(root)))
         body = body.replace("{{tool_list_h2}}", tool_list(root, "h2"))
+        if "{{data_chart}}" in body:
+            body = body.replace("{{data_chart}}", data_chart(root))
         if "{{data_table}}" in body:
             body = body.replace("{{data_table}}", data_table(root))
         if PF:
