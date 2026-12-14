@@ -312,3 +312,11 @@ ul{margin:0}
 .board svg{display:block;width:80px;height:80px}
 .bd-bg{fill:#E3E7EC}.bd-fg{fill:#B7C0CC}
 @media(max-width:600px){.board,.body ul.board{gap:10px}.board svg{width:56px;height:56px}}
+
+/* Home hero: text left, production photo right (like PIIE, Chatham House) */
+.hero-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero-f{margin:0}
+.hero-f img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper)}
+.hero-f figcaption{font-size:12px;line-height:1.4;color:var(--muted,#5b6472);margin-top:8px}
+.hero-f figcaption a{color:inherit}
+@media (max-width:980px){.hero-g{grid-template-columns:1fr;gap:32px}}
