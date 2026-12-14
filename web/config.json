@@ -23,6 +23,10 @@
       "href": "events/"
     },
     {
+      "label": "Podcasts",
+      "href": "podcasts/"
+    },
+    {
       "label": "About",
       "href": "about/"
     }

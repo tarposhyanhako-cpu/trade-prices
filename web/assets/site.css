@@ -348,3 +348,12 @@ ul{margin:0}
 @media(max-width:520px){.tools4{grid-template-columns:1fr}}
 .tools4.t3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:860px){.tools4.t3{grid-template-columns:1fr}}
+
+/* Data: datasets as cards with a screenshot, Bruegel-style */
+.dcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:24px}
+.dc{display:block;color:var(--text);text-decoration:none}
+.dc img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top left;border:1px solid var(--rule);background:#fff}
+.dc-t{display:block;font:600 22px/1.3 var(--serif);color:var(--navy);margin:16px 0 8px}
+.dc:hover .dc-t{text-decoration:underline}
+.dc-d{display:block;font:400 17px/1.6 var(--sans)}
+@media(max-width:760px){.dcg{grid-template-columns:1fr}}
