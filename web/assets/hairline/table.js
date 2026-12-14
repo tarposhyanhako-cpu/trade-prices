@@ -1,6 +1,6 @@
 /**
- * Table: an empty state for a board with no names yet. A long table with
- * rounded ends, six chairs round it, each pushed in and empty. The chair under
+ * Table: the Board, shown without names or faces. A long table with rounded
+ * ends and six chairs round it, each pushed in. The chair under
  * the pointer is pulled out from the table, and the chairs beside it, round
  * the table, come out less, staggered outwards. At rest the chair at the head
  * of the table is the bright mark. The slider is the pull, in world units.
@@ -98,7 +98,7 @@ function mount({ stage, svg, read }, value) {
       tset(c.o, a < 0 ? REST[c.k] : pull * (FALL[d] || 0), now, ringDist(c.k, from) * STAG);
       setHi(c, c.k === (a < 0 ? HEAD : a));
     }
-    read.textContent = a < 0 ? "rest" : `seat ${a + 1} · 0`;
+    read.textContent = a < 0 ? "rest" : `seat ${a + 1}`;
     L.wake();
   }
 
@@ -113,7 +113,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "table",
-  means: "A board table with six empty chairs: the chair under the pointer is pulled out from the table.",
+  means: "A board table with six chairs: the chair under the pointer is pulled out from the table.",
   rules: [1, 2, 5, 6],
   range: [8, 14, 20],
   tour: [[130, 140], [215, 215], [290, 175], null],

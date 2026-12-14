@@ -105,7 +105,7 @@ FIG_FOR_TOOL = {"productivity/": "stairs", "trade/": "yard", "city/": "towers", 
 
 def fig(name, cls=""):
     return (f'<figure class="fig{" " + cls if cls else ""}" data-hl="{name}"><div class="fig-stage"></div>'
-            f'<output class="fig-read" aria-live="polite"></output></figure>')
+            f'<span class="fig-read" aria-hidden="true"></span></figure>')
 
 
 def tool_url(root, t):

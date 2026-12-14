@@ -52,10 +52,10 @@ function mount({ stage, svg, read }, value) {
     for (const { k, el, marks } of b.boxes) {
       const z0 = k * HC, z1 = z0 + HC - 0.6;
       put(el, prism(P, front, ring, inner, z0, z1));
-      // the end: two doors, four locking bars; the side: ribs
+      // the end: two doors, one locking bar on each; the side: four ribs
       let d = seg(P(x1, y0 + WD / 2, z0 + 1.5), P(x1, y0 + WD / 2, z1 - 1.5));
-      for (const f of [0.18, 0.36, 0.64, 0.82]) d += seg(P(x1, y0 + WD * f, z0 + 2.4), P(x1, y0 + WD * f, z1 - 2.4));
-      for (let r = 1; r < 9; r++) d += seg(P(x0 + (L * r) / 9, y1, z0 + 1.8), P(x0 + (L * r) / 9, y1, z1 - 1.8));
+      for (const f of [0.3, 0.7]) d += seg(P(x1, y0 + WD * f, z0 + 2.4), P(x1, y0 + WD * f, z1 - 2.4));
+      for (let r = 1; r < 5; r++) d += seg(P(x0 + (L * r) / 5, y1, z0 + 1.8), P(x0 + (L * r) / 5, y1, z1 - 1.8));
       marks.setAttribute("d", d);
     }
   }

@@ -1,24 +1,24 @@
 /**
- * Stairs: a flight of eight broad steps on a plinth, climbing away from the
- * reader, unevenly, as productivity does: two steps are nearly level, one rise
- * is steep. The step under the pointer rises, and the steps beside it rise
+ * Stairs: a flight of eight broad steps beside a stringer, climbing away
+ * from the reader in even rises. Each tread has its nosing crease. The step
+ * under the pointer rises out of the flight, and the steps beside it rise
  * less, staggered outwards. At rest the top step is the bright mark. The
- * slider is the lift, in world units.
+ * slider is the rise, in world units.
  */
 const {
-  Cam, clamp, facing, fit, prism, proj, rings, unproj,
+  Cam, clamp, facing, fit, hull, open, poly, prism, proj, rings, unproj,
   tween, tset, tval, tdone, mk, pointer, put, register, disposer, solid,
 } = HL;
 
-const H = [6, 11, 13, 14, 22, 27, 36, 41], N = H.length, W = 46, D = 15, B = 1.3;
+const N = 8, H = Array.from({ length: N }, (_, i) => 6 + i * 5), W = 46, D = 15, B = 1.3;
 const FALL = [1, 0.42, 0.16, 0.05, 0, 0, 0, 0], STAG = 45, PB = 5;
-const X0 = -8, X1 = W + 8, Y0 = -(N - 1) * D - 8, Y1 = D + 8;
+const X0 = -8, X1 = W + 12, Y0 = -(N - 1) * D - 8, Y1 = D + 8;
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let lift = value;
   const C = Cam(45, 0.5, 1.86);
-  fit(C, [[X0, Y0, -PB], [X1, Y1, -PB], [X1, Y0, -PB], [X0, Y1, -PB], [0, Y0 + 8, H[N - 1] + 14], [X1, Y0, H[N - 1] + 14]], 200, 170);
+  fit(C, [[X0, Y0, -PB], [X1, Y1, -PB], [X1, Y0, -PB], [X0, Y1, -PB], [0, Y0 + 8, H[N - 1] + 22], [X1, Y0, H[N - 1] + 22]], 200, 170);
   const P = proj(C), front = facing(C);
 
   const g = mk("g", {}, svg);
@@ -28,9 +28,14 @@ function mount({ stage, svg, read }, value) {
   // back to front: the top step is the farthest
   const steps = [];
   for (let i = N - 1; i >= 0; i--) {
-    const y0 = -i * D, [ring, inner] = rings(0, y0, W, y0 + D - 1, 2.6, B);
+    const y0 = -i * D, [ring, inner] = rings(0, y0, W, y0 + D, 2.2, B);
     steps[i] = { i, ring, inner, el: solid(g), z: tween(0), drawn: NaN };
   }
+
+  // the near stringer: a thin board along the flight's open side, its top edge following the nosings
+  const ST = 3, sx = (x) => [[D, 0], [D, 6 + 3], [-(N - 1) * D, H[N - 1] + 3], [-(N - 1) * D - 2, H[N - 1] + 3], [-(N - 1) * D - 2, 0]].map(([y, z]) => P(x, y, z));
+  const str = solid(g);
+  put(str, { sil: poly(hull(sx(W + 1).concat(sx(W + 1 + ST)))), crease: open(sx(W + 1 + ST - 1).slice(0, 4)) });
 
   function draw(s, z) {
     if (z === s.drawn) return;
@@ -79,16 +84,16 @@ function mount({ stage, svg, read }, value) {
   bag.add(() => svg.replaceChildren());
 
   return {
-    set: (v) => { lift = clamp(v, 0, 14); if (act >= 0) { const a = act; act = -1; setActive(a); } },
+    set: (v) => { lift = clamp(v, 0, 22); if (act >= 0) { const a = act; act = -1; setActive(a); } },
     destroy: bag.dispose,
   };
 }
 
 hairline({
   name: "stairs",
-  means: "A flight of uneven steps climbing away: the step under the pointer rises, its neighbours less.",
+  means: "A flight of steps climbing away: the step under the pointer rises out of it, its neighbours less.",
   rules: [1, 2, 3, 5],
-  range: [5, 9, 14],
+  range: [10, 16, 22],
   tour: [[150, 210], [205, 165], [262, 120], null],
   mount,
 });

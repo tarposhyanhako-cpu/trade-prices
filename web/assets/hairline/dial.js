@@ -1,16 +1,16 @@
 /**
- * Dial: the Productica mark built as a solid. A thick ring, and inside it a wedge, the mark's blue sector, stands taller than the
- * ring. The ring stands on the ground. The pointer's angle round the centre, read on the ground plane, turns
- * the wedge on a spring; the hour mark under the wedge's middle goes medium.
- * At rest the wedge sits where it sits in the logo, just past twelve. The
- * slider is the wedge's sweep, in degrees.
+ * Dial: the Productica mark built as a solid. A thick ring stands on the
+ * ground, and inside it the mark's sector stands a little taller than the
+ * ring. The pointer's angle round the centre, read on the ground plane, turns
+ * the sector on a spring. At rest it sits where it sits in the logo, just past
+ * twelve, and it is the bright mark. The slider is its sweep, in degrees.
  */
 const {
   Cam, circ, facing, fillet, fit, open, poly, prism, proj, rad, ringAt, rings, run, unproj,
-  spring, stepS, flatDot, mk, place, pointer, put, register, disposer, solid,
+  spring, stepS, mk, pointer, put, register, disposer, solid,
 } = HL;
 
-const RO = 50, RI = 40, RB = 50, HR = 10, HW = 20, WR = 34, B = 1.6, REST = 16;
+const RO = 50, RI = 40, RB = 50, HR = 10, HW = 13, WR = 34, B = 1.6, REST = 16;
 
 /** Ground direction for an angle in degrees, clockwise from twelve on screen. */
 const dir = (a) => {
@@ -58,13 +58,6 @@ function mount({ stage, svg, read }, value) {
   // the hole: the ring's inner rim at the top, and the far foot of its inner wall
   mk("path", { d: poly(ringAt(P, inner, HR)) }, g);
   mk("path", { d: open(ringAt(P, run(inner, (q) => !front(q)), 0)), class: "nf lo" }, g);
-  // twelve hour marks on the ring's top
-  const hours = [];
-  for (let h = 0; h < 12; h++) {
-    const d = dir(h * 30), el = flatDot(g, C, 0.9, "dot off");
-    place(el, P(d[0] * (RO + RI) / 2, d[1] * (RO + RI) / 2, HR));
-    hours.push(el);
-  }
   // the wedge, which turns
   const wedge = solid(g);
   wedge.sil.classList.add("hi");
@@ -78,25 +71,18 @@ function mount({ stage, svg, read }, value) {
   mk("path", { d: open([oS[0], oF[0]]) + open([oS[oS.length - 1], oF[oF.length - 1]]), class: "nf sil" }, g);
 
   const sp = spring(REST);
-  let drawn = NaN, mark = -1;
+  let drawn = NaN;
   function draw() {
     const a = sp.x, key = a + "|" + sweep;
     if (key === drawn) return;
     drawn = key;
     const a0 = a - sweep / 2, ring = sector(a0, sweep, WR, 3), inn = sector(a0, sweep, WR - B, 3 + B * 1.4);
     put(wedge, prism(P, front, ring, inn, 0, HW));
-    const h = (((Math.round(a / 30) % 12) + 12) % 12);
-    if (h !== mark) {
-      if (mark >= 0) hours[mark].setAttribute("class", "dot off");
-      hours[h].setAttribute("class", "dot m");
-      mark = h;
-    }
   }
 
   const L = register(stage, (dt) => { const m = stepS(sp, dt); draw(); return m; });
   bag.add(L.unregister);
 
-  const clock = (a) => String((((Math.round(a / 30) % 12) + 12) % 12) || 12).padStart(2, "0");
   bag.add(pointer(stage, {
     move: (p) => {
       const [x, y] = unproj(C, p[0], p[1], 0);
@@ -105,7 +91,7 @@ function mount({ stage, svg, read }, value) {
       while (t - sp.t > 180) t -= 360;
       while (t - sp.t < -180) t += 360;
       sp.t = t;
-      read.textContent = clock(t);
+      read.textContent = "wedge";
       L.wake();
     },
     leave: () => {

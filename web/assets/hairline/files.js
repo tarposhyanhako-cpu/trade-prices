@@ -7,7 +7,7 @@
  * The slider is the stagger, in ms.
  */
 const {
-  Cam, facing, fillet, fit, hull, poly, proj, rad, rings, prism,
+  Cam, facing, fillet, fit, hull, poly, proj, rad, rings, prism, seg,
   tween, tset, tval, tdone, mk, pointer, put, register, disposer, solid,
 } = HL;
 
@@ -18,7 +18,23 @@ const FALL = [1, 0.4, 0.15, 0.05, 0];
 /** The file's side profile in (y, z): back at y 0, front at y D, rounded. */
 const PROF = fillet([[0, 0], [D, 0], [D, HF], [0, HB]], [2.2, 2.2, 2.4, 2.4], 4);
 /** The open mouth on the sloping top, as (t along the slope, inset across) corners. */
-const MOUTH = [[0.12, B + 1.2], [0.88, B + 1.2]];
+const T0 = B / D, T1 = 1 - B / D;
+
+/** The part of segment a-b inside a convex screen polygon, or null. */
+function clip(a, b, pg) {
+  let t0 = 0, t1 = 1;
+  const n = pg.length, area = pg.reduce((s, p, i) => s + p[0] * pg[(i + 1) % n][1] - pg[(i + 1) % n][0] * p[1], 0), sg = Math.sign(area) || 1;
+  for (let i = 0; i < n; i++) {
+    const p = pg[i], q = pg[(i + 1) % n], ex = q[0] - p[0], ey = q[1] - p[1];
+    const fa = sg * (ex * (a[1] - p[1]) - ey * (a[0] - p[0])), fb = sg * (ex * (b[1] - p[1]) - ey * (b[0] - p[0]));
+    if (fa < 0 && fb < 0) return null;
+    if (fa < 0) t0 = Math.max(t0, fa / (fa - fb));
+    else if (fb < 0) t1 = Math.min(t1, fa / (fa - fb));
+  }
+  if (t0 >= t1) return null;
+  const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  return [at(t0), at(t1)];
+}
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
@@ -40,8 +56,8 @@ function mount({ stage, svg, read }, value) {
 
   const files = [];
   for (let i = 0; i < N; i++) {
-    const x0 = i * (W + GAP), el = solid(g), mouth = mk("path", { class: "nf" }, el.g);
-    files.push({ i, x0, el, mouth, a: tween(REST[i]), drawn: NaN });
+    const x0 = i * (W + GAP), el = solid(g), mouth = mk("path", {}, el.g), inside = mk("path", { class: "nf lo" }, el.g);
+    files.push({ i, x0, el, mouth, inside, a: tween(REST[i]), drawn: NaN });
   }
 
   function draw(f, th) {
@@ -57,10 +73,20 @@ function mount({ stage, svg, read }, value) {
       return tip(x1, y - (dy / L) * B, z - (dz / L) * B, th);
     });
     put(f.el, { sil: poly(hull(pts)), crease: poly(near) });
-    // the mouth: an opening along the slope, from the back top to the front top, inset from both sides
-    const along = (t, x) => tip(x, D * t, HB + (HF - HB) * t - 0.4, th);
-    const [a, b] = MOUTH;
-    f.mouth.setAttribute("d", poly([along(a[0], x0 + a[1]), along(b[0], x0 + b[1]), along(b[0], x1 - b[1]), along(a[0], x1 - a[1])]));
+    // the mouth: the whole sloping top is open, inside its walls; it is a hole, so it is painted over the box
+    const along = (t, x) => tip(x, D * t, HB + (HF - HB) * t, th);
+    const m = [along(T0, x0 + B), along(T1, x0 + B), along(T1, x1 - B), along(T0, x1 - B)];
+    f.mouth.setAttribute("d", poly(m));
+    // through it, the bare inside: the floor's seams with the walls, only where the mouth lets them be seen
+    const fl = [[x0 + B, B], [x1 - B, B], [x1 - B, D - B], [x0 + B, D - B]].map(([x, y]) => tip(x, y, B, th));
+    let d = "";
+    for (let k = 0; k < 4; k++) { const c = clip(fl[k], fl[(k + 1) % 4], m); if (c) d += seg(c[0], c[1]); }
+    // and the inner corners of the walls, from the floor up to the rim
+    for (const [x, y] of [[x0 + B, B], [x1 - B, B], [x0 + B, D - B]]) {
+      const c = clip(tip(x, y, B, th), tip(x, y, HB + (HF - HB) * (y / D), th), m);
+      if (c) d += seg(c[0], c[1]);
+    }
+    f.inside.setAttribute("d", d);
   }
 
   const L = register(stage, (_dt, now) => {
@@ -95,7 +121,7 @@ function mount({ stage, svg, read }, value) {
       tset(f.a, a < 0 ? REST[f.i] : TIP * FALL[Math.abs(f.i - a)], now, d * stag);
     }
     light(a < 0 ? 2 : a);
-    read.textContent = a < 0 ? "rest" : `file ${a + 1} · 0`;
+    read.textContent = a < 0 ? "rest" : `file ${a + 1}`;
     L.wake();
   }
 

@@ -37,7 +37,7 @@ function mount({ stage, svg, read }, value) {
   const P = proj(C), front = facing(C);
 
   const g = mk("g", {}, svg);
-  const [fr, fi] = rings(-16, -RS - 16, (COLS - 1) * SP + 16, LY + 16, 8, 1.8);
+  const fr = rrect(-16, -RS - 16, (COLS - 1) * SP + 16, LY + 16, 8, 14), fi = rrect(-14.2, -RS - 14.2, (COLS - 1) * SP + 14.2, LY + 14.2, 6.2, 14);
   put(solid(g), prism(P, front, fr, fi, -4, 0));
 
   // local parts of a chair, facing +y (the lectern); its back on the -y side
@@ -109,7 +109,7 @@ function mount({ stage, svg, read }, value) {
       setHi(p.seat, p.k === a); setHi(p.back, p.k === a);
     }
     lectern.forEach((el) => setHi(el, a < 0));
-    read.textContent = a < 0 ? "rest" : `seat ${chairs[a].r + 1}·${chairs[a].c + 1} · 0`;
+    read.textContent = a < 0 ? "rest" : `row ${chairs[a].r + 1} seat ${chairs[a].c + 1}`;
     L.wake();
   }
 

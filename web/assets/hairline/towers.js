@@ -48,7 +48,7 @@ function mount({ stage, svg, read }, value) {
     put(t.shaft, prism(P, front, t.ring, t.inner, z, top));
     put(t.crown, prism(P, front, t.cring, t.cin, top, top + CR));
     let d = "";
-    for (let f = FLOOR; f < t.h - 3; f += FLOOR) d += seg(P(t.x0 + W, 2, z + f), P(t.x0 + W, W - 2, z + f)) + seg(P(t.x0 + 2, W, z + f), P(t.x0 + W - 2, W, z + f));
+    for (let f = FLOOR; f < t.h - 3; f += FLOOR) d += seg(P(t.x0 + W, 3, z + f), P(t.x0 + W, W - 4.5, z + f)) + seg(P(t.x0 + 3, W, z + f), P(t.x0 + W - 4.5, W, z + f));
     t.floors.setAttribute("d", d);
     // the drops: from the lifted foot down to the plot, painted behind the tower
     if (z > 0.5) {

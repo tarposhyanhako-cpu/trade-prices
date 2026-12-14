@@ -5,11 +5,11 @@
  * stack's top coin is the bright mark. The slider is the gap, in world units.
  */
 const {
-  Cam, circ, facing, fit, prism, proj, rings,
+  Cam, circ, facing, fit, poly, prism, proj, ringAt, rings,
   tween, tset, tval, tdone, mk, pointer, put, register, disposer, solid,
 } = HL;
 
-const H = [5, 8, 4, 11, 7, 3], N = H.length, R = 11, T = 3.4, SP = 27, B = 1.4;
+const H = [5, 8, 4, 11, 7, 3], N = H.length, R = 11, T = 3.4, SP = 31, B = 1.4;
 const FALL = [1, 0.35, 0.12, 0.04, 0, 0], STAG = 45, TALL = 3;
 const X0 = -R - 8, X1 = (N - 1) * SP + R + 8, Y0 = -R - 8, Y1 = R + 8;
 
@@ -30,7 +30,8 @@ function mount({ stage, svg, read }, value) {
   const stacks = H.map((n, i) => {
     const x = i * SP, rg = at(ring, x), inn = at(inner, x), coins = [];
     for (let k = 0; k < n; k++) coins.push(solid(g));
-    return { i, n, rg, inn, coins, open: tween(0), drawn: NaN };
+    const rim = mk("path", { class: "nf lo" }, coins[n - 1].g);
+    return { i, n, rg, inn, coins, rim, face: at(circ(R - 3.2, 32), x), open: tween(0), drawn: NaN };
   });
 
   function draw(s, o) {
@@ -40,6 +41,8 @@ function mount({ stage, svg, read }, value) {
       const z0 = k * (T + o);
       put(el, prism(P, front, s.rg, s.inn, z0, z0 + T));
     });
+    // the top coin's face: its raised rim
+    s.rim.setAttribute("d", poly(ringAt(P, s.face, (s.n - 1) * (T + o) + T)));
   }
 
   const L = register(stage, (_dt, now) => {
