@@ -460,3 +460,7 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 @media (max-width:600px){.bd-n{font-size:17px;margin-top:12px}.bd-r{font-size:14px}}
 @media (min-width:620px) and (max-width:860px){.tools4.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tools4.t3 span{font-size:17px}}
 @media (min-width:561px) and (max-width:980px){.ft-top>:first-child{grid-column:1/-1}}
+
+/* buttons: soft 8px corners, the common control shape in current design systems */
+.btn-sq,.menu-btn{border-radius:8px}
+.btn-sq{min-height:48px;padding:0 22px}
