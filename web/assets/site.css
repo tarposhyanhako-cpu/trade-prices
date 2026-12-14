@@ -178,10 +178,11 @@ main{flex:1 0 auto}
 .hero-cr a{color:inherit}
 .hero-cr a:hover{color:#fff}
 @media (max-width:760px){
-  .hero-ph{min-height:0;max-height:none;align-items:flex-start;padding:48px 0 240px}
-  .hero-ph .hero-bg{object-position:58% 80%}
+  /* phone: text first on the dark band, then the photo in full, so the mountain is never hidden behind text */
+  .hero-ph{min-height:0;max-height:none;flex-direction:column;align-items:stretch;padding:40px 0 0}
+  .hero-ph .hero-bg{position:relative;order:2;inset:auto;height:auto;aspect-ratio:4/3;margin-top:40px;object-position:62% 50%}
+  .hero-ph::before{display:none}
   .hero-ph .in{margin-top:0}
-  .hero-ph::before{background:linear-gradient(180deg,rgba(12,16,22,.62) 0%,rgba(12,16,22,.48) 50%,rgba(12,16,22,0) 74%)}
   .hero h1{font-size:40px;line-height:1.08}
   .hero p{font-size:17px}
   .hero-cr{left:16px;right:16px}
