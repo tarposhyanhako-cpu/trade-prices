@@ -325,3 +325,14 @@ ul{margin:0}
 .board svg{display:block;width:100%;height:auto}
 .bd-bg{fill:#E3E7EC}.bd-fg{fill:#B7C0CC}
 @media(max-width:600px){.board,.body ul.board{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+/* What we do: three columns with a photo each */
+.wwd3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:28px}
+.wwd3 img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--paper)}
+.wwd3 .cr{font:400 12px/1.4 var(--sans);color:#6b7480;margin:6px 0 0}
+.wwd3 .cr a{color:inherit}
+.wwd3 h3{font:600 24px/1.3 var(--serif);margin:18px 0 8px}
+.wwd3 h3 a{color:var(--navy);text-decoration:none}
+.wwd3 h3 a:hover{text-decoration:underline}
+.wwd3 p.t{font:400 17px/1.6 var(--sans);color:var(--text);margin:0}
+@media(max-width:860px){.wwd3{grid-template-columns:1fr;gap:36px}}
