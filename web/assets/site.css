@@ -346,3 +346,5 @@ ul{margin:0}
 .bd-l{font:400 18px/1.6 var(--sans);color:var(--text);margin:12px 0 0}
 @media(max-width:980px){.tools4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.tools4{grid-template-columns:1fr}}
+.tools4.t3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.tools4.t3{grid-template-columns:1fr}}
