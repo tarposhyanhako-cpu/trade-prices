@@ -113,7 +113,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "table",
-  means: "A board table with six chairs: the chair under the pointer is pulled out from the table.",
+  means: "A board table with chairs round it: the chair under the pointer is pulled out from the table.",
   rules: [1, 2, 5, 6],
   range: [8, 14, 20],
   tour: [[130, 140], [215, 215], [290, 175], null],

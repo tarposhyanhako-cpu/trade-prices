@@ -10,7 +10,7 @@ const {
   spring, stepS, mk, pointer, put, register, disposer, solid,
 } = HL;
 
-const RO = 50, RI = 40, RB = 50, HR = 10, HW = 13, WR = 34, B = 1.6, REST = 16;
+const RO = 56, RI = 45, RB = 56, HR = 10, HW = 11.5, WR = 38, B = 1.6, REST = 16;
 
 /** Ground direction for an angle in degrees, clockwise from twelve on screen. */
 const dir = (a) => {
@@ -46,7 +46,7 @@ function sector(a0, sw, r, e) {
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
-  const C = Cam(45, 0.5, 2.6);
+  const C = Cam(45, 0.5, 2.3);
   fit(C, [[-RB, -RB, 0], [RB, RB, 0], [RB, -RB, 0], [-RB, RB, 0], [-24, -24, HW]], 200, 166);
   const P = proj(C), front = facing(C);
   let sweep = value;
@@ -83,10 +83,20 @@ function mount({ stage, svg, read }, value) {
   const L = register(stage, (dt) => { const m = stepS(sp, dt); draw(); return m; });
   bag.add(L.unregister);
 
+  /** Back to the logo's angle, the shorter way round. */
+  function home() {
+    let t = REST;
+    while (t - sp.x > 180) t -= 360;
+    while (t - sp.x < -180) t += 360;
+    sp.t = t;
+    read.textContent = "rest";
+    L.wake();
+  }
   bag.add(pointer(stage, {
     move: (p) => {
       const [x, y] = unproj(C, p[0], p[1], 0);
-      if (Math.hypot(x, y) < 6 || Math.hypot(x, y) > RB + 30) return;
+      if (Math.hypot(x, y) > RB + 30) { home(); return; }
+      if (Math.hypot(x, y) < 6) return;
       let t = ang(x, y);
       while (t - sp.t > 180) t -= 360;
       while (t - sp.t < -180) t += 360;
@@ -94,14 +104,7 @@ function mount({ stage, svg, read }, value) {
       read.textContent = "wedge";
       L.wake();
     },
-    leave: () => {
-      let t = REST;
-      while (t - sp.x > 180) t -= 360;
-      while (t - sp.x < -180) t += 360;
-      sp.t = t;
-      read.textContent = "rest";
-      L.wake();
-    },
+    leave: () => home(),
   }));
   bag.add(() => svg.replaceChildren());
 
@@ -115,7 +118,7 @@ hairline({
   name: "dial",
   means: "The Productica mark as a dial: the wedge inside the ring turns to face the pointer.",
   rules: [1, 4, 5, 8],
-  range: [22, 34, 60],
+  range: [30, 44, 70],
   tour: [[300, 170], [200, 250], [110, 150], null],
   mount,
 });

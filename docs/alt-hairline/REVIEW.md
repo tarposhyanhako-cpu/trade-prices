@@ -21,3 +21,17 @@ A separate agent, the "Hairline master", reviews each round against Hairline's t
 | 12 | Low: coins too tight, no coin features | Wider spacing, a raised rim on each top coin |
 | 13 | Low: the read-out was announced on every hover | The corner read-out is hidden from screen readers; the figure's description stays as its label |
 | 14 | Low: hall read-out unclear | `row 1 seat 2` |
+
+## Round 2 (9 findings: 1 high, 5 medium, 3 low)
+
+| # | Finding | Fix |
+| --- | --- | --- |
+| 1 | High: the About table's description said "six chairs", a count the site cannot back | Now "A board table with chairs round it"; no number anywhere in the figure or its label |
+| 2 | Medium: a figure turned blue on hover before anything was chosen | The mark turns blue only while a part is chosen (the read-out shows something); hover alone changes nothing |
+| 3 | Medium: on the Data page the dataset link underline was blue at rest, a second highlight | Grey underline at rest, blue on hover |
+| 4 | Medium: the magazine files' openings had sharp corners and stray ticks at the seams | Openings rounded; seams clipped just inside the opening |
+| 5 | Medium: towers and coin stacks read as rankings (a bar chart in 3D) | Towers are a 3×2 block with close heights; coin stacks are scattered on the counter with a narrow range |
+| 6 | Low-medium: the dial's ring was thin and the drawing small | Thicker ring, wider wedge, drawn larger |
+| 7 | Low: the dial stayed turned when the pointer moved far away | It returns to rest when the pointer leaves or goes out of reach |
+| 8 | Low: the navy footer is a fill | Kept on purpose from the live site, written into the plan as the second exception |
+| 9 | Low: the tool plates held much empty space | The drawing is drawn 14% larger inside each tool plate |

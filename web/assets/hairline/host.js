@@ -25,7 +25,7 @@
       var text = null;
       var read = {
         get textContent() { return text; },
-        set textContent(v) { text = v == null ? '' : String(v); out.textContent = text === 'rest' ? '' : text; }
+        set textContent(v) { text = v == null ? '' : String(v); out.textContent = text === 'rest' ? '' : text; box.classList.toggle('chosen', text !== 'rest' && text !== ''); }
       };
       f.mount({ stage: stage, svg: svg, read: read }, f.range[1]);
       if (text === null) read.textContent = 'rest';

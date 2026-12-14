@@ -14,7 +14,8 @@ drawing: isometric line figures built from rounded solids in one stroke, which a
    - 04 accent: one highlight. The logo's blue (#3346F5) is the only accent and appears only as a stroke or
      underline that says "this one": the current menu item, a hovered link, a hovered figure part. No fills, glows,
      shadows or gradients anywhere (the photo overlay on the home hero is the one exception, kept from the baseline
-     so the headline stays readable).
+     so the headline stays readable). The navy footer is the second exception: it is kept from the live
+     site as the page's closing band, drawn with hairlines and sentence-case headings, not restyled to white.
    - 09 radius / draw less: hairline rules (1px, grey) instead of the 3px black rules and boxes; rounded corners
      (8px on buttons, 14px on figure plates, as on Hairline's bench); bright outside, dim inside: outer lines dark,
      inner dividers light.

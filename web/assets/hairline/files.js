@@ -31,6 +31,8 @@ function clip(a, b, pg) {
     if (fa < 0) t0 = Math.max(t0, fa / (fa - fb));
     else if (fb < 0) t1 = Math.min(t1, fa / (fa - fb));
   }
+  const pad = 0.5 / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
+  t0 += pad; t1 -= pad;
   if (t0 >= t1) return null;
   const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   return [at(t0), at(t1)];
@@ -75,7 +77,7 @@ function mount({ stage, svg, read }, value) {
     put(f.el, { sil: poly(hull(pts)), crease: poly(near) });
     // the mouth: the whole sloping top is open, inside its walls; it is a hole, so it is painted over the box
     const along = (t, x) => tip(x, D * t, HB + (HF - HB) * t, th);
-    const m = [along(T0, x0 + B), along(T1, x0 + B), along(T1, x1 - B), along(T0, x1 - B)];
+    const m = fillet([along(T0, x0 + B), along(T1, x0 + B), along(T1, x1 - B), along(T0, x1 - B)], [2, 2, 2, 2], 3);
     f.mouth.setAttribute("d", poly(m));
     // through it, the bare inside: the floor's seams with the walls, only where the mouth lets them be seen
     const fl = [[x0 + B, B], [x1 - B, B], [x1 - B, D - B], [x0 + B, D - B]].map(([x, y]) => tip(x, y, B, th));

@@ -373,7 +373,8 @@ a:hover{color:var(--hi)}
 .toc a:hover{color:var(--ink);text-decoration-color:var(--hi)}
 .prog th,.tbl th{font:600 14px var(--sans);letter-spacing:0;text-transform:none;border-bottom:1px solid var(--edge)}
 .prog td,.tbl td{border-bottom-color:var(--line)}
-.prog td:first-child a{text-decoration-color:var(--hi);text-decoration-thickness:1px}
+.prog td:first-child a{text-decoration-color:var(--edge);text-decoration-thickness:1px}
+.prog td:first-child a:hover{text-decoration-color:var(--hi)}
 .wwd>div,.wwd>div:last-child,.qs li,.qs li:last-child,.list li,.ds{border-color:var(--line)}
 .wwd dt a:hover,.list h3 a:hover,.ds h2 a:hover,.ds h3 a:hover{color:var(--ink);text-decoration-color:var(--hi);text-decoration-thickness:1px}
 .ph{border-bottom-color:var(--line)}
@@ -382,7 +383,7 @@ a:hover{color:var(--hi)}
 .fig{position:relative;margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
 .fig-stage{display:block}
 /* one highlight per page: a figure's bright mark is ink at rest, and turns blue only under the hand */
-.fig:hover,.fig:focus-within{--hairline-hi:var(--hi)}
+.fig.chosen{--hairline-hi:var(--hi)}
 .fig-read{position:absolute;top:12px;right:14px;font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums;pointer-events:none}
 /* inner page header: the text on the left, the figure on the right (as Bruegel, Chatham and CIFS put a picture) */
 .ph-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -391,6 +392,8 @@ a:hover{color:var(--hi)}
 /* tools list: the figure where the chart thumbnail was */
 .ds{grid-template-columns:340px 1fr;align-items:center}
 .ds-img .fig{width:100%}
+/* the tool plates are small: the drawing is drawn a little larger so it fills the plate, not a frame round empty space */
+.ds-img .fig-stage{transform:scale(1.14);transform-origin:50% 52%}
 @media (max-width:760px){.ds{grid-template-columns:1fr;gap:14px}.ds-t{order:-1}.ds-img .fig{max-width:300px}}
 
 /* footer: the same navy, hairlines and sentence-case headings */
