@@ -33,7 +33,7 @@ const s = stylex.create({
   // Width switches for the bar, picked by CSS at first paint (lg is the theme's 1024px point).
   fromLg: {display: {default: 'none', '@media (min-width: 1024px)': 'flex'}},
   belowLg: {display: {default: 'flex', '@media (min-width: 1024px)': 'none'}},
-  from360: {display: {default: 'none', '@media (min-width: 360px)': 'flex'}},
+  fromSm: {display: {default: 'none', '@media (min-width: 640px)': 'flex'}},
   // The bar's items sit on the page's content line: the content width plus the bar's own inline padding on each side.
   // Its inline padding matches the Band's (spacing-5), so brand and button line up with the page text.
   bar: {paddingInlineStart: 'var(--spacing-5)', paddingInlineEnd: 'var(--spacing-5)', maxWidth: `calc(${CONTENT_WIDTH}px + 2 * var(--spacing-5))`, marginInlineStart: 'auto', marginInlineEnd: 'auto', width: '100%'},
@@ -66,15 +66,20 @@ function Brand({ctx, root}: {ctx: Ctx; root: string}) {
   );
 }
 
-// On the narrowest phones (below 360px) the name and the button do not both fit, so a CSS rule leaves the button out
-// of the bar; Support Productica stays in the footer and on the Home page.
+// On phones (below the theme's sm point, 640px) the name and the button do not both fit, so a CSS rule leaves the
+// button out of the bar; there Support Productica is the last item of the menu drawer (DrawerSupport).
 function SupportAction({ctx, root}: {ctx: Ctx; root: string}) {
   const isFull = useTopNavRenderMode() === 'default';
   return (
-    <HStack xstyle={s.from360}>
+    <HStack xstyle={s.fromSm}>
       <Button label={`Support ${ctx.short}`} variant="primary" size={isFull ? 'md' : 'sm'} href={`${root}support/`} />
     </HStack>
   );
+}
+
+function DrawerSupport({ctx, page, root}: {ctx: Ctx; page: PageInfo; root: string}) {
+  if (useTopNavRenderMode() !== 'drawer') return null;
+  return <TopNavItem label={`Support ${ctx.short}`} href={`${root}support/`} isSelected={page.here === 'support/'} />;
 }
 
 function Header({ctx, page, root}: {ctx: Ctx; page: PageInfo; root: string}) {
@@ -104,6 +109,7 @@ function Header({ctx, page, root}: {ctx: Ctx; page: PageInfo; root: string}) {
               <TopNavItem key={n.href} label={n.label} href={`${root}${n.href}`} isSelected={page.here === n.href} />
             ),
           )}
+          <DrawerSupport ctx={ctx} page={page} root={root} />
         </>
       }
       endContent={<SupportAction ctx={ctx} root={root} />}
