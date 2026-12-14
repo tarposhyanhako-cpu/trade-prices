@@ -1,40 +1,45 @@
 <!-- title: Data
 description: Long-run productivity data for Armenia from Productica, Institute for Competitiveness and Productivity: what is available now and what is being built. -->
-<section class="ph">
+<header class="pg">
   <div class="in">
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{root}}">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Data</span></nav>
     <h1>Data</h1>
     <p class="intro">A long-run productivity dataset for Armenia. Figures from {{prod_first}} are available now, and we are extending the series back to 1960.</p>
   </div>
-</section>
+  <nav class="secnav" aria-label="On this page"><div class="in"><ul>
+    <li><a href="#now">Available now</a></li>
+    <li><a href="#built">Being built</a></li>
+    <li><a href="#checks">How the data is checked</a></li>
+  </ul></div></nav>
+</header>
 
-<section class="sec">
+<section class="row-sec" id="now" aria-labelledby="now-h">
   <div class="in">
-    <div class="sh"><h2>Available now</h2></div>
-    {{data_table}}
+    <h2 id="now-h" class="sec-h">Available now</h2>
+    <div class="tw">{{data_table}}</div>
   </div>
 </section>
 
-<section class="sec paper">
-  <div class="in about">
-    <div>
-      <div class="sh"><h2>Being built: productivity since 1960</h2></div>
-      <p class="big">Productivity figures for Armenia before 1990 are not available today. We are rebuilding them.</p>
-      <ul class="plain">
-        <li>For 1960 to 1990 we use the statistical yearbooks of the Armenian SSR.</li>
-        <li>From 1990 we link them to Armstat data.</li>
-        <li>The series will cover labour productivity, total factor productivity and GDP per person, published as one series with a source note for each period.</li>
-      </ul>
+<section class="row-sec" id="built" aria-labelledby="built-h">
+  <div class="in ed">
+    <h2 id="built-h" class="ed-h">Being built: productivity since 1960</h2>
+    <div class="ed-b">
+      <p class="lede">Productivity figures for Armenia before 1990 are not available today. We are rebuilding them.</p>
+      <ol class="span" aria-label="Sources by period">
+        <li><span class="span-y">1960 to 1990</span><span class="span-t">The statistical yearbooks of the Armenian SSR.</span></li>
+        <li><span class="span-y">From 1990</span><span class="span-t">Armstat data, linked to the earlier series.</span></li>
+      </ol>
+      <p class="prose-s">The series will cover labour productivity, total factor productivity and GDP per person, published as one series with a source note for each period.</p>
     </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="in">
-    <div class="sh"><h2>How the data is checked</h2></div>
-    <ul class="plain">
-      <li>Every update runs automatic quality checks before it is published. If a check fails, the published page stays as it was.</li>
-      <li>The code and data are public on <a href="https://github.com/tarposhyanhako-cpu/trade-prices">GitHub</a>.</li>
-    </ul>
+<section class="row-sec" id="checks" aria-labelledby="checks-h">
+  <div class="in ed">
+    <h2 id="checks-h" class="ed-h">How the data is checked</h2>
+    <dl class="rows ed-b">
+      <div class="rw"><dt class="rw-n">Quality checks</dt><dd class="rw-t">Every update runs automatic quality checks before it is published. If a check fails, the published page stays as it was.</dd></div>
+      <div class="rw"><dt class="rw-n">Open code</dt><dd class="rw-t">The code and data are public on <a href="https://github.com/tarposhyanhako-cpu/trade-prices">GitHub</a>.</dd></div>
+    </dl>
   </div>
 </section>

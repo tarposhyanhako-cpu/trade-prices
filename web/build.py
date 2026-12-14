@@ -345,7 +345,7 @@ def header(root, here):
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
                        f'<p>Interactive data on Armenia\'s economy.</p>'
-                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in tools)}</div></div></li>')
+                       f'<a class="btn btn-inv" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in tools)}</div></div></li>')
             continue
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
