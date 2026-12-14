@@ -305,3 +305,10 @@ ul{margin:0}
 .qs li:last-child{border-bottom:1px solid var(--rule)}
 .plainsec p{font:400 20px/1.6 var(--serif);color:var(--text);max-width:68ch}
 .plainsec a{font-family:var(--sans);font-weight:600;font-size:18px}
+
+/* Board: hidden faces until members are named */
+.board,.body ul.board{list-style:none;padding:0;margin:20px 0 8px;display:flex;flex-wrap:wrap;gap:20px}
+.board li{margin:0}
+.board svg{display:block;width:80px;height:80px}
+.bd-bg{fill:#E3E7EC}.bd-fg{fill:#B7C0CC}
+@media(max-width:600px){.board,.body ul.board{gap:10px}.board svg{width:56px;height:56px}}
