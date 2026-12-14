@@ -4,7 +4,7 @@
 // web/build.py runs the second form at its end, with the facts it computed from the checked data.
 import * as esbuild from 'esbuild';
 import stylex from '@stylexjs/unplugin/esbuild';
-import {copyFileSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {copyFileSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
@@ -21,15 +21,8 @@ await esbuild.build({...common, entryPoints: ['src/render.tsx'], platform: 'node
 // 2. The browser script that hydrates the pages (same components, so the same StyleX classes).
 await esbuild.build({...common, entryPoints: ['src/client.tsx'], platform: 'browser', format: 'iife', minify: true, outfile: join(dist, 'client', 'client.js'),
   define: {'process.env.NODE_ENV': '"production"'}, plugins: [sx()]});
-// 3. One stylesheet: Astryx reset + components, the built Productica theme, the fonts, then the site's own StyleX rules.
-writeFileSync(join(dist, 'entry.css'), [
-  '@import "@astryxdesign/core/reset.css";',
-  '@import "@astryxdesign/core/astryx.css";',
-  '@import "../src/themes/productica/productica.css";',
-  '@import "../src/fonts.css";',
-  '@import "./render/stylex.css";',
-].join('\n'));
-await esbuild.build({absWorkingDir: here, entryPoints: [join(dist, 'entry.css')], bundle: true, minify: true, outfile: join(dist, 'site.css'),
+// 3. One stylesheet (src/site.css): Astryx reset + components, the built Productica theme and fonts, then the site's own StyleX rules.
+await esbuild.build({absWorkingDir: here, entryPoints: ['src/site.css'], bundle: true, minify: true, outfile: join(dist, 'site.css'),
   external: ['*.woff2'], logLevel: 'warning'});
 
 const [ctxPath, siteDir] = process.argv.slice(2);

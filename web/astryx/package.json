@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Productica institute pages built with the Astryx design system (alternative design, branch alt-astryx).",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@astryxdesign/cli": "0.7.24",
@@ -16,6 +17,10 @@
   },
   "devDependencies": {
     "@stylexjs/unplugin": "0.19.2",
-    "esbuild": "0.28.2"
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
   }
 }

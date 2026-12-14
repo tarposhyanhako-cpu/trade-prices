@@ -1,5 +1,4 @@
 // Runs in the browser: takes over the HTML that was rendered at build time, so the Tools menu and the phone menu work.
-import * as React from 'react';
 import {hydrateRoot} from 'react-dom/client';
 import {App} from './site/App';
 import {PAGES, type Ctx} from './site/ctx';

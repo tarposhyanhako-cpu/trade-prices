@@ -1,5 +1,4 @@
 // Runs at build time (node): writes the institute pages into site/ as static HTML made with Astryx components.
-import * as React from 'react';
 import {renderToString} from 'react-dom/server';
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';

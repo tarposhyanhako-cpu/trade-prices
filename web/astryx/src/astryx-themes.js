@@ -5,6 +5,7 @@
 
 import {producticaTheme as _astryxTheme0} from "./themes/productica/productica.js";
 import "./themes/productica/productica.css";
+import "./themes/productica/productica.fonts.css";
 
 export const themes = {
   "productica": _astryxTheme0,

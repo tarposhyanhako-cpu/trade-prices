@@ -1,11 +1,11 @@
-import * as React from 'react';
+import * as stylex from '@stylexjs/stylex';
 import {VStack, HStack} from '@astryxdesign/core/Stack';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Button} from '@astryxdesign/core/Button';
 import {List, ListItem} from '@astryxdesign/core/List';
-import {Table} from '@astryxdesign/core/Table';
+import {Table, pixel, proportional} from '@astryxdesign/core/Table';
 import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {Band} from '../Frame';
 import {PageHeader, P, Article, H2, Lead} from '../parts';
@@ -47,12 +47,7 @@ export function Reports({ctx, root}: Props) {
       <Band>
         <Article toc={[{id: 'published', label: 'Published'}, {id: 'series', label: 'Report series'}]}>
           <H2 id="published">Published</H2>
-          <EmptyState
-            title="No reports have been published yet."
-            headingLevel={3}
-            isCompact
-            actions={<Button label="See the productivity data" variant="secondary" href={`${root}data/`} />}
-          />
+          <Text as="p" color="secondary">No reports have been published yet.</Text>
           <H2 id="series">Report series</H2>
           <Lead lead="Armenia's productivity.">
             How productive Armenia's economy is, how this has changed over time, and how it compares with its neighbours and with other markets. Based on our <Link href={`${root}data/`} hasUnderline>productivity data</Link>.
@@ -66,41 +61,75 @@ export function Reports({ctx, root}: Props) {
   );
 }
 
-function DataTable({rows}: {rows: DataRow[]}) {
-  if (!rows.length) return <EmptyState title="The datasets will be listed here soon." isCompact />;
+// Responsive contract (Table docs, "Phone-first page"): from the theme's md point (768px) the datasets are a Table;
+// below it the same rows are a List with dividers. Both are rendered; a StyleX display rule picks one at first paint.
+const dt = stylex.create({
+  wide: {display: {default: 'none', '@media (min-width: 768px)': 'block'}},
+  narrow: {display: {default: 'block', '@media (min-width: 768px)': 'none'}},
+});
+
+function Downloads({row}: {row: DataRow}) {
+  if (!row.downloads.length) return null;
   return (
-    <Table
-      data={rows}
-      idKey="href"
-      verticalAlign="top"
-      columns={[
-        {key: 'name', header: 'Dataset', width: 180, renderCell: (r: DataRow) => <Link href={r.href} hasUnderline weight="semibold">{r.name}</Link>},
-        {
-          key: 'covers', header: 'What it covers',
-          renderCell: (r: DataRow) => (
-            <VStack gap={1}>
-              <Text>{r.covers}</Text>
-              {r.downloads.length ? (
-                <HStack gap={2} wrap="wrap">
-                  <Text>Download:</Text>
-                  {r.downloads.map(d => <Link key={d.href} href={d.href} hasUnderline>{d.label}</Link>)}
-                </HStack>
-              ) : null}
-            </VStack>
-          ),
-        },
-        {key: 'source', header: 'Source', width: 220},
-        {key: 'latest', header: 'Latest data', width: 130},
-      ]}
-    />
+    <HStack gap={2} wrap="wrap">
+      <Text>Download:</Text>
+      {row.downloads.map(d => <Link key={d.href} href={d.href} hasUnderline>{d.label}</Link>)}
+    </HStack>
+  );
+}
+
+function DataTable({rows}: {rows: DataRow[]}) {
+  const empty = <EmptyState title="The datasets will be listed here soon." isCompact />;
+  return (
+    <>
+      <VStack xstyle={dt.wide}>
+        <Table
+          data={rows}
+          idKey="href"
+          verticalAlign="top"
+          emptyState={empty}
+          columns={[
+            {key: 'name', header: 'Dataset', width: pixel(160), renderCell: (r: DataRow) => <Link href={r.href} hasUnderline weight="semibold">{r.name}</Link>},
+            {key: 'covers', header: 'What it covers', width: proportional(2, {minWidth: 280}),
+             renderCell: (r: DataRow) => <VStack gap={1}><Text>{r.covers}</Text><Downloads row={r} /></VStack>},
+            {key: 'source', header: 'Source', width: proportional(1, {minWidth: 200})},
+            {key: 'latest', header: 'Latest data', width: pixel(140)},
+          ]}
+        />
+      </VStack>
+      <VStack xstyle={dt.narrow}>
+        {rows.length ? (
+          <List hasDividers edge="flush" density="spacious">
+            {rows.map(r => (
+              <ListItem
+                key={r.href}
+                align="start"
+                label={<Link href={r.href} hasUnderline weight="semibold">{r.name}</Link>}
+                description={
+                  <VStack gap={2}>
+                    <Text>{r.covers}</Text>
+                    <Downloads row={r} />
+                    <Text type="supporting" color="secondary">{`Source: ${r.source}`}</Text>
+                    <Text type="supporting" color="secondary">{`Latest data: ${r.latest}`}</Text>
+                  </VStack>
+                }
+              />
+            ))}
+          </List>
+        ) : empty}
+      </VStack>
+    </>
   );
 }
 
 export function Data({ctx, root}: Props) {
-  const first = ctx.prod ? ctx.prod.first : 1990;
+  // The intro names the first year of the data, so it shows only when the productivity data was built in this run.
+  const intro = ctx.prod
+    ? `A long-run productivity dataset for Armenia. Figures from ${ctx.prod.first} are available now, and we are extending the series back to 1960.`
+    : undefined;
   return (
     <>
-      <PageHeader root={root} title="Data" intro={`A long-run productivity dataset for Armenia. Figures from ${first} are available now, and we are extending the series back to 1960.`} />
+      <PageHeader root={root} title="Data" intro={intro} />
       <Band>
         <VStack gap={4}>
           <Heading level={2}>Available now</Heading>

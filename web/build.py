@@ -571,6 +571,31 @@ shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_
 # ---------- 3b. Astryx version of the institute pages (branch alt-astryx) ----------
 # The pages written above from web/pages/ are replaced by the same pages built with the Astryx design system
 # (web/astryx/). This script hands over only facts it has already computed from the checked data.
+PHOTO_URL = ("https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Mount_Ararat_and_the_Yerevan_skyline_in_spring_%2850mm%29.jpg/"
+             "{w}px-Mount_Ararat_and_the_Yerevan_skyline_in_spring_%2850mm%29.jpg")
+
+
+def astryx_photo():
+    """The home photo (Serouj Ourishian, CC BY 4.0) is copied into the site, so the page does not depend on Wikimedia.
+    If it cannot be downloaded in this run, the page links to Wikimedia as before."""
+    import urllib.request
+    out = os.path.join(SITE, "assets", "photos")
+    os.makedirs(out, exist_ok=True)
+    try:
+        for w in (1920, 3840):
+            f = os.path.join(out, f"ararat-{w}.jpg")
+            if not os.path.exists(f):
+                req = urllib.request.Request(PHOTO_URL.format(w=w), headers={"User-Agent": "site-build/1.0"})
+                data = urllib.request.urlopen(req, timeout=60).read()
+                if len(data) < 50000 or data[:2] != b"\xff\xd8":
+                    raise ValueError("not a JPEG")
+                open(f, "wb").write(data)
+        return {"local": True, "w1920": "assets/photos/ararat-1920.jpg", "w3840": "assets/photos/ararat-3840.jpg"}
+    except Exception as e:
+        note("home photo not copied, the page links to Wikimedia: " + str(e)[:120])
+        return {"local": False, "w1920": PHOTO_URL.format(w=1920), "w3840": PHOTO_URL.format(w=3840)}
+
+
 def astryx_ctx():
     prod = None
     if PF:
@@ -586,7 +611,7 @@ def astryx_ctx():
                                f"for Armenia and {PF['countries'] - 1} other countries, yearly.",
                      "source": "Armstat, ILO, World Bank, Penn World Table and Maddison Project",
                      "latest": f"{PF['first']} to {PF['last']}", "downloads": dls})
-    return {"name": NAME, "descriptor": DESC, "full": FULL, "short": SHORT, "year": datetime.date.today().year,
+    return {"photo": astryx_photo(), "name": NAME, "descriptor": DESC, "full": FULL, "short": SHORT, "year": datetime.date.today().year,
             "nav": CFG["nav"], "tools": [dict(label=t["label"], href=t["href"], text=t["text"], updated=tool_updated(t)) for t in tools],
             "prod": prod, "dataRows": rows}
 

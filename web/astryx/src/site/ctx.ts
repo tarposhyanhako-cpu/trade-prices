@@ -4,6 +4,8 @@ export type Tool = {label: string; href: string; text: string; updated: string};
 export type NavItem = {label: string; href: string; menu?: string};
 export type Prod = {first: number; last: number; countries: number; y0: number; v0: number; y1: number; v1: number};
 export type DataRow = {href: string; name: string; covers: string; source: string; latest: string; downloads: {label: string; href: string}[]};
+/** The home photo: copied into site/assets/photos/ by web/build.py when it can download it, else the Wikimedia address. */
+export type Photo = {local: boolean; w1920: string; w3840: string};
 export type Ctx = {
   name: string;
   descriptor: string;
@@ -14,6 +16,7 @@ export type Ctx = {
   tools: Tool[];
   prod: Prod | null;
   dataRows: DataRow[];
+  photo: Photo;
 };
 export type PageId = 'home' | 'tools' | 'reports' | 'data' | 'events' | 'about' | 'support';
 export type PageInfo = {id: PageId; path: string; here: string; title: string; description: string};

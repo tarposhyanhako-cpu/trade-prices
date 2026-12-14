@@ -1,12 +1,16 @@
 import * as React from 'react';
+import * as stylex from '@stylexjs/stylex';
 import {Breadcrumbs, BreadcrumbItem} from '@astryxdesign/core/Breadcrumbs';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Stack';
+import {Grid} from '@astryxdesign/core/Grid';
+import {List, ListItem} from '@astryxdesign/core/List';
+import {Link} from '@astryxdesign/core/Link';
 import {Band} from './Frame';
 
 /** Top of every inner page: breadcrumb, title and one line of intro, on a plain grey band (as the Productivity Institute, Kiel and IFS do). */
-export function PageHeader({root, title, intro}: {root: string; title: string; intro: React.ReactNode}) {
+export function PageHeader({root, title, intro}: {root: string; title: string; intro?: React.ReactNode}) {
   return (
     <Band isMuted padding={8}>
       <VStack gap={4} maxWidth={760}>
@@ -15,33 +19,31 @@ export function PageHeader({root, title, intro}: {root: string; title: string; i
           <BreadcrumbItem isCurrent>{title}</BreadcrumbItem>
         </Breadcrumbs>
         <Heading level={1}>{title}</Heading>
-        <Text type="large" as="p">{intro}</Text>
+        {intro ? <Text type="large" as="p">{intro}</Text> : null}
       </VStack>
     </Band>
   );
 }
 
-/** Body copy: plain Text as a paragraph, per Astryx's layout guide (no props beyond the element). */
+/** Body copy: plain Text as a paragraph, per Astryx's layout guide. */
 export function P({children}: {children: React.ReactNode}) {
   return <Text as="p">{children}</Text>;
 }
 
-import * as stylex from '@stylexjs/stylex';
-import {List, ListItem} from '@astryxdesign/core/List';
-import {Link} from '@astryxdesign/core/Link';
-import {Grid} from '@astryxdesign/core/Grid';
-
-// Two unequal columns (a 220px "On this page" list and the text) that become one column on phones.
-// Astryx's Grid reflows equal tracks only, so this one rule is custom. Contract: >=900px two columns; below, the list sits above the text.
+// Responsive contract for article pages (About, Reports):
+//   from the theme's lg point (1024px): "On this page" list in a 220px column beside the text, sticky while the text scrolls;
+//   below it: one column, the list above the text.
+// Custom because Astryx's Grid only reflows equal tracks, and a LayoutPanel can only move with useMediaQuery,
+// which acts after the script runs; this is a static page, so the layout must be right at first paint.
 const s = stylex.create({
   article: {
     display: 'grid',
-    gridTemplateColumns: {default: 'minmax(0, 1fr)', '@media (min-width: 900px)': '220px minmax(0, 1fr)'},
+    gridTemplateColumns: {default: 'minmax(0, 1fr)', '@media (min-width: 1024px)': '220px minmax(0, 1fr)'},
     columnGap: 'var(--spacing-10)',
     rowGap: 'var(--spacing-6)',
     alignItems: 'start',
   },
-  toc: {position: {default: 'static', '@media (min-width: 900px)': 'sticky'}, top: 'var(--spacing-6)'},
+  toc: {position: {default: 'static', '@media (min-width: 1024px)': 'sticky'}, top: 'var(--spacing-6)'},
 });
 
 export function Article({toc, children}: {toc: {id: string; label: string}[]; children: React.ReactNode}) {

@@ -1,0 +1,7 @@
+/* The one stylesheet every institute page loads (bundled by build.mjs into site/assets/astryx/site.css):
+   Astryx's reset and component styles, the built Productica theme and its fonts, then the site's own few StyleX rules. */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "./themes/productica/productica.css";
+@import "./themes/productica/productica.fonts.css";
+@import "../dist/render/stylex.css";

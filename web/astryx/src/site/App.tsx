@@ -1,4 +1,3 @@
-import * as React from 'react';
 import {Frame} from './Frame';
 import {Home} from './pages/Home';
 import {Tools, Reports, Data, Events, About, Support} from './pages/Inner';
