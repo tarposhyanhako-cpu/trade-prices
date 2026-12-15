@@ -1,11 +1,12 @@
 """Armenia's edge: products where Armenia is strong, the product is complex,
 and world demand is growing. Source: UN Comtrade yearly data already in the
-trade-prices repo (data/compare), reporters' exports/imports to World."""
+trade-prices repo (data/compare), reporters' exports/imports to World.
 
 Run from the repository root:
   python3 edge/compute.py data/compare <out dir> <harmonized-system.csv>
   python3 edge/make_page.py <out dir> web/pages/data/edge/index.html web/pages/data/edge/armenia-export-edge.csv
 HS names: https://github.com/datasets/harmonized-system (data/harmonized-system.csv).
+"""
 import sys, json
 import numpy as np, pandas as pd
 
