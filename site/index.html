@@ -201,6 +201,10 @@ html .card,html .mapbox,html .morepanel,html .facts>div{border-radius:0;box-shad
 html .card{padding:24px 0 0;border-top:3px solid var(--text)}
 html .mapbox,html .morepanel{border:1px solid var(--line)}
 html .facts>div{background:none;border-top:1px solid var(--line);padding:12px 0 0}
+button:focus:not(:focus-visible){outline:none}
+/* phones: figures never break inside, and the download links are large enough to tap */
+.facts b,.price,.ct td.n{white-space:nowrap}
+#foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-left:-6px}
 </style>
 </head>
 <body>
@@ -263,7 +267,7 @@ const T={
   ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",
   showall:n=>`Բոլորը (${n})`,showless:"Քիչ",nodata:"Տվյալներ չկան",gap:m=>`ՄԱԿ-ը դեռ չունի այս ամիսների տվյալները՝ ${m}։ Դրանք հաշվարկում չկան։`,noprice:"Քաշ չկա",excl:"Բացառված է",
   method:"Մեթոդ՝ գին = արժեք ÷ քաշ։ Յուրաքանչյուր ապրանքի համար բացառվում են այն ամսական գրառումները, որոնց գինը միջնարժեքից 5 անգամ բարձր կամ ցածր է։",updated:"Թարմացվել է",dl:{month:"Ամիս",country:"Երկիր",value:"Արժեք, ԱՄՆ դոլար",kg:"Զուտ քաշ, կգ",price:"Գին, $/կգ",qty:"Քանակ",unit:"Միավոր",code:"ԱՏԳ ԱԱ ծածկագիր",product:"Ապրանք",flow:"Ուղղություն",period:"Ժամանակահատված",avg:"Միջին գին, $/կգ",total:"Ընդամենը",summary:"Ամփոփում",data:"Ամսական տվյալներ",src:"Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվություն։ Գին = արժեք ÷ քաշ։ Բացառված են միջնարժեքից 5 անգամ բարձր կամ ցածր գներով ամսական գրառումները։"},src:"Աղբյուր՝ ՄԱԿ Comtrade, ՀՀ ՊԵԿ",
-  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":Math.round(x).toLocaleString('hy-AM'),
+  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+"\u00a0մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+"\u00a0մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+"\u00a0հզր":Math.round(x).toLocaleString('hy-AM'),
   kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
  en:{brand:"Export and Import Price Monitor, Armenia",ph:"Product or HS code",export:"Export",import:"Import",
@@ -276,7 +280,7 @@ const T={
   ct_X:"Destinations",ct_M:"Origins",
   showall:n=>`All (${n})`,showless:"Fewer",nodata:"No data",gap:m=>`The UN has no data yet for ${m}. These months are not in the numbers.`,noprice:"No weight",excl:"Excluded",
   method:"Method: price = value ÷ weight. For each product, monthly records with a price more than 5 times above or below the median are left out.",updated:"Updated",dl:{month:"Month",country:"Country",value:"Value, USD",kg:"Net weight, kg",price:"Price, $/kg",qty:"Quantity",unit:"Unit",code:"HS code",product:"Product",flow:"Flow",period:"Period",avg:"Average price, $/kg",total:"Total",summary:"Summary",data:"Monthly data",src:"Source: UN Comtrade, reported by Armenia. Price = value ÷ weight. Monthly records with a price more than 5 times above or below the median are left out."},src:"Source: UN Comtrade, State Revenue Committee of Armenia",
-  vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+" bn":x>=1e6?(x/1e6).toFixed(1)+" m":x>=1e3?(x/1e3).toFixed(0)+" k":String(Math.round(x)),
+  vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+"\u00a0bn":x>=1e6?(x/1e6).toFixed(1)+"\u00a0m":x>=1e3?(x/1e3).toFixed(0)+"\u00a0k":String(Math.round(x)),
   kgfmt:x=>x>=1000?x/1000+" t":x+" kg",
   loc:"en-GB",units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
 };
@@ -420,7 +424,8 @@ function render(fit){
 /* ---------- filters ---------- */
 function setPeriod(a,b){from=a;to=b;render()}
 const janOf=i=>Math.max(0,i-(mabs(i)%12));
-function curLen(){const span=to-from+1;if([3,6,9,12].includes(span))return span;if(from===janOf(to))return 'ytd';if(from===0)return 'all';return span}
+let PL=null;  // the period button the reader chose last, so only that one is shown as selected
+function curLen(){if(PL!=null&&periodFor(PL,to)[0]===from)return PL;const span=to-from+1;if([3,6,9,12].includes(span))return span;if(from===janOf(to))return 'ytd';if(from===0)return 'all';return span}
 function periodFor(len,end){return len==='all'?[0,end]:len==='ytd'?[janOf(end),end]:[Math.max(0,end-len+1),end]}
 function initFilters(){
   $('endm').onchange=e=>{const[a,b]=periodFor(curLen(),+e.target.value);setPeriod(a,b)};
@@ -435,7 +440,7 @@ function fillFilterLabels(){
   $('cmp').innerHTML=[0,1,2].map(k=>`<option value="${k}">${t('cmp'+k)}</option>`).join('');
   $('minkg').innerHTML=[0,100,1000,10000].map(x=>`<option value="${x}">${x?t('below')(t('kgfmt')(x)):t('none')}</option>`).join('');
   $('pchips').innerHTML=[['p3',3],['p6',6],['p9',9],['p12',12],['pytd','ytd'],['pall','all']].map(([k,n])=>`<button data-n="${n}">${t(k)}</button>`).join('');
-  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset.n,len=isNaN(+d)?d:+d;const[a,e]=periodFor(len,to);setPeriod(a,e)});
+  $('pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset.n,len=isNaN(+d)?d:+d;PL=len;const[a,e]=periodFor(len,to);setPeriod(a,e)});
 }
 function syncFilters(){
   $('endm').value=to;$('cmp').value=cmpY;$('minkg').value=minKg;

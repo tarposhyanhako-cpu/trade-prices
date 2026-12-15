@@ -9,7 +9,7 @@ Everything runs in **R**:
 
 | Script | What it does |
 |---|---|
-| `R/fetch.R` | Downloads Armenia's monthly trade (all 6-digit products, all partners, exports and imports, from 2016) into `data/raw/<year>.csv.gz`. Only new months, plus the last 6 months again because data gets revised. |
+| `R/fetch.R` | Downloads Armenia's monthly trade (all 6-digit products, all partners, exports and imports, from 2016) into `data/raw/<year>.csv.gz`. These raw files are not kept in the repository (UN Comtrade allows publishing transformed data, not the raw records): the workflows keep them in the GitHub Actions cache, and if the cache is ever empty the download starts again from 2016 (about 260 calls). Only new months, plus the last 6 months again because data gets revised. |
 | `R/fetch_compare.R` | Downloads yearly trade of all reporting countries for the products Armenia trades (last 5 complete years, partners: World + Armenia's 20 main partners) into `data/compare/`. Stops at the free daily limit and continues the next day. |
 | `R/build.R` | Prepares the page data in `site/data/` (one file per product) and the Excel/CSV downloads. The page computes prices with the user's filters. |
 | `R/check.R` | Quality checks on the new build before it is published (see below). |

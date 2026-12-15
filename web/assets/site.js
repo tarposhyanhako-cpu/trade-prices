@@ -5,18 +5,21 @@
   var hd = (host && host.shadowRoot ? host.shadowRoot : document).querySelector('.hd');
   if (!hd) return;
   var dd = hd.querySelector('.dd'), btn = hd.querySelector('.dd-btn'), menuBtn = hd.querySelector('.menu-btn');
-  if (!dd || !btn || !menuBtn) return;
+  if (!menuBtn) return;
+  // With one tool, Tools is a plain link and there is no dropdown: the phone menu must still open.
+  var hasDD = !!(dd && btn);
   var wide = window.matchMedia('(min-width: 981px)');
   var hover = window.matchMedia('(hover: hover) and (min-width: 981px)');
   var t;
   function inside(e, el) { return (e.composedPath ? e.composedPath() : [e.target]).indexOf(el) >= 0 || el.contains(e.target); }
-  function setDD(open) { clearTimeout(t); dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  function setDD(open) { if (!hasDD) return; clearTimeout(t); dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
   function setNav(open) {
     hd.classList.toggle('nav-open', open); menuBtn.setAttribute('aria-expanded', open);
     menuBtn.textContent = open ? 'Close' : 'Menu';
     // On a phone the tools are listed as soon as the menu opens: one tap less.
     setDD(open);
   }
+  if (hasDD) {
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
     // With a mouse, hovering already opened the menu: a click then keeps it open instead of closing it.
@@ -30,16 +33,17 @@
   // A short wait before opening and closing, so the menu does not flash when the mouse only passes over it.
   dd.addEventListener('mouseenter', function () { if (hover.matches) { clearTimeout(t); t = setTimeout(function () { setDD(true); }, 120); } });
   dd.addEventListener('mouseleave', function () { if (hover.matches) { clearTimeout(t); t = setTimeout(function () { setDD(false); }, 250); } });
+  dd.addEventListener('focusout', function (e) { if (wide.matches && e.relatedTarget && !dd.contains(e.relatedTarget)) setDD(false); });
+  }
   document.addEventListener('click', function (e) {
-    if (wide.matches) { if (!inside(e, dd)) setDD(false); }
+    if (wide.matches) { if (hasDD && !inside(e, dd)) setDD(false); }
     else if (!inside(e, hd) && hd.classList.contains('nav-open')) setNav(false);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!wide.matches && hd.classList.contains('nav-open')) { setNav(false); menuBtn.focus(); }
-    else if (dd.classList.contains('open')) { setDD(false); btn.focus(); }
+    else if (hasDD && dd.classList.contains('open')) { setDD(false); btn.focus(); }
   });
-  dd.addEventListener('focusout', function (e) { if (wide.matches && e.relatedTarget && !dd.contains(e.relatedTarget)) setDD(false); });
   menuBtn.addEventListener('click', function () { setNav(!hd.classList.contains('nav-open')); });
   // Turning the screen or resizing the window starts from a closed menu.
   var reset = function () { setNav(false); };
