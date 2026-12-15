@@ -535,7 +535,10 @@ PAGES = os.path.join(WEB, "pages")
 written = []
 for dirpath, _, files in os.walk(PAGES):
     for f in files:
-        if not f.endswith(".html"):
+        if not f.endswith(".html"):   # files beside a page (for example a CSV download) are copied as they are
+            rel_f = os.path.relpath(os.path.join(dirpath, f), PAGES)
+            os.makedirs(os.path.dirname(os.path.join(SITE, rel_f)), exist_ok=True)
+            shutil.copyfile(os.path.join(dirpath, f), os.path.join(SITE, rel_f))
             continue
         rel = os.path.relpath(os.path.join(dirpath, f), PAGES).replace(os.sep, "/")
         here = rel[:-len("index.html")] if rel.endswith("index.html") else rel
