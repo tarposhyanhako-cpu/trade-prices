@@ -395,16 +395,27 @@ def header(root, here):
 
 
 def footer(root):
-    tl = "".join(f'<li><a href="{tool_url(root, t)}">{E(t["label"])}</a></li>' for t in menu_tools)
-    one = len(menu_tools) <= 1   # a single tool: no Tools column, the Tools page sits in the Institute list
-    nl = "".join(f'<li><a href="{root}{n["href"]}">{E(n["label"])}</a></li>' for n in CFG["nav"] if one or n.get("menu") != "tools")
+    # Brand and mission on the left, then three short link lists and the contact details (as Bruegel and PIIE do).
+    href = {n["href"]: n["label"] for n in CFG["nav"]}
+    def lst(title, items):
+        li = "".join(f'<li><a href="{root}{h}">{E(l)}</a></li>' for h, l in items)
+        return f'<div><p class="ft-h">{title}</p><ul>{li}</ul></div>'
+    work = [(h, href[h]) for h in ("reports/", "data/", "tools/") if h in href]
+    media = [(h, href[h]) for h in ("events/", "podcasts/", "blog/") if h in href]
+    known = {h for h, _ in work + media} | {"about/"}
+    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding")]
+            + [(h, l) for h, l in href.items() if h not in known])
+    mail = f'<a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a>' if CFG.get("email") else ""
     return (
-        f'<footer class="ft"><div class="in ft-top{" ft-2" if one else ""}">'
-        f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
-        + ("" if one else f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>') +
-        f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
-        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}'
-        f'<a href="{root}imprint/">Imprint</a><a href="{root}privacy/">Privacy</a></div></footer>')
+        f'<footer class="ft"><div class="in ft-top">'
+        f'<div class="ft-brand">{wordmark("logo-inv").replace("{root}", root or "./")}'
+        f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, fact-based research, data and debate.</p>'
+        f'<a class="btn-sq ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
+        + lst("Our work", work) + lst("Events and media", media) + lst("Institute", inst) +
+        f'<div><p class="ft-h">Contact</p><address class="ft-ad">{mail}<span>Azatutyan Street, 2nd Line</span>'
+        f'<span>Jrvezh 2227, Kotayk Province</span><span>Armenia</span></address></div>'
+        f'</div><div class="in ft-base"><span>© {datetime.date.today().year} {E(FULL)}</span>'
+        f'<span class="ft-legal"><a href="{root}imprint/">Imprint</a><a href="{root}privacy/">Privacy</a></span></div></footer>')
 
 
 # ---------- the site header on every tool page ----------
