@@ -489,7 +489,7 @@ def releases(root):
                       "Output per hour, per worker and per person, capital per hour and total factor productivity."))
     if RT:
         items.append((RT["built"], "Dataset", "rates/",
-                      f"Dram exchange rates at banks and exchange points, {RT['first'][:4]} to {RT['last'][:4]}",
+                      f"Dram Strength Monitor, {RT['first'][:4]} to {RT['last'][:4]}",
                       f"Buy and sell rates for {RT['days']:,} days, rebuilt from copies of rate.am saved by the Internet Archive."))
     items.sort(key=lambda r: r[0], reverse=True)
     return "".join(
@@ -552,7 +552,7 @@ def data_table(root):
     if RT and False:
         dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
-        rows.append((f"{root}rates/?lang=en", "Dram exchange rates",
+        rows.append((f"{root}rates/?lang=en", "Dram Strength Monitor",
                      f"Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks (cash and non-cash) "
                      f"and exchange points, {RT['days']:,} days from {fmt_date(RT['first'])}, about one day a week, with monthly averages."
                      f"{f'<br>Download:{dl}' if dl else ''}",
