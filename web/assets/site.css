@@ -587,3 +587,21 @@ div.tool1:hover .tool1-t{text-decoration:none}
   .ed-fig{overflow-x:auto}.ed-ch{min-width:760px}
 }
 .ph .intro+.intro{margin-top:16px}
+
+/* Footer: brand and mission, three link lists, contact; legal line below */
+.ft{padding-top:72px}
+.ft-top,.ft-top.ft-2{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:48px;padding-top:0;padding-bottom:64px}
+.ft-top>:first-child{grid-column:auto}
+.ft-m{font:400 17px/1.55 var(--serif);color:#D5DCE7;margin:24px 0 28px;max-width:360px}
+.ft .ft-btn{background:#fff;color:var(--navy)}
+.ft .ft-btn:hover{background:#DDE4EE;color:var(--navy)}
+.ft-h{color:#93A3BA;margin-bottom:14px}
+.ft li{margin-bottom:4px}
+.ft li a,.ft-ad a{font-size:16px}
+.ft-ad{font-style:normal;display:grid;gap:4px;font-size:16px;line-height:1.5;color:#B9C4D3}
+.ft-ad a{display:inline-block;padding:4px 0;margin-bottom:8px;text-decoration:none;white-space:nowrap}
+.ft-ad a:hover{text-decoration:underline}
+.ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;padding-bottom:28px}
+.ft-base a{margin-left:0}.ft-legal{display:flex;gap:24px}
+@media (max-width:1100px){.ft-top,.ft-top.ft-2{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}.ft-top>.ft-brand{grid-column:1/-1}.ft-m{max-width:520px}}
+@media (max-width:700px){.ft{padding-top:48px}.ft-top,.ft-top.ft-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding-bottom:40px}}
