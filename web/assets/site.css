@@ -543,3 +543,4 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
   .ab-do .wc-a{aspect-ratio:4/3}
 }
 @media (max-width:420px){.ab-do .wc-a{aspect-ratio:4/5}}
+.bd-s{fill:none;stroke:#6F80FF;stroke-width:3}

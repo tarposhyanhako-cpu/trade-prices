@@ -319,9 +319,9 @@ def chart_rates(w=400, h=230):
 
 # ---------- shared parts ----------
 def wordmark(cls=""):
-    # The logo: a ring with a small wedge, like a dial (Jigyar's choice, 13 Dec 2026). Colours come from the CSS.
-    mark = ('<svg class="mk" viewBox="0 0 60 60" aria-hidden="true"><circle class="mk-r" cx="30" cy="30" r="25" fill="none" stroke-width="5"/>'
-            '<path class="mk-w" d="M30,30 L30,11 A19,19 0 0 1 40.07,13.89 Z"/></svg>')
+    # The logo: a ring whose wedge is a blue segment of the ring itself (Jigyar's choice, 15 Dec 2026). Colours come from the CSS.
+    mark = ('<svg class="mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.75,18.97 A23.5,23.5 0 1 1 28.36,6.56" fill="none" stroke-width="9"/>'
+            '<path class="mk-w" d="M31.95,2.07 A28,28 0 0 1 52.65,13.54 L45.37,18.83 A19,19 0 0 0 31.33,11.05 Z"/></svg>')
     if DESC:   # name on the first line, what it is on the second
         return (f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm wm2"><span class="wm-n">{E(NAME)}</span>'
                 f'<span class="wm-d">{E(DESC)}</span></span></a>')
