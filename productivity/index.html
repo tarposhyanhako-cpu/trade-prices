@@ -20,20 +20,22 @@ a{color:var(--ink)}
 .lang{margin-left:auto;display:flex;gap:6px}
 .lang button{border:1px solid #fff;background:none;color:#fff;font-size:16px;padding:4px 14px;border-radius:980px;cursor:pointer}
 .lang button.on{background:#fff;color:#000}
-.hero{max-width:760px;margin:0 auto;padding:40px 24px 56px}
+.hero{max-width:1140px;margin:0 auto;padding:40px 24px 56px}
+.hero>*{max-width:860px}
 .maxn{font-size:16px;font-weight:600;align-self:center}
 .crumb{font-size:16px;margin-bottom:26px}
 .title{font-size:clamp(18px,6.1vw,48px);line-height:1.1;margin:0 0 20px;overflow-wrap:break-word}
 .stand{font-size:21px;line-height:1.5;margin:0 0 28px}
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:17px;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;border:1.5px solid #fff;padding:7px 18px;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:none;color:#fff;cursor:pointer}
 .pill:hover{background:#fff;color:#000}
 .cite{display:none;margin-top:18px;border:1.5px solid #fff;padding:14px 18px;font-size:17px}
 .cite.on{display:block}
 /* reading column */
-.col{max-width:760px;margin:0 auto;padding:48px 24px 10px}
-.wide{max-width:1000px;margin:0 auto;padding:0 24px}
+.col{max-width:1140px;margin:0 auto;padding:48px 24px 10px}
+.col p,.col li{max-width:760px}
+.wide{max-width:1140px;margin:0 auto;padding:0 24px}
 .box p{margin:6px 0}
 h2.head{font-size:38px;line-height:1.15;margin:56px 0 16px;overflow-wrap:anywhere}
 h3.head{font-size:27px;line-height:1.2;margin:30px 0 10px}
@@ -268,7 +270,7 @@ function hover(box,W,H,p,X,Y,xs,ids,get,fv){
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')out()});HOUT=e=>{if(!svg.contains(e.target))out()};
 }
 function lineChart(){
-  const W=Math.min(1000,$('line').clientWidth||900),H=W<560?300:380;
+  const W=Math.min(1140,$('line').clientWidth||900),H=W<560?300:380;
   const ids=[HOME,...SEL],ys=D.years;let mx=0;ids.forEach(i=>ys.forEach(y=>{const v=val(i,y);if(v!=null&&v>mx)mx=v}));mx=mx*1.08||1;
   const tk=axis(mx),p={l:padL(tk,W),r:26,t:14,b:30};
   const X=y=>p.l+(y-ys[0])/(ys.at(-1)-ys[0])*(W-p.l-p.r),Y=v=>H-p.b-v/tk.at(-1)*(H-p.t-p.b);

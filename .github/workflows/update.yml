@@ -37,6 +37,20 @@ jobs:
           use-public-rspm: true
       - name: Install R packages
         run: Rscript -e 'install.packages(c("httr2", "jsonlite", "data.table", "openxlsx", "R.utils"))'
+      - name: Raw UN Comtrade files (kept in the Actions cache, not in the public repository)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: comtrade-raw-${{ github.run_id }}
+          restore-keys: comtrade-raw-
+      - name: If the cache is empty, take the raw files from the last commit that still held them
+        run: |
+          if ! ls data/raw/*.csv.gz >/dev/null 2>&1; then
+            git fetch -q --depth=400 origin main
+            c=$(git rev-list -1 origin/main -- data/raw)
+            if [ -n "$c" ]; then git checkout "$c^" -- data/raw && git rm -r -q --cached data/raw; fi
+          fi
+          ls data/raw 2>/dev/null || echo "No raw files: the download step fetches every month."
 
       - name: Download new months from UN Comtrade
         id: fetch
@@ -73,13 +87,19 @@ jobs:
             git add data
             msg="Weekly update $(date -u +%Y-%m-%d): checks passed"
           else
-            git checkout -- data/raw data/fetch_log.json 2>/dev/null || true
+            git checkout -- data/fetch_log.json 2>/dev/null || true   # the cache below keeps the last checked raw files
             git add data/qc/last_run.json data/qc/report.md
             msg="Weekly update $(date -u +%Y-%m-%d): checks failed, page not changed"
           fi
           git commit -m "$msg" || echo "Nothing to save"
           git pull --rebase -X theirs && git push
 
+      - name: Keep the checked raw files for the next run
+        if: steps.qc.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: comtrade-raw-${{ github.run_id }}
       - name: Tell the owner (GitHub issue)
         if: always()
         env:

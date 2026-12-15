@@ -100,14 +100,40 @@ fwrite(m[, .(month, series, currency, days, organisations = orgs, buy = r2(buy),
              spread_pct = round(spread_pct, 3), cba = r2(cba))], file.path(PUB, "months.csv"))
 fwrite(d[, .(day, series, currency, organisations = orgs, buy, sell, best_buy, best_sell, cba = r2(cba))], file.path(PUB, "days.csv"))
 
+# English names for the English page: the newest name the organisation has on rate.am's English pages
+# (a name without Armenian or Russian letters); otherwise its Armenian or Russian name written in Latin letters.
+translit <- function(x) {
+  x <- gsub("\u0548\u0582", "u", x); x <- gsub("\u0578\u0582", "u", x); x <- gsub("\u0587", "ev", x)
+  hy <- c("\u0531"="A","\u0532"="B","\u0533"="G","\u0534"="D","\u0535"="E","\u0536"="Z","\u0537"="E","\u0538"="Y","\u0539"="T","\u053A"="Zh",
+          "\u053B"="I","\u053C"="L","\u053D"="Kh","\u053E"="Ts","\u053F"="K","\u0540"="H","\u0541"="Dz","\u0542"="Gh","\u0543"="Ch","\u0544"="M",
+          "\u0545"="Y","\u0546"="N","\u0547"="Sh","\u0548"="O","\u0549"="Ch","\u054A"="P","\u054B"="J","\u054C"="R","\u054D"="S","\u054E"="V",
+          "\u054F"="T","\u0550"="R","\u0551"="Ts","\u0552"="V","\u0553"="P","\u0554"="Q","\u0555"="O","\u0556"="F",
+          "\u0410"="A","\u0411"="B","\u0412"="V","\u0413"="G","\u0414"="D","\u0415"="E","\u0401"="Yo","\u0416"="Zh","\u0417"="Z","\u0418"="I",
+          "\u0419"="Y","\u041A"="K","\u041B"="L","\u041C"="M","\u041D"="N","\u041E"="O","\u041F"="P","\u0420"="R","\u0421"="S","\u0422"="T",
+          "\u0423"="U","\u0424"="F","\u0425"="Kh","\u0426"="Ts","\u0427"="Ch","\u0428"="Sh","\u0429"="Shch","\u042A"="","\u042B"="Y","\u042C"="",
+          "\u042D"="E","\u042E"="Yu","\u042F"="Ya")
+  low <- setNames(tolower(hy), tolower(names(hy)))
+  low[c("\u0581")] <- "ts"   # lower-case forms not covered by tolower() in every locale
+  map <- c(hy, low)
+  vapply(strsplit(x, ""), function(ch) paste0(ifelse(ch %in% names(map), map[ch], ch), collapse = ""), "")
+}
+latin <- function(x) !grepl("[\u0531-\u0587\u0400-\u04FF]", x, perl = TRUE)
+clean <- function(x) trimws(gsub('"+', '"', gsub("\\s+", " ", x)))
+nm <- unique(a[, .(org_code, org = clean(org), day)])[order(-day)]
+en_names <- nm[latin(org), .(en = org[1]), by = org_code]
+name_en <- function(code, org) {
+  e <- en_names$en[match(code, en_names$org_code)]
+  ifelse(is.na(e), clean(translit(clean(org))), e)
+}
+
 # the latest day of each series: every organisation's rates, as rate.am showed them
 latest <- lapply(SERIES, function(s) {
   x <- a[series == s]
   if (!nrow(x)) return(NULL)
   ld <- max(d[series == s]$day)
   x <- x[day == ld]
-  w <- dcast(x, org ~ currency, value.var = c("buy", "sell"))
-  list(day = format(ld), cba = lapply(split(d[series == s & day == ld]$cba, d[series == s & day == ld]$currency), function(v) if (is.na(v)) NULL else round(v, 3)),
+  w <- dcast(x, org + org_code ~ currency, value.var = c("buy", "sell"))
+  list(day = format(ld), en = name_en(w$org_code, w$org), cba = lapply(split(d[series == s & day == ld]$cba, d[series == s & day == ld]$currency), function(v) if (is.na(v)) NULL else round(v, 3)),
        rows = lapply(seq_len(nrow(w)), function(i) c(list(w$org[i]), lapply(CUR, function(cc) {
          b <- w[[paste0("buy_", cc)]][i]; sl <- w[[paste0("sell_", cc)]][i]
          if (is.null(b) || is.na(b)) NULL else c(b, sl) }))))
