@@ -1,13 +1,13 @@
 # Official dram rates of the Central Bank of Armenia (CBA) for every day that has bank or exchange point rates
 # in data/rates/archive/rows/, so the rates page can show the official rate next to the market rates.
 # Saved in data/rates/cba.csv (asked_day, rate_day, currency, amount, rate). Only days not saved before are asked.
-# The CBA service is the one the city prices already use (R/city_fx.R). A day without a CBA rate (weekend, holiday)
+# The CBA service helpers are in R/cba_fx.R. A day without a CBA rate (weekend, holiday)
 # takes the rate of the closest earlier day, and rate_day says which day that was.
 #
 # Settings (environment): RATES_CBA_MAX_MINUTES (default 60); RATES_CBA_PAUSE (default 0.5) seconds between calls.
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages(library(data.table))
-source(file.path("R", "city_fx.R"))
+source(file.path("R", "cba_fx.R"))
 
 KEEP <- c("USD", "EUR", "RUB", "GEL", "GBP")
 OUT <- file.path("data", "rates", "cba.csv")

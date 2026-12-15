@@ -547,3 +547,6 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 .tool1-next{margin-top:64px;padding-top:64px;border-top:1px solid var(--rule)}
 div.tool1:hover img{transform:none}
 div.tool1:hover .tool1-t{text-decoration:none}
+.legal h2{font-size:22px;margin:32px 0 8px}.legal h2:first-child{margin-top:0}.legal p{max-width:68ch}
+.todo{background:#FFF3B0;padding:0 4px}
+.ft-base a{color:inherit;margin-left:20px}
