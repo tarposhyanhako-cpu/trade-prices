@@ -266,7 +266,7 @@ const T={
   vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+" մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+" մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+" հզր":Math.round(x).toLocaleString('hy-AM'),
   kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
- en:{brand:"What Armenia earns and pays in world trade",ph:"Product or HS code",export:"Export",import:"Import",
+ en:{brand:"Export and import prices, Armenia",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
   value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
   p3:"3 months",p6:"6 months",p9:"9 months",p12:"12 months",pytd:"Since January",pall:"All",endm:"Last month",cmp:"Compare",cmp0:"Do not compare",cmp1:"Same months 1 year earlier",cmp2:"Same months 2 years earlier",chgcol:"Change",newm:"new",nocmp:"No data that far back, so no comparison.",gapc:(a,b)=>`The UN has no data yet for ${a}. For a fair comparison, ${b} is left out too.`,only:(m)=>`In this period there was trade only in ${m}.`,onlyn:(n,k)=>`There was trade in only ${n} of ${k} months.`,outliers:"Without extreme prices",more_f:"More",

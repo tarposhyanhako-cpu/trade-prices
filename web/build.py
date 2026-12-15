@@ -477,7 +477,7 @@ def releases(root):
     items = []
     if TR:
         items.append((TR["built"], "Data update", "trade/",
-                      f"What Armenia earns and pays in world trade: UN Comtrade data to {fmt_month(TR['latest'])}",
+                      f"Export and import prices: UN Comtrade data to {fmt_month(TR['latest'])}",
                       f"Average prices for {TR['n']:,} products, by partner country, monthly from {fmt_month(TR['first'])}."))
     if CT:
         items.append((CT["built"], "Data update", "city/",
@@ -489,7 +489,7 @@ def releases(root):
                       "Output per hour, per worker and per person, capital per hour and total factor productivity."))
     if RT:
         items.append((RT["built"], "Dataset", "rates/",
-                      f"The dram and the cost of foreign currency, {RT['first'][:4]} to {RT['last'][:4]}",
+                      f"Dram exchange rates at banks and exchange points, {RT['first'][:4]} to {RT['last'][:4]}",
                       f"Buy and sell rates for {RT['days']:,} days, rebuilt from copies of rate.am saved by the Internet Archive."))
     items.sort(key=lambda r: r[0], reverse=True)
     return "".join(
@@ -541,7 +541,7 @@ def data_table(root):
                      f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<br>Download:{dl}' if dl else ''}",
                      "Armstat, ILO, World Bank, Penn World Table and Maddison Project", f"{PF['first']} to {PF['last']}"))
     if TR and False:   # Jigyar, 13 Dec 2026: the Data page lists only the productivity data for now
-        rows.append((f"{root}trade/?lang=en", "What Armenia earns and pays in world trade",
+        rows.append((f"{root}trade/?lang=en", "Export and import prices",
                      f"Average prices (value divided by quantity) for {TR['n']:,} six-digit products that Armenia exports or imports, "
                      f"by partner country, monthly from {fmt_month(TR['first'])}.<br>Excel and CSV downloads are in the tool.",
                      "UN Comtrade", f"{fmt_month(TR['latest'])}"))
@@ -552,7 +552,7 @@ def data_table(root):
     if RT and False:
         dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
-        rows.append((f"{root}rates/?lang=en", "The dram and the cost of foreign currency",
+        rows.append((f"{root}rates/?lang=en", "Dram exchange rates",
                      f"Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks (cash and non-cash) "
                      f"and exchange points, {RT['days']:,} days from {fmt_date(RT['first'])}, about one day a week, with monthly averages."
                      f"{f'<br>Download:{dl}' if dl else ''}",
