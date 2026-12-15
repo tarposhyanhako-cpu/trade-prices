@@ -23,6 +23,14 @@
       "href": "events/"
     },
     {
+      "label": "Podcasts",
+      "href": "podcasts/"
+    },
+    {
+      "label": "Blog",
+      "href": "blog/"
+    },
+    {
       "label": "About",
       "href": "about/"
     }
@@ -38,20 +46,17 @@
       "label": "Productivity",
       "href": "productivity/",
       "icon": "productivity",
-      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries."
-    },
-    {
-      "label": "City prices",
-      "href": "city/",
-      "icon": "city",
-      "text": "What everyday goods and services cost in Yerevan compared with 31 other cities."
+      "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries.",
+      "kind": "dataset"
     },
     {
       "label": "Dram exchange rates",
       "href": "rates/",
       "icon": "rates",
-      "text": "Buy and sell rates of the dram at banks and exchange points since 2009, rebuilt from copies of rate.am saved by the Internet Archive."
+      "text": "Buy and sell rates of the dram at banks and exchange points since 2009, rebuilt from copies of rate.am saved by the Internet Archive.",
+      "kind": "dataset"
     }
   ],
-  "email_note": "Placeholder: not shown on the site until an address exists."
+  "email_note": "Placeholder: not shown on the site until an address exists.",
+  "tools_note": "kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
 }
