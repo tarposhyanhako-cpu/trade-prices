@@ -322,8 +322,6 @@ ul{margin:0}
 /* Board: hidden faces until members are named */
 .board,.body ul.board{list-style:none;padding:0;margin:20px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:720px}
 .board li{margin:0}
-.board svg{display:block;width:100%;height:auto}
-.bd-bg{fill:#E3E7EC}.bd-fg{fill:#B7C0CC}
 @media(max-width:600px){.board,.body ul.board{grid-template-columns:repeat(2,1fr);gap:12px}}
 
 /* What we do: three columns with a photo each */
@@ -411,14 +409,13 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 .tools4 a>img,.dc>img{clip-path:inset(0)}
 @media (prefers-reduced-motion:reduce){.tools4 img,.dc img{transition:none}.tools4 a:hover img,.dc:hover img{transform:none}}
 
-/* Board: four portraits drawn in the line of the logo (ring and wedge), until members are named */
-.board,.body ul.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:none;margin:28px 0 8px}
-.board svg{display:block;width:100%;height:auto}
-.bd-bg{fill:var(--navy-d)}
-.bd-ln{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
-.bd-w{fill:#6F80FF}
-.bd-n{font:600 20px/1.3 var(--serif);color:var(--navy);margin:16px 0 4px}
+/* Board: four light cards with the logo mark, until members are named */
+.board,.body ul.board{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:none;margin:40px 0 8px}
+.board li{margin:0;background:#F2F4F6;border-radius:12px;aspect-ratio:4/5;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.board .bd-mk{display:block;width:56px;height:56px}
+.bd-n{font:600 24px/1.2 var(--serif);color:var(--navy);margin:0 0 6px}
 .bd-r{font:400 16px/1.4 var(--sans);color:var(--mute);margin:0}
+@media(max-width:1100px){.board li{padding:20px}.bd-n{font-size:20px}}
 @media(max-width:760px){.board,.body ul.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 
 /* Unslop pass: sentence case labels, no wide tracking, calmer weights */
@@ -457,7 +454,8 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 .wm2 .wm-d{white-space:nowrap;max-width:none}
 @media (max-width:420px){.hd .wm2 .wm-d{display:none}}
 .btn-sq,.menu-btn,.bd-n,.bd-r{white-space:nowrap}
-@media (max-width:600px){.bd-n{font-size:17px;margin-top:12px}.bd-r{font-size:14px}}
+@media (max-width:600px){.board li{padding:16px;aspect-ratio:1/1}.board .bd-mk{width:40px;height:40px}.bd-n{font-size:17px}.bd-r{font-size:14px}}
+@media (max-width:360px){.board li{padding:12px}.bd-n{font-size:15px}.bd-r{font-size:13px}}
 @media (min-width:620px) and (max-width:860px){.tools4.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tools4.t3 span{font-size:17px}}
 @media (min-width:561px) and (max-width:980px){.ft-top>:first-child{grid-column:1/-1}}
 
