@@ -153,7 +153,8 @@ def load_prod():
         yrs = sorted(y for y in ph["ARM"] if y in ph["USA"])
         if len(yrs) < 5:
             return None
-        return {"ph": ph, "names": names, "ratio": [(y, 100 * ph["ARM"][y] / ph["USA"][y]) for y in yrs],
+        isos = sorted({r["iso3"] for r in rows})
+        return {"all": {c: series(c, "gdp_per_hour_ppp") for c in isos}, "ph": ph, "names": names, "ratio": [(y, 100 * ph["ARM"][y] / ph["USA"][y]) for y in yrs],
                 "countries": len(names), "first": min(int(r["year"]) for r in rows), "last": max(int(r["year"]) for r in rows)}
     except Exception as e:
         note("productivity figures skipped: " + str(e))
@@ -328,6 +329,137 @@ def wordmark(cls=""):
     if NAME.lower().startswith("institute for "):
         return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(NAME[:13])}</span><span>{E(NAME[14:])}</span></span></a>'
     return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(NAME)}</span></span></a>'
+
+
+def _rates_monthly():
+    # Median cash sell rate of banks per month, US dollar and euro, from the archived rate.am rows in the repository.
+    import glob, statistics
+    d = {}
+    for f in sorted(glob.glob(os.path.join(DATA, "rates", "archive", "rows", "*.csv"))):
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            if r["kind"] == "bank" and r["rate_type"] == "cash" and r["currency"] in ("USD", "EUR") and r["sell"]:
+                try:
+                    d.setdefault(r["currency"], {}).setdefault(r["rate_day"][:7], []).append(float(r["sell"]) / float(r["unit"] or 1))
+                except ValueError:
+                    pass
+    return {c: sorted((m, statistics.median(v)) for m, v in ms.items()) for c, ms in d.items()}
+
+
+COVER_TITLES = {"productivity": ["Productivity"], "rates": ["Dram exchange", "rates"], "trade": ["Export and", "import prices"],
+                "edge": ["Armenia's", "export edge"], "mymarket": ["MyMarket"]}
+COVER_KIND = {"productivity": "Dataset", "rates": "Dataset", "edge": "Dataset", "trade": "Tool", "mymarket": "Tool"}
+
+
+def cover(kind):
+    """A cover in the manner of Civitta's project tiles: a light tile, the mark and what it is at the top, the name set large,
+    and a drawing made from the dataset's own numbers in Productica blue. No figures on it.
+    motion.css draws the blue line once in view and again on hover."""
+    W, H = 600, 400
+    L, R, T, B = 36, 36, 130, 34
+    ink, faint, blue = "#14294A", "#C3CAD6", "#3346F5"
+    out = [f'<svg class="cv" viewBox="0 0 {W} {H}" aria-hidden="true"><rect width="{W}" height="{H}" fill="#EEF0F3"/>',
+           f'<g transform="translate({L} 30) scale(.9)"><path d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke="{ink}" stroke-width="5.5"/>'
+           f'<path d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z" fill="{blue}"/></g>',
+           f'<text x="{L + 64}" y="70" fill="{ink}" font-size="34" font-weight="600" font-family="Source Sans 3, Arial, sans-serif">{COVER_KIND.get(kind, "")}</text>']
+    for i, line in enumerate([]):  # the name sits under the tile in HTML; no second copy on the cover
+        out.append(f'<text x="{L}" y="{112 + i * 50}" fill="{ink}" font-size="48" font-weight="700" letter-spacing="-1" '
+                   f'font-family="Source Sans 3, Arial, sans-serif">{E(line)}</text>')
+
+    def lines(series, hi, x0, x1, top, bottom=0):
+        X = lambda x: L + (W - L - R) * (x - x0) / ((x1 - x0) or 1)
+        Y = lambda v: T + (H - T - B) * (1 - (v - bottom) / ((top - bottom) or 1))
+        for k, pts in series.items():
+            if k == hi or len(pts) < 2:
+                continue
+            out.append(f'<polyline fill="none" stroke="{faint}" stroke-width="2" stroke-linejoin="round" points="'
+                       + " ".join(f"{X(x):.1f},{Y(v):.1f}" for x, v in pts) + '"/>')
+        pts = series[hi]
+        out.append(f'<polyline class="cv-hi" pathLength="1" fill="none" stroke="{blue}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="'
+                   + " ".join(f"{X(x):.1f},{Y(v):.1f}" for x, v in pts) + '"/>')
+        x, v = pts[-1]
+        out.append(f'<circle class="cv-dot" cx="{X(x):.1f}" cy="{Y(v):.1f}" r="8" fill="{blue}"/>')
+
+    try:
+        if kind == "productivity" and PF:
+            x0 = 1995
+            ser = {c: [(y, v) for y, v in sorted(d.items()) if y >= x0] for c, d in PF["all"].items() if c != "USA"}
+            x1 = max(y for p in ser.values() for y, _ in p)
+            lines(ser, "ARM", x0, x1, max(v for p in ser.values() for _, v in p) * 1.02)
+        elif kind == "rates":
+            rm = _rates_monthly()
+            ms = sorted({m for c in rm.values() for m, _ in c})
+            idx = {m: i for i, m in enumerate(ms)}
+            ser = {c: [(idx[m], v) for m, v in p] for c, p in rm.items()}
+            vals = [v for p in ser.values() for _, v in p]
+            lines(ser, "USD", 0, len(ms) - 1, max(vals) * 1.02, min(vals) * 0.95)
+        elif kind == "trade" and TR:
+            x, m = dict(TR["x"]), dict(TR["m"])
+            ks = sorted(set(x) & set(m))
+            idx = {k: i for i, k in enumerate(ks)}
+            lines({"M": [(idx[k], m[k]) for k in ks], "X": [(idx[k], x[k]) for k in ks]}, "X", 0, len(ks) - 1, max(m[k] for k in ks) * 1.02)
+        elif kind == "edge":
+            rows = list(csv.DictReader(open(os.path.join(WEB, "pages", "data", "edge", "armenia-export-edge.csv"), encoding="utf-8")))
+            pts = []
+            for r in rows:
+                try:
+                    pts.append((float(r["pci"]), float(r["demand_growth"]), float(r["arm_export"] or 0), r["edge"] == "True"))
+                except ValueError:
+                    pass
+            pts = [p for p in pts if -3 <= p[0] <= 3 and -0.4 <= p[1] <= 1.2]
+            X = lambda v: L + (W - L - R) * (v + 3) / 6
+            Y = lambda v: T + (H - T - B) * (1 - (v + 0.4) / 1.6)
+            big = max(p[2] for p in pts) or 1
+            for c, g, e, hit in sorted(pts, key=lambda p: p[3]):
+                r = 2 + 12 * (e / big) ** 0.5
+                if hit:
+                    out.append(f'<circle class="cv-pop" cx="{X(c):.1f}" cy="{Y(g):.1f}" r="{max(r, 6):.1f}" fill="{blue}"/>')
+                else:
+                    out.append(f'<circle cx="{X(c):.1f}" cy="{Y(g):.1f}" r="{r:.1f}" fill="{faint}"/>')
+        elif kind == "mymarket":
+            # No data yet: the dotted globe's arc, as a promise of markets
+            for i in range(7):
+                out.append(f'<path d="M{L} {H - 40 - i * 22} Q {W / 2} {H - 150 - i * 22} {W - R} {H - 40 - i * 22}" fill="none" stroke="{faint}" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>')
+            out.append(f'<path class="cv-hi" pathLength="1" d="M{L + 40} {H - 60} Q {W / 2} {H - 200} {W - R - 60} {H - 130}" fill="none" stroke="{blue}" stroke-width="5" stroke-linecap="round"/>')
+            out.append(f'<circle class="cv-dot" cx="{W - R - 60}" cy="{H - 130}" r="9" fill="{blue}"/><circle cx="{L + 40}" cy="{H - 60}" r="7" fill="{ink}"/>')
+        else:
+            return ""
+    except Exception as e:
+        note(f"cover {kind} skipped: {e}")
+        return ""
+    out.append("</svg>")
+    return "".join(out)
+
+
+def globe(root):
+    # Tools page: a dotted globe that turns slowly; the countries that bought Armenian goods in the last full year are lit,
+    # with arcs to the largest buyers (Civitta's hero globe, with our data). motion.js draws it; a Pause button stops it.
+    import glob as _g, gzip
+    COM2ISO = {"842": "840", "699": "356", "757": "756", "251": "250", "579": "578", "490": "158"}
+    try:
+        files = sorted(_g.glob(os.path.join(DATA, "raw", "*.csv.gz")))
+        for f in reversed(files):
+            tot, months = {}, set()
+            for r in csv.DictReader(gzip.open(f, "rt", encoding="utf-8")):
+                if r["flowCode"] != "X":
+                    continue
+                months.add(r["period"])
+                if r["partnerCode"] in ("0", ""):
+                    continue
+                c = COM2ISO.get(r["partnerCode"], r["partnerCode"]).zfill(3)
+                tot[c] = tot.get(c, 0) + float(r["primaryValue"] or 0) / 1e6
+            if len(months) == 12:
+                year = os.path.basename(f)[:4]
+                break
+        else:
+            return "", ""
+    except Exception as e:
+        note("globe skipped: " + str(e))
+        return "", ""
+    lit = {k: round(v, 2) for k, v in tot.items() if v > 0}
+    return (f'<figure class="globe" data-lit="{E(json.dumps(lit))}" data-land="{root}assets/globe/land.json">'
+            f'<canvas aria-hidden="true"></canvas><button type="button" class="globe-p">Pause</button></figure>',
+            f'<p class="globe-cap">On the globe: the countries that bought Armenian goods in {year}, with lines to the ten largest buyers. '
+            f'Source: UN Comtrade.</p>')
 
 
 def prod_chart(root):
@@ -602,6 +734,12 @@ for dirpath, _, files in os.walk(PAGES):
                                  f"adjusted for prices. By {ry1} the figure was {rv1:.0f}%.</p>"))
         else:
             body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
+        for k in ("productivity", "rates", "trade", "edge", "mymarket"):
+            if "{{cover:" + k + "}}" in body:
+                body = body.replace("{{cover:" + k + "}}", cover(k))
+        if "{{globe}}" in body:
+            g, cap = globe(root)
+            body = body.replace("{{globe}}", g).replace("{{globe_cap}}", cap)
         if "{{prod_chart}}" in body:
             body = body.replace("{{prod_chart}}", prod_chart(root))
         if "{{about_tools}}" in body:

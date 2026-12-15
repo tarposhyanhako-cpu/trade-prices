@@ -1,17 +1,21 @@
 <!-- title: Tools
 description: Interactive tools on Armenia's trade, exports and competitiveness from Productica. -->
-<section class="ph">
-  <div class="in">
+<section class="ph ph-dark">
+  <div class="in ph-g2">
+  <div>
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{root}}">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Tools</span></nav>
     <h1>Tools</h1>
     <p class="intro">Interactive data on Armenia's economy.</p>
+    {{globe_cap}}
+  </div>
+  {{globe}}
   </div>
 </section>
 
 <section class="sec">
-  <div class="in">
+  <div class="in tool2">
     <a class="tool1" href="{{tool:trade/}}">
-      <span class="shot"><img src="{{root}}assets/tools/trade.jpg" alt=""></span>
+      <span class="cvw">{{cover:trade}}</span>
       <span class="tool1-tx">
         <span class="tool1-t">Export and import prices</span>
         <span class="tool1-d">Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade.</span>
@@ -20,7 +24,7 @@ description: Interactive tools on Armenia's trade, exports and competitiveness f
     </a>
     <!-- MyMarket: Jigyar will give the link later (15 Dec 2026). Then make this div an <a class="tool1" href="..."> and drop aria-disabled. -->
     <div class="tool1 tool1-next">
-      <img src="{{root}}assets/tools/mymarket.svg" alt="">
+      <span class="cvw">{{cover:mymarket}}</span>
       <span class="tool1-tx">
         <span class="tool1-t">MyMarket</span>
         <span class="tool1-d">Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out.</span>
