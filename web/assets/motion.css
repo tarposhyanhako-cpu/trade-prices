@@ -75,7 +75,7 @@ a:hover .cv,a:focus-visible .cv{transform:scale(1.035)}
 a:hover .cv-hi,a:focus-visible .cv-hi{animation:pq-line 1.2s var(--ease)}
 @keyframes pq-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .tools4 a>.cvw{margin:0;font:inherit}
-.tools4 a>span:not(.cvw){margin-top:16px}
+.tools4:not(.pcs) a>span:not(.cvw){margin-top:16px}
 
 /* Side by side: datasets three across, the two tools two across. */
 .dcg3{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -91,10 +91,10 @@ a:hover .cv-hi,a:focus-visible .cv-hi{animation:pq-line 1.2s var(--ease)}
 @media (max-width:760px){.tool2{grid-template-columns:1fr;gap:48px}}
 
 /* Titles of cards: a line grows under them on hover (as on Civitta), instead of a plain underline. */
-.dc-t,.tool1-t,.tools4 a>span:not(.cvw),.wc-h{text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease);display:inline;padding-bottom:2px}
-.dc:hover .dc-t,.tool1:hover .tool1-t,.tools4 a:hover>span:not(.cvw),.wc-a:hover .wc-h,.dc:focus-visible .dc-t,.tool1:focus-visible .tool1-t{background-size:100% 2px}
+.dc-t,.tool1-t,.tools4:not(.pcs) a>span:not(.cvw),.wc-h{text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease);display:inline;padding-bottom:2px}
+.dc:hover .dc-t,.tool1:hover .tool1-t,.tools4:not(.pcs) a:hover>span:not(.cvw),.wc-a:hover .wc-h,.dc:focus-visible .dc-t,.tool1:focus-visible .tool1-t{background-size:100% 2px}
 .dc-t{display:inline-block;margin-top:16px}.tool1-t{display:inline-block}.wc-h{display:inline-block}
-.tools4 a>span:not(.cvw){display:inline-block}
+.tools4:not(.pcs) a>span:not(.cvw){display:inline-block}
 
 /* Tools page: dark header with the turning globe of Armenia's buyers. */
 .ph-dark{background:#0E1E37;border-bottom:0;color:#C9D3E2;padding:28px 0 8px;overflow:hidden}
@@ -128,3 +128,25 @@ a:hover .cv-hi,a:focus-visible .cv-hi{animation:pq-line 1.2s var(--ease)}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* Product cards (Jigyar's reference, 15 Dec): a rounded card; at the top a light blue frame
+   with the product's own first screen set inside it, cut off at the bottom; name and kind below. */
+.pcs .pc{display:flex;flex-direction:column;background:#fff;border:1px solid #D3DCE8;border-radius:16px;overflow:hidden;color:var(--navy);text-decoration:none;transition:border-color 220ms var(--ease),transform 220ms var(--ease)}
+.pcs a.pc:hover{border-color:#9FB3D1;transform:translateY(-3px)}
+.pcs .pc .pf{display:block;position:relative;background:#DCE7FA;background-image:none;padding:22px 22px 0;margin:0;aspect-ratio:16/10;overflow:hidden;border:0}
+.pcs .pf img{display:block;width:100%;height:118%;object-fit:cover;object-position:top center;border-radius:10px 10px 0 0;border:1px solid rgba(20,41,74,.14);border-bottom:0;background:#fff;transform:none;clip-path:none;aspect-ratio:auto;transition:transform 420ms var(--ease)}
+.pcs a.pc:hover .pf img{transform:translateY(-12px)}
+.pcs .pc-t,.pcs .tool1-t,.pcs .dc-t{display:block;font:600 20px/1.3 var(--serif);color:var(--navy);margin:0;padding:16px 20px 2px;background:none;text-decoration:none}
+.pcs .pc-m{display:block;font:400 15px/1.4 var(--sans);color:#5B6B82;margin:0;padding:0 20px 18px}
+.pcs .dc-d,.pcs .tool1-d{padding:0 20px;margin:-4px 0 20px;font-size:16px}
+.pcs .tool1-tx{display:flex;flex-direction:column;flex:1}
+.pcs .tool1-tx .btn-sq{margin:auto 20px 22px;align-self:flex-start}
+.pcs .tool1-t{font-size:24px;padding-top:20px}
+.pcs .tool1{display:flex;flex-direction:column;gap:0}
+.pcs.tool2{align-items:stretch}
+.pcs .tool1-next{margin:0;padding:0;border-top:1px solid #D3DCE8}
+.pcs .dc .dc-d{padding-bottom:22px;margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.pcs .pc,.pcs .pf img{transition:none}.pcs a.pc:hover,.pcs a.pc:hover .pf img{transform:none}}
+.pcs.tools4 .pc-t{margin:0}
+.pcs.tools4 .pc-m{font:400 15px/1.4 var(--sans);margin:0}
+.pcs .pc .pf{width:100%;box-sizing:border-box;flex:none}
