@@ -72,18 +72,16 @@ def with_bar(page, root, home, dark=False, here="tools/"):
         return page
     css = open(os.path.join(WEB, "assets", "site.css"), encoding="utf-8").read()
     host_vars = re.search(r":root\s*\{[^}]*\}", css).group(0).replace(":root", ":host", 1)
-    extra = (":host{display:block;position:relative;z-index:100;font-family:var(--sans)}"
+    extra = (":host{display:block;position:relative;z-index:100;font-family:var(--font-family-heading)}"
              ".dd-link{display:none}")
     if dark:
         extra += (".hd{background:#000;border-bottom:0}.logo,.wm-n{color:#fff}.wm2 .wm-d{color:#C7CCD3}.mk-r{stroke:#fff}"
                   ".menu-btn{background:#000;color:#fff;border-color:#fff}"
                   "@media (min-width:981px){#nav>ul>li>a,.dd-btn,#nav>ul>li>a[aria-current=page]{color:#fff}#nav>ul>li>a:hover,.dd-btn:hover,.dd-btn.cur,.dd.open .dd-btn{color:#fff}"
-                  "#nav .nav-sup a{color:#fff;border-left-color:#3A3F47}}")
+                  "#nav .nav-sup a{color:#fff;border-color:#fff}#nav .nav-sup a:hover{background:#fff;color:#000}}")
     hdr = header(root, here).split('<header', 1)[1]
-    fonts = (f'<style>@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
-             f'src:url({root}assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}}'
-             f'@font-face{{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;'
-             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}</style>')
+    fonts = (f'<style>@font-face{{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 700;font-display:swap;'
+             f'src:url({root}assets/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2")}}</style>')
     bar = (f'{fonts}<div id="pq-hd" lang="en"><template shadowrootmode="open">'
            f'<link rel="stylesheet" href="{root}assets/site.css"><style>{host_vars}{extra}</style>'
            f'<div class="js"><header{hdr}</div></template></div>'
@@ -340,12 +338,12 @@ def prod_chart(root):
         return ""
     data = {c: [[y, round(ph[c][y], 2)] for y in yrs] for c in ("ARM", "GEO", "POL")}
     names = {c: nm.get(c, c) for c in data}
-    return (f'<section class="sec pc-sec"><div class="in"><div class="sh"><h2>Output per hour worked, {yrs[0]} to {yrs[-1]}</h2></div>'
+    return (f'<section class="sec"><div class="in"><div class="chart"><h2>Output per hour worked, {yrs[0]} to {yrs[-1]}</h2>'
             f'<p class="pc-sub">GDP per hour worked, US$ at PPP. Armenia compared with Georgia and Poland. Move the pointer over the chart to read each year.</p>'
             f'<figure class="pchart" data-series="{E(json.dumps(data))}" data-names="{E(json.dumps(names))}">'
             f'<svg role="img" aria-label="Line chart of GDP per hour worked in Armenia, Georgia and Poland, {yrs[0]} to {yrs[-1]}"></svg>'
             f'<span class="pc-tip" aria-hidden="true"></span>'
-            f'<figcaption>Source: Productica productivity dataset (Armstat for Armenia). <a href="{tool_url(root, next(t for t in CFG["tools"] if t["href"] == "productivity/"))}">Explore the full dataset</a></figcaption></figure></div></section>')
+            f'<figcaption>Source: Productica productivity dataset (Armstat for Armenia). <a href="{tool_url(root, next(t for t in CFG["tools"] if t["href"] == "productivity/"))}">Explore the full dataset</a></figcaption></figure></div></div></section>')
 
 
 def hl_js(root, body):
@@ -395,7 +393,7 @@ def header(root, here):
 
 
 def footer(root):
-    # Brand and mission on the left, then three short link lists and the contact details (as Bruegel and PIIE do).
+    # The mast: the wordmark large with the support button, then the mission and four short link lists (as Bruegel, PIIE and Kiel do).
     href = {n["href"]: n["label"] for n in CFG["nav"]}
     def lst(title, items):
         li = "".join(f'<li><a href="{root}{h}">{E(l)}</a></li>' for h, l in items)
@@ -407,15 +405,15 @@ def footer(root):
             + [(h, l) for h, l in href.items() if h not in known])
     mail = f'<a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a>' if CFG.get("email") else ""
     return (
-        f'<footer class="ft"><div class="in ft-top">'
-        f'<div class="ft-brand">{wordmark("logo-inv").replace("{root}", root or "./")}'
-        f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, fact-based research, data and debate.</p>'
+        f'<footer class="ft"><div class="in">'
+        f'<div class="ft-mast">{wordmark("logo-inv").replace("{root}", root or "./")}'
         f'<a class="btn-sq ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
+        f'<div class="ft-cols"><p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, fact-based research, data and debate.</p>'
         + lst("Our work", work) + lst("Events and media", media) + lst("Institute", inst) +
         f'<div><p class="ft-h">Contact</p><address class="ft-ad">{mail}<span>Azatutyan Street, 2nd Line</span>'
-        f'<span>Jrvezh 2227, Kotayk Province</span><span>Armenia</span></address></div>'
-        f'</div><div class="in ft-base"><span>© {datetime.date.today().year} {E(FULL)}</span>'
-        f'<span class="ft-legal"><a href="{root}imprint/">Imprint</a><a href="{root}privacy/">Privacy</a></span></div></footer>')
+        f'<span>Jrvezh 2227, Kotayk Province</span><span>Armenia</span></address></div></div>'
+        f'<div class="ft-base"><span>© {datetime.date.today().year} {E(FULL)}</span>'
+        f'<span class="ft-legal"><a href="{root}imprint/">Imprint</a><a href="{root}privacy/">Privacy</a></span></div></div></footer>')
 
 
 # ---------- the site header on every tool page ----------
@@ -619,8 +617,8 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="theme-color" content="#14294A">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
             "<script>document.documentElement.className='js';try{if(!sessionStorage.getItem('pq-v')){document.documentElement.className='js fv';sessionStorage.setItem('pq-v','1')}}catch(e){}</script>\n"
-            f'<link rel="preload" href="{root}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/newsreader-latin-opsz-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
             f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
@@ -635,7 +633,7 @@ shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_
 
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js",
-         "assets/fonts/source-sans-3-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"]
+         "assets/fonts/hanken-grotesk-latin-wght-normal.woff2", "assets/fonts/newsreader-latin-opsz-wght-normal.woff2"]
         + [n["href"] + "index.html" for n in CFG["nav"]])
 missing = [p for p in need if not os.path.exists(os.path.join(SITE, p))]
 if missing:

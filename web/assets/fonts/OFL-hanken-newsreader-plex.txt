@@ -1,0 +1,5 @@
+Fonts added for the December 2026 design, all under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- Hanken Grotesk, Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+- Newsreader, Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+- IBM Plex Mono, Copyright 2017 IBM Corp. (https://github.com/IBM/plex)
+Files are the Latin subsets served by Google Fonts, copied here so that pages make no request to Google.
