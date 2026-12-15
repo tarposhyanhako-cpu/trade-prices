@@ -126,7 +126,7 @@ writeLines(toJSON(out, auto_unbox = TRUE, null = "null", digits = NA), file.path
 lab <- c(bank_cash = "Banks, cash", bank_noncash = "Banks, non-cash", point_cash = "Exchange points, cash")
 wb <- createWorkbook()
 hs <- createStyle(textDecoration = "bold", border = "bottom")
-readme <- c("The dram and the cost of foreign currency: rates at banks and exchange points in Armenia",
+readme <- c("Dram exchange rates at banks and exchange points in Armenia",
             sprintf("Days with rates: %d, from %s to %s. Built %s.", nd, format(min(d$day)), format(last), format(Sys.Date())),
             "",
             "Source: rate.am pages saved by the Internet Archive (web.archive.org), about one copy a week for banks and one for exchange points.",
