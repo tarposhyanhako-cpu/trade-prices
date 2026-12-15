@@ -376,7 +376,8 @@ def footer(root):
         f'<div>{wordmark("logo-inv").replace("{root}", root or "./")}</div>'
         + ("" if one else f'<div><p class="ft-h">Tools</p><ul>{tl}</ul></div>') +
         f'<div><p class="ft-h">Institute</p><ul>{nl}<li><a href="{root}support/">Support {E(SHORT)}</a></li></ul></div>'
-        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}</div></footer>')
+        f'</div><div class="in ft-base">© {datetime.date.today().year} {E(FULL)}'
+        f'<a href="{root}imprint/">Imprint</a><a href="{root}privacy/">Privacy</a></div></footer>')
 
 
 # ---------- the site header on every tool page ----------

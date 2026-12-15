@@ -39,26 +39,9 @@ source("R/fetch.R"); source("R/fetch_compare.R"); source("R/build.R")
 - Country names in Armenian: Armstat where available, otherwise Unicode CLDR.
 - Product names in Armenian: the official EAEU HS nomenclature (ԱՏԳ ԱԱ) published by the State Revenue Committee on exim.src.am, saved in `data/ref/hs6_hy.json` (source details in `data/ref/hs6_hy_source.json`). Codes from older HS versions that no longer exist use the name of their 4-digit heading.
 
-## City prices (Yerevan against other cities)
-A second page, published at `/city/` once it has checked data. It compares the price of 53 everyday products and services in Yerevan with any city in the Numbeo database, in drams. The visitor picks one product and up to 4 cities. Rome, Vienna and Paris are shown first. On the map each city has a pill with its price: green when it is cheaper than in Yerevan, red when it is dearer (for the salary, green means higher).
+## City prices
 
-| File | What it does |
-|---|---|
-| `data/city/config.json` | The 53 products in 8 groups (Armenian and English names, and the Numbeo item each one matches), the first cities shown, the most cities to compare (4) and Armenian names for about 115 cities. |
-| `R/city_fetch.R` | Once a month: the list of all Numbeo cities, then each city's prices in euros from the Numbeo API, and the official euro rate of the Central Bank of Armenia (SOAP service `api.cba.am/exchangerates.asmx`). Raw data goes to `data/city/raw/` and `data/city/fx/`. |
-| `R/city_manual.R` | Hand-entry route, used when there is no Numbeo API key. Reads the newest table `data/city/manual/<YYYY-MM>.xlsx` that the assistant fills in from the Numbeo city pages (prices in euros), and saves it in the same form as `R/city_fetch.R`. Stops with the city and row of any cell that is not a number. |
-| `R/city_template.R` | Makes the empty table `data/city/manual/template.xlsx`: all 53 products in the order of the Numbeo page, one column per city of `data/city/manual/cities.json`, a link to each city page in euros, and a "How to" sheet. |
-| `R/city_fx.R` | Official rates of the Central Bank of Armenia, shared by the two routes. The hand-entry route uses the rate of the 28th of the month. |
-| `R/city_build.R` | Converts euros to drams at the CBA rate, runs the checks, writes `data/city/candidate/` and copies it to `data/city/published/` only when no check fails. One small file per product (`p/<product>.json`), so the page loads only what it shows. |
-| `R/city_site.R` | Copies the page (`city/index.html`) and the last checked data into `site/city/`. |
-| `R/city_translit.R` | Writes a city name in Armenian letters when the config has no official Armenian name, so the Armenian page never shows Latin letters. |
-| `tests/city/check_page.py` | 100 checks of the page and its data in a test browser: data files, prices, bars, map, city and product lists, languages, links, phone layout. |
-| `tests/city/make_fixtures.py` | Makes invented test data for about 360 cities, used only to test the scripts (`CITY_FIXTURES=tests/city/fixtures`). |
-
-Checks (the report is in `data/city/report.md`): fewer than 50 cities, or fewer than 80% of last month's cities; Yerevan missing more than 40% of products; more than 10 products not found in Numbeo; a euro rate outside 100 to 1,000 drams; more than 10% of prices (with at least 5 Numbeo entries) moving more than ×2 since last month. Hand-entry table: a cell 8 times away from the middle price of its item, after allowing for the city's own price level (Tehran is cheap for every item), or a whole city column 4 times above or 6 times below the middle (another currency), stops the update and names the cell. Only cities with prices are listed on the page. Prices with fewer than 5 Numbeo entries are shown with "~".
-
-It switches on by itself when the repository secret `NUMBEO_API_KEY` exists (Numbeo API subscription, or a key Numbeo gives with written permission). Numbeo's terms forbid scraping, and public use of its data needs its licence, so no Numbeo data is downloaded without the key. Only real, checked data is ever published.
-
+Removed on 15 December 2026: Numbeo's terms do not allow its data to be republished without written permission.
 
 ## Productivity page (`/productivity/`)
 
@@ -105,10 +88,9 @@ The published site is the think tank's website, with the three tools under a **T
 | `/tools/`, `/data/`, `/research/`, `/outlook/`, `/about/`, `/support/` | Other website pages | `web/pages/<name>/index.html` |
 | `/trade/` | Export and import prices | `site/index.html` (unchanged source file) |
 | `/productivity/` | Productivity | `productivity/index.html` |
-| `/city/` | City prices | `city/index.html` |
 
 - **Name:** Productica, Institute for Competitiveness and Productivity (short name: Productica). The name, email and menu are in `web/config.json`; change them there only.
-- **Charts and releases:** the home page charts, the tool thumbnails and the "Latest releases" list are computed by `web/build.py` from the checked data: `data/qc/last_good.json` (trade), `data/productivity/productivity.csv` and `data/city/published/`. If some data is missing, the blocks that need it are left out.
+- **Charts and releases:** the home page charts, the tool thumbnails and the "Latest releases" list are computed by `web/build.py` from the checked data: `data/qc/last_good.json` (trade), and `data/productivity/productivity.csv`. If some data is missing, the blocks that need it are left out.
 - **Build:** `python3 web/build.py` runs in both workflows as the last step before publishing, after every tool is built.
   It copies the trade tool to `/trade/` (old links like `/#220421/x/...` are sent there automatically), writes the
   website pages around the tools, and lists in the Tools menu only the tools that were built in that run.

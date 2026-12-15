@@ -8,11 +8,7 @@ on:
     paths: ["R/fetch_compare.R"]
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-  issues: write
+permissions: {}   # each job asks only for what it needs
 
 concurrency:
   group: update
@@ -20,6 +16,10 @@ concurrency:
 
 jobs:
   compare:
+    permissions:
+      contents: write   # saves new data to the repository
+      issues: write     # opens an issue when a check fails
+      pages: read       # configure-pages reads the Pages settings
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -91,6 +91,9 @@ jobs:
         run: exit 1
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     needs: compare
     runs-on: ubuntu-latest
     environment:
