@@ -477,7 +477,7 @@ def releases(root):
     items = []
     if TR:
         items.append((TR["built"], "Data update", "trade/",
-                      f"Export and import prices: UN Comtrade data to {fmt_month(TR['latest'])}",
+                      f"Export and Import Price Monitor: UN Comtrade data to {fmt_month(TR['latest'])}",
                       f"Average prices for {TR['n']:,} products, by partner country, monthly from {fmt_month(TR['first'])}."))
     if CT:
         items.append((CT["built"], "Data update", "city/",
@@ -541,7 +541,7 @@ def data_table(root):
                      f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<br>Download:{dl}' if dl else ''}",
                      "Armstat, ILO, World Bank, Penn World Table and Maddison Project", f"{PF['first']} to {PF['last']}"))
     if TR and False:   # Jigyar, 13 Dec 2026: the Data page lists only the productivity data for now
-        rows.append((f"{root}trade/?lang=en", "Export and import prices",
+        rows.append((f"{root}trade/?lang=en", "Export and Import Price Monitor",
                      f"Average prices (value divided by quantity) for {TR['n']:,} six-digit products that Armenia exports or imports, "
                      f"by partner country, monthly from {fmt_month(TR['first'])}.<br>Excel and CSV downloads are in the tool.",
                      "UN Comtrade", f"{fmt_month(TR['latest'])}"))

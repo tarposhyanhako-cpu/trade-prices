@@ -37,7 +37,7 @@
   ],
   "tools": [
     {
-      "label": "Export and import prices",
+      "label": "Export and Import Price Monitor",
       "href": "trade/",
       "icon": "trade",
       "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
