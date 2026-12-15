@@ -94,7 +94,7 @@ jobs:
       - name: Institute website around the tools (home page, Tools menu; trade prices moves to /trade/)
         if: steps.qc.outcome == 'success'
         run: python3 web/build.py
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         if: steps.qc.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3
         if: steps.qc.outcome == 'success'
