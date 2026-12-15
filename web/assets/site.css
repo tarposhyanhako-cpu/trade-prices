@@ -586,3 +586,4 @@ div.tool1:hover .tool1-t{text-decoration:none}
   .ed-dl{grid-template-columns:1fr}.ed-dl dd{border-top:0;padding-top:0}
   .ed-fig{overflow-x:auto}.ed-ch{min-width:760px}
 }
+.ph .intro+.intro{margin-top:16px}
