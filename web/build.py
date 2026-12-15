@@ -330,6 +330,33 @@ def wordmark(cls=""):
     return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(NAME)}</span></span></a>'
 
 
+def prod_chart(root):
+    # Data page: the chart that draws itself (motion.js). Real series from the productivity dataset.
+    if not PF:
+        return ""
+    ph, nm = PF["ph"], PF["names"]
+    yrs = [y for y in sorted(ph["ARM"]) if y >= 2008 and y in ph["GEO"] and y in ph["POL"]]
+    if len(yrs) < 5:
+        return ""
+    data = {c: [[y, round(ph[c][y], 2)] for y in yrs] for c in ("ARM", "GEO", "POL")}
+    names = {c: nm.get(c, c) for c in data}
+    return (f'<section class="sec pc-sec"><div class="in"><div class="sh"><h2>Output per hour worked, {yrs[0]} to {yrs[-1]}</h2></div>'
+            f'<p class="pc-sub">GDP per hour worked, US$ at PPP. Armenia compared with Georgia and Poland. Move the pointer over the chart to read each year.</p>'
+            f'<figure class="pchart" data-series="{E(json.dumps(data))}" data-names="{E(json.dumps(names))}">'
+            f'<svg role="img" aria-label="Line chart of GDP per hour worked in Armenia, Georgia and Poland, {yrs[0]} to {yrs[-1]}"></svg>'
+            f'<span class="pc-tip" aria-hidden="true"></span>'
+            f'<figcaption>Source: Productica productivity dataset (Armstat for Armenia). <a href="{tool_url(root, next(t for t in CFG["tools"] if t["href"] == "productivity/"))}">Explore the full dataset</a></figcaption></figure></div></section>')
+
+
+def hl_js(root, body):
+    # Hairline line figures (lucasmarkes/hairline): only pages that show one load the kernel, the host and that figure.
+    figs = sorted(set(re.findall(r'data-hl="([a-z-]+)"', body)))
+    if not figs:
+        return ""
+    return ("".join(f'<script src="{root}assets/hairline/{n}.js" defer></script>\n' for n in ("kernel", "host"))
+            + "".join(f'<script type="module" src="{root}assets/hairline/{n}.js"></script>\n' for n in figs))
+
+
 def tool_updated(t):
     if t["href"] == "trade/" and TR:
         return f"Data to {fmt_month(TR['latest'])}"
@@ -564,6 +591,8 @@ for dirpath, _, files in os.walk(PAGES):
                                  f"adjusted for prices. By {ry1} the figure was {rv1:.0f}%.</p>"))
         else:
             body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
+        if "{{prod_chart}}" in body:
+            body = body.replace("{{prod_chart}}", prod_chart(root))
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
@@ -577,11 +606,13 @@ for dirpath, _, files in os.walk(PAGES):
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
             '<meta name="theme-color" content="#14294A">\n'
-            "<script>document.documentElement.className='js'</script>\n"
+            # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
+            "<script>document.documentElement.className='js';try{if(!sessionStorage.getItem('pq-v')){document.documentElement.className='js fv';sessionStorage.setItem('pq-v','1')}}catch(e){}</script>\n"
             f'<link rel="preload" href="{root}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
-            f'<script src="{root}assets/site.js" defer></script>\n</head>\n<body>\n'
+            f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
+            f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)

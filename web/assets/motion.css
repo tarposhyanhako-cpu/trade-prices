@@ -1,0 +1,68 @@
+/* Motion and visuals (Dec 2026). One easing and three durations for the whole site (Hallmark craft §5, Unslop pass 9).
+   Each page has at most one entrance and one hover signal. Nothing fades in on scroll, nothing loops.
+   Visitors who turn motion off see the finished page at once (bottom of this file). */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:.12s;--t2:.22s;--t3:.42s;--wedge:#3346F5}
+
+/* Buttons and menus answer the hand: hover changes colour, a press drops 1px. */
+.btn-sq{transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease),box-shadow var(--t2) var(--ease),transform var(--t1) var(--ease)}
+.btn-sq:active{transform:translateY(1px)}
+.dd-btn::after{transition:transform var(--t2) var(--ease)}
+@media (min-width:981px){
+  .dd.open .mm{animation:pq-drop var(--t2) var(--ease)}
+  .dd.open .mm-col{animation:pq-drop var(--t2) var(--ease) both}
+  .dd.open .mm-col:nth-child(3){animation-delay:40ms}
+}
+@keyframes pq-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* The logo sets itself, on the first page of a visit only: the ring draws and the wedge turns into place. */
+.fv .hd .mk-r{stroke-dasharray:140;animation:pq-draw .9s var(--ease) both}
+.fv .hd .mk-w{transform-origin:30.74px 29.58px;animation:pq-turn 1s .3s var(--ease) both}
+@keyframes pq-draw{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes pq-turn{from{transform:rotate(-150deg);opacity:0}30%{opacity:1}to{transform:none}}
+
+/* Home: the headline, the line under it and the button rise in turn, once, as the page opens. */
+.js .hero-ph .in>*{animation:pq-rise .6s var(--ease) both}
+.js .hero-ph .in>:nth-child(2){animation-delay:90ms}
+.js .hero-ph .in>:nth-child(3){animation-delay:180ms}
+@keyframes pq-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Home, What we do: photos in Productica's blue; the full colour comes back under the hand (instead of the zoom). */
+.wc-a{isolation:isolate}
+.wwd3 .wc-a img{z-index:-1;filter:grayscale(1) contrast(1.08);transition:filter var(--t3) var(--ease)}
+.wc-a::before{content:"";position:absolute;inset:0;z-index:0;background:#6F82FF;mix-blend-mode:multiply;transition:opacity var(--t3) var(--ease)}
+.wc-a:hover img,.wc-a:focus-visible img{transform:none;filter:none}
+.wc-a:hover::before,.wc-a:focus-visible::before{opacity:0}
+.ab-do .wc-shot::before{display:none}
+.ab-do .wc-shot img{filter:none}
+
+/* Data and Tools: a screenshot tours its page once under the hand, then settles back. */
+.shot{display:block;overflow:hidden;border:1px solid var(--rule);background:#fff;aspect-ratio:3/2}
+.shot img{border:0!important;width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;object-position:top left;transform-origin:0 0}
+.tool1:hover img{transform:none}
+@media (hover:hover){
+  .dc:hover .shot img,.dc:focus-visible .shot img,.tool1:hover .shot img,.tool1:focus-visible .shot img{animation:pq-tour 6s var(--ease) both}
+}
+@keyframes pq-tour{0%{transform:none}25%{transform:scale(1.6) translate(0,0)}55%{transform:scale(1.6) translate(-37%,-12%)}85%{transform:scale(1.6) translate(0,-37%)}100%{transform:none}}
+
+/* Data: the chart that draws itself once, with values under the pointer. */
+.pc-sec{padding-bottom:8px}
+.pc-sub{font-size:17px;color:var(--mute);margin:-6px 0 14px}
+.pchart{position:relative;margin:0}
+.pchart svg{display:block;width:100%;height:360px;overflow:visible;touch-action:pan-y}
+.pchart figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.pc-tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;padding:8px 12px;font-size:14.5px;line-height:1.4;white-space:nowrap;opacity:0;transition:opacity var(--t1);z-index:2}
+@media (max-width:560px){.pchart svg{height:280px}}
+
+/* Reports and Events: a Hairline line drawing of what is not there yet; it answers the pointer. */
+.efig{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:center;margin:8px 0 24px}
+.efig .empty{font:400 20px/1.5 var(--serif);color:var(--text)}
+@media (max-width:720px){.efig{grid-template-columns:1fr;gap:14px}}
+.fig{position:relative;margin:0;border:1px solid var(--rule);background:#fff;overflow:hidden;color:var(--ink);--hi:var(--wedge)}
+.fig-stage{display:block}
+.fig.chosen{--hairline-hi:var(--hi)}
+.fig-read{position:absolute;top:12px;right:14px;font:11px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);font-variant-numeric:tabular-nums;pointer-events:none}
+
+/* Motion off (the visitor's setting): every page is shown finished, at once. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
