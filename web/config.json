@@ -3,7 +3,7 @@
   "descriptor": "Institute for Competitiveness and Productivity",
   "short": "Productica",
   "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
-  "email": "hello@example.org",
+  "email": "info@productica.am",
   "nav": [
     {
       "label": "Tools",
@@ -57,6 +57,6 @@
       "kind": "dataset"
     }
   ],
-  "email_note": "Placeholder: not shown on the site until an address exists.",
+  "email_note": "Shown on the About, Imprint and Privacy pages through {{email}}.",
   "tools_note": "kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
 }
