@@ -401,7 +401,7 @@ def footer(root):
     work = [(h, href[h]) for h in ("reports/", "data/", "tools/") if h in href]
     media = [(h, href[h]) for h in ("events/", "podcasts/", "blog/") if h in href]
     known = {h for h, _ in work + media} | {"about/"}
-    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding")]
+    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding"), ("careers/", "Careers")]
             + [(h, l) for h, l in href.items() if h not in known])
     mail = f'<a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a>' if CFG.get("email") else ""
     return (
