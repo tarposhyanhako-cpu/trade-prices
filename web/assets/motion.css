@@ -30,6 +30,8 @@
 .wc-a{isolation:isolate}
 .wwd3 .wc-a img{z-index:-1;filter:grayscale(1) contrast(1.08);transition:filter var(--t3) var(--ease)}
 .wc-a::before{content:"";position:absolute;inset:0;z-index:0;background:#6F82FF;mix-blend-mode:multiply;transition:opacity var(--t3) var(--ease)}
+/* Dark photos get lifted so every tile reaches the same blue (Jigyar, 16 Dec 2026) */
+.wwd3 .wc-a img.lift{filter:grayscale(1) contrast(.5) brightness(1.85)}
 .wc-a:hover img,.wc-a:focus-visible img{transform:none;filter:none}
 .wc-a:hover::before,.wc-a:focus-visible::before{opacity:0}
 .ab-do .wc-shot::before{display:none}

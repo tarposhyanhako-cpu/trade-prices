@@ -485,7 +485,7 @@ def releases(root):
                       "Restaurants, shops, transport, home and bills, sport and leisure, children, clothes and salaries, item by item."))
     if PF:
         items.append(("", "Dataset", "productivity/",
-                      f"Productivity in Armenia and {PF['countries'] - 1} economies, {PF['first']} to {PF['last']}",
+                      f"Productivity Monitor, {PF['first']} to {PF['last']}",
                       "Output per hour, per worker and per person, capital per hour and total factor productivity."))
     if RT:
         items.append((RT["built"], "Dataset", "rates/",
@@ -536,7 +536,7 @@ def data_table(root):
     if PF:
         dl = "".join(f' <a href="{root}productivity/{f}">{lab}</a>' for f, lab in (("productivity.xlsx", "Excel"), ("productivity.csv", "CSV"))
                      if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f)))
-        rows.append((f"{root}productivity/?lang=en", "Productivity",
+        rows.append((f"{root}productivity/?lang=en", "Productivity Monitor",
                      f"GDP per person, per worker and per hour, hours worked, capital per hour and total factor productivity "
                      f"for Armenia and {PF['countries'] - 1} other countries, yearly.{f'<br>Download:{dl}' if dl else ''}",
                      "Armstat, ILO, World Bank, Penn World Table and Maddison Project", f"{PF['first']} to {PF['last']}"))
