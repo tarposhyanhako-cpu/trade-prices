@@ -21,14 +21,19 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
   </div>
 </section>
 
-<section class="zsrc">
-  <div class="in zsrc-g">
-    <h2>Built on official data from</h2>
-    <ul><li>Armstat</li><li>UN Comtrade</li><li>ILO</li><li>World Bank</li><li>Penn World Table</li><li>Maddison Project</li></ul>
+<section class="zs">
+  <div class="in">
+    <div class="zs-h"><h2>What we do</h2></div>
+    <div class="zc3">
+      <a class="zc" href="{{root}}reports/"><span class="zc-i"><img src="{{root}}assets/photos/u-1618044733300-9472054094ee-960.jpg" srcset="{{root}}assets/photos/u-1618044733300-9472054094ee-960.jpg 960w, {{root}}assets/photos/u-1618044733300-9472054094ee-1600.jpg 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Research</span><span class="zc-d">Evidence that informs policy and business. We study what raises productivity in Armenia and what holds it back, so that government and firms can base their choices on evidence. The first reports are coming soon.</span></a>
+      <a class="zc" href="{{root}}data/"><span class="zc-i"><img src="{{root}}assets/photos/u-1526628953301-3e589a6a8b74-960.jpg" srcset="{{root}}assets/photos/u-1526628953301-3e589a6a8b74-960.jpg 960w, {{root}}assets/photos/u-1526628953301-3e589a6a8b74-1600.jpg 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Data</span><span class="zc-d">Good policy starts with reliable numbers. We fill gaps in Armenia&rsquo;s economic data, starting with a long history of productivity, and make it free for anyone to use and check.</span></a>
+      <a class="zc" href="{{root}}events/"><span class="zc-i"><img src="{{root}}assets/photos/u-1540575467063-178a50c2df87-960.jpg" srcset="{{root}}assets/photos/u-1540575467063-178a50c2df87-960.jpg 960w, {{root}}assets/photos/u-1540575467063-178a50c2df87-1600.jpg 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Events</span><span class="zc-d">A place to debate Armenia&rsquo;s economic choices. We will bring policymakers, firms and researchers together to discuss how Armenia can compete and grow. Dates will be announced on the Events page.</span></a>
+    </div>
+    <p class="zc-cr">Photos: <a href="https://unsplash.com/photos/XrIfY_4cK1w">Markus Spiske</a>, <a href="https://unsplash.com/photos/qwtCeJ5cLYs">Stephen Dawson</a> and <a href="https://unsplash.com/photos/F2KRf_QfCqw">Headway</a> on Unsplash</p>
   </div>
 </section>
 
-<section class="zs">
+<section class="zs zs-pale">
   <div class="in">
     <div class="zs-h">
       <h2>Why it matters</h2>
@@ -39,18 +44,6 @@ if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + lo
       <div class="zt-l" role="tablist" aria-label="Our data and tools"><button type="button" role="tab" id="tb-prod" aria-controls="tp-prod" aria-selected="true">Productivity Monitor</button><button type="button" role="tab" id="tb-trade" aria-controls="tp-trade" aria-selected="false" tabindex="-1">Export and Import Price Monitor</button><button type="button" role="tab" id="tb-rates" aria-controls="tp-rates" aria-selected="false" tabindex="-1">Dram Strength Monitor</button><button type="button" role="tab" id="tb-mm" aria-controls="tp-mm" aria-selected="false" tabindex="-1">MyMarket</button></div>
       <div class="zt-p" role="tabpanel" id="tp-prod" aria-labelledby="tb-prod" tabindex="0"><div class="zt-tx"><h3>Productivity Monitor</h3><p>How much Armenia produces per hour, per worker and per person, next to its neighbours, other former Soviet countries, new EU members and advanced economies.</p><a class="zb" href="{{tool:productivity/}}">Open the Productivity Monitor</a></div><div class="zt-st"><img class="zt-bg" src="{{root}}assets/photos/ararat-1920.jpg" alt="" loading="lazy"><img class="zt-sh" src="{{root}}assets/tools/productivity.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-trade" aria-labelledby="tb-trade" tabindex="0" hidden><div class="zt-tx"><h3>Export and Import Price Monitor</h3><p>Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade.</p><a class="zb" href="{{tool:trade/}}">Open the Price Monitor</a></div><div class="zt-st"><img class="zt-bg" src="{{root}}assets/photos/ararat-1920.jpg" alt="" loading="lazy"><img class="zt-sh" src="{{root}}assets/tools/trade.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-rates" aria-labelledby="tb-rates" tabindex="0" hidden><div class="zt-tx"><h3>Dram Strength Monitor</h3><p>What banks and exchange points in Armenia charged to buy and sell foreign currency since 2009, rebuilt from archived copies of rate.am.</p><a class="zb" href="{{tool:rates/}}">Open the Dram Strength Monitor</a></div><div class="zt-st"><img class="zt-bg" src="{{root}}assets/photos/ararat-1920.jpg" alt="" loading="lazy"><img class="zt-sh" src="{{root}}assets/tools/rates.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-mm" aria-labelledby="tb-mm" tabindex="0" hidden><div class="zt-tx"><h3>MyMarket</h3><p>Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out.</p><span class="zb" aria-disabled="true">Link coming soon</span></div><div class="zt-st"><img class="zt-bg" src="{{root}}assets/photos/ararat-1920.jpg" alt="" loading="lazy"><img class="zt-sh" src="{{root}}assets/tools/mymarket.svg" alt="" loading="lazy"></div></div>
     </div>
-  </div>
-</section>
-
-<section class="zs zs-pale">
-  <div class="in">
-    <div class="zs-h"><h2>What we do</h2></div>
-    <div class="zc3">
-      <a class="zc" href="{{root}}reports/"><span class="zc-i"><img src="{{root}}assets/photos/u-1618044733300-9472054094ee-960.jpg" srcset="{{root}}assets/photos/u-1618044733300-9472054094ee-960.jpg 960w, {{root}}assets/photos/u-1618044733300-9472054094ee-1600.jpg 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Research</span><span class="zc-d">Evidence that informs policy and business. We study what raises productivity in Armenia and what holds it back, so that government and firms can base their choices on evidence. The first reports are coming soon.</span></a>
-      <a class="zc" href="{{root}}data/"><span class="zc-i"><img src="{{root}}assets/photos/u-1526628953301-3e589a6a8b74-960.jpg" srcset="{{root}}assets/photos/u-1526628953301-3e589a6a8b74-960.jpg 960w, {{root}}assets/photos/u-1526628953301-3e589a6a8b74-1600.jpg 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Data</span><span class="zc-d">Good policy starts with reliable numbers. We fill gaps in Armenia&rsquo;s economic data, starting with a long history of productivity, and make it free for anyone to use and check.</span></a>
-      <a class="zc" href="{{root}}events/"><span class="zc-i"><img src="{{root}}assets/photos/u-1540575467063-178a50c2df87-960.jpg" srcset="{{root}}assets/photos/u-1540575467063-178a50c2df87-960.jpg 960w, {{root}}assets/photos/u-1540575467063-178a50c2df87-1600.jpg 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Events</span><span class="zc-d">A place to debate Armenia&rsquo;s economic choices. We will bring policymakers, firms and researchers together to discuss how Armenia can compete and grow. Dates will be announced on the Events page.</span></a>
-    </div>
-    <p class="zc-cr">Photos: <a href="https://unsplash.com/photos/XrIfY_4cK1w">Markus Spiske</a>, <a href="https://unsplash.com/photos/qwtCeJ5cLYs">Stephen Dawson</a> and <a href="https://unsplash.com/photos/F2KRf_QfCqw">Headway</a> on Unsplash</p>
   </div>
 </section>
 

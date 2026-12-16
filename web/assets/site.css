@@ -834,3 +834,38 @@ html:not(.js) .zt-p[hidden]{display:grid}
   .zcta-b .zb{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){.zc-i img{transition:none}.zc:hover .zc-i img{transform:none}}
+
+/* About: mission and vision as two split rows, each a large statement beside a rounded photo on a colour block
+   that runs to the page edge (as Zoom's About page sets its photo); values on the navy band beside a photo. */
+.mv{padding:112px 0 40px;overflow:hidden}
+.mv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px;align-items:center;margin-bottom:112px}
+.mv-rev .mv-tx{order:2}
+.mv-tx h2{font:600 17px/1.3 var(--sans);color:var(--blue);letter-spacing:0;margin:0 0 20px}
+.mv-tx p{font:500 38px/1.22 var(--serif);color:var(--navy);letter-spacing:-.01em;margin:0}
+.mv-ph{position:relative;margin:0;padding:40px 0}
+.mv-ph::before{content:"";position:absolute;top:0;bottom:0;z-index:-1}
+.mv-r::before{left:22%;right:-100vw;background:var(--blue)}
+.mv-l::before{right:22%;left:-100vw;background:var(--pale)}
+.mv-ph img,.vl-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,5,61,.18)}
+.mv-ph{isolation:isolate}
+.mv-ph figcaption,.vl-ph figcaption{position:absolute;bottom:10px;font:400 12px/1.4 var(--sans)}
+.mv-r figcaption{right:0;color:rgba(255,255,255,.85)}
+.mv-l figcaption{left:0;color:#5C6175}
+.mv-ph figcaption a,.vl-ph figcaption a{color:inherit}
+.vl{background:linear-gradient(180deg,#00053D 0%,#000A55 60%,#0B2E9E 100%);color:#fff;padding:112px 0}
+.vl-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.vl-ph{position:relative;margin:0;padding-bottom:28px}
+.vl-ph figcaption{left:0;bottom:0;color:rgba(255,255,255,.7)}
+.vl h2{font:500 46px/1.15 var(--serif);color:#fff;margin:0 0 28px}
+.vl ul{list-style:none;margin:0;padding:0}
+.vl li{font:400 28px/1.25 var(--serif);padding:18px 0;border-top:1px solid rgba(255,255,255,.22)}
+.vl li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+@media (max-width:900px){
+  .mv{padding:64px 0 8px}
+  .mv-row,.vl-g{grid-template-columns:1fr;gap:28px;margin-bottom:64px}
+  .mv-rev .mv-tx{order:0}
+  .mv-tx p{font-size:28px}
+  .mv-ph{padding:24px 0}
+  .mv-r::before{left:30%}.mv-l::before{right:30%}
+  .vl{padding:64px 0}.vl h2{font-size:34px}.vl li{font-size:22px;padding:14px 0}
+}
