@@ -83,7 +83,11 @@ def with_bar(page, root, home, dark=False, here="tools/"):
     fonts = (f'<style>@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
              f'src:url({root}assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}}'
              f'@font-face{{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;'
-             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}</style>')
+             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}'
+             f'@font-face{{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;'
+             f'src:url({root}assets/fonts/inter-latin-wght-normal.woff2) format("woff2")}}'
+             f'@font-face{{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;'
+             f'src:url({root}assets/fonts/newsreader-latin-wght-normal.woff2) format("woff2")}}</style>')
     bar = (f'{fonts}<div id="pq-hd" lang="en"><template shadowrootmode="open">'
            f'<link rel="stylesheet" href="{root}assets/site.css"><style>{host_vars}{extra}</style>'
            f'<div class="js"><header{hdr}</div></template></div>'
@@ -619,8 +623,8 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="theme-color" content="#14294A">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
             "<script>document.documentElement.className='js';try{if(!sessionStorage.getItem('pq-v')){document.documentElement.className='js fv';sessionStorage.setItem('pq-v','1')}}catch(e){}</script>\n"
-            f'<link rel="preload" href="{root}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
             f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
