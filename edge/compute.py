@@ -4,7 +4,7 @@ trade-prices repo (data/compare), reporters' exports/imports to World.
 
 Run from the repository root:
   python3 edge/compute.py data/compare <out dir> <harmonized-system.csv>
-  python3 edge/make_page.py <out dir> web/pages/data/edge/index.html web/pages/data/edge/armenia-export-edge.csv
+  python3 edge/make_page.py <out dir> web/pages/tools/edge/index.html web/pages/tools/edge/armenia-export-edge.csv
 HS names: https://github.com/datasets/harmonized-system (data/harmonized-system.csv).
 """
 import sys, json

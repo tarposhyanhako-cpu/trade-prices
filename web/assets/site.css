@@ -556,7 +556,7 @@ div.tool1:hover .tool1-t{text-decoration:none}
 .todo{background:#FFF3B0;padding:0 4px}
 .ft-base a{color:inherit;margin-left:20px}
 
-/* Armenia's export edge (data/edge/) */
+/* Armenia's export edge (tools/edge/) */
 .ed-key{background:var(--paper);padding:36px 0}
 .ed-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .ed-figs p{font:400 18px/1.45 var(--sans);color:var(--text);margin:0}

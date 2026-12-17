@@ -43,6 +43,13 @@
       "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
     },
     {
+      "label": "Armenia's Export Edge",
+      "href": "tools/edge/",
+      "icon": "edge",
+      "page": true,
+      "text": "The goods Armenia makes that are complex, in growing world demand and made by few countries, and those one step away."
+    },
+    {
       "label": "Productivity",
       "href": "productivity/",
       "icon": "productivity",

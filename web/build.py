@@ -104,7 +104,8 @@ def with_bar(page, root, home, dark=False, here="tools/"):
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
-tools = [t for t in CFG["tools"] if os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
+tools = [t for t in CFG["tools"] if t.get("page") or os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
+# "page": true = a tool that is an institute page (web/pages/<href>), built below with the site header already in it.
 left_out = [t["label"] for t in CFG["tools"] if t not in tools]
 if left_out:
     note("not built in this run, left out of the Tools menu: " + ", ".join(left_out))
@@ -115,7 +116,7 @@ menu_tools = [t for t in tools if t.get("kind", "tool") == "tool"]
 
 def tool_url(root, t):
     """The institute pages are in English, so their links open the tools in English."""
-    return f'{root}{t["href"]}?lang=en'
+    return f'{root}{t["href"]}' if t.get("page") else f'{root}{t["href"]}?lang=en'
 
 
 # ---------- data (never stops the site) ----------
@@ -423,7 +424,7 @@ def footer(root):
 
 
 # ---------- the site header on every tool page ----------
-for t in tools:   # the tool pages were copied into site/ by their own build steps (trade above)
+for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied into site/ by their own build steps (trade above)
     tp = os.path.join(SITE, t["href"], "index.html")
     page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
     root = "" if t["href"] == "trade/" else "../"   # the trade page has <base href="../">
@@ -648,7 +649,7 @@ for rel in written:
     s = open(os.path.join(SITE, rel), encoding="utf-8").read()
     if "{{" in s:
         fail(f"{rel}: a {{{{...}}}} placeholder was not filled in.")
-for t in tools:
+for t in [t for t in tools if not t.get("page")]:
     if 'id="pq-hd"' not in open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read():
         fail(f'{t["href"]}: the site header is missing.')
 note(f"institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "

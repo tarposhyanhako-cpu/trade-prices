@@ -1,4 +1,4 @@
-"""Write the mockup page web/pages/data/edge/index.html from out/armenia_products.csv."""
+"""Write the mockup page web/pages/tools/edge/index.html from out/armenia_products.csv."""
 import sys, json, math, html, csv
 import pandas as pd
 
@@ -91,12 +91,12 @@ head = ('<tr><th>Product</th><th class="n">Armenia&rsquo;s exports, $ million a 
         '<th class="n">Share of world exports</th><th class="n">Countries that specialise in it</th>'
         '<th class="n">Complexity</th><th class="n">World imports, 2022 to 2024</th>')
 
-page = f'''<!-- title: Armenia's export edge
+page = f'''<!-- title: Armenia's Export Edge
 description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica's calculation from UN Comtrade data, 2022-2024. -->
 <section class="ph">
   <div class="in">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="{{{{root}}}}">Home</a> <span aria-hidden="true">›</span> <a href="{{{{root}}}}data/">Data</a> <span aria-hidden="true">›</span> <span aria-current="page">Armenia&rsquo;s export edge</span></nav>
-    <h1>Armenia&rsquo;s export edge</h1>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="{{{{root}}}}">Home</a> <span aria-hidden="true">›</span> <a href="{{{{root}}}}tools/">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Armenia&rsquo;s Export Edge</span></nav>
+    <h1>Armenia&rsquo;s Export Edge</h1>
     <p class="intro">A country competes best where it makes what few others can, in products the world wants more of. This indicator finds the goods where Armenia already holds that position, and those one step away from it.</p>
   </div>
 </section>
