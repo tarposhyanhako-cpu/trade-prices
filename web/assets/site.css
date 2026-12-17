@@ -1,11 +1,17 @@
 /* Productica, Institute for Competitiveness and Productivity: website styles. Flat, editorial, content first. */
 :root{
-  --ink:#1D2733;--text:#2B323C;--mute:#5B6573;--rule:#D6DADF;--rule-d:#1D2733;
-  --paper:#F2F4F6;--bg:#FFFFFF;--navy:#14294A;--navy-d:#0E1E37;--blue:#1F4E8C;--red:#B1252E;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"Source Sans 3","Noto Sans Armenian","Helvetica Neue",Arial,sans-serif;
-  --w:1180px;
+  --ink:#00053D;--text:#262A3F;--mute:#5C6175;--rule:#DCE3EF;--rule-d:#00053D;
+  --paper:#F3F8FF;--pale:#E6F0FF;--bg:#FFFFFF;--navy:#00053D;--navy-d:#00031F;--blue:#0B5CFF;--red:#B1252E;
+  --serif:"Newsreader","Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Source Sans 3","Noto Sans Armenian","Helvetica Neue",Arial,sans-serif;
+  --w:1240px;
 }
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Fonts are served from this site: no third-party request before the text can show. */
 @font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;
   src:url(fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");
@@ -614,3 +620,269 @@ div.tool1:hover .tool1-t{text-decoration:none}
 body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .wm2 .wm-d{color:#fff}
 @media (min-width:981px) and (max-width:1300px){.hd .wm2 .wm-d{display:none}}
 @media (max-width:980px){.wm2 .wm-n{font-size:20px}.wm2 .wm-d{font-size:13px}.mk{width:38px;height:38px}}
+
+/* ======================================================================
+   Version "Zoom-style" (16 Dec 2026, preview): the design language of a modern product landing page.
+   Deep navy that runs into bright blue and then white at the top of each page, a serif display face (Newsreader)
+   with Inter for text, centred section headings, large rounded photos and screenshots, blue 12px buttons,
+   tabs that switch the data shown. No glows, eyebrows, pills, dots, numbered steps or scroll fade-ins.
+   ====================================================================== */
+body{font-size:17px;line-height:1.6;color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+a{color:var(--blue)}
+:focus-visible{outline-color:var(--blue)}
+
+/* Buttons: blue, 12px corners, sentence case; the second button is pale. */
+.btn-sq,.zb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--blue);
+  background:var(--blue);color:#fff;font:600 16px/1 var(--sans);letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background-color var(--t2,.22s) var(--ease,ease),border-color var(--t2,.22s) var(--ease,ease),color var(--t2,.22s),box-shadow var(--t2,.22s),transform var(--t1,.12s)}
+.btn-sq:hover,.zb:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-sq:active,.zb:active{transform:translateY(1px)}
+.btn-sq.line,.zb-2{background:var(--paper);color:var(--navy);border-color:var(--rule);box-shadow:none}
+.btn-sq.line:hover,.zb-2:hover{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-sq[aria-disabled=true],.zb[aria-disabled=true]{background:#E9ECF2;border-color:#E9ECF2;color:#5C6175;pointer-events:none}
+
+/* Header: logo left, menu, and Support as the one blue button on the right. White once the page scrolls. */
+.hd{border-bottom:0;box-shadow:none}
+.hd>.in{max-width:none;padding:0 32px;height:80px}
+#nav>ul>li>a,.dd-btn{font:500 16px var(--sans);color:var(--ink)}
+#nav>ul>li>a:hover,.dd-btn:hover{color:var(--blue);text-decoration:none}
+#nav>ul>li>a[aria-current=page],.dd.open .dd-btn,.dd-btn.cur{color:var(--blue);text-decoration:none}
+#nav .nav-sup{margin-left:16px}
+#nav .nav-sup a{border:0!important;padding:0 20px!important;min-height:44px;display:flex!important;align-items:center;border-radius:12px;background:var(--blue);color:#fff!important;font-weight:600}
+#nav .nav-sup a:hover{background:var(--navy)}
+.hd.hd-small{box-shadow:0 1px 0 var(--rule),0 8px 24px rgba(0,5,61,.06)}
+.hd.hd-small>.in{height:68px}
+.mm{background:var(--navy);border-top:0}
+.mm-intro{border-right-color:rgba(255,255,255,.16)}
+.menu-btn{border-radius:12px;border-width:1px}
+
+/* Pages that open on the navy band (home, inner page titles, About): the header sits on the band. */
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd{position:fixed;left:0;right:0;top:0;background:transparent}
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd.hd-solid,body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd.nav-open{background:#fff}
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid):not(.nav-open) .logo{color:#fff}
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid):not(.nav-open) .mk-r{stroke:#fff}
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid):not(.nav-open) .mk-w{fill:#7FA6FF}
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid):not(.nav-open) .wm2 .wm-d{color:rgba(255,255,255,.82)}
+body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+@media (min-width:981px){
+  body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid) #nav>ul>li>a,body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid) .dd-btn{color:#fff}
+  body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid) #nav>ul>li>a:hover,body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid) .dd-btn:hover{color:#B9CEFF}
+}
+body:has(.hero-ph) .hero-ph::after,.hero-ph::before{display:none}
+
+/* The band: deep navy at the top, running into blue and then white. A straight gradient, no glow. */
+.zh,.ph,.ab-hd{background:linear-gradient(180deg,#00053D 0%,#00094F 30%,#0B2E9E 58%,#3F78FF 78%,#BFD3FF 92%,#FFFFFF 100%)}
+.ph,.ab-hd{background:linear-gradient(180deg,#00053D 0%,#000A55 45%,#0B3BC2 85%,#1F5BFF 100%);border-bottom:0;color:#fff}
+
+/* Home hero: text on the left, a rounded photo on the right, a white membership card under the text. */
+.zh{position:relative;display:block;min-height:0;padding:176px 0 120px;overflow:visible}
+body:has(.zh) .zh{padding-top:176px;min-height:0}
+.zh .in{max-width:var(--w)}
+.zh-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.zh h1{color:#fff;font:600 56px/1.1 var(--serif);letter-spacing:-.015em;max-width:17ch;margin:0 0 28px}
+.zh-tx>p{font:400 18px/1.6 var(--sans);color:rgba(255,255,255,.9);max-width:54ch;margin:0}
+.zh-card{display:inline-flex;align-items:center;gap:40px;background:#fff;border-radius:16px;padding:18px 18px 18px 28px;box-shadow:0 18px 50px rgba(0,5,61,.18)}
+.zh-card p{margin:0;color:var(--navy);font:400 15px/1.35 var(--sans)}
+.zh-card span{display:block;font:500 17px/1.3 var(--sans);margin-bottom:4px}
+.zh-card b{font:700 26px/1 var(--sans);margin-right:4px}
+.zh-ph{margin:0}
+.zh-ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 40%;border-radius:24px;box-shadow:0 30px 80px rgba(0,5,61,.35)}
+.zh-ph figcaption{font:400 12px/1.4 var(--sans);color:rgba(0,5,61,.7);margin-top:12px;text-align:right}
+.zh-ph figcaption a{color:inherit}
+.js .zh-tx>*{animation:pq-rise .6s var(--ease) both}
+.js .zh-tx>:nth-child(2){animation-delay:90ms}
+.js .zh-tx>:nth-child(3){animation-delay:180ms}
+.js .zh-ph{animation:zs-in .9s .1s var(--ease) both}
+@keyframes zs-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Sources strip under the hero */
+.zsrc{padding:8px 0 24px}
+.zsrc-g{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.zsrc h2{font:600 20px/1.3 var(--serif);color:var(--navy);margin:0}
+.zsrc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+.zsrc li{font:600 18px/1.3 var(--sans);color:#6A7085;letter-spacing:-.01em}
+
+/* Sections: centred serif headings, generous space */
+.zs{padding:120px 0}
+.zs-pale{background:var(--paper)}
+.zs-h{max-width:820px;margin:0 auto 56px;text-align:center}
+.zs-h h2,.zcta h2{font:500 46px/1.15 var(--serif);color:var(--navy);margin:0 0 20px}
+.zs-h p{font:400 18px/1.65 var(--sans);color:var(--text);margin:0 auto 12px;max-width:68ch}
+
+/* Tabs: the data and tools, one at a time; the screenshot sits on a photo with rounded corners */
+.zt-l{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 64px}
+.zt-l button{font:500 16px/1.2 var(--sans);color:#696B70;background:transparent;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;
+  transition:color var(--t2) var(--ease),background-color var(--t2) var(--ease),box-shadow var(--t2) var(--ease)}
+.zt-l button:hover{color:var(--navy)}
+.zt-l button[aria-selected=true]{color:var(--navy);background:var(--paper);box-shadow:0 0 0 1px #B5CBFF,0 9px 40px rgba(0,5,61,.08)}
+html:not(.js) .zt-l{display:none}
+html:not(.js) .zt-p[hidden]{display:grid}
+.zt-p{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:72px;align-items:center;max-width:1100px;margin:0 auto}
+.zt-p[hidden]{display:none}
+.zt-p:focus-visible{outline-offset:8px;border-radius:8px}
+.js .zt-p.on{animation:zt-in .42s var(--ease) both}
+@keyframes zt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.zt-tx h3{font:600 28px/1.2 var(--serif);color:var(--navy);margin:0 0 16px}
+.zt-tx p{font:400 18px/1.65 var(--sans);margin:0 0 28px}
+.zt-st{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--navy)}
+.zt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.zt-sh{position:absolute;left:8%;right:8%;top:10%;width:84%;height:80%;object-fit:cover;object-position:top left;border-radius:12px;background:#fff;box-shadow:0 24px 60px rgba(0,5,61,.35)}
+.zt-p#tp-mm .zt-sh{object-fit:contain;padding:6%}
+
+/* What we do: three photos with rounded corners, the title under each */
+.zc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.zc{display:block;color:var(--text);text-decoration:none}
+.zc-i{display:block;border-radius:20px;overflow:hidden;aspect-ratio:1/1;background:var(--pale)}
+.zc-i img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.zc:hover .zc-i img,.zc:focus-visible .zc-i img{transform:scale(1.04)}
+.zc-h{display:block;font:500 26px/1.2 var(--serif);color:var(--navy);margin:24px 0 10px}
+.zc:hover .zc-h{color:var(--blue)}
+.zc-d{display:block;font:400 16.5px/1.6 var(--sans)}
+.zc-cr{font:400 12px/1.4 var(--sans);color:#6A7085;margin:32px 0 0;text-align:center}
+.zc-cr a{color:inherit}
+
+/* Board: four pale blue panels with the logo mark, until the members are named */
+.zbd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.zbd li{background:var(--pale);border-radius:20px;padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.zbd .bd-mk{width:52px;height:52px}
+.zbd .mk-r{stroke:var(--navy)}.zbd .mk-w{fill:var(--blue)}
+
+/* Closing call */
+.zcta{padding:120px 0;text-align:center;border-top:1px solid var(--rule)}
+.zcta h2{max-width:20ch;margin:0 auto 32px}
+.zcta-b{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:0}
+
+/* Inner pages: the title sits on the navy band, the header above it */
+.ph{padding:152px 0 64px}
+.ph h1{color:#fff;font:500 52px/1.1 var(--serif);letter-spacing:-.015em;margin-bottom:16px}
+.ph .intro{font:400 19px/1.6 var(--sans);color:rgba(255,255,255,.88);max-width:62ch}
+.ph .crumb,.ph .crumb a,.ab-hd .crumb,.ab-hd .crumb a{color:rgba(255,255,255,.75)}
+.ph .crumb a:hover{color:#fff}
+.ab-hd{padding-top:136px}
+.ab-hd h1{font-weight:500}
+.ab-nav ul{border-top-color:rgba(255,255,255,.25)}
+.sec{padding:80px 0}
+.sec.paper{background:var(--paper)}
+.sh{border-top:0;padding-top:0;margin-bottom:32px}
+.sh h2{font:500 34px/1.2 var(--serif)!important;color:var(--navy)}
+.body p,.body li{font-family:var(--sans);font-size:17.5px;line-height:1.7}
+.body h2{font-weight:500;font-size:32px}
+
+/* Rounded media everywhere: screenshots, photo cards, the Tools page */
+.shot,.tools4 img,.dc img,.tool1 img,.tool1>img{border-radius:20px;border:0!important;box-shadow:0 0 0 1px var(--rule)}
+.shot{border-radius:20px}
+.dc-t,.tool1-t{font-weight:500}
+.tool1-d{font-family:var(--sans);font-size:18px;line-height:1.65}
+.wc-a{border-radius:20px}
+.ab-do .wc-a{border-radius:20px}
+.board li{background:var(--pale);border-radius:20px}
+.ab-mv h2{border-top:0;padding-top:0}
+.ab-mv p{font-weight:400}
+.ab-vals{background:linear-gradient(180deg,#00053D 0%,#0B2E9E 100%)}
+.ab-how>div,.mvv>div,.rows{border-top-width:1px;border-top-color:var(--rule)}
+.tiers{border:0;gap:20px}
+.tier{background:var(--pale);border:0!important;border-radius:20px}
+.tbl th,.prog th{font-size:14px}
+
+/* Footer: deep navy */
+.ft{background:var(--navy);color:#AEB6D0}
+.ft-base{border-top-color:rgba(255,255,255,.12);color:#8E97B5}
+.ft .ft-btn{background:#fff;color:var(--navy);border-color:#fff}
+.ft .ft-btn:hover{background:var(--pale);border-color:var(--pale);color:var(--navy)}
+.logo-inv .mk-w{fill:#7FA6FF}
+.ft-m{font-family:var(--sans);font-size:16px}
+.ft .wm2 .wm-d{white-space:normal;max-width:300px}
+
+/* Narrower screens */
+@media (max-width:1100px){
+  .zh h1{font-size:46px}
+  .zs-h h2,.zcta h2{font-size:40px}
+  .zsrc-g{grid-template-columns:1fr;gap:16px;text-align:center}.zsrc ul{justify-content:center}
+  .zbd{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hd>.in{padding:0 24px;height:68px}
+  #nav .nav-sup{margin:8px 0 0}
+  #nav .nav-sup a{justify-content:center}
+  .zh{padding:128px 0 72px!important}
+  .zh-g{grid-template-columns:1fr;gap:40px}
+  .zh h1{max-width:18ch}
+  .zt-p{grid-template-columns:1fr;gap:32px}
+  .zt-p .zt-st{order:-1}
+  .zc3{grid-template-columns:1fr;gap:48px}
+  .zc-i{aspect-ratio:3/2}
+  .ph{padding:120px 0 48px}
+  .ab-hd{padding-top:104px}
+}
+@media (max-width:620px){
+  .zh h1{font-size:36px;margin-bottom:20px}
+  .zh-tx>p{font-size:17px;margin-bottom:32px}
+  .zh-card{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:20px}
+  .zs,.zcta{padding:72px 0}
+  .zs-h{margin-bottom:36px}
+  .zs-h h2,.zcta h2{font-size:32px}
+  .zt-l{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 32px;padding:4px 16px 16px;scrollbar-width:none}
+  .zt-l::-webkit-scrollbar{display:none}
+  .zt-l button{flex:none}
+  .zt-st{aspect-ratio:1/1}
+  .zt-sh{left:6%;width:88%;top:8%;height:84%}
+  .zsrc li{font-size:15px}
+  .zbd{grid-template-columns:1fr 1fr;gap:12px}
+  .zbd li{min-height:180px;padding:18px}
+  .ph h1{font-size:36px}
+  .zcta-b .zb{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.zc-i img{transition:none}.zc:hover .zc-i img{transform:none}}
+
+/* About: mission and vision as two split rows, each a large statement beside a rounded photo on a colour block
+   that runs to the page edge (as Zoom's About page sets its photo); values on the navy band beside a photo. */
+.mv{padding:112px 0 40px;overflow:hidden}
+.mv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px;align-items:center;margin-bottom:112px}
+.mv-rev .mv-tx{order:2}
+.mv-tx h2{font:600 17px/1.3 var(--sans);color:var(--blue);letter-spacing:0;margin:0 0 20px}
+.mv-tx p{font:500 38px/1.22 var(--serif);color:var(--navy);letter-spacing:-.01em;margin:0}
+.mv-ph{position:relative;margin:0;padding:40px 0}
+.mv-ph::before{content:"";position:absolute;top:0;bottom:0;z-index:-1}
+.mv-r::before{left:22%;right:-100vw;background:var(--blue)}
+.mv-l::before{right:22%;left:-100vw;background:var(--pale)}
+.mv-ph img,.vl-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(0,5,61,.18)}
+.mv-ph{isolation:isolate}
+.mv-ph figcaption,.vl-ph figcaption{position:absolute;bottom:10px;font:400 12px/1.4 var(--sans)}
+.mv-r figcaption{right:0;color:rgba(255,255,255,.85)}
+.mv-l figcaption{left:0;color:#5C6175}
+.mv-ph figcaption a,.vl-ph figcaption a{color:inherit}
+.vl{background:linear-gradient(180deg,#00053D 0%,#000A55 60%,#0B2E9E 100%);color:#fff;padding:112px 0}
+.vl-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.vl-ph{position:relative;margin:0;padding-bottom:28px}
+.vl-ph figcaption{left:0;bottom:0;color:rgba(255,255,255,.7)}
+.vl h2{font:500 46px/1.15 var(--serif);color:#fff;margin:0 0 28px}
+.vl ul{list-style:none;margin:0;padding:0}
+.vl li{font:400 28px/1.25 var(--serif);padding:18px 0;border-top:1px solid rgba(255,255,255,.22)}
+.vl li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+@media (max-width:900px){
+  .mv{padding:64px 0 8px}
+  .mv-row,.vl-g{grid-template-columns:1fr;gap:28px;margin-bottom:64px}
+  .mv-rev .mv-tx{order:0}
+  .mv-tx p{font-size:28px}
+  .mv-ph{padding:24px 0}
+  .mv-r::before{left:30%}.mv-l::before{right:30%}
+  .vl{padding:64px 0}.vl h2{font-size:34px}.vl li{font-size:22px;padding:14px 0}
+}
+
+/* About, second pass (17 Dec): no photos. Each statement sits beside a large Hairline line figure, the same
+   kind of drawing that moves on the Events page: stairs for the mission, a block of towers for the vision,
+   the Productica ring as a dial for the values. They answer the pointer (or a tap), nothing moves on its own. */
+.fig.mv-fig,.fig.vl-fig{border:0;border-radius:24px;overflow:hidden;margin:0}
+.fig.mv-fig{background:var(--pale);--hairline-plate:#E6F0FF;--hairline-hi:#0B5CFF;--hairline-edge:#6F7FA8;--hairline-mid:#9DB0D6;--hairline-lo:#C9D7F2;--hairline-stroke:1.2}
+.mv-rev .fig.mv-fig{background:var(--paper);--hairline-plate:#F3F8FF}
+.fig.vl-fig{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);--hairline-plate:#000A4A;--hairline-hi:#7FA6FF;--hairline-edge:#B9C6EA;--hairline-mid:#5E6FA8;--hairline-lo:#2A3878;--hairline-stroke:1.2}
+.mv-fig .fig-stage,.vl-fig .fig-stage{aspect-ratio:5/4}
+.mv-fig .fig-read,.vl-fig .fig-read{display:none}
+/* Hero art (17 Dec): the drawn mountain fills a taller frame; a thin light edge keeps the frame visible on the navy */
+.zh-ph img{aspect-ratio:16/11;object-position:50% 50%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 80px rgba(0,5,61,.35)}
+/* About, What we do: three items in one row (17 Dec) */
+.ab-do{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab-do .wc-a{aspect-ratio:4/5}
+@media (max-width:900px){.ab-do{grid-template-columns:1fr}.ab-do .wc-a{aspect-ratio:4/3}}
+.zh-ph img{object-position:50% 72%}
