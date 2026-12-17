@@ -880,7 +880,7 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .mv-fig .fig-stage,.vl-fig .fig-stage{aspect-ratio:5/4}
 .mv-fig .fig-read,.vl-fig .fig-read{display:none}
 /* Hero art (17 Dec): the drawn mountain fills a taller frame; a thin light edge keeps the frame visible on the navy */
-.zh-ph img{aspect-ratio:5/4;object-position:50% 70%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 80px rgba(0,5,61,.35)}
+.zh-ph img{aspect-ratio:16/11;object-position:50% 50%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 80px rgba(0,5,61,.35)}
 /* About, What we do: three items in one row (17 Dec) */
 .ab-do{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ab-do .wc-a{aspect-ratio:4/5}

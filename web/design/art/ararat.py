@@ -3,7 +3,7 @@ from scipy.spatial import Delaunay
 W,H=int(sys.argv[1]),int(sys.argv[2]); out=sys.argv[3]
 rng=np.random.default_rng(5)
 sx=W/1600; sy=H/1000
-G=820*sy
+G=H*0.94; sy=sy*1.25
 def masis(x):
     u=np.clip(np.abs(x-1000*sx)/(700*sx),0,1); return G-560*sy*(1-u**1.5)**1.8
 def sis(x):
