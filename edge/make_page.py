@@ -101,17 +101,6 @@ description: The products Armenia makes that are complex, in growing world deman
   </div>
 </section>
 
-<section class="sec ed-key">
-  <div class="in">
-    <div class="ed-figs">
-      <p><b>{len(edge)}</b> products pass all four tests</p>
-      <p><b>${m(edge.arm_export.sum())} million</b> a year of exports from them, {edge.arm_export.sum()/own_total*100:.0f}% of the goods Armenia makes itself</p>
-      <p><b>{len(near)}</b> more products pass three of the four</p>
-    </div>
-    <p class="ed-src">Average of 2022 to 2024. Goods only. Re-exports are left out: Armenia&rsquo;s exports in UN data average ${all_total/1e9:.1f} billion a year, of which ${own_total/1e9:.1f} billion are goods it does not also import in similar amounts.</p>
-  </div>
-</section>
-
 <section class="sec">
   <div class="in">
     <div class="sh"><h2>Where Armenia&rsquo;s strong exports sit</h2></div>
