@@ -83,6 +83,17 @@ g6 = (dem.m2024 / dem.m2022 - 1).replace(np.inf, np.nan)
 odd = dem.m2022 < dem.m2024 / 3
 dem["growth"] = np.where(odd, g4.reindex(dem.index.str[:4]).values, g6)
 dem["growth_from_hs4"] = odd
+# Codes new in HS2022 (little or no world imports reported in 2021, e.g. 2404.11 heated tobacco): many countries started
+# reporting them during 2022-2024, so growth uses only the countries that reported the code in both years.
+m21 = load("M", 2021).groupby("cmdCode").primaryValue.sum()
+new_codes = dem.index[m21.reindex(dem.index).fillna(0).values < dem.m2022.values / 3]   # 2021 under a third of 2022: barely reported before
+a = M[2022].set_index(["cmdCode", "reporterCode"]).primaryValue
+b = M[2024].set_index(["cmdCode", "reporterCode"]).primaryValue
+both = a.index.intersection(b.index)
+gs = (b.loc[both].groupby(level=0).sum() / a.loc[both].groupby(level=0).sum() - 1)
+fix = new_codes.intersection(gs.index)
+dem.loc[fix, "growth"] = gs.loc[fix]
+dem["new_code"] = dem.index.isin(new_codes)
 world_growth = dem.m2024.sum() / dem.m2022.sum() - 1
 
 # --- Armenia

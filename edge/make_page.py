@@ -132,7 +132,7 @@ description: The products Armenia makes that are complex, in growing world deman
     <dl class="ed-dl">
       <dt>Armenia specialises in it</dt><dd>The product&rsquo;s share in Armenia&rsquo;s exports is larger than its share in world exports (revealed comparative advantage of 1 or more).</dd>
       <dt>It is complex</dt><dd>Its complexity index is above the world average. The index is high for goods made by few countries, and by countries that make many other complex goods. We compute it from the same trade data, with the method of Hidalgo and Hausmann used by the Atlas of Economic Complexity.</dd>
-      <dt>World demand is growing</dt><dd>World imports of the product were higher in 2024 than in 2022, measured over the {S["n_balanced_importers"]} countries that reported both years.</dd>
+      <dt>World demand is growing</dt><dd>World imports of the product were higher in 2024 than in 2022, measured over the {S["n_balanced_importers"]} countries that reported both years. For products whose code started in 2022, such as heated tobacco sticks, only the countries that reported that product in both years are counted, so that countries starting to use the new code do not look like new demand.</dd>
       <dt>Few countries compete</dt><dd>No more than 20 countries specialise in it.</dd>
     </dl>
     <p>Goods that Armenia also imports in amounts of half its exports or more are treated as re-exports and left out, because most of their value is made elsewhere. This removes gold bullion, diamonds, phones, cars and television sets.</p>
