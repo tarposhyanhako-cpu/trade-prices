@@ -869,3 +869,13 @@ html:not(.js) .zt-p[hidden]{display:grid}
   .mv-r::before{left:30%}.mv-l::before{right:30%}
   .vl{padding:64px 0}.vl h2{font-size:34px}.vl li{font-size:22px;padding:14px 0}
 }
+
+/* About, second pass (17 Dec): no photos. Each statement sits beside a large Hairline line figure, the same
+   kind of drawing that moves on the Events page: stairs for the mission, a block of towers for the vision,
+   the Productica ring as a dial for the values. They answer the pointer (or a tap), nothing moves on its own. */
+.fig.mv-fig,.fig.vl-fig{border:0;border-radius:24px;overflow:hidden;margin:0}
+.fig.mv-fig{background:var(--pale);--hairline-plate:#E6F0FF;--hairline-hi:#0B5CFF;--hairline-edge:#6F7FA8;--hairline-mid:#9DB0D6;--hairline-lo:#C9D7F2;--hairline-stroke:1.2}
+.mv-rev .fig.mv-fig{background:var(--paper);--hairline-plate:#F3F8FF}
+.fig.vl-fig{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);--hairline-plate:#000A4A;--hairline-hi:#7FA6FF;--hairline-edge:#B9C6EA;--hairline-mid:#5E6FA8;--hairline-lo:#2A3878;--hairline-stroke:1.2}
+.mv-fig .fig-stage,.vl-fig .fig-stage{aspect-ratio:5/4}
+.mv-fig .fig-read,.vl-fig .fig-read{display:none}
