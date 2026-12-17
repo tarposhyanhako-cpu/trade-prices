@@ -909,3 +909,4 @@ body:is(:has(.ph),:has(.ab-hd),:has(.zh)) .hd:not(.hd-solid):not(.nav-open) .mk-
 .ft .ft-btn:hover{background:#E2F1F1;border-color:#E2F1F1}
 .wc-a::after{background:linear-gradient(180deg,rgba(2,26,30,.05) 0%,rgba(2,26,30,.55) 45%,rgba(2,26,30,.94) 100%)}
 .wc-a:hover::after{background-color:rgba(2,26,30,.18)}
+.zh-ph img{object-position:50% 72%}
