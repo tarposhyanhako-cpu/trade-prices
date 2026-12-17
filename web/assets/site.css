@@ -747,6 +747,7 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .zbd li{background:var(--pale);border-radius:20px;padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
 .zbd .bd-mk{width:52px;height:52px}
 .zbd .mk-r{stroke:var(--navy)}.zbd .mk-w{fill:var(--blue)}
+.bd-l+.zbd{margin-top:40px}
 
 /* Closing call */
 .zcta{padding:120px 0;text-align:center;border-top:1px solid var(--rule)}
