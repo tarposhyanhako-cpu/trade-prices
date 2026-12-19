@@ -40,6 +40,8 @@ SHORT = ABBR or "the Institute"                                   # Support ...
 ADJ = ABBR or "Institute"                                         # ... chart, ... home
 # ... productivity dataset: "the ITP" for letters, "Productica's" for a name
 OWN = (f"the {ABBR}" if ABBR.isupper() else f"{ABBR}'s") if ABBR else "the Institute's"
+# Public address, for canonical links, the sitemap, robots.txt, llms.txt and structured data (search engines and AI assistants).
+SITE_URL = CFG.get("url", "https://productica.org/").rstrip("/") + "/"
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -576,6 +578,66 @@ def about_tools(root):
 # ---------- 2. pages ----------
 PAGES = os.path.join(WEB, "pages")
 written = []
+pages_meta = {}   # here -> (title, description, moved): for the sitemap and llms.txt
+
+
+def org_ld():
+    """Organization: only facts that are on the site already (name, address from the footer, logo)."""
+    return {"@type": "Organization", "@id": SITE_URL + "#org", "name": NAME, "alternateName": FULL, "url": SITE_URL,
+            "logo": SITE_URL + "assets/logo-1024.png",
+            "address": {"@type": "PostalAddress", "streetAddress": "Azatutyan Street, 2nd Line", "addressLocality": "Jrvezh",
+                        "postalCode": "2227", "addressRegion": "Kotayk Province", "addressCountry": "AM"}}
+
+
+def prod_dataset_ld():
+    """Dataset record for the Productivity Monitor (read by Google Dataset Search). Text from web/config.json and the Data page."""
+    t = next((t for t in CFG["tools"] if t["href"] == "productivity/"), None)
+    if not (PF and t):
+        return None
+    files = [(f, enc) for f, enc in (("productivity.csv", "text/csv"),
+                                       ("productivity.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+             if os.path.exists(os.path.join(SITE, "productivity", f)) or os.path.exists(os.path.join(DATA, "productivity", f))]
+    d = {"@type": "Dataset", "name": f"{t['label']}, {PF['first']}-{PF['last']}", "description": t["text"],
+         "url": SITE_URL + "productivity/", "creator": {"@id": SITE_URL + "#org"}, "publisher": {"@id": SITE_URL + "#org"},
+         "isAccessibleForFree": True, "temporalCoverage": f"{PF['first']}/{PF['last']}",
+         "keywords": ["productivity", "labour productivity", "competitiveness", "Armenia", "GDP per hour worked"],
+         "isBasedOn": ["Armstat", "ILO, ILOSTAT", "World Bank, World Development Indicators", "Penn World Table 11.0",
+                       "Maddison Project Database 2023"]}
+    if CFG.get("data_license"):   # set in web/config.json once chosen; Google Dataset Search asks for it
+        d["license"] = CFG["data_license"]
+    if files:
+        d["distribution"] = [{"@type": "DataDownload", "encodingFormat": enc, "contentUrl": SITE_URL + "productivity/" + f} for f, enc in files]
+    return d
+
+
+def ld_script(*items):
+    items = [i for i in items if i]
+    if not items:
+        return ""
+    data = {"@context": "https://schema.org", "@graph": items}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+def seo_head(here, title, desc, body):
+    """Canonical link, link previews (Open Graph) and structured data for an institute page."""
+    url = SITE_URL + here
+    moved = "This page has moved" in body
+    canon = SITE_URL + "tools/edge/" if (moved and here == "data/edge/") else url
+    out = [f'<link rel="canonical" href="{canon}">\n']
+    if moved:
+        out.append('<meta name="robots" content="noindex, follow">\n')
+    out.append(f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
+               f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
+               f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE_URL}assets/art/mountain-1200.jpg">\n'
+               '<meta name="twitter:card" content="summary_large_image">\n')
+    if here == "":
+        out.append(ld_script(org_ld(), {"@type": "WebSite", "@id": SITE_URL + "#site", "name": NAME, "alternateName": FULL,
+                                        "url": SITE_URL, "inLanguage": "en", "publisher": {"@id": SITE_URL + "#org"}}))
+    elif here == "data/":
+        out.append(ld_script(org_ld(), prod_dataset_ld()))
+    elif here == "about/":
+        out.append(ld_script(org_ld(), {"@type": "AboutPage", "url": url, "about": {"@id": SITE_URL + "#org"}}))
+    return "".join(out)
 for dirpath, _, files in os.walk(PAGES):
     for f in files:
         if not f.endswith(".html"):   # files beside a page (for example a CSV download) are copied as they are
@@ -620,6 +682,7 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<meta name="x-site-page" content="institute">\n'
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
+            f'{seo_head(here, full_title, desc, body)}'
             f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
             '<meta name="theme-color" content="#14294A">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
@@ -634,6 +697,67 @@ for dirpath, _, files in os.walk(PAGES):
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(page)
         written.append(rel)
+        pages_meta[here] = (full_title, desc, "This page has moved" in body)
+
+# ---------- 3a. search engines and AI assistants ----------
+# Tool pages: language versions and link previews; the Productivity Monitor also gets its Dataset record.
+tool_hrefs = []
+for t in [t for t in tools if not t.get("page")]:
+    tp = os.path.join(SITE, t["href"], "index.html")
+    page = open(tp, encoding="utf-8").read()
+    tool_hrefs.append(t["href"])
+    if 'rel="alternate" hreflang' in page:
+        continue
+    # The tool pages open in Armenian; ?lang=en shows the same page in English. Tell search engines both exist.
+    u = SITE_URL + t["href"]
+    tags = (f'<link rel="alternate" hreflang="hy" href="{u}">\n<link rel="alternate" hreflang="en" href="{u}?lang=en">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{u}">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
+            f'<meta property="og:url" content="{u}">\n<meta property="og:image" content="{SITE_URL}assets/art/mountain-1200.jpg">\n')
+    if t["href"] == "productivity/":
+        tags += ld_script(org_ld(), prod_dataset_ld())
+    open(tp, "w", encoding="utf-8").write(page.replace("</head>", tags + "</head>", 1))
+
+today = datetime.date.today().isoformat()
+urls = [h for h, (_, _, moved) in sorted(pages_meta.items()) if not moved]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for h in urls:
+    sm.append(f"<url><loc>{SITE_URL}{h}</loc><lastmod>{today}</lastmod></url>")
+for h in tool_hrefs:
+    alt = (f'<xhtml:link rel="alternate" hreflang="hy" href="{SITE_URL}{h}"/>'
+           f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}{h}?lang=en"/>')
+    sm.append(f"<url><loc>{SITE_URL}{h}</loc><lastmod>{today}</lastmod>{alt}</url>")
+    sm.append(f"<url><loc>{SITE_URL}{h}?lang=en</loc><lastmod>{today}</lastmod>{alt}</url>")
+sm.append("</urlset>")
+open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
+
+# robots.txt: every crawler is welcome, AI assistants and their search tools included (Jigyar, 19 Dec 2026: AI should use our data).
+AI_BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+           "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "CCBot", "meta-externalagent",
+           "MistralAI-User", "DuckAssistBot", "YandexBot"]
+open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8").write(
+    "# All crawlers, including AI assistants, may read and cite this site.\n"
+    + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
+    + f"Sitemap: {SITE_URL}sitemap.xml\n")
+
+# llms.txt (llmstxt.org): a short map of the site for AI assistants, made only from text already on the site.
+def _md(t):
+    return html.unescape(re.sub(r"<[^>]+>", "", t))
+home_desc = pages_meta.get("", ("", "", False))[1]
+lines = [f"# {FULL}", "", f"> {_md(home_desc)}", "", f"Website: {SITE_URL}", ""]
+lines += ["## Tools", ""] + [f"- [{t['label']}]({SITE_URL}{t['href']}{'' if t.get('page') else '?lang=en'}): {t['text']}" for t in menu_tools] + [""]
+data_t = [t for t in tools if t.get("kind") == "dataset"]
+if data_t:
+    lines += ["## Data", ""] + [f"- [{t['label']}]({SITE_URL}{t['href']}?lang=en): {t['text']}" for t in data_t]
+    if os.path.exists(os.path.join(SITE, "productivity", "productivity.csv")) or os.path.exists(os.path.join(DATA, "productivity", "productivity.csv")):
+        lines.append(f"- [Productivity Monitor, CSV download]({SITE_URL}productivity/productivity.csv)")
+    lines.append("")
+lines += ["## About", ""]
+for h in ("about/", "data/", "reports/", "tools/"):
+    if h in pages_meta:
+        lines.append(f"- [{_md(pages_meta[h][0]).split(' | ')[0]}]({SITE_URL}{h}): {_md(pages_meta[h][1])}")
+open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 # ---------- 3. assets ----------
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
