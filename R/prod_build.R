@@ -187,7 +187,7 @@ wide <- function(v, digits) { d <- dcast(x, en + group ~ year, value.var = v); d
 wb <- createWorkbook()
 navy <- "#051C2C"; hs <- createStyle(fontName = "Arial", fontSize = 11, fontColour = "#FFFFFF", fgFill = navy, textDecoration = "bold", wrapText = TRUE, valign = "center")
 body <- createStyle(fontName = "Arial", fontSize = 11, fontColour = navy)
-readme <- c("Productivity in Armenia, its region, Europe and the United States, 1990-2025",
+readme <- c("Productivity Monitor: productivity in Armenia, its region, Europe and the United States, 1990-2025",
   "",
   "What is in this file",
   "The eight measure sheets have countries in rows and years in columns. Money values are current US dollars at market exchange rates, the unit that Armenia's Ministry of Economy uses for labour productivity. The sheet PPP has the same measures in purchasing power parity dollars, and the sheet PPP long run (Maddison) has GDP per person since 1950.",
