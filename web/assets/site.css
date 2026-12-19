@@ -897,3 +897,5 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .zt-b a{color:inherit}
 .zt-art .zt-bg{object-position:center}
 @media(max-width:700px){.zt-hd{font-size:28px;margin-top:56px}.zt-b li{font-size:16px}}
+/* Audience art is 5:4: keep the whole picture on phones */
+@media (max-width:620px){.zt-st.zt-art{aspect-ratio:5/4}}
