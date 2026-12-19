@@ -400,10 +400,6 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 .wc-h{display:block;font:600 30px/1.2 var(--serif);margin-bottom:10px}
 .wc-a:hover .wc-h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .wc-d{display:block;font:400 16px/1.55 var(--sans)}
-/* Same heading line in all three tiles: the text box keeps room for five lines */
-.wwd3 .wc-d{min-height:calc(5 * 1.55em)}
-@media(max-width:1100px) and (min-width:861px){.wwd3 .wc-d{min-height:calc(8 * 1.55em)}}
-@media(max-width:860px){.wwd3 .wc-d{min-height:0}}
 @media(max-width:1100px) and (min-width:861px){.wc-a{aspect-ratio:3/5}.wc-tx{padding:20px}}
 @media(max-width:860px){.wc-a{aspect-ratio:4/3}}
 @media(max-width:520px){.wc-a{aspect-ratio:4/5}}
