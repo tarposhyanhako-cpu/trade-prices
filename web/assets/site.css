@@ -899,3 +899,20 @@ html:not(.js) .zt-p[hidden]{display:grid}
 @media(max-width:700px){.zt-hd{font-size:28px;margin-top:56px}.zt-b li{font-size:16px}}
 /* Audience art is 5:4: keep the whole picture on phones */
 @media (max-width:620px){.zt-st.zt-art{aspect-ratio:5/4}}
+
+/* Phone menu, Tools submenu (19 Dec 2026). The later desktop rules (navy .mm panel, boxed .btn-sq) were leaking into the
+   phone menu: a navy block with blue links and an outlined "All tools" box. Here it matches the white menu: dark text, a plain indent. */
+@media (max-width:980px){
+  .mm{background:none;border:0;color:var(--text)}
+  .mm .in{display:block;padding:0 0 10px 16px;max-width:none;margin:0}
+  .mm-intro .btn-sq,.mm-intro .btn-sq:hover,.mm-intro .btn-sq:active{display:block;min-height:0;padding:10px 0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:var(--ink);font:500 16px/1.35 var(--sans);text-align:left;white-space:normal}
+  .mm-col{padding:10px 0}
+  .mm-t{color:var(--ink);font:500 16px/1.35 var(--sans);margin:0}
+  .mm-intro .btn-sq:hover,.mm-col:hover .mm-t{color:var(--blue);text-decoration:none}
+  .mm-u{font-size:14px;line-height:1.4;color:var(--mute);margin-top:2px}
+  .mm :focus-visible{outline-color:var(--blue)}
+}
+/* Footer on the narrowest phones (320px): the grid columns may shrink, so the contact lines no longer push the page sideways. */
+.ft-top>*{min-width:0}
+.ft-ad{grid-template-columns:minmax(0,1fr)}
+@media (max-width:360px){.ft-ad a{white-space:normal;overflow-wrap:anywhere}}

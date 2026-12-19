@@ -379,6 +379,10 @@ def header(root, here):
         u = tool_updated(t)
         return (f'<a class="mm-col" href="{tool_url(root, t)}"><span class="mm-t">{E(t["label"])}</span>'
                 f'<span class="mm-d">{E(t["text"])}</span>{f"<span class=mm-u>{E(u)}</span>" if u else ""}</a>')
+    def soon(t):
+        # A tool that is announced but not built yet (Jigyar, 19 Dec 2026): it links to its card on the Tools page.
+        return (f'<a class="mm-col" href="{root}{t["href"]}"><span class="mm-t">{E(t["label"])}</span>'
+                f'<span class="mm-d">{E(t["text"])}</span><span class="mm-u">{E(t["note"])}</span></a>')
     nav = []
     for n in CFG["nav"]:
         cur = ' aria-current="page"' if here == n["href"] else ""
@@ -388,7 +392,7 @@ def header(root, here):
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
                        f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
                        f'<p>Interactive data on Armenia\'s economy.</p>'
-                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in menu_tools)}</div></div></li>')
+                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in menu_tools)}{"".join(soon(t) for t in CFG.get("tools_soon", []))}</div></div></li>')
             continue
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
