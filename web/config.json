@@ -50,6 +50,12 @@
       "text": "The goods Armenia makes that are complex, in growing world demand and made by few countries, and those one step away."
     },
     {
+      "label": "Go-to-Market Navigator",
+      "href": "tools/navigator/",
+      "icon": "navigator",
+      "text": "Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out."
+    },
+    {
       "label": "Productivity Monitor",
       "href": "productivity/",
       "icon": "productivity",
@@ -64,9 +70,7 @@
       "kind": "dataset"
     }
   ],
-  "tools_soon": [
-    {"label": "Go-to-Market Navigator", "href": "tools/#go-to-market", "text": "Find new markets for your exports: the countries worth a closer look.", "note": "Coming soon"}
-  ],
+  "tools_soon": [],
   "email_note": "Shown on the About, Imprint and Privacy pages through {{email}}.",
   "tools_note": "kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
 }

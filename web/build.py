@@ -102,6 +102,10 @@ def with_bar(page, root, home, dark=False, here="tools/"):
 
 
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
+# Go-to-Market Navigator (formerly MyMarket): one static page, kept in web/navigator/, copied as it is.
+if os.path.exists(os.path.join(WEB, "navigator", "index.html")):
+    os.makedirs(os.path.join(SITE, "tools", "navigator"), exist_ok=True)
+    shutil.copyfile(os.path.join(WEB, "navigator", "index.html"), os.path.join(SITE, "tools", "navigator", "index.html"))
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
 tools = [t for t in CFG["tools"] if t.get("page") or os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
@@ -431,7 +435,7 @@ def footer(root):
 for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied into site/ by their own build steps (trade above)
     tp = os.path.join(SITE, t["href"], "index.html")
     page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
-    root = "" if t["href"] == "trade/" else "../"   # the trade page has <base href="../">
+    root = "" if t["href"] == "trade/" else "../" * t["href"].count("/")   # the trade page has <base href="../">
     open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", dark='<div class="dark">' in page,
                                                                  here="data/" if t.get("kind") == "dataset" else "tools/"))
 
