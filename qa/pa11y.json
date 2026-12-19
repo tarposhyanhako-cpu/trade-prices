@@ -1,0 +1,7 @@
+{
+  "defaults": {"standard": "WCAG2AA", "runners": ["axe"], "timeout": 90000, "wait": 2000,
+               "chromeLaunchConfig": {"args": ["--no-sandbox"]}},
+  "urls": ["https://productica.org/", "https://productica.org/about/", "https://productica.org/tools/", "https://productica.org/tools/edge/", "https://productica.org/data/", "https://productica.org/reports/",
+           "https://productica.org/trade/?lang=en", "https://productica.org/productivity/?lang=en", "https://productica.org/rates/?lang=en",
+           "https://productica.org/trade/?lang=hy", "https://productica.org/imprint/", "https://productica.org/privacy/"]
+}

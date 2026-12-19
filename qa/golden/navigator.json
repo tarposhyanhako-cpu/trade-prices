@@ -1,0 +1,13 @@
+{
+  "tool": "Go-to-Market Navigator",
+  "note": "Golden test cases. Each case: answers given, what must be true of the result. Add a case for every failure found; never delete one. Cases must use only real data from the tool's own files: expected values are filled in from those files, not guessed.",
+  "pass_mark": "all cases pass",
+  "cases": [
+    {"id": "empty", "answers": {}, "must": ["no crash", "asks for at least one answer or shows the default criteria with a note"]},
+    {"id": "armenia-excluded", "answers": {"home_country": "Armenia"}, "must": ["Armenia is not in the shortlist of export markets"]},
+    {"id": "missing-data", "answers": {}, "must": ["a country without a value for a chosen criterion is marked as missing data, not ranked as zero"]},
+    {"id": "excel-matches-screen", "answers": {}, "must": ["the Excel download lists the same countries and values as the screen"]},
+    {"id": "no-numbeo", "answers": {}, "must": ["no Numbeo variable is shown or downloadable"]},
+    {"id": "long-text", "answers": {"free_text": "<script>alert(1)</script> and 5,000 characters"}, "must": ["text is shown as text, never run", "page stays responsive"]}
+  ]
+}

@@ -1,0 +1,87 @@
+name: QA checks
+
+# Automatic part of Productica's QA agents (see qa/README.md).
+# - On every pull request: the Editor and Brand Guard's house-rules check on the changed source.
+#   A NEW Blocker on a line the pull request adds fails the check; the owner can still merge.
+# - After every publish, every Tuesday, and on demand: the Site Tester's sweep of the live site
+#   (pages, links, outside requests, accessibility, speed). Results go to one GitHub issue
+#   labelled qa-site, which closes itself when everything passes.
+
+on:
+  pull_request: {}
+  workflow_run:
+    workflows: ["Update trade prices"]
+    types: [completed]
+  schedule:
+    - cron: "0 5 * * 2"   # Tuesdays 05:00 UTC (09:00 in Yerevan)
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: qa-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  house-rules:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Editor and Brand Guard (house rules on the changed lines)
+        run: python3 qa/checks/house_rules.py --base origin/${{ github.base_ref }}
+
+  live-site:
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    permissions:
+      contents: read
+      issues: write   # one qa-site issue with the results
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pages, links and outside requests
+        id: site
+        continue-on-error: true
+        run: |
+          mkdir -p qa-out
+          python3 qa/checks/site_check.py https://productica.org > qa-out/site.md
+      - name: Accessibility (WCAG 2.2 AA, axe)
+        continue-on-error: true
+        run: npx -y pa11y-ci@5 --config qa/pa11y.json --json > qa-out/pa11y.json
+      - name: Speed and search basics (Lighthouse)
+        continue-on-error: true
+        run: npx -y @lhci/cli@0.15 autorun --config=qa/lighthouserc.json
+      - name: Summary
+        run: python3 qa/checks/summarize.py qa-out/pa11y.json qa-out/lighthouse/manifest.json > qa-out/a11y.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-reports
+          path: qa-out
+          retention-days: 30
+      - name: Tell the owner (GitHub issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create qa-site --color 1F3A68 --description "Weekly site QA" 2>/dev/null || true
+          n=$(gh issue list --state open --label qa-site --json number -q '.[0].number')
+          { cat qa-out/site.md; echo; cat qa-out/a11y.md; echo; echo "---"; echo "Full reports (Lighthouse pages included): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Rules: qa/house-rules.md. Severity: Blocker stops a release, Major is fixed within a week, Minor is batched."; } > body.md
+          blockers=$(grep -c '^| Blocker' qa-out/site.md || true)
+          if [ "$blockers" != "0" ] || grep -qE '[1-9][0-9]* (errors on|scores below)' qa-out/a11y.md || grep -q '^| Major' qa-out/site.md; then
+            if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+            else gh issue create --title "Site QA: issues found on productica.org" --label qa-site -F body.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -c "Weekly site QA passed on $(date -u +%Y-%m-%d)."
+          fi
+      - name: Fail if a page is broken or loads from another site
+        if: steps.site.outcome != 'success'
+        run: exit 1
