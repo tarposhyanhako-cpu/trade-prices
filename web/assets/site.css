@@ -548,7 +548,7 @@ body:has(.hero-ph) .hd:not(.hd-solid):not(.nav-open) .menu-btn{background:transp
 }
 @media (max-width:420px){.ab-do .wc-a{aspect-ratio:4/5}}
 .bd-s{fill:none;stroke:#6F80FF;stroke-width:3}
-/* second tool on the Tools page (MyMarket, link to follow) */
+/* second tool on the Tools page (Go-to-Market Navigator, link to follow) */
 .tool1-next{margin-top:64px;padding-top:64px;border-top:1px solid var(--rule)}
 div.tool1:hover img{transform:none}
 div.tool1:hover .tool1-t{text-decoration:none}
