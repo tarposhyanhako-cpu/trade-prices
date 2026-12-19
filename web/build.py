@@ -83,7 +83,11 @@ def with_bar(page, root, home, dark=False, here="tools/"):
     fonts = (f'<style>@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
              f'src:url({root}assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}}'
              f'@font-face{{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;'
-             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}</style>')
+             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}'
+             f'@font-face{{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;'
+             f'src:url({root}assets/fonts/inter-latin-wght-normal.woff2) format("woff2")}}'
+             f'@font-face{{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;'
+             f'src:url({root}assets/fonts/newsreader-latin-wght-normal.woff2) format("woff2")}}</style>')
     bar = (f'{fonts}<div id="pq-hd" lang="en"><template shadowrootmode="open">'
            f'<link rel="stylesheet" href="{root}assets/site.css"><style>{host_vars}{extra}</style>'
            f'<div class="js"><header{hdr}</div></template></div>'
@@ -100,7 +104,8 @@ def with_bar(page, root, home, dark=False, here="tools/"):
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
-tools = [t for t in CFG["tools"] if os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
+tools = [t for t in CFG["tools"] if t.get("page") or os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
+# "page": true = a tool that is an institute page (web/pages/<href>), built below with the site header already in it.
 left_out = [t["label"] for t in CFG["tools"] if t not in tools]
 if left_out:
     note("not built in this run, left out of the Tools menu: " + ", ".join(left_out))
@@ -111,7 +116,7 @@ menu_tools = [t for t in tools if t.get("kind", "tool") == "tool"]
 
 def tool_url(root, t):
     """The institute pages are in English, so their links open the tools in English."""
-    return f'{root}{t["href"]}?lang=en'
+    return f'{root}{t["href"]}' if t.get("page") else f'{root}{t["href"]}?lang=en'
 
 
 # ---------- data (never stops the site) ----------
@@ -403,7 +408,7 @@ def footer(root):
     work = [(h, href[h]) for h in ("reports/", "data/", "tools/") if h in href]
     media = [(h, href[h]) for h in ("events/", "podcasts/", "blog/") if h in href]
     known = {h for h, _ in work + media} | {"about/"}
-    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding")]
+    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding"), ("careers/", "Careers")]
             + [(h, l) for h, l in href.items() if h not in known])
     mail = f'<a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a>' if CFG.get("email") else ""
     return (
@@ -419,7 +424,7 @@ def footer(root):
 
 
 # ---------- the site header on every tool page ----------
-for t in tools:   # the tool pages were copied into site/ by their own build steps (trade above)
+for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied into site/ by their own build steps (trade above)
     tp = os.path.join(SITE, t["href"], "index.html")
     page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
     root = "" if t["href"] == "trade/" else "../"   # the trade page has <base href="../">
@@ -619,8 +624,8 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="theme-color" content="#14294A">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
             "<script>document.documentElement.className='js';try{if(!sessionStorage.getItem('pq-v')){document.documentElement.className='js fv';sessionStorage.setItem('pq-v','1')}}catch(e){}</script>\n"
-            f'<link rel="preload" href="{root}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<link rel="preload" href="{root}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
             f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
@@ -644,7 +649,7 @@ for rel in written:
     s = open(os.path.join(SITE, rel), encoding="utf-8").read()
     if "{{" in s:
         fail(f"{rel}: a {{{{...}}}} placeholder was not filled in.")
-for t in tools:
+for t in [t for t in tools if not t.get("page")]:
     if 'id="pq-hd"' not in open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read():
         fail(f'{t["href"]}: the site header is missing.')
 note(f"institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "

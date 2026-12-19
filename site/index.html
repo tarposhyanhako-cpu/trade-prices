@@ -298,6 +298,7 @@ const mabs=i=>(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;
 const mname=i=>{const k=mabs(i);return (L==='hy'?MHY:MEN)[k%12]+' '+Math.floor(k/12)};
 const yearOf=i=>Math.floor(mabs(i)/12);
 const pname=c=>{const p=PART.get(c);return p?(L==='hy'?p.hy:p.en):String(c)};
+const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));  // names come from outside data: show them as text, never as HTML
 const prodName=p=>L==='hy'?(p.hy||`ԱՏԳ ԱԱ ${p.hs}`):p.en;
 const maxM=()=>monthIdx(META.latest);
 function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(4))-(+META.first.slice(4))}
@@ -339,7 +340,7 @@ function search(s){
   const res=P.filter(p=>p.hs.startsWith(s.replace(/\s/g,''))||words.every(w=>(p.en+' '+(p.hy||'')).toLowerCase().includes(w)))
     .sort((a,b)=>((b.v[flow]||0)-(a.v[flow]||0))).slice(0,60);
   hi=0;
-  $('list').innerHTML=res.length?res.map((p,i)=>`<div data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${prodName(p)}</span><em>${p.v[flow]?t('vfmt')(p.v[flow])+' $':''}</em></div>`).join(''):`<div>${t('nodata')}</div>`;
+  $('list').innerHTML=res.length?res.map((p,i)=>`<div data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${escH(prodName(p))}</span><em>${p.v[flow]?t('vfmt')(p.v[flow])+' $':''}</em></div>`).join(''):`<div>${t('nodata')}</div>`;
   $('list').style.display='block';
 }
 $('q').addEventListener('input',e=>search(e.target.value));
@@ -459,8 +460,8 @@ function drawTable(){
   let show=showAll?rows:rows.slice(0,8);
   if(openC!=null&&!show.some(a=>a.c===openC))show=[...show,rows.find(a=>a.c===openC)];
   $('ct').innerHTML=`<tr><th>${t('country')}</th><th class="n ${sortKey==='p'?'on':''}" data-s="p">${t('price')} ↓</th><th class="n ${sortKey==='v'?'on':''}" data-s="v">${t('value')} ↓</th><th class="n">${t('share')}</th>${CP?`<th class="n">${t('chgcol')}</th>`:''}</tr>`+
-    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${pname(a.c)}</td><td class="n"><b>${a.lost?'-':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
-      (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det"><div class="bh"><h2>${pname(a.c)}</h2><div style="display:flex;align-items:center"><div class="seg"><button data-m="Y" class="${tsMode==='Y'?'on':''}">${t('yearly')}</button><button data-m="M" class="${tsMode==='M'?'on':''}">${t('monthly')}</button></div><button class="x" aria-label="close">×</button></div></div><svg id="dsv"></svg></div></td></tr>`:'')).join('');
+    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><span class="arr">›</span>${escH(pname(a.c))}</td><td class="n"><b>${a.lost?'-':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
+      (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det"><div class="bh"><h2>${escH(pname(a.c))}</h2><div style="display:flex;align-items:center"><div class="seg"><button data-m="Y" class="${tsMode==='Y'?'on':''}">${t('yearly')}</button><button data-m="M" class="${tsMode==='M'?'on':''}">${t('monthly')}</button></div><button class="x" aria-label="close">×</button></div></div><svg id="dsv"></svg></div></td></tr>`:'')).join('');
   $('ct').querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sortKey=th.dataset.s;drawTable()});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>openCountry(+tr.dataset.c,false));
   const det=$('ct').querySelector('.det');
@@ -589,7 +590,7 @@ function fitView(anim){
 function showTip(e,a){
   const off=excluded.has(a.c);
   const unit=R.unit&&T[L].units[R.unit]?T[L].units[R.unit]:R.unit;
-  $('tip').innerHTML=`<h4>${pname(a.c)}</h4>${a.pkg?`<div class="tp">${fmtP(a.pkg)} <small>${t('perkg')}</small></div>`:`<div>${t('noprice')}</div>`}
+  $('tip').innerHTML=`<h4>${escH(pname(a.c))}</h4>${a.pkg?`<div class="tp">${fmtP(a.pkg)} <small>${t('perkg')}</small></div>`:`<div>${t('noprice')}</div>`}
    <table>${a.pq?`<tr><td>${t('perunit')(unit)}</td><td>${fmtP(a.pq)}</td></tr>`:''}<tr><td>${t('value')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(a.kg)}</td></tr>
    ${off?`<tr><td colspan="2">${t('excl')}</td></tr>`:`<tr><td>${t('share')}</td><td>${pct(a.v/(R.tot.v||1))}</td></tr>`}</table>`;
   placeTip(e);

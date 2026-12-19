@@ -52,8 +52,31 @@
 
 // Home: the header sits on the photo; it turns white once the page scrolls.
 (function () {
-  var hd = document.querySelector('.hd'), hero = document.querySelector('.hero-ph');
+  var hd = document.querySelector('.hd'), hero = document.querySelector('.hero-ph, .ph, .ab-hd');
   if (!hd) return;
   function on() { var s = window.scrollY > 24; hd.classList.toggle('hd-small', s); if (hero) hd.classList.toggle('hd-solid', s); }
   window.addEventListener('scroll', on, { passive: true }); on();
+})();
+
+// Home: tabs that show one data tool at a time. Arrow keys move between tabs (WAI-ARIA tabs pattern).
+(function () {
+  var list = document.querySelector('.zt-l');
+  if (!list) return;
+  var tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      p.hidden = !on; p.classList.toggle('on', on);
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b); });
+    b.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
 })();
