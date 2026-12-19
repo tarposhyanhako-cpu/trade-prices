@@ -887,3 +887,13 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .ab-do .wc-a{aspect-ratio:4/5}
 @media (max-width:900px){.ab-do{grid-template-columns:1fr}.ab-do .wc-a{aspect-ratio:4/3}}
 .zh-ph img{object-position:50% 72%}
+
+/* Home: tabs by audience (Zoom-style benefit list) */
+.zt-hd{font:500 36px/1.2 var(--serif);color:var(--navy);text-align:center;margin:88px 0 28px}
+.zt-b{list-style:none;margin:0 0 32px;padding:0}
+.zt-b li{font:400 17px/1.6 var(--sans);color:var(--text);margin:0 0 14px;padding-left:20px;position:relative}
+.zt-b li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--blue,#0B5CFF)}
+.zt-b strong{font-weight:600;color:var(--navy)}
+.zt-b a{color:inherit}
+.zt-art .zt-bg{object-position:center}
+@media(max-width:700px){.zt-hd{font-size:28px;margin-top:56px}.zt-b li{font-size:16px}}
