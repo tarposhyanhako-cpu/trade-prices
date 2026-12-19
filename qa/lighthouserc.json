@@ -1,0 +1,9 @@
+{"ci": {
+  "collect": {"numberOfRuns": 1, "settings": {"chromeFlags": "--no-sandbox --headless=new"},
+              "url": ["https://productica.org/", "https://productica.org/about/", "https://productica.org/tools/", "https://productica.org/trade/?lang=en", "https://productica.org/productivity/?lang=en", "https://productica.org/rates/?lang=en"]},
+  "assert": {"assertions": {
+    "categories:performance": ["warn", {"minScore": 0.8}],
+    "categories:accessibility": ["warn", {"minScore": 0.9}],
+    "categories:best-practices": ["warn", {"minScore": 0.9}],
+    "categories:seo": ["warn", {"minScore": 0.9}]}},
+  "upload": {"target": "filesystem", "outputDir": "qa-out/lighthouse"}}}
