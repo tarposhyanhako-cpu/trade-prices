@@ -64,6 +64,9 @@
       "kind": "dataset"
     }
   ],
+  "tools_soon": [
+    {"label": "Go-to-Market Navigator", "href": "tools/#go-to-market", "text": "Find new markets for your exports: the countries worth a closer look.", "note": "Coming soon"}
+  ],
   "email_note": "Shown on the About, Imprint and Privacy pages through {{email}}.",
   "tools_note": "kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
 }
