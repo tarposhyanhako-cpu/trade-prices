@@ -1001,3 +1001,15 @@ body:has(.nvx) .hd,body:has(.nvx) .ft,body:has(.nvx) #itp-bar{display:none}
 .nvx-mact{max-width:1440px;margin:48px auto 0!important;padding:0 80px 0 120px}
 @media (max-width:1100px){.nvx-mi{grid-template-columns:1fr;gap:40px;padding:0 24px}.nvx-mact{padding:0 24px}.nvx-more{padding:64px 0 72px}}
 @media (max-width:640px){.nvx-t>p.nvx-lead{font-size:22px}.nvx-more h2{font-size:26px}.nvx-more p,.nvx-more li{font-size:18px}.nvx-mact .zb{flex:1 1 100%}}
+/* Lowy-style backdrop: map sharp, a blur layer that is heaviest on the left and fades out to the right */
+html:has(.nvx){scroll-snap-type:y mandatory}
+.nvx-s{scroll-snap-align:start;background:none!important}
+.nvx-map{filter:none}
+.nvx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,248,255,.92) 0,rgba(243,248,255,.82) 32%,rgba(243,248,255,.4) 58%,rgba(243,248,255,0) 85%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.55) 55%,transparent 85%);mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.55) 55%,transparent 85%)}
+.nvx-t h2{font:700 48px/1.12 var(--sans);color:var(--navy);margin-bottom:24px;letter-spacing:-.01em}
+.nvx-t>p+p{margin-top:16px}
+.nvx-ul{margin:0;padding-left:24px;max-width:480px}
+.nvx-ul li{font:400 21px/1.5 var(--sans);color:var(--navy);margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){html:has(.nvx){scroll-snap-type:none}}
+@media (max-width:1100px){html:has(.nvx){scroll-snap-type:none}.nvx-bg::after{background:rgba(243,248,255,.86);-webkit-mask-image:none;mask-image:none}.nvx-t h2{font-size:38px}}
+@media (max-width:640px){.nvx-t h2{font-size:32px}.nvx-ul li{font-size:18px}}
