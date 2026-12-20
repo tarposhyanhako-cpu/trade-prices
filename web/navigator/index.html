@@ -427,6 +427,34 @@
 .vcard.used:hover{transform:none;box-shadow:none;border-color:var(--line)}
 .vcard.used:hover .vadd{background:#e8eef6;color:#6f7f96;transform:none}
 @media(prefers-reduced-motion:reduce){.vcard{animation:none}.vcard:hover{transform:none}.vcard:hover .vadd{transform:none}}
+/* ================= how the list narrowed (replaces the funnel) ================= */
+.funnelcard{padding:32px 32px 28px}
+.funnelcard .nf-h{font:600 26px/1.2 "Newsreader","Source Serif 4",Georgia,serif;color:var(--ink);text-align:left;margin:0 0 8px}
+.nf-l{font-size:15px;line-height:1.6;color:var(--muted);max-width:68ch;margin:0 0 24px}
+.nf-hd,.nf-r{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 88px 72px;gap:16px;align-items:center}
+.nf-hd{font-size:12px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.nf-hd span:nth-child(n+3){text-align:right}
+.nf-rows{list-style:none;margin:0;padding:0}
+.nf-r{padding:12px 0;border-bottom:1px solid var(--line)}
+.nf-nm{display:block;font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
+.nf-sb{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.nf-bar{display:flex;height:16px;background:#F3F8FF}
+.nf-k{display:block;background:var(--blue);min-width:2px}
+.nf-x{display:block;background:#F2C4C4}
+.nf-n{text-align:right;font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.nf-c{text-align:right;font-size:14px;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums}
+.nf-all .nf-k{background:#9DB4D8}
+.nf-end{border-bottom:1px solid var(--ink)}
+.nf-end .nf-nm{font-size:16px}
+.nf-end .nf-k{background:var(--ink)}
+.nf-end .nf-n{color:var(--blue);font-size:22px}
+.nf-names{font-size:15px;line-height:1.6;color:var(--ink);margin:20px 0 0}
+.nf-names span{font-weight:700}
+.nf-src{font-size:12px;color:var(--muted);margin:16px 0 0}
+@media(max-width:700px){.funnelcard{padding:20px 16px}
+  .nf-hd{display:none}
+  .nf-r{grid-template-columns:minmax(0,1fr) 40px 44px;gap:4px 12px}
+  .nf-t{grid-column:1/-1}.nf-bar{grid-column:1}.nf-n{font-size:15px}}
 /* ================= funnel: interactive bands ================= */
 @keyframes bandin{from{opacity:0;transform:scaleX(.55)}to{opacity:1;transform:none}}
 .fnsvg{overflow:visible}
@@ -1514,48 +1542,32 @@ function renderWarns(){
 }
 </script>
 <script>
-/* ================= funnel chart (PPT style) ================= */
+/* ================= how the list narrowed (site chart style, 20 Dec 2026) =================
+   Replaces the PPT-style funnel: one row per criterion, in the order applied. The bar is the markets still in,
+   out of all N; the pale part is what that criterion removed. Flat colours, left-aligned, like the charts on productica.org. */
 function renderFunnelChart(){
   const box=$('#funnelCard'); if(!box) return;
   const st=R.steps;
-  if(!st.length){ box.innerHTML='<h3>Funnel for shortlisting</h3><div class="fsub">No criteria applied.</div>'; return; }
-  const W=1300, TOP=430, BOT=140, CX=W/2, H=64, y0=92, n=st.length;
-  const wAt=i=>TOP+(BOT-TOP)*(i/n);
-  const shade=i=>{const t=n<2?0:i/(n-1); const a=[74,142,240], b=[10,52,116];
-    return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*t)).join(',')})`;};
-  let s='';
-  st.forEach((step,i)=>{
-    const yT=y0+i*H, yB=yT+H, wT=wAt(i), wB=wAt(i+1);
-    const left=i%2===0, my=yT+H/2;
-    const edge=CX+(left?-1:1)*(wT+wB)/4;
-    const ax=edge+(left?-16:16), lx=ax+(left?-14:14);
-    const tx=lx+(left?-10:10), anch=left?'end':'start';
-    const nm=sname(step.c.id), nm2=nm.length>46?nm.slice(0,44)+'\u2026':nm;
-    s+=`<g class="fnband" data-band="${i}" style="animation-delay:${i*110}ms">`+
-       `<polygon class="fn-band" fill="${shade(i)}" points="${CX-wT/2},${yT} ${CX+wT/2},${yT} ${CX+wB/2},${yB} ${CX-wB/2},${yB}"/>`+
-       `<text class="fn-in" x="${CX}" y="${yT+H/2}">${step.after}</text>`+
-       `<line class="fn-arrow" x1="${lx}" y1="${my}" x2="${ax}" y2="${my}"/>`+
-       `<text class="fn-lab" x="${tx}" y="${my-2}" text-anchor="${anch}">${esc(nm2)}</text>`+
-       `<text class="fn-lab fn-sub" x="${tx}" y="${my+15}" text-anchor="${anch}">${step.c.dir==='min'?'\u2265':'\u2264'} ${fmt(step.c.id,step.c.val)} ${esc(vmeta(step.c.id).unit)}</text>`+
-       (step.cut?`<text class="fn-cut" x="${tx}" y="${my-20}" text-anchor="${anch}">\u2212${step.cut}</text>`:'')+
-       `<rect class="fnhit" x="${CX-TOP/2}" y="${yT}" width="${TOP}" height="${H}"/>`+
-       `</g>`;
+  const head='<h3 class="nf-h">How the list narrowed</h3>';
+  if(!st.length){ box.innerHTML=head+'<p class="nf-l">No criteria applied yet.</p>'; return; }
+  const pc=v=>(100*v/N).toFixed(2)+'%';
+  const row=(cls,name,sub,after,cut)=>`<li class="nf-r ${cls}"><div class="nf-t"><span class="nf-nm">${name}</span>${sub?`<span class="nf-sb">${sub}</span>`:''}</div>`+
+    `<div class="nf-bar" aria-hidden="true"><span class="nf-k" style="width:${pc(after)}"></span>${cut?`<span class="nf-x" style="width:${pc(cut)}"></span>`:''}</div>`+
+    `<div class="nf-n">${after}</div><div class="nf-c">${cut?'\u2212'+cut:''}</div></li>`;
+  let rows=row('nf-all','All countries and territories','',N,0);
+  st.forEach(step=>{
+    const v=vmeta(step.c.id);
+    const sub=`${step.c.dir==='min'?'At least':'At most'} ${fmt(step.c.id,step.c.val)} ${esc(v.unit||'')}`.trim()+(v.source?`. ${esc(v.source)}`:'');
+    rows+=row('',esc(sname(step.c.id)),sub,step.after,step.cut);
   });
-  const yEnd=y0+n*H;
-  const svg=`<svg class="fnsvg" viewBox="0 0 ${W} ${yEnd+96}" role="img" aria-label="Shortlisting funnel">
-    <text class="fn-cap" x="${CX}" y="30">${N} markets</text>
-    <text class="fn-capsub" x="${CX}" y="50">every country and territory in the table</text>
-    <path d="M${CX-11},58 L${CX+11},58 L${CX+11},70 L${CX+20},70 L${CX},84 L${CX-20},70 L${CX-11},70 Z" fill="#c9d8ee"/>
-    ${s}
-    <path d="M${CX-11},${yEnd+8} L${CX+11},${yEnd+8} L${CX+11},${yEnd+20} L${CX+20},${yEnd+20} L${CX},${yEnd+34} L${CX-20},${yEnd+20} L${CX-11},${yEnd+20} Z" fill="#c9d8ee"/>
-    <text class="fn-cap out" x="${CX}" y="${yEnd+64}">${R.pool.length} market${R.pool.length===1?'':'s'}</text>
-    <text class="fn-capsub" x="${CX}" y="${yEnd+84}">clear every criterion</text>
-  </svg>`;
-  const flags = (R.pool.length && R.pool.length<=60 && typeof flagScatter==='function') ? flagScatter(R.pool) : '';
-  box.innerHTML=`<h3>Funnel for shortlisting</h3>`+
-    `<div class="fsub">Each criterion applied in turn to the master table. Red figures are the countries removed at that step.</div>`+
-    svg+
-    flags;
+  const k=R.pool.length;
+  rows+=row('nf-end','Your shortlist','',k,0);
+  const names=k&&k<=60?`<p class="nf-names"><span>${k} market${k===1?'':'s'}:</span> ${R.pool.map(i=>esc(CO[i][1])).sort().join(', ')}</p>`:'';
+  box.innerHTML=head+
+    `<p class="nf-l">Each criterion is applied in turn to every country and territory in the table. The bar shows the markets still in; the figure in red is how many that criterion removed.</p>`+
+    `<div class="nf-hd" aria-hidden="true"><span></span><span></span><span>Markets left</span><span>Removed</span></div>`+
+    `<ol class="nf-rows">${rows}</ol>`+names+
+    `<p class="nf-src">Figures are the published values named under each criterion. Order matters: each criterion is applied to the markets the ones above it left.</p>`;
 }
 /* ================= minimal XLSX writer (store-only zip) ================= */
 const _CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;
