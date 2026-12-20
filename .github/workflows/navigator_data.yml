@@ -10,9 +10,6 @@ on:
   schedule:
     - cron: "7 5 1 1,4,7,10 *"   # 1 January, April, July and October, 05:07 UTC (09:07 in Yerevan)
   workflow_dispatch: {}
-  push:
-    branches: [navigator-data]   # test runs while this is being built: they save nothing
-    paths: ["navigator/**", ".github/workflows/navigator_data.yml"]
 
 permissions: {}
 
