@@ -940,16 +940,24 @@ html:not(.js) .zt-p[hidden]{display:grid}
 @media (max-width:700px){.nv-b>div{grid-template-columns:1fr;gap:8px;padding:20px 0}.nv-b dt{font-size:24px}.nv-sl{gap:12px 28px}.nv-sl li{font-size:16px}
   .nv-act .zb{flex:1 1 100%}}
 
-/* Navigator landing: full-screen opening on the Lowy Asia Power Index layout, light */
-.nv-hero{background:var(--bg);min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;padding:48px 0 64px;overflow-x:clip}
-.nv-hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;width:100%}
+/* Navigator landing, built on the Lowy Asia Power Index layout: full-screen slides that snap,
+   text column left (about 480px), the picture right, section dots on the right edge. Light. */
+html:has(.nv-deck){scroll-snap-type:y proximity}
+.nv-sl1{min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);display:flex;align-items:center;padding:48px 0;scroll-snap-align:start;scroll-margin-top:80px;background:var(--bg);overflow-x:clip}
+.nv-sl1+.nv-sl1{border-top:1px solid var(--rule)}
+.nv-g{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:64px;align-items:center;width:100%}
 .nv-org{font:600 20px/1.3 var(--sans);color:var(--navy);margin:0 0 12px}
-.nv-ht h1{font:600 72px/1.04 var(--serif);color:var(--navy);letter-spacing:-.02em;margin:0 0 24px;overflow-wrap:break-word;min-width:0}
-.nv-ht>p{font:400 20px/1.55 var(--sans);color:var(--navy);max-width:34ch;margin:0}
-.nv-ht>p.nv-org{max-width:none}
-.nv-ht>p.nv-act{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;max-width:none}
-.nv-ht>p.nv-note{font-size:18px;margin-top:20px;max-width:none}
-.nv-hv{margin:0 -32px 0 0}
-.nv-hv img{display:block;width:100%;height:auto}
-@media (max-width:980px){.nv-hero{min-height:0;padding:40px 0 56px}.nv-hg{grid-template-columns:1fr;gap:32px}.nv-ht h1{font-size:52px}.nv-hv{margin:0}}
-@media (max-width:560px){.nv-ht h1{font-size:42px}.nv-ht>p{font-size:18px}.nv-ht>p.nv-act .zb{flex:1 1 100%}}
+.nv-t h1{font:600 64px/1.05 var(--serif);color:var(--navy);letter-spacing:-.015em;margin:0 0 24px;overflow-wrap:break-word;min-width:0}
+.nv-t h2{font:600 40px/1.15 var(--serif);color:var(--navy);margin:0 0 16px}
+.nv-t>p{font:400 20px/1.55 var(--sans);color:var(--navy);margin:0}
+.nv-t>p.nv-org{margin-bottom:12px}
+.nv-t>p.nv-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.nv-t>p.nv-src{font-size:18px;margin-top:28px}
+.nv-v{margin:0}
+.nv-v img{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);object-fit:contain}
+.nv-dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20}
+.nv-dots a{display:block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--navy);background:transparent}
+.nv-dots a.on{background:var(--navy)}
+.nv-dots a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (max-width:980px){.nv-sl1{min-height:0;padding:56px 0}.nv-g{grid-template-columns:1fr;gap:32px}.nv-t h1{font-size:48px}.nv-v img{max-height:none}.nv-dots{display:none}html:has(.nv-deck){scroll-snap-type:none}}
+@media (max-width:560px){.nv-t h1{font-size:40px}.nv-t h2{font-size:32px}.nv-t>p{font-size:18px}.nv-t>p.nv-act .zb{flex:1 1 100%}}
