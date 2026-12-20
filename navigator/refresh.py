@@ -23,7 +23,7 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "navigator")
 TODAY = datetime.date.today()
-UA = {"User-Agent": "Productica data refresh (productica.org; Go-to-Market Navigator)", "Accept-Language": "en"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; ProducticaData/1.0; +https://productica.org)", "Accept-Language": "en"}
 S = requests.Session()
 S.headers.update(UA)
 
@@ -98,6 +98,7 @@ def src_wdi():
 
 
 def src_findex():   # Global Findex, made or received a digital payment, % 15+ (survey years only)
+    print(str(get(f"{WB}/country/ARM/indicator/g20.any", {"format": "json", "source": 28}).text)[:600])
     return latest(wb_indicator("g20.any", "digital_payment_any_pct", 2011, source=28))
 
 
@@ -155,6 +156,9 @@ def src_oecd():   # OECD Taxing Wages: total tax wedge, single person, no childr
     keep = (d["MEASURE"].eq("TW")) & (d["HOUSEHOLD_TYPE"].eq("S_C0")) & (d["INCOME_PRINCIPAL"].eq("AW100")) & (d["UNIT_MEASURE"].eq("PT_COST_LB"))
     if "INCOME_SPOUSE" in d:
         keep &= d["INCOME_SPOUSE"].isin(["_Z", "AW0"]) | d["INCOME_SPOUSE"].isna()
+    if not keep.any():
+        raise RuntimeError("no rows for the chosen slice; codes in the file: " + "; ".join(
+            f"{c}={sorted(d[c].dropna().astype(str).unique())[:12]}" for c in d.columns if c.isupper() and d[c].nunique() < 40))
     d = d[keep].rename(columns={"REF_AREA": "iso3", "TIME_PERIOD": "year", "OBS_VALUE": "value"})
     d["var"] = "tax_wedge_single_100aw_pct"
     return latest(d[["iso3", "var", "year", "value"]].astype({"year": int}))
@@ -251,6 +255,7 @@ def src_wpp():   # UN World Population Prospects, estimates only (no projections
 def src_unsd():   # UNSD National Accounts Main Aggregates, GDP in current US$ (file 2 of the AMA download service)
     r = get("https://unstats.un.org/unsd/amaapi/api/file/2", timeout=600)
     x = pd.read_excel(io.BytesIO(r.content), header=None)
+    print(x.head(8).to_string()[:3000])
     head = next(i for i in range(30) if x.iloc[i].astype(str).str.contains("Country", case=False).any())
     x.columns = [str(c).strip() for c in x.iloc[head]]
     x = x.iloc[head + 1:]
