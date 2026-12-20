@@ -20,6 +20,9 @@ import numpy as np
 import pandas as pd
 import requests
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from payload import tidy   # the rounding the tool shows
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "navigator")
 TODAY = datetime.date.today()
@@ -83,8 +86,9 @@ def wb_indicator(code, var, start, source=None):
             raise RuntimeError(f"World Bank {code}: unexpected answer {str(js)[:200]}")
         pages = js[0]["pages"]
         for r in js[1] or []:
-            if r["value"] is not None and r["countryiso3code"]:
-                out.append({"iso3": r["countryiso3code"], "var": var, "year": int(r["date"]), "value": float(r["value"])})
+            iso3 = r["countryiso3code"] or r["country"]["id"]   # Findex leaves countryiso3code empty
+            if r["value"] is not None and len(iso3) == 3:
+                out.append({"iso3": iso3, "var": var, "year": int(r["date"]), "value": float(r["value"])})
         page += 1
     return pd.DataFrame(out, columns=["iso3", "var", "year", "value"])
 
@@ -98,7 +102,6 @@ def src_wdi():
 
 
 def src_findex():   # Global Findex, made or received a digital payment, % 15+ (survey years only)
-    print(str(get(f"{WB}/country/ARM/indicator/g20.any", {"format": "json", "source": 28}).text)[:600])
     return latest(wb_indicator("g20.any", "digital_payment_any_pct", 2011, source=28))
 
 
@@ -153,9 +156,8 @@ def src_oecd():   # OECD Taxing Wages: total tax wedge, single person, no childr
     r = get("https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP,1.0/all",
             {"format": "csvfilewithlabels", "startPeriod": "2015"}, timeout=300)
     d = pd.read_csv(io.StringIO(r.text), low_memory=False)
-    keep = (d["MEASURE"].eq("TW")) & (d["HOUSEHOLD_TYPE"].eq("S_C0")) & (d["INCOME_PRINCIPAL"].eq("AW100")) & (d["UNIT_MEASURE"].eq("PT_COST_LB"))
-    if "INCOME_SPOUSE" in d:
-        keep &= d["INCOME_SPOUSE"].isin(["_Z", "AW0"]) | d["INCOME_SPOUSE"].isna()
+    keep = (d["MEASURE"].eq("AV_TW") & d["HOUSEHOLD_TYPE"].eq("S_C0") & d["INCOME_PRINCIPAL"].eq("AW100")
+            & d["UNIT_MEASURE"].eq("PT_COS_LB") & d["INCOME_SPOUSE"].eq("_Z"))
     if not keep.any():
         raise RuntimeError("no rows for the chosen slice; codes in the file: " + "; ".join(
             f"{c}={sorted(d[c].dropna().astype(str).unique())[:12]}" for c in d.columns if c.isupper() and d[c].nunique() < 40))
@@ -255,15 +257,14 @@ def src_wpp():   # UN World Population Prospects, estimates only (no projections
 def src_unsd():   # UNSD National Accounts Main Aggregates, GDP in current US$ (file 2 of the AMA download service)
     r = get("https://unstats.un.org/unsd/amaapi/api/file/2", timeout=600)
     x = pd.read_excel(io.BytesIO(r.content), header=None)
-    print(x.head(8).to_string()[:3000])
     head = next(i for i in range(30) if x.iloc[i].astype(str).str.contains("Country", case=False).any())
-    x.columns = [str(c).strip() for c in x.iloc[head]]
+    x.columns = [str(c).strip()[:4] if str(c).strip()[:4].isdigit() else str(c).strip() for c in x.iloc[head]]
     x = x.iloc[head + 1:]
-    x = x[x["Indicator"].astype(str).str.contains("Gross Domestic Product", case=False)]
+    x = x[x["IndicatorName"].astype(str).str.strip().eq("Gross Domestic Product (GDP)")]
     ycols = [c for c in x.columns if c[:4].isdigit()]
     long = x.melt(id_vars=["CountryID"], value_vars=ycols, var_name="year", value_name="value")
     long["value"] = pd.to_numeric(long["value"], errors="coerce") / 1e9
-    long["year"] = long["year"].str[:4].astype(int)
+    long["year"] = long["year"].astype(int)
     import pycountry   # ISO 3166 numeric codes are the UN M49 codes for countries
     codes = {int(c.numeric): c.alpha_3 for c in pycountry.countries}
     long["iso3"] = pd.to_numeric(long["CountryID"], errors="coerce").map(codes)
@@ -324,7 +325,10 @@ def check(var, new, old, n_countries):
             if same < 0.8:
                 probs.append(f"for the same country and year, only {same:.0%} of values agree with the old data (definition changed?)")
         any_ = new.merge(old, on="iso3", suffixes=("", "_old"))
-        big = any_[(any_["value_old"].abs() > 0.1) & ((any_["value"] / any_["value_old"]).abs().pipe(lambda r: (r > 3) | (r < 1 / 3)))]
+        if var in NEGATIVE_OK:   # indices around zero: a ratio means nothing, so look at the move itself
+            big = any_[(any_["value"] - any_["value_old"]).abs() > 1]
+        else:
+            big = any_[(any_["value_old"].abs() > 0.1) & ((any_["value"] / any_["value_old"]).abs().pipe(lambda r: (r > 3) | (r < 1 / 3)))]
         if len(big) > max(3, 0.05 * len(any_)):
             probs.append(f"{len(big)} countries changed more than threefold")
         elif len(big):
@@ -368,7 +372,8 @@ def main(only):
             o = o.dropna(subset=["year"]).astype({"year": int})
             probs, notes = check(var, n, o, len(iso))
             changed = n.merge(o, on="iso3", how="outer", suffixes=("", "_old"), indicator=True)
-            diff = int(((changed["_merge"] != "both") | (changed["value"] != changed["value_old"]) | (changed["year"] != changed["year_old"])).sum())
+            moved = changed["value"].map(tidy) != changed["value_old"].map(tidy)
+            diff = int(((changed["_merge"] != "both") | moved | (changed["year"] != changed["year_old"])).sum())
             if probs:
                 msg = f"{var} ({label}): " + "; ".join(probs) + ". Old values kept."
                 problems.append(msg)
