@@ -102,10 +102,13 @@ def with_bar(page, root, home, dark=False, here="tools/"):
 
 
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
-# Go-to-Market Navigator (formerly MyMarket): one static page, kept in web/navigator/, copied as it is.
+# Go-to-Market Navigator (formerly MyMarket): one static page, kept in web/navigator/. Since 20 Dec 2026 the tool opens at
+# tools/navigator/start/; tools/navigator/ is its landing page (web/pages/tools/navigator/, "page": true in web/config.json).
+NAV_TOOL = os.path.join(SITE, "tools", "navigator", "start", "index.html")
 if os.path.exists(os.path.join(WEB, "navigator", "index.html")):
-    os.makedirs(os.path.join(SITE, "tools", "navigator"), exist_ok=True)
-    shutil.copyfile(os.path.join(WEB, "navigator", "index.html"), os.path.join(SITE, "tools", "navigator", "index.html"))
+    os.makedirs(os.path.dirname(NAV_TOOL), exist_ok=True)
+    nav = open(os.path.join(WEB, "navigator", "index.html"), encoding="utf-8").read().replace('href="../../assets/', 'href="../../../assets/')
+    open(NAV_TOOL, "w", encoding="utf-8").write(nav)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 
 tools = [t for t in CFG["tools"] if t.get("page") or os.path.exists(os.path.join(SITE, t["href"], "index.html"))]
@@ -438,6 +441,9 @@ for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied
     root = "" if t["href"] == "trade/" else "../" * t["href"].count("/")   # the trade page has <base href="../">
     open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", dark='<div class="dark">' in page,
                                                                  here="data/" if t.get("kind") == "dataset" else "tools/"))
+if os.path.exists(NAV_TOOL):   # the Navigator tool itself, one level below its landing page
+    page = open(NAV_TOOL, encoding="utf-8").read()
+    open(NAV_TOOL, "w", encoding="utf-8").write(with_bar(page, "../../../", "../../../"))
 
 
 # ---------- home page blocks ----------

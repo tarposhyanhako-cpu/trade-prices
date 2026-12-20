@@ -54,6 +54,7 @@
       "label": "Go-to-Market Navigator",
       "href": "tools/navigator/",
       "icon": "navigator",
+      "page": true,
       "text": "Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out."
     },
     {

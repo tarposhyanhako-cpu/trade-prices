@@ -917,3 +917,25 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .ft-top>*{min-width:0}
 .ft-ad{grid-template-columns:minmax(0,1fr)}
 @media (max-width:360px){.ft-ad a{white-space:normal;overflow-wrap:anywhere}}
+
+/* Go-to-Market Navigator landing page (tools/navigator/): the page in front of the tool, which now opens at tools/navigator/start/.
+   Built from the home page's parts (band, tabs, closing call). Lowy Institute's logic: name, one sentence, start button, then what it does. */
+.nv-crumb,.nv-crumb a{color:var(--pale);text-decoration:none}
+.nv-crumb a:hover{color:var(--bg)}
+.nv-h h1{max-width:none}
+.zh-tx>p.nv-act{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 0;max-width:none}
+.zh-tx>p.nv-note{font:400 15px/1.5 var(--sans);color:var(--pale);margin:16px 0 0}
+.nv-shot img{height:auto;aspect-ratio:auto;object-fit:contain;background:var(--bg);padding:20px 16px}
+.nv-b{max-width:880px;margin:0 auto;border-top:1px solid var(--rule)}
+.nv-b>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nv-b dt{font:500 28px/1.2 var(--serif);color:var(--navy);margin:0}
+.nv-b dd{font:400 18px/1.6 var(--sans);color:var(--text);margin:0}
+.nv-st .zt-sh{object-fit:cover;object-position:top left}
+#tp-n4 .zt-sh{object-fit:contain;padding:3%}
+.nv-sl{list-style:none;margin:0 auto;padding:0;max-width:980px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 44px}
+.nv-sl li{font:600 20px/1.3 var(--sans);color:var(--mute);letter-spacing:-.01em}
+.nv-cr{text-align:center;font:400 14px/1.5 var(--sans);color:var(--mute);margin:36px 0 0}
+.nv-src{padding-bottom:96px}
+@media (max-width:980px){.zh-tx>p.nv-act{margin-top:28px}}
+@media (max-width:700px){.nv-b>div{grid-template-columns:1fr;gap:8px;padding:20px 0}.nv-b dt{font-size:24px}.nv-sl{gap:12px 28px}.nv-sl li{font-size:16px}
+  .nv-act .zb{flex:1 1 100%}}
