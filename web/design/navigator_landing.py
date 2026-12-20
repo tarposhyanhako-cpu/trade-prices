@@ -83,7 +83,7 @@ description: A free Productica tool that narrows 217 countries to the export mar
 <header class="nvx-hd"><a class="nvx-logo" href="{{{{root}}}}">{logo}<span>Productica</span></a>{start}</header>
 <div class="nvx-bg">{mapsvg}</div>
 ''' + sec(1, f'''<div class="nvx-t"><p class="nvx-org">Productica</p><h1>Go-to-Market Navigator</h1>
-<p>We help commercial leaders choose the export markets worth entering next, through published data they can show their board, without paying for a market-entry study.</p>
+<p>A free tool for commercial leaders to choose the export markets worth entering next, on published data their board can check, without the cost of a market-entry study.</p>
 <p class="nvx-act">{start} <a class="zb zb-2" href="mailto:{{{{email}}}}?subject=Go-to-Market%20Navigator">Write to {{{{short}}}}</a></p></div>''', " nvx-open") + '''</div>
 '''
 open(out, "w").write(page)
