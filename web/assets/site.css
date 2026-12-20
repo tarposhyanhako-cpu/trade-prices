@@ -1013,3 +1013,17 @@ html:has(.nvx){scroll-snap-type:y mandatory}
 @media (prefers-reduced-motion:reduce){html:has(.nvx){scroll-snap-type:none}}
 @media (max-width:1100px){html:has(.nvx){scroll-snap-type:none}.nvx-bg::after{background:rgba(243,248,255,.86);-webkit-mask-image:none;mask-image:none}.nvx-t h2{font-size:38px}}
 @media (max-width:640px){.nvx-t h2{font-size:32px}.nvx-ul li{font-size:18px}}
+/* Lowy key-findings pattern: number + heading + text left, a visual right, map only behind the hero and the first finding */
+.nvx-n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--blue);border-radius:50%;font:700 20px/1 var(--sans);color:var(--blue);margin-right:16px;vertical-align:middle;position:relative;top:-4px}
+.nvx-fig{margin:0;min-width:0}
+.nvx-fig figcaption{font:600 18px/1.4 var(--sans);color:var(--navy);margin:0 0 12px}
+.nvx-fig img{display:block;width:100%;height:auto;max-height:calc(100vh - 220px);object-fit:contain;object-position:left top;background:#fff;border-radius:12px;box-shadow:0 0 0 1px rgba(0,5,61,.1)}
+.nvx-map{transition:opacity .5s ease}
+.nvx[data-slide="s3"] .nvx-map,.nvx[data-slide="s4"] .nvx-map{opacity:0}
+.nvx-next{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.nvx-next svg{width:22px;height:22px}
+.nvx-next:hover{background:var(--navy);color:#fff}
+.nvx-next:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.nvx-map{transition:none}}
+@media (max-width:1100px){.nvx-next{display:none}.nvx-fig img{max-height:none}}
+@media (max-width:640px){.nvx-n{width:36px;height:36px;font-size:17px;margin-right:12px}}
