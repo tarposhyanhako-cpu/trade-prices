@@ -3,7 +3,7 @@
   "descriptor": "Institute for Competitiveness and Productivity",
   "short": "Productica",
   "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
-  "email": "info@productica.am",
+  "email": "info@productica.org",
   "nav": [
     {
       "label": "Tools",
