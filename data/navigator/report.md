@@ -1,0 +1,73 @@
+## Go-to-Market Navigator data, 2026-12-20: all checks passed
+
+Each variable is checked before its new values are used: no negative or impossible values, no country lost, the same country and year still agree with the old data, and no mass jumps. A variable that fails keeps its old values, so the tool never shows unchecked numbers.
+
+- ✅ birth_rate: 217 countries, newest year 2024 (most countries 2024), 123 countries changed
+- ✅ co2_per_capita: 203 countries, newest year 2024 (most countries 2024), 34 countries changed
+- ✅ gdp_pc_ppp_usd: 203 countries, newest year 2025 (most countries 2025, 2011), 128 countries changed
+- ✅ gov_education_exp_pct: 194 countries, newest year 2025 (most countries 2025, 2023), 172 countries changed. large change kept (checked against the source's own figure): YEM 12.49 to 0. 4 countries now have an older latest year than before
+- ✅ gov_health_exp_pct: 193 countries, newest year 2024 (most countries 2023, 2024), 179 countries changed
+- ✅ ict_service_exports_pct: 190 countries, newest year 2025 (most countries 2025, 2024), 135 countries changed. large change kept (checked against the source's own figure): GIN 51.77 to 11.7719, MLT 1.7915 to 12.0586, PLW 0.265 to 0.0852572, PNG 0.2611 to 2.18232, TON 0.1213 to 0.720143
+- ✅ internet_users_pct: 210 countries, newest year 2025 (most countries 2024, 2025), 180 countries changed
+- ✅ jobs_agriculture_pct: 187 countries, newest year 2025 (most countries 2025, 2023), 100 countries changed
+- ✅ jobs_industry_pct: 187 countries, newest year 2025 (most countries 2025, 2023), 144 countries changed
+- ✅ jobs_services_pct: 187 countries, newest year 2025 (most countries 2025, 2023), 174 countries changed
+- ✅ population_density: 216 countries, newest year 2024 (most countries 2024, 2021), 215 countries changed
+- ✅ tariff_applied_simple_mean_pct: 188 countries, newest year 2022 (most countries 2022, 2021), 0 countries changed
+- ✅ tariff_applied_weighted_mean_pct: 188 countries, newest year 2022 (most countries 2022, 2021), 0 countries changed
+- ✅ urban_pop_pct: 217 countries, newest year 2025 (most countries 2025), 182 countries changed
+- ✅ wgi_political_stability: 207 countries, newest year 2025 (most countries 2025), 207 countries changed
+- ✅ wgi_regulatory_quality: 205 countries, newest year 2025 (most countries 2025), 205 countries changed
+- ✅ digital_payment_any_pct: 158 countries, newest year 2024 (most countries 2024, 2021), 136 countries changed
+- ✅ aipi_digital_infra: 173 countries, newest year 2023 (most countries 2023), 0 countries changed
+- ✅ aipi_human_capital: 172 countries, newest year 2023 (most countries 2023), 0 countries changed
+- ✅ aipi_innovation_econ: 166 countries, newest year 2023 (most countries 2023), 0 countries changed
+- ✅ aipi_overall: 165 countries, newest year 2023 (most countries 2023), 0 countries changed
+- ✅ aipi_regulation_ethics: 173 countries, newest year 2023 (most countries 2023), 0 countries changed
+- ✅ emp_share_agriculture_ilo_pct: 189 countries, newest year 2026 (most countries 2025, 2024), 128 countries changed. large change kept (checked against the source's own figure): KWT 2.1602 to 0.104841, MDV 12.77 to 0.299833. 8 countries now have an older latest year than before
+- ✅ emp_share_construction_pct: 191 countries, newest year 2026 (most countries 2025, 2024), 76 countries changed. large change kept (checked against the source's own figure): JAM 0.8833 to 9.79019, MDV 2.9761 to 12.3758. 6 countries now have an older latest year than before
+- ✅ emp_share_manufacturing_pct: 190 countries, newest year 2026 (most countries 2025, 2022), 116 countries changed. large change kept (checked against the source's own figure): KWT 5.6457 to 19.7912. 7 countries now have an older latest year than before
+- ✅ emp_share_mining_utilities_pct: 187 countries, newest year 2026 (most countries 2025, 2024), 58 countries changed. large change kept (checked against the source's own figure): JAM 14.44 to 1.03482. 7 countries now have an older latest year than before
+- ✅ emp_share_public_social_services_pct: 187 countries, newest year 2026 (most countries 2025, 2024), 169 countries changed. 6 countries now have an older latest year than before
+- ✅ emp_share_trade_transport_business_pct: 190 countries, newest year 2026 (most countries 2025, 2024), 175 countries changed. large change kept (checked against the source's own figure): JAM 13.6 to 46.6102. 6 countries now have an older latest year than before
+- ✅ corporate_tax_rate_pct: 212 countries, newest year 2026 (most countries 2026), 212 countries changed
+- ✅ tax_wedge_single_100aw_pct: 38 countries, newest year 2023 (most countries 2023), 30 countries changed
+- ✅ crude_divorce_rate: 48 countries, newest year 2024 (most countries 2024, 2021), 0 countries changed
+- ✅ aei_usage_per_capita_index: 193 countries, newest year 2025 (most countries 2025), 7 countries changed
+- ✅ aei_usage_share_pct: 193 countries, newest year 2025 (most countries 2025), 8 countries changed
+- ✅ aei_usage_tier: 193 countries, newest year 2025 (most countries 2025), 7 countries changed
+- ✅ age65plus_share_pct: 216 countries, newest year 2023 (most countries 2023), 216 countries changed
+- ✅ median_age: 216 countries, newest year 2023 (most countries 2023), 188 countries changed
+- ✅ population_millions: 216 countries, newest year 2023 (most countries 2023), 209 countries changed
+- ✅ working_age_pct: 216 countries, newest year 2023 (most countries 2023), 215 countries changed
+- ✅ youth_share_pct: 216 countries, newest year 2023 (most countries 2023), 215 countries changed
+- ✅ gdp_current_busd: 206 countries, newest year 2024 (most countries 2024), 78 countries changed
+- ⏸ Numbeo (55 variables, newest year 2026): kept, kept until automatic download from Numbeo is confirmed as covered by its permission.
+- ⏸ GEM APS (2002-2022 pooled) (4 variables, newest year 2022): kept, GEM publishes national data three years after collection, as SPSS files.
+- ⏸ WEF Global Gender Gap 2025 (2 variables, newest year 2025): kept, WEF publishes the index only as a PDF report, once a year.
+- ⏸ Penn World Table 10.01 (1 variables, newest year 2019): kept, a fixed release.
+- ⏸ UN DESA Int'l Migrant Stock 2024 (1 variables, newest year 2024): kept, a fixed release, every few years; un.org refuses downloads from data centres.
+- ⏸ UNCTAD TRAINS / GTAP11 AVE (1 variables, newest year 2017): kept, a fixed research file behind a login.
+
+Armenia, values that changed (old to new):
+
+- age65plus_share_pct: 13.08 (2023) to 13.211 (2023)
+- co2_per_capita: 2.4703 (2024) to 2.4701 (2024)
+- emp_share_agriculture_ilo_pct: 28.05 (2023) to 28.048 (2023)
+- emp_share_public_social_services_pct: 25.55 (2023) to 25.549 (2023)
+- emp_share_trade_transport_business_pct: 25.88 (2023) to 25.881 (2023)
+- gdp_current_busd: 25.96 (2024) to 25.955 (2024)
+- gdp_pc_ppp_usd: 24754.2 (2025) to 24731.9 (2025)
+- gov_health_exp_pct: 15.71 (2023) to 15.711 (2023)
+- ict_service_exports_pct: 24.52 (2025) to 29.224 (2025)
+- internet_users_pct: 81.34 (2024) to 83.426 (2024)
+- jobs_agriculture_pct: 26.97 (2025) to 26.972 (2025)
+- jobs_industry_pct: 21.3 (2025) to 21.299 (2025)
+- median_age: 35.83 (2023) to 35.832 (2023)
+- population_density: 105.12 (2023) to 107.58 (2024)
+- population_millions: 2.9023 (2023) to 2.9434 (2023)
+- urban_pop_pct: 65.93 (2025) to 65.929 (2025)
+- wgi_political_stability: -0.7233 (2024) to -0.4318 (2025)
+- wgi_regulatory_quality: 0.138 (2024) to 0.2177 (2025)
+- working_age_pct: 67.17 (2023) to 67.244 (2023)
+- youth_share_pct: 19.75 (2023) to 19.545 (2023)
