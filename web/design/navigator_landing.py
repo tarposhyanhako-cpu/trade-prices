@@ -83,20 +83,7 @@ description: A free Productica tool that narrows 217 countries to the export mar
 <header class="nvx-hd"><a class="nvx-logo" href="{{{{root}}}}">{logo}<span>Productica</span></a>{start}</header>
 <div class="nvx-bg">{mapsvg}</div>
 ''' + sec(1, f'''<div class="nvx-t"><p class="nvx-org">Productica</p><h1>Go-to-Market Navigator</h1>
-<p>Narrow 217 countries to the few export markets worth your team&rsquo;s time, and see the published figures that put each one in or out.</p>
-<p class="nvx-act">{start} <a class="zb zb-2" href="#s2">What it does for your team</a></p></div>''', " nvx-open") \
- + sec(2, f'<div class="nvx-t"><h2>Focus</h2><p>Put your market-entry budget into a short list of countries, not a long one. In this example, six criteria take 217 markets down to 5.</p></div>{funsvg}') \
- + sec(3, f'<div class="nvx-t"><h2>Fit</h2><p>Your answers about what you sell and who buys it choose the criteria, so the list fits your business.</p></div>{fitblk}') \
- + sec(4, f'<div class="nvx-t"><h2>Defend</h2><p>Every market is in or out on a published figure you can show your board, not on a hidden score.</p></div>{defblk}') \
- + sec(5, f'<div class="nvx-t"><h2>Test</h2><p>Move a threshold and see at once which markets drop out. Here, the population threshold moves while the other five criteria stay as chosen.</p></div>{testsvg}') \
- + sec(6, f'''<div class="nvx-t"><h2>Act</h2><p>Take the shortlist and its figures to Excel for your plan. Free to use, no sign-up, and your answers never leave your browser.</p>
-<p class="nvx-act">{start} <a class="zb zb-2" href="mailto:{{{{email}}}}?subject=Go-to-Market%20Navigator">Write to {{{{short}}}}</a></p>
-<p class="nvx-src">Built on published data from the World Bank, IMF, ILO, United Nations, OECD, World Economic Forum and Numbeo. Numbeo figures are used with its permission. Map: Natural Earth.</p></div>''', " nvx-open") + '''<nav class="nvx-dots" aria-label="Sections"><a href="#s1" aria-label="Start"></a><a href="#s2" aria-label="Focus"></a><a href="#s3" aria-label="Fit"></a><a href="#s4" aria-label="Defend"></a><a href="#s5" aria-label="Test"></a><a href="#s6" aria-label="Act"></a></nav>
-</div>
-<script>
-(function(){var d=document.querySelectorAll('.nvx-dots a');if(!('IntersectionObserver' in window)||!d.length)return;
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){d.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id)})}})},{threshold:.55});
-document.querySelectorAll('.nvx-s').forEach(function(s){io.observe(s)});})();
-</script>
+<p>We help commercial leaders choose the export markets worth entering next, through published data they can show their board, without paying for a market-entry study.</p>
+<p class="nvx-act">{start} <a class="zb zb-2" href="mailto:{{{{email}}}}?subject=Go-to-Market%20Navigator">Write to {{{{short}}}}</a></p></div>''', " nvx-open") + '''</div>
 '''
 open(out, "w").write(page)
