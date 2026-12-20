@@ -917,3 +917,11 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .ft-top>*{min-width:0}
 .ft-ad{grid-template-columns:minmax(0,1fr)}
 @media (max-width:360px){.ft-ad a{white-space:normal;overflow-wrap:anywhere}}
+/* Tool landing header without content below (Export and Import Price Monitor) */
+.ph-solo{min-height:78vh;min-height:78svh;display:flex;align-items:center}
+.ph-solo>.in{width:100%}
+.ph .ph-lead{font:600 26px/1.35 var(--sans);color:#fff;max-width:40ch;margin:0 0 16px}
+.ph-solo .intro{font-size:21px;color:#fff}
+.ph-act{margin:32px 0 0}
+.ph-act .zb{min-height:52px;padding:0 28px;font-size:18px}
+@media (max-width:560px){.ph .ph-lead{font-size:22px}.ph-solo .intro{font-size:18px}.ph-act .zb{width:100%;justify-content:center}}
