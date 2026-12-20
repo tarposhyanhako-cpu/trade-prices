@@ -349,6 +349,7 @@ def main(only):
     values["value"] = values["value"].astype(float)
     values["year"] = pd.to_numeric(values["year"], errors="coerce").astype("Int64")
     iso = set(countries["iso3"])
+    old_values = values.copy()
     report, problems = [], []
     for name, (fn, label) in SOURCES.items():
         if only and name not in only:
@@ -396,6 +397,11 @@ def main(only):
         yrs = values[values["var"].isin(ids)]["year"].dropna()
         report.append(f"- ⏸ {src} ({len(ids)} variables, newest year {int(yrs.max()) if len(yrs) else 'n/a'}): kept, {why}.")
 
+    arm = values[values["iso3"] == "ARM"].merge(old_values[old_values["iso3"] == "ARM"], on="var", how="outer", suffixes=("", "_old"))
+    arm = arm[arm["value"].map(tidy) != arm["value_old"].map(tidy)]
+    if len(arm):
+        report.append("\nArmenia, values that changed (old to new):\n")
+        report += [f"- {r.var}: {tidy(r.value_old)} ({r.year_old}) to {tidy(r.value)} ({r.year})" for r in arm.itertuples()]
     values = values.sort_values(["var", "iso3"])
     values["value"] = values["value"].map(repr)
     values.to_csv(os.path.join(DATA, "values.csv"), index=False, lineterminator="\n")
