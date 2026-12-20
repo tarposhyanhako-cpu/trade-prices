@@ -1,0 +1,79 @@
+name: Go-to-Market Navigator data
+
+# Every quarter, download the Navigator's published variables again from their sources
+# (World Bank, IMF, ILO, OECD, Eurostat, UN, Tax Foundation, Anthropic Economic Index),
+# check each variable, and put the checked values into the tool page. A variable that fails a check
+# keeps its old values. Any failed download or check opens a GitHub issue (label navigator-data),
+# which GitHub emails to the owner; the next good run closes it. No AI step: every value is published data.
+
+on:
+  schedule:
+    - cron: "7 5 1 1,4,7,10 *"   # 1 January, April, July and October, 05:07 UTC (09:07 in Yerevan)
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: update   # the same group as the other data jobs, so two jobs never save at once
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    permissions:
+      contents: write   # saves the checked data
+      issues: write     # opens an issue when something fails
+      actions: write    # starts the site rebuild after new data is saved
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SAVE: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: pip install pandas numpy requests openpyxl pycountry
+      - name: Download and check every source
+        id: refresh
+        continue-on-error: true
+        run: python3 navigator/refresh.py
+      - name: Put the checked data into the tool page
+        id: page
+        run: |
+          python3 navigator/payload.py write
+          python3 -c "import json,re; s=open('web/navigator/index.html',encoding='utf-8').read(); d=json.loads(re.search(r'<script id=\"payload\" type=\"application/json\">(.*?)</script>',s,re.S).group(1)); assert len(d['countries'])==217 and len(d['vars'])==len(d['vals'])==len(d['years']); print('page data block OK')"
+      - name: Keep the files of this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navigator-data
+          path: data/navigator/
+      - name: Save data
+        id: save
+        if: env.SAVE == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/navigator web/navigator/index.html
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Go-to-Market Navigator data $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 20; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish the site with the new data
+        if: steps.save.outputs.changed == 'true'
+        run: gh workflow run update.yml --ref main
+      - name: Tell the owner (GitHub issue)
+        if: always() && env.SAVE == 'true'
+        run: |
+          gh label create navigator-data --color 1d76db --description "Go-to-Market Navigator data refresh" --force
+          n=$(gh issue list --state open --label navigator-data --json number -q '.[0].number')
+          ok=$(python3 -c "import json; print(json.load(open('data/navigator/status.json'))['ok'])" 2>/dev/null || echo False)
+          if [ "$ok" != "True" ] || [ "${{ steps.refresh.outcome }}" != "success" ] || [ "${{ steps.page.outcome }}" != "success" ]; then
+            { cat data/navigator/report.md 2>/dev/null || echo "The refresh stopped before it wrote its report."; echo; echo "---"; echo "The tool keeps its last checked values for anything that failed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+            if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+            else gh issue create --title "Go-to-Market Navigator data: a source or check failed" --label navigator-data -F body.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -c "All sources downloaded and every check passed on $(date -u +%Y-%m-%d)."
+          fi

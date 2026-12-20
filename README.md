@@ -19,6 +19,9 @@ Packages: `httr2`, `jsonlite`, `data.table`, `openxlsx`, `R.utils`.
 ## Automation (GitHub Actions)
 - `update.yml`: every Monday runs `fetch.R`, `build.R` and `check.R`, and publishes `site/` on GitHub Pages only if the checks pass.
 - `compare.yml`: every night runs `fetch_compare.R` until the comparison data is complete, then `build.R` and `check.R`, and publishes only if the checks pass.
+- `navigator_data.yml`: on 1 January, April, July and October runs `navigator/refresh.py` (downloads the Go-to-Market Navigator's variables again from the World Bank, IMF, ILO, OECD, Eurostat, UN, Tax Foundation and the Anthropic Economic Index, and checks each one) and `navigator/payload.py write` (puts the checked data into `web/navigator/index.html`). The data lives in `data/navigator/` (`values.csv`, `variables.csv`, `countries.csv`; `report.md` says what the last run did). A variable that fails a check keeps its old values. Numbeo, GEM, WEF, Penn World Table 10.01, UN DESA migrant stock and UNCTAD non-tariff measures have no download route and stay as they are. Opens an issue labelled `navigator-data` if anything fails.
+- `screenshots.yml`: on the 2nd of every month runs `web/screenshots.py`, which photographs the tools on the live site for `web/assets/tools/*.jpg` (the pictures on the Tools and Data pages) and saves only those that changed. Opens an issue labelled `screenshots` if a page fails.
+- Both save to `main` and then start `update.yml`, which publishes the site.
 - If a check fails, the live page stays as it was, Armenia's new monthly data is not saved (it is downloaded again next week), and a GitHub issue labelled `quality-check` is opened. GitHub emails the owner. The issue closes itself when a later run passes.
 
 ## Quality checks (`R/check.R`)

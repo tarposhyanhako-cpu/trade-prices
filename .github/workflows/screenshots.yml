@@ -1,0 +1,75 @@
+name: Tool pictures for the Tools and Data pages
+
+# Every month, take new pictures of the tools from the live site (web/screenshots.py) so the
+# Tools and Data pages show each tool as it looks now. Only pictures that changed are saved, and the
+# site is then rebuilt. If a page fails to load, its old picture stays and a GitHub issue
+# (label screenshots) tells the owner; the next good run closes it.
+
+on:
+  schedule:
+    - cron: "37 6 2 * *"   # the 2nd of every month, 06:37 UTC (10:37 in Yerevan)
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  pictures:
+    permissions:
+      contents: write   # saves new pictures
+      issues: write     # opens an issue when a page fails
+      actions: write    # starts the site rebuild after new pictures are saved
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SAVE: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the browser
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Take the pictures
+        id: shots
+        continue-on-error: true
+        shell: bash   # with pipefail, so a failed picture is not hidden by tee
+        run: python3 web/screenshots.py https://productica.org/ web/assets/tools 2>&1 | tee shots.log
+      - name: Keep the pictures of this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tool-pictures
+          path: web/assets/tools/*.jpg
+      - name: Save pictures
+        id: save
+        if: env.SAVE == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/assets/tools/*.jpg
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "New tool pictures $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 20; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish the site with the new pictures
+        if: steps.save.outputs.changed == 'true'
+        run: gh workflow run update.yml --ref main
+      - name: Tell the owner (GitHub issue)
+        if: always() && env.SAVE == 'true'
+        run: |
+          gh label create screenshots --color 5319e7 --description "Monthly tool pictures" --force
+          n=$(gh issue list --state open --label screenshots --json number -q '.[0].number')
+          if [ "${{ steps.shots.outcome }}" != "success" ]; then
+            { echo "Some tool pictures could not be taken, so their old pictures stay on the Tools and Data pages."; echo; echo '```'; grep -E "FAILED|saved|unchanged" shots.log; echo '```'; echo; echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+            if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+            else gh issue create --title "Tool pictures: a page could not be photographed" --label screenshots -F body.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -c "All tool pictures taken on $(date -u +%Y-%m-%d)."
+          fi
