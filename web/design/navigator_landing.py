@@ -78,12 +78,18 @@ def sec(i, inner, cls=""):
     return f'<section class="nvx-s{cls}" id="s{i}"><div class="nvx-in">{inner}</div></section>\n'
 start = '<a class="zb" href="{{root}}tools/navigator/start/">Start the Navigator</a>'
 page = f'''<!-- title: Go-to-Market Navigator
-description: A free Productica tool that narrows 217 countries to the export markets worth a closer look, using published figures you can check. -->
+description: An interactive market screening tool that helps businesses identify countries suited to their products, services and business models using publicly available data. -->
 <div class="nvx">
 <header class="nvx-hd"><a class="nvx-logo" href="{{{{root}}}}">{logo}<span>Productica</span></a>{start}</header>
 <div class="nvx-bg">{mapsvg}</div>
 ''' + sec(1, f'''<div class="nvx-t"><p class="nvx-org">Productica</p><h1>Go-to-Market Navigator</h1>
-<p>A free tool for commercial leaders to choose the export markets worth entering next, on published data their board can check, without the cost of a market-entry study.</p>
-<p class="nvx-act">{start} <a class="zb zb-2" href="mailto:{{{{email}}}}?subject=Go-to-Market%20Navigator">Write to {{{{short}}}}</a></p></div>''', " nvx-open") + '''</div>
+<p class="nvx-lead">Making market intelligence accessible to businesses of all sizes.</p>
+<p>An interactive market screening tool that helps businesses identify countries suited to their products, services and business models using publicly available data.</p>
+<p class="nvx-act">{start} <a class="zb zb-2" href="#about">Why it matters</a></p></div>''', " nvx-open") + f'''<section class="nvx-more" id="about"><div class="nvx-mi">
+<div><h2>Why it matters</h2><p>Identifying suitable international markets requires analysing economic, regulatory and commercial conditions across countries. Many businesses lack the resources to conduct such research.</p><p>Productica addresses part of this information gap by making economic intelligence more accessible to businesses.</p></div>
+<div><h2>What it does</h2><p>The Navigator translates business requirements into measurable market selection criteria and generates a shortlist of countries that meet them.</p></div>
+<div><h2>What it helps with</h2><ul><li>Identifying potential markets for new products and services.</li><li>Exploring export and international expansion opportunities.</li><li>Narrowing the scope of further market research.</li><li>Making market selection more systematic and evidence-based.</li></ul></div>
+</div><p class="nvx-act nvx-mact">{start} <a class="zb zb-2" href="mailto:{{{{email}}}}?subject=Go-to-Market%20Navigator">Write to {{{{short}}}}</a></p></section>
+</div>
 '''
 open(out, "w").write(page)
