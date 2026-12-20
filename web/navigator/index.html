@@ -441,31 +441,6 @@
 .fn-sub{fill:#6f7f96;font-weight:500}
 .fnsvg:hover .fnband:not(:hover) .fn-band{opacity:.55}
 @media(prefers-reduced-motion:reduce){.fnband{animation:none}}
-/* ================= funnel restyled in the productica.org design (20 Dec 2026): same funnel, same logic.
-   Flat site blue to navy, serif title and totals, hairline leaders, no arrows, no shadows, no build-in motion,
-   the shortlist as straight name tags instead of tilted round flags. ================= */
-.funnelcard{padding:36px 32px 32px}
-.funnelcard h3{font:600 28px/1.2 "Newsreader","Source Serif 4",Georgia,serif;color:var(--ink);margin:0 0 8px}
-.funnelcard .fsub{font-size:15px;line-height:1.55;color:#5C6175;max-width:62ch;margin:0 auto 16px}
-.fn-in{font:600 15px Inter,sans-serif}
-.fn-lab{font:600 13.5px Inter,sans-serif;fill:#00053D}
-.fn-sub{font:400 12.5px Inter,sans-serif;fill:#5C6175}
-.fn-cut{font:600 13px Inter,sans-serif;fill:#B1252E}
-.fn-cap{font:600 28px "Newsreader","Source Serif 4",Georgia,serif;fill:#00053D}
-.fn-cap.out{fill:#0B5CFF}
-.fn-capsub{font:400 13px Inter,sans-serif;fill:#5C6175}
-.fn-arrow{stroke:#B9C4D3;stroke-width:1;marker-end:none}
-.fn-stem{stroke:#B9C4D3;stroke-width:1}
-.fnband{animation:none}
-.fnband:hover .fn-band{filter:none}
-.fnsvg:hover .fnband:not(:hover) .fn-band{opacity:.45}
-.fnband:hover .fn-in{font-size:17px}
-.fn-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:4px auto 0}
-.fn-co{display:inline-flex;align-items:center;gap:8px;border:1px solid #DCE3EF;border-radius:2px;background:#fff;
-  padding:8px 12px;font:600 14px/1.2 Inter,sans-serif;color:#00053D}
-.fn-fl{font-size:16px;line-height:1}
-.fn-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media (max-width:640px){.funnelcard{padding:28px 16px 24px}.funnelcard h3{font-size:24px}.fn-co{padding:6px 10px;font-size:13px}}
 /* ================= cluster: focus one group ================= */
 .cmk{cursor:pointer;transition:opacity .18s}
 .cmk circle,.cmk text{transition:transform .18s;transform-origin:center;transform-box:fill-box}
@@ -1546,7 +1521,7 @@ function renderFunnelChart(){
   if(!st.length){ box.innerHTML='<h3>Funnel for shortlisting</h3><div class="fsub">No criteria applied.</div>'; return; }
   const W=1300, TOP=430, BOT=140, CX=W/2, H=64, y0=92, n=st.length;
   const wAt=i=>TOP+(BOT-TOP)*(i/n);
-  const shade=i=>{const t=n<2?0:i/(n-1); const a=[11,92,255], b=[0,5,61];   /* site blue to site navy, flat steps */
+  const shade=i=>{const t=n<2?0:i/(n-1); const a=[74,142,240], b=[10,52,116];
     return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*t)).join(',')})`;};
   let s='';
   st.forEach((step,i)=>{
@@ -1570,16 +1545,16 @@ function renderFunnelChart(){
   const svg=`<svg class="fnsvg" viewBox="0 0 ${W} ${yEnd+96}" role="img" aria-label="Shortlisting funnel">
     <text class="fn-cap" x="${CX}" y="30">${N} markets</text>
     <text class="fn-capsub" x="${CX}" y="50">every country and territory in the table</text>
-    <line class="fn-stem" x1="${CX}" y1="60" x2="${CX}" y2="${y0-6}"/>
+    <path d="M${CX-11},58 L${CX+11},58 L${CX+11},70 L${CX+20},70 L${CX},84 L${CX-20},70 L${CX-11},70 Z" fill="#c9d8ee"/>
     ${s}
-    <line class="fn-stem" x1="${CX}" y1="${yEnd+6}" x2="${CX}" y2="${yEnd+34}"/>
+    <path d="M${CX-11},${yEnd+8} L${CX+11},${yEnd+8} L${CX+11},${yEnd+20} L${CX+20},${yEnd+20} L${CX},${yEnd+34} L${CX-20},${yEnd+20} L${CX-11},${yEnd+20} Z" fill="#c9d8ee"/>
     <text class="fn-cap out" x="${CX}" y="${yEnd+64}">${R.pool.length} market${R.pool.length===1?'':'s'}</text>
     <text class="fn-capsub" x="${CX}" y="${yEnd+84}">clear every criterion</text>
   </svg>`;
-  const flags = (R.pool.length && R.pool.length<=60) ? '<div class="fn-names">'+R.pool.slice().sort((a,b)=>CO[a][1].localeCompare(CO[b][1])).map(i=>'<span class="fn-co">'+(CO[i][4]?'<span class="fn-fl" aria-hidden="true">'+CO[i][4]+'</span>':'')+esc(CO[i][1])+'</span>').join('')+'</div>' : '';
+  const flags = (R.pool.length && R.pool.length<=60 && typeof flagScatter==='function') ? flagScatter(R.pool) : '';
   box.innerHTML=`<h3>Funnel for shortlisting</h3>`+
     `<div class="fsub">Each criterion applied in turn to the master table. Red figures are the countries removed at that step.</div>`+
-    '<div class="fn-wrap">'+svg+'</div>'+
+    svg+
     flags;
 }
 /* ================= minimal XLSX writer (store-only zip) ================= */
