@@ -35,14 +35,17 @@
 .ab-do .wc-shot::before{display:none}
 .ab-do .wc-shot img{filter:none}
 
-/* Data and Tools: a screenshot tours its page once under the hand, then settles back. */
-.shot{display:block;overflow:hidden;border:1px solid var(--rule);background:#fff;aspect-ratio:3/2}
-.shot img{border:0!important;width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;object-position:top left;transform-origin:0 0}
-.tool1:hover img{transform:none}
-@media (hover:hover){
-  .dc:hover .shot img,.dc:focus-visible .shot img,.tool1:hover .shot img,.tool1:focus-visible .shot img{animation:pq-tour 6s var(--ease) both}
-}
-@keyframes pq-tour{0%{transform:none}25%{transform:scale(1.6) translate(0,0)}55%{transform:scale(1.6) translate(-37%,-12%)}85%{transform:scale(1.6) translate(0,-37%)}100%{transform:none}}
+/* Data and Tools: under the hand the screenshot stays still; its frame turns blue, it lifts a little,
+   and a navy veil with a white label says where the link goes. */
+.shot{position:relative;display:block;overflow:hidden;border:1px solid var(--rule);background:#fff;aspect-ratio:3/2;transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),border-color var(--t2) var(--ease)}
+.shot img{border:0!important;width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;object-position:top left;transform:none!important;transition:none!important}
+.shot::after{content:"";position:absolute;inset:0;background:var(--navy);opacity:0;transition:opacity var(--t2) var(--ease)}
+.shot-go{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-40%);opacity:0;background:#fff;color:var(--navy);font:600 19px/1 var(--sans);padding:16px 26px;border-radius:12px;white-space:nowrap;transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}
+:is(.dc,.tool1):is(:hover,:focus-visible) .shot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 14px 30px rgba(0,5,61,.14);transform:translateY(-4px)}
+:is(.dc,.tool1):is(:hover,:focus-visible) .shot::after{opacity:.62}
+:is(.dc,.tool1):is(:hover,:focus-visible) .shot-go{opacity:1;transform:translate(-50%,-50%)}
+div.tool1 .shot-go{display:none}
+@media (prefers-reduced-motion:reduce){.shot,.shot::after,.shot-go{transition:none}:is(.dc,.tool1):hover .shot{transform:none}}
 
 /* Data: the chart that draws itself once, with values under the pointer. */
 .pc-sec{padding-bottom:8px}
