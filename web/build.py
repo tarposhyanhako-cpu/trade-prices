@@ -630,6 +630,8 @@ for dirpath, _, files in os.walk(PAGES):
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
             '<meta name="theme-color" content="#14294A">\n'
+            # Bing Webmaster Tools ownership check for productica.org (20-21 Dec 2026). Keep it, or Bing drops the site.
+            '<meta name="msvalidate.01" content="8C9B84EAB437DB916AF57A5BB335EF08">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
             "<script>document.documentElement.className='js';try{if(!sessionStorage.getItem('pq-v')){document.documentElement.className='js fv';sessionStorage.setItem('pq-v','1')}}catch(e){}</script>\n"
             f'<link rel="preload" href="{root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
