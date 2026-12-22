@@ -16,8 +16,8 @@ from playwright.sync_api import sync_playwright
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://productica.org/").rstrip("/") + "/"
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "tools")
 SHOTS = {   # picture file: (page in English, hide the site menu bar (#pq-hd) so the picture shows the tool itself)
-    "trade.jpg": ("trade/?lang=en", True),
-    "navigator.jpg": ("tools/navigator/", False),   # the landing page: what opens from the Tools page
+    "price-monitor.jpg": ("tools/trade/", False),   # the landing page: what opens from the Tools page
+    "navigator.jpg": ("tools/navigator/", False),   # the landing page, as above
     "edge.jpg": ("tools/edge/", False),   # an institute page: its menu bar is part of it
     "productivity.jpg": ("productivity/?lang=en", True),
     "rates.jpg": ("rates/?lang=en", True),
