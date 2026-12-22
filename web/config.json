@@ -2,6 +2,8 @@
   "name": "Productica",
   "descriptor": "Institute for Competitiveness and Productivity",
   "short": "Productica",
+  "url": "https://productica.org/",
+  "url_note": "The public address of the site. Canonical links, the sitemap, robots.txt, llms.txt and structured data are built from it.",
   "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
   "email": "info@productica.org",
   "data_license": "https://creativecommons.org/licenses/by/4.0/",
