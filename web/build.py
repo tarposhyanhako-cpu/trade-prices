@@ -107,7 +107,7 @@ os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
 NAV_TOOL = os.path.join(SITE, "tools", "navigator", "start", "index.html")
 if os.path.exists(os.path.join(WEB, "navigator", "index.html")):
     os.makedirs(os.path.dirname(NAV_TOOL), exist_ok=True)
-    nav = open(os.path.join(WEB, "navigator", "index.html"), encoding="utf-8").read().replace('href="../../assets/', 'href="../../../assets/')
+    nav = open(os.path.join(WEB, "navigator", "index.html"), encoding="utf-8").read().replace('href="../../assets/', 'href="../../../assets/').replace("url(../../assets/", "url(../../../assets/")
     open(NAV_TOOL, "w", encoding="utf-8").write(nav)
 open(os.path.join(SITE, "trade", "index.html"), "w", encoding="utf-8").write(trade)
 

@@ -1027,3 +1027,4 @@ html:has(.nvx){scroll-snap-type:y mandatory}
 @media (prefers-reduced-motion:reduce){.nvx-map{transition:none}}
 @media (max-width:1100px){.nvx-next{display:none}.nvx-fig img{max-height:none}}
 @media (max-width:640px){.nvx-n{width:36px;height:36px;font-size:17px;margin-right:12px}}
+.nvx-s[id]{scroll-margin-top:0}   /* full screens: land exactly on the screen, not 96px above it */
