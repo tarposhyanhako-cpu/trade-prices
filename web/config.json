@@ -40,6 +40,7 @@
     {
       "label": "Export and Import Price Monitor",
       "href": "trade/",
+      "landing": "tools/trade/",
       "icon": "trade",
       "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
     },
@@ -47,6 +48,7 @@
       "label": "Go-to-Market Navigator",
       "href": "tools/navigator/",
       "icon": "navigator",
+      "page": true,
       "text": "Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out."
     },
     {
@@ -73,5 +75,5 @@
   ],
   "tools_soon": [],
   "email_note": "Shown on the About, Imprint and Privacy pages through {{email}}.",
-  "tools_note": "kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
+  "tools_note": "landing = the page that opens before the tool (web/pages/<landing>); menus and tool links go there, and its button opens the tool. kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
 }

@@ -917,3 +917,55 @@ html:not(.js) .zt-p[hidden]{display:grid}
 .ft-top>*{min-width:0}
 .ft-ad{grid-template-columns:minmax(0,1fr)}
 @media (max-width:360px){.ft-ad a{white-space:normal;overflow-wrap:anywhere}}
+
+/* Go-to-Market Navigator landing page (tools/navigator/, before the tool at tools/navigator/start/), after power.lowyinstitute.org:
+   its own small header, one world map behind every screen (blurred on the left under the text, clear on the right),
+   full screens that snap one after another, dots on the right, a down button. */
+html:has(.nvx){scroll-snap-type:y mandatory}
+body:has(.nvx){background:#F3F8FF}
+body:has(.nvx) .hd,body:has(.nvx) .ft,body:has(.nvx) #itp-bar{display:none}
+.nvx-hd{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.nvx-logo{display:inline-flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font:700 18px/1 var(--sans)}
+.nvx-logo .mk{width:32px;height:32px}.nvx-logo .mk-r{stroke:var(--navy)}.nvx-logo .mk-w{fill:var(--blue)}
+.nvx-hd .zb{min-height:44px;padding:0 18px;border-radius:10px;font-size:15px}
+.nvx-bg{position:fixed;inset:0;z-index:0;background:#F3F8FF;overflow:hidden}
+.nvx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,248,255,.92) 0,rgba(243,248,255,.82) 32%,rgba(243,248,255,.4) 58%,rgba(243,248,255,0) 85%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.55) 55%,transparent 85%);mask-image:linear-gradient(90deg,#000 0,#000 30%,rgba(0,0,0,.55) 55%,transparent 85%)}
+.nvx-map{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px)}
+.nvx-s{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;scroll-snap-align:start}
+.nvx-s[id]{scroll-margin-top:0}   /* land exactly on the screen, not 96px above it */
+.nvx-in{width:100%;max-width:1440px;margin:0 auto;padding:96px 80px 64px 120px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:72px;align-items:center}
+.nvx-open .nvx-in{grid-template-columns:minmax(0,560px) 1fr}
+.nvx-t>*{margin:0}
+.nvx-t h1{font:700 64px/1.08 var(--sans);color:var(--navy);letter-spacing:-.02em;margin-bottom:20px;overflow-wrap:break-word;min-width:0}
+.nvx-t h2{font:700 48px/1.12 var(--sans);color:var(--navy);margin-bottom:24px;letter-spacing:-.01em}
+.nvx-n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--blue);border-radius:50%;font:700 20px/1 var(--sans);color:var(--blue);margin-right:16px;vertical-align:middle;position:relative;top:-4px}
+.nvx-t>p{font:400 20px/1.5 var(--sans);color:var(--navy);max-width:460px}
+.nvx-t>p+p{margin-top:16px}
+.nvx-t>p.nvx-org{font:700 16px/1.3 var(--sans);margin-bottom:8px}
+.nvx-t>p.nvx-lead{font:600 26px/1.35 var(--sans);margin-bottom:16px;max-width:520px}
+.nvx-ul{margin:0;padding-left:24px;max-width:480px}
+.nvx-ul li{font:400 21px/1.5 var(--sans);color:var(--navy);margin-bottom:12px}
+.nvx-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px!important}
+.nvx-act .zb{min-height:48px;border-radius:10px}
+.nvx-dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:10px}
+.nvx-dots a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--navy)}
+.nvx-dots a.on{background:var(--navy)}
+.nvx-next{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.nvx-next svg{width:22px;height:22px}
+.nvx-next:hover{background:var(--navy);color:#fff}
+.nvx-next:focus-visible,.nvx-dots a:focus-visible,.nvx-logo:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html:has(.nvx){scroll-snap-type:none}}
+@media (max-width:1100px){html:has(.nvx){scroll-snap-type:none}.nvx-in,.nvx-open .nvx-in{grid-template-columns:1fr;padding:96px 24px 56px;gap:32px}.nvx-t h1{font-size:48px}.nvx-t h2{font-size:38px}
+  .nvx-dots,.nvx-next{display:none}.nvx-bg::after{background:rgba(243,248,255,.86);-webkit-mask-image:none;mask-image:none}}
+@media (max-width:640px){.nvx-t h1{font-size:40px}.nvx-t h2{font-size:32px}.nvx-t>p{font-size:18px}.nvx-t>p.nvx-lead{font-size:22px}.nvx-ul li{font-size:18px}
+  .nvx-n{width:36px;height:36px;font-size:17px;margin-right:12px}.nvx-act .zb{flex:1 1 100%}.nvx-hd .zb{display:none}}
+
+/* Export and Import Price Monitor landing page (tools/trade/, before the tool at trade/): the band with a button, then three white sections */
+.ph .ph-lead{font:600 26px/1.35 var(--sans);color:#fff;max-width:44ch;margin:0 0 16px}
+.ph-act{margin:32px 0 0}
+.ph-act .zb{min-height:52px;padding:0 28px;font-size:18px}
+.tl p,.tl li{font:400 21px/1.6 var(--serif);color:var(--navy);max-width:780px;margin:0 0 16px}
+.tl ul{margin:0;padding-left:24px}
+.tl p.ph-act{margin-top:32px}
+.sec:has(.tl)+.sec:has(.tl){padding-top:0}
+@media (max-width:560px){.ph .ph-lead{font-size:22px}.ph-act .zb{width:100%;justify-content:center}.tl p,.tl li{font-size:19px}}
