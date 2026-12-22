@@ -1,6 +1,6 @@
 {"ci": {
   "collect": {"numberOfRuns": 1, "settings": {"chromeFlags": "--no-sandbox --headless=new"},
-              "url": ["https://productica.org/", "https://productica.org/about/", "https://productica.org/tools/", "https://productica.org/trade/?lang=en", "https://productica.org/productivity/?lang=en", "https://productica.org/rates/?lang=en"]},
+              "url": ["https://productica.org/", "https://productica.org/about/", "https://productica.org/tools/", "https://productica.org/tools/trade/", "https://productica.org/tools/navigator/", "https://productica.org/tools/navigator/start/", "https://productica.org/trade/?lang=en", "https://productica.org/productivity/?lang=en", "https://productica.org/rates/?lang=en"]},
   "assert": {"assertions": {
     "categories:performance": ["warn", {"minScore": 0.8}],
     "categories:accessibility": ["warn", {"minScore": 0.9}],
