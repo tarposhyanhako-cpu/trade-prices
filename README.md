@@ -89,7 +89,9 @@ The published site is the think tank's website, with the three tools under a **T
 |---|---|---|
 | `/` | Home page | `web/pages/index.html` |
 | `/tools/`, `/data/`, `/research/`, `/outlook/`, `/about/`, `/support/` | Other website pages | `web/pages/<name>/index.html` |
-| `/trade/` | Export and import prices | `site/index.html` (unchanged source file) |
+| `/tools/trade/`, `/tools/navigator/` | Landing pages of the Export and Import Price Monitor and the Go-to-Market Navigator (the Tools menu and Tools page open these first) | `web/pages/tools/<name>/index.html` |
+| `/tools/navigator/start/` | Go-to-Market Navigator, the tool itself | `web/navigator/index.html` |
+| `/trade/` | Export and Import Price Monitor, the tool itself | `site/index.html` (unchanged source file) |
 | `/productivity/` | Productivity | `productivity/index.html` |
 
 - **Name:** Productica, Institute for Competitiveness and Productivity (short name: Productica). The name, email and menu are in `web/config.json`; change them there only.
