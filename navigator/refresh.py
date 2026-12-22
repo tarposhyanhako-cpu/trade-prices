@@ -3,7 +3,9 @@
 Ported from the tool's own download notebook (run_all_sources_colab.ipynb, Go-to-Market Navigator/2_Data).
 Every source that has an open download route is fetched again. Each variable then has to pass the checks
 below before its new values replace the old ones; a variable that fails keeps its old values, and the run
-is reported as a problem. Sources with no download route (a PDF report, a pooled survey, a login-only file)
+is reported as a problem. Inside a variable that passes, a single country keeps its old value when the new one
+is from an earlier year, changed more than threefold, or is missing. The report lists these for a person to
+review; to let one through, add its iso3, var and year to data/navigator/accepted.csv. Sources with no download route (a PDF report, a pooled survey, a login-only file)
 keep the values they have, and the report says how old they are.
 
 Run from the repository root:
@@ -14,7 +16,7 @@ Then python3 navigator/payload.py write puts the data into the tool page.
 Writes data/navigator/report.md (for people) and data/navigator/status.json (for the workflow).
 No AI and no estimates: every value is a published value, as the source gives it.
 """
-import datetime, io, json, os, sys, time, traceback
+import csv, datetime, io, json, os, sys, time, traceback
 
 import numpy as np
 import pandas as pd
@@ -132,6 +134,7 @@ def src_ilo():   # ILOSTAT employment by economic activity (survey data, not ILO
             "timefrom": "2010", "type": "code", "format": ".csv"}, timeout=600)
     d = pd.read_csv(io.StringIO(r.text))
     d = d[d["classif1"].str.startswith("ECO_AGGREGATE_")]
+    d["ref_area"] = d["ref_area"].replace("KOS", "XKX")   # ILO's code for Kosovo
     w = d.pivot_table(index=["ref_area", "time"], columns="classif1", values="obs_value", aggfunc="first")
     w = w[w["ECO_AGGREGATE_TOTAL"] > 0]
     rows = []
@@ -267,6 +270,7 @@ def src_unsd():   # UNSD National Accounts Main Aggregates, GDP in current US$ (
     long["year"] = long["year"].astype(int)
     import pycountry   # ISO 3166 numeric codes are the UN M49 codes for countries
     codes = {int(c.numeric): c.alpha_3 for c in pycountry.countries}
+    codes[412] = "XKX"   # Kosovo has a UN statistical code but no ISO entry
     long["iso3"] = pd.to_numeric(long["CountryID"], errors="coerce").map(codes)
     long["var"] = "gdp_current_busd"
     return latest(long.dropna(subset=["iso3"]))
@@ -299,11 +303,59 @@ NEGATIVE_OK = {"wgi_political_stability", "wgi_regulatory_quality"}
 UPPER = {"aipi_": 1, "gender_gap_index": 1, "aei_usage_tier": 4, "wgi_": 2.6}
 
 
-def check(var, new, old, n_countries):
+def jumped(var, d):
+    """Rows (new value beside value_old) that moved too far to accept unseen."""
+    if var in NEGATIVE_OK:   # indices around zero: a ratio means nothing, so look at the move itself
+        return (d["value"] - d["value_old"]).abs() > 1
+    ratio = (d["value"] / d["value_old"].where(d["value_old"] != 0)).abs()
+    return (d["value_old"].abs() > 0.1) & ((ratio > 3) | (ratio < 1 / 3))
+
+
+SETS = ["emp_share_", "jobs_"]   # shares of one total: a country's shares must come from the same survey
+
+
+def hold(var, new, old, accepted, together=frozenset()):
+    """Keep a country's old value where the new one looks wrong. `together`: countries
+    held because another share of the same total is held. Returns the values to use, what was held, and where."""
+    d = old.merge(new, on="iso3", how="left", suffixes=("_old", ""))
+    gone = d["value"].isna()
+    # The same figure under an earlier year is a corrected year, not an older observation.
+    same = (d["value"] - d["value_old"]).abs() <= 0.001 * d["value_old"].abs()
+    earlier = (d["year"] < d["year_old"]) & ~same
+    ok = pd.Series([(i, var, int(y)) in accepted if pd.notna(y) else False for i, y in zip(d["iso3"], d["year"])], index=d.index, dtype=bool)
+    d = d[((gone | earlier | jumped(var, d)) & ~ok) | (d["iso3"].isin(together) & ~same)]
+    held = [f"{r.iso3} keeps {tidy(r.value_old):g} ({int(r.year_old)}), " +
+            ("the source gave no value" if pd.isna(r.value) else f"the source gave {tidy(r.value):g} ({int(r.year)})")
+            for r in d.itertuples()]
+    out = pd.concat([new[~new["iso3"].isin(d["iso3"])], old[old["iso3"].isin(d["iso3"])]])
+    return out[["iso3", "var", "value", "year"]], held, set(d["iso3"])
+
+
+def repaired(new, old):
+    """Shares whose old set did not add up to about 100% and whose new, no older, set does: the source fixed them."""
+    out = set()
+    for prefix in SETS:
+        n, o = (d[d["var"].str.startswith(prefix)].groupby("iso3").agg(total=("value", "sum"), year=("year", "min")) for d in (new, old))
+        m = n.join(o, rsuffix="_old", how="inner")
+        good = m[((m["total"] - 100).abs() <= 5) & ((m["total_old"] - 100).abs() > 5) & (m["year"] >= m["year_old"])].index
+        out |= {(r.iso3, r.var, int(r.year)) for r in new[new["iso3"].isin(good) & new["var"].str.startswith(prefix)].itertuples()}
+    return out
+
+
+def held_together(new, old, accepted):
+    """For each set of shares, the countries where at least one share is held."""
+    out = {}
+    for prefix in SETS:
+        ids = [v for v in new["var"].unique() if v.startswith(prefix)]
+        out[prefix] = set().union(*(hold(v, new[new["var"] == v], old[old["var"] == v], accepted)[2] for v in ids))
+    return out
+
+
+def check(var, new, old):
     """Problems that stop this variable's new values (empty list = publish)."""
-    probs, notes = [], []
+    probs = []
     if new.empty:
-        return ["no values came back"], notes
+        return ["no values came back"]
     if new.duplicated(["iso3"]).any():
         probs.append("more than one value for a country")
     v = new["value"].astype(float)
@@ -325,20 +377,17 @@ def check(var, new, old, n_countries):
             if same < 0.8:
                 probs.append(f"for the same country and year, only {same:.0%} of values agree with the old data (definition changed?)")
         any_ = new.merge(old, on="iso3", suffixes=("", "_old"))
-        if var in NEGATIVE_OK:   # indices around zero: a ratio means nothing, so look at the move itself
-            big = any_[(any_["value"] - any_["value_old"]).abs() > 1]
-        else:
-            big = any_[(any_["value_old"].abs() > 0.1) & ((any_["value"] / any_["value_old"]).abs().pipe(lambda r: (r > 3) | (r < 1 / 3)))]
+        big = any_[jumped(var, any_)]
         if len(big) > max(3, 0.05 * len(any_)):
             probs.append(f"{len(big)} countries changed more than threefold")
-        elif len(big):
-            notes.append("large change kept (checked against the source's own figure): " +
-                         ", ".join(f"{r.iso3} {r.value_old:g} to {r.value:g}" for r in big.itertuples()))
-        older = any_[any_["year"] < any_["year_old"]]
-        if len(older):
-            notes.append(f"{len(older)} countries now have an older latest year than before")
-    return probs, notes
+    return probs
 
+
+INTRO = ("\n\nEach variable is checked before its new values are used: no negative or impossible values, no large loss of"
+         " countries, the same country and year still agree with the old data, and no mass jumps. A variable that fails"
+         " keeps its old values. These are automatic checks; nobody has compared the numbers with the source by hand.\n\n")
+HELD_HEAD = ("\nHeld for review: the old value stays in the tool because the new one is from an earlier year, changed more"
+             " than threefold, or is missing. Employment shares are held as a set, so a country's shares still add up. To accept a new value, add its iso3, var and year to accepted.csv.\n")
 
 # ---------------------------------------------------------------- run
 
@@ -350,7 +399,9 @@ def main(only):
     values["year"] = pd.to_numeric(values["year"], errors="coerce").astype("Int64")
     iso = set(countries["iso3"])
     old_values = values.copy()
-    report, problems = [], []
+    report, problems, held = [], [], []
+    with open(os.path.join(DATA, "accepted.csv"), encoding="utf-8") as f:
+        accepted = {(r["iso3"], r["var"], int(r["year"])) for r in csv.DictReader(f)}
     for name, (fn, label) in SOURCES.items():
         if only and name not in only:
             continue
@@ -366,25 +417,31 @@ def main(only):
             continue
         new = new[new["iso3"].isin(iso)].copy()
         new["year"] = new["year"].astype(int)
+        known = old_values.dropna(subset=["year"]).astype({"year": int})
+        accepted |= repaired(new, known)
+        shares = held_together(new, known, accepted)
         for var in sorted(new["var"].unique()):
             if var not in set(variables["id"]):
                 continue
             n, o = new[new["var"] == var], values[values["var"] == var].astype({"year": float}).astype({"year": "Int64"})
             o = o.dropna(subset=["year"]).astype({"year": int})
-            probs, notes = check(var, n, o, len(iso))
-            changed = n.merge(o, on="iso3", how="outer", suffixes=("", "_old"), indicator=True)
-            moved = changed["value"].map(tidy) != changed["value_old"].map(tidy)
-            diff = int(((changed["_merge"] != "both") | moved | (changed["year"] != changed["year_old"])).sum())
+            probs = check(var, n, o)
             if probs:
                 msg = f"{var} ({label}): " + "; ".join(probs) + ". Old values kept."
                 problems.append(msg)
                 report.append(f"- ❌ {msg}")
                 continue
-            values = pd.concat([values[values["var"] != var], n[["iso3", "var", "value", "year"]]])
+            together = next((c for prefix, c in shares.items() if var.startswith(prefix)), set())
+            n, kept, _ = hold(var, n, o, accepted, together)
+            held += [f"- {var}: {x}" for x in kept]
+            changed = n.merge(o, on="iso3", how="outer", suffixes=("", "_old"), indicator=True)
+            moved = changed["value"].map(tidy) != changed["value_old"].map(tidy)
+            diff = int(((changed["_merge"] != "both") | moved | (changed["year"] != changed["year_old"])).sum())
+            values = pd.concat([values[values["var"] != var], n])
             yrs = n["year"].value_counts().head(2)
             report.append(f"- ✅ {var}: {len(n)} countries, newest year {n['year'].max()} "
                           f"(most countries {', '.join(f'{y}' for y in yrs.index)}), {diff} countries changed"
-                          + ("".join(f". {x}" for x in notes)))
+                          + (f", {len(kept)} held for review" if kept else ""))
             variables.loc[variables["id"] == var, ["method", "vintage"]] = ["automatic", f"{vintage or label}, downloaded {TODAY}"]
         missing = sorted(set(variables.loc[variables["source"].str.startswith(label.split(" (")[0]), "id"]) - set(new["var"]))
         if missing and name != "wpp":
@@ -402,16 +459,17 @@ def main(only):
     if len(arm):
         report.append("\nArmenia, values that changed (old to new):\n")
         report += [f"- {r.var}: {tidy(r.value_old)} ({r.year_old}) to {tidy(r.value)} ({r.year})" for r in arm.itertuples()]
+    if held:
+        report.append(HELD_HEAD)
+        report += held
     values = values.sort_values(["var", "iso3"])
     values["value"] = values["value"].map(repr)
     values.to_csv(os.path.join(DATA, "values.csv"), index=False, lineterminator="\n")
     variables.to_csv(os.path.join(DATA, "variables.csv"), index=False, lineterminator="\n")
     head = (f"## Go-to-Market Navigator data, {TODAY}: " + ("all checks passed" if not problems else f"{len(problems)} problem(s)")
-            + "\n\nEach variable is checked before its new values are used: no negative or impossible values, no country"
-            " lost, the same country and year still agree with the old data, and no mass jumps. A variable that fails keeps"
-            " its old values, so the tool never shows unchecked numbers.\n\n")
+            + (f", {len(held)} single values held for review" if held else "") + INTRO)
     open(os.path.join(DATA, "report.md"), "w", encoding="utf-8").write(head + "\n".join(report) + "\n")
-    json.dump({"date": str(TODAY), "ok": not problems, "problems": problems}, open(os.path.join(DATA, "status.json"), "w"), indent=1)
+    json.dump({"date": str(TODAY), "ok": not problems, "problems": problems, "held": len(held)}, open(os.path.join(DATA, "status.json"), "w"), indent=1)
     print(open(os.path.join(DATA, "report.md"), encoding="utf-8").read())
 
 

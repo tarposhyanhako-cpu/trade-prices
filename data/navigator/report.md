@@ -1,13 +1,13 @@
-## Go-to-Market Navigator data, 2026-12-20: all checks passed
+## Go-to-Market Navigator data, 2026-12-20: all checks passed, 71 single values held for review
 
-Each variable is checked before its new values are used: no negative or impossible values, no country lost, the same country and year still agree with the old data, and no mass jumps. A variable that fails keeps its old values, so the tool never shows unchecked numbers.
+Each variable is checked before its new values are used: no negative or impossible values, no large loss of countries, the same country and year still agree with the old data, and no mass jumps. A variable that fails keeps its old values. These are automatic checks; nobody has compared the numbers with the source by hand.
 
 - ✅ birth_rate: 217 countries, newest year 2024 (most countries 2024), 123 countries changed
 - ✅ co2_per_capita: 203 countries, newest year 2024 (most countries 2024), 34 countries changed
 - ✅ gdp_pc_ppp_usd: 203 countries, newest year 2025 (most countries 2025, 2011), 128 countries changed
-- ✅ gov_education_exp_pct: 194 countries, newest year 2025 (most countries 2025, 2023), 172 countries changed. large change kept (checked against the source's own figure): YEM 12.49 to 0. 4 countries now have an older latest year than before
+- ✅ gov_education_exp_pct: 196 countries, newest year 2025 (most countries 2025, 2023), 165 countries changed, 7 held for review
 - ✅ gov_health_exp_pct: 193 countries, newest year 2024 (most countries 2023, 2024), 179 countries changed
-- ✅ ict_service_exports_pct: 190 countries, newest year 2025 (most countries 2025, 2024), 135 countries changed. large change kept (checked against the source's own figure): GIN 51.77 to 11.7719, MLT 1.7915 to 12.0586, PLW 0.265 to 0.0852572, PNG 0.2611 to 2.18232, TON 0.1213 to 0.720143
+- ✅ ict_service_exports_pct: 190 countries, newest year 2025 (most countries 2025, 2024), 130 countries changed, 5 held for review
 - ✅ internet_users_pct: 210 countries, newest year 2025 (most countries 2024, 2025), 180 countries changed
 - ✅ jobs_agriculture_pct: 187 countries, newest year 2025 (most countries 2025, 2023), 100 countries changed
 - ✅ jobs_industry_pct: 187 countries, newest year 2025 (most countries 2025, 2023), 144 countries changed
@@ -24,12 +24,12 @@ Each variable is checked before its new values are used: no negative or impossib
 - ✅ aipi_innovation_econ: 166 countries, newest year 2023 (most countries 2023), 0 countries changed
 - ✅ aipi_overall: 165 countries, newest year 2023 (most countries 2023), 0 countries changed
 - ✅ aipi_regulation_ethics: 173 countries, newest year 2023 (most countries 2023), 0 countries changed
-- ✅ emp_share_agriculture_ilo_pct: 189 countries, newest year 2026 (most countries 2025, 2024), 128 countries changed. large change kept (checked against the source's own figure): KWT 2.1602 to 0.104841, MDV 12.77 to 0.299833. 8 countries now have an older latest year than before
-- ✅ emp_share_construction_pct: 191 countries, newest year 2026 (most countries 2025, 2024), 76 countries changed. large change kept (checked against the source's own figure): JAM 0.8833 to 9.79019, MDV 2.9761 to 12.3758. 6 countries now have an older latest year than before
-- ✅ emp_share_manufacturing_pct: 190 countries, newest year 2026 (most countries 2025, 2022), 116 countries changed. large change kept (checked against the source's own figure): KWT 5.6457 to 19.7912. 7 countries now have an older latest year than before
-- ✅ emp_share_mining_utilities_pct: 187 countries, newest year 2026 (most countries 2025, 2024), 58 countries changed. large change kept (checked against the source's own figure): JAM 14.44 to 1.03482. 7 countries now have an older latest year than before
-- ✅ emp_share_public_social_services_pct: 187 countries, newest year 2026 (most countries 2025, 2024), 169 countries changed. 6 countries now have an older latest year than before
-- ✅ emp_share_trade_transport_business_pct: 190 countries, newest year 2026 (most countries 2025, 2024), 175 countries changed. large change kept (checked against the source's own figure): JAM 13.6 to 46.6102. 6 countries now have an older latest year than before
+- ✅ emp_share_agriculture_ilo_pct: 193 countries, newest year 2026 (most countries 2025, 2022), 117 countries changed, 11 held for review
+- ✅ emp_share_construction_pct: 195 countries, newest year 2026 (most countries 2025, 2022), 67 countries changed, 9 held for review
+- ✅ emp_share_manufacturing_pct: 194 countries, newest year 2026 (most countries 2025, 2022), 106 countries changed, 10 held for review
+- ✅ emp_share_mining_utilities_pct: 191 countries, newest year 2026 (most countries 2025, 2022), 48 countries changed, 10 held for review
+- ✅ emp_share_public_social_services_pct: 191 countries, newest year 2026 (most countries 2025, 2022), 160 countries changed, 9 held for review
+- ✅ emp_share_trade_transport_business_pct: 194 countries, newest year 2026 (most countries 2025, 2022), 166 countries changed, 9 held for review
 - ✅ corporate_tax_rate_pct: 212 countries, newest year 2026 (most countries 2026), 212 countries changed
 - ✅ tax_wedge_single_100aw_pct: 38 countries, newest year 2023 (most countries 2023), 30 countries changed
 - ✅ crude_divorce_rate: 48 countries, newest year 2024 (most countries 2024, 2021), 0 countries changed
@@ -41,7 +41,7 @@ Each variable is checked before its new values are used: no negative or impossib
 - ✅ population_millions: 216 countries, newest year 2023 (most countries 2023), 209 countries changed
 - ✅ working_age_pct: 216 countries, newest year 2023 (most countries 2023), 215 countries changed
 - ✅ youth_share_pct: 216 countries, newest year 2023 (most countries 2023), 215 countries changed
-- ✅ gdp_current_busd: 206 countries, newest year 2024 (most countries 2024), 78 countries changed
+- ✅ gdp_current_busd: 207 countries, newest year 2024 (most countries 2024), 77 countries changed, 1 held for review
 - ⏸ Numbeo (55 variables, newest year 2026): kept, kept until automatic download from Numbeo is confirmed as covered by its permission.
 - ⏸ GEM APS (2002-2022 pooled) (4 variables, newest year 2022): kept, GEM publishes national data three years after collection, as SPSS files.
 - ⏸ WEF Global Gender Gap 2025 (2 variables, newest year 2025): kept, WEF publishes the index only as a PDF report, once a year.
@@ -71,3 +71,77 @@ Armenia, values that changed (old to new):
 - wgi_regulatory_quality: 0.138 (2024) to 0.2177 (2025)
 - working_age_pct: 67.17 (2023) to 67.244 (2023)
 - youth_share_pct: 19.75 (2023) to 19.545 (2023)
+
+Held for review: the old value stays in the tool because the new one is from an earlier year, changed more than threefold, or is missing. Employment shares are held as a set, so a country's shares still add up. To accept a new value, add its iso3, var and year to accepted.csv.
+
+- gov_education_exp_pct: BGR keeps 11.98 (2022), the source gave no value
+- gov_education_exp_pct: CUW keeps 16.44 (2024), the source gave 12.415 (2022)
+- gov_education_exp_pct: PAK keeps 9.7551 (2023), the source gave 10.689 (2022)
+- gov_education_exp_pct: SAU keeps 15.64 (2024), the source gave 19.257 (2008)
+- gov_education_exp_pct: SSD keeps 0.0034 (2024), the source gave 4.1314 (2014)
+- gov_education_exp_pct: SYR keeps 19.18 (2009), the source gave no value
+- gov_education_exp_pct: YEM keeps 12.49 (2008), the source gave 0 (2008)
+- ict_service_exports_pct: GIN keeps 51.77 (2024), the source gave 11.772 (2025)
+- ict_service_exports_pct: MLT keeps 1.7915 (2024), the source gave 12.059 (2025)
+- ict_service_exports_pct: PLW keeps 0.265 (2023), the source gave 0.0853 (2025)
+- ict_service_exports_pct: PNG keeps 0.2611 (2024), the source gave 2.1823 (2025)
+- ict_service_exports_pct: TON keeps 0.1213 (2024), the source gave 0.7201 (2025)
+- emp_share_agriculture_ilo_pct: BHR keeps 1.0596 (2015), the source gave 1.0738 (2010)
+- emp_share_agriculture_ilo_pct: XKX keeps 3.8279 (2024), the source gave no value
+- emp_share_agriculture_ilo_pct: KWT keeps 2.1602 (2022), the source gave 0.1048 (2016)
+- emp_share_agriculture_ilo_pct: LIE keeps 1 (2017), the source gave no value
+- emp_share_agriculture_ilo_pct: LUX keeps 1.0069 (2025), the source gave 1.0207 (2024)
+- emp_share_agriculture_ilo_pct: MDV keeps 12.77 (2019), the source gave 0.2998 (2025)
+- emp_share_agriculture_ilo_pct: MEX keeps 10.72 (2026), the source gave 10.979 (2025)
+- emp_share_agriculture_ilo_pct: MCO keeps 0.0234 (2022), the source gave no value
+- emp_share_agriculture_ilo_pct: NRU keeps 1.4544 (2024), the source gave 0.8313 (2021)
+- emp_share_agriculture_ilo_pct: OMN keeps 6.1589 (2022), the source gave 5.1543 (2010)
+- emp_share_agriculture_ilo_pct: SMR keeps 0.2918 (2022), the source gave no value
+- emp_share_manufacturing_pct: BHR keeps 11.93 (2015), the source gave 11.998 (2010)
+- emp_share_manufacturing_pct: XKX keeps 10.5 (2024), the source gave no value
+- emp_share_manufacturing_pct: KWT keeps 5.6457 (2022), the source gave 19.791 (2016)
+- emp_share_manufacturing_pct: LIE keeps 19.21 (2017), the source gave no value
+- emp_share_manufacturing_pct: MDV keeps 9.7233 (2019), the source gave 6.2322 (2025)
+- emp_share_manufacturing_pct: MEX keeps 16.04 (2026), the source gave 15.984 (2025)
+- emp_share_manufacturing_pct: MCO keeps 3.2791 (2022), the source gave no value
+- emp_share_manufacturing_pct: NRU keeps 2.4371 (2024), the source gave 1.3929 (2021)
+- emp_share_manufacturing_pct: OMN keeps 13.18 (2022), the source gave 5.6283 (2010)
+- emp_share_manufacturing_pct: SMR keeps 25.4 (2022), the source gave no value
+- emp_share_construction_pct: BHR keeps 22.32 (2015), the source gave 22.854 (2010)
+- emp_share_construction_pct: XKX keeps 12.43 (2024), the source gave no value
+- emp_share_construction_pct: KWT keeps 15.07 (2022), the source gave 7.4908 (2016)
+- emp_share_construction_pct: LIE keeps 8.0625 (2017), the source gave no value
+- emp_share_construction_pct: MDV keeps 2.9761 (2019), the source gave 12.376 (2025)
+- emp_share_construction_pct: MEX keeps 6.27 (2026), the source gave 6.2196 (2025)
+- emp_share_construction_pct: MCO keeps 11.03 (2022), the source gave no value
+- emp_share_construction_pct: OMN keeps 23.97 (2022), the source gave 25.545 (2010)
+- emp_share_construction_pct: SMR keeps 3.7746 (2022), the source gave no value
+- emp_share_mining_utilities_pct: BHR keeps 0.4157 (2015), the source gave 0.4131 (2010)
+- emp_share_mining_utilities_pct: XKX keeps 3.7439 (2024), the source gave no value
+- emp_share_mining_utilities_pct: KWT keeps 0.0681 (2022), the source gave 6.8595 (2016)
+- emp_share_mining_utilities_pct: LIE keeps 1.2448 (2017), the source gave no value
+- emp_share_mining_utilities_pct: LUX keeps 0.6055 (2025), the source gave 0.6138 (2024)
+- emp_share_mining_utilities_pct: MDV keeps 3.406 (2019), the source gave 1.5197 (2025)
+- emp_share_mining_utilities_pct: MEX keeps 1.4675 (2026), the source gave 1.4532 (2025)
+- emp_share_mining_utilities_pct: MCO keeps 1.3827 (2022), the source gave no value
+- emp_share_mining_utilities_pct: OMN keeps 3.063 (2022), the source gave 5.6821 (2010)
+- emp_share_mining_utilities_pct: SMR keeps 0.3697 (2022), the source gave no value
+- emp_share_trade_transport_business_pct: BHR keeps 32.3 (2015), the source gave 32.388 (2010)
+- emp_share_trade_transport_business_pct: XKX keeps 42.65 (2024), the source gave no value
+- emp_share_trade_transport_business_pct: KWT keeps 27.94 (2022), the source gave 15.231 (2016)
+- emp_share_trade_transport_business_pct: LIE keeps 43.97 (2017), the source gave no value
+- emp_share_trade_transport_business_pct: MDV keeps 30.37 (2019), the source gave 46.661 (2025)
+- emp_share_trade_transport_business_pct: MEX keeps 43.08 (2026), the source gave 42.909 (2025)
+- emp_share_trade_transport_business_pct: MCO keeps 65.65 (2022), the source gave no value
+- emp_share_trade_transport_business_pct: OMN keeps 37.4 (2022), the source gave 20.015 (2010)
+- emp_share_trade_transport_business_pct: SMR keeps 38.38 (2022), the source gave no value
+- emp_share_public_social_services_pct: BHR keeps 30.58 (2015), the source gave 30.001 (2010)
+- emp_share_public_social_services_pct: XKX keeps 26.85 (2024), the source gave no value
+- emp_share_public_social_services_pct: KWT keeps 46.61 (2022), the source gave 50.522 (2016)
+- emp_share_public_social_services_pct: LIE keeps 26.51 (2017), the source gave no value
+- emp_share_public_social_services_pct: MDV keeps 37.12 (2019), the source gave 29.651 (2025)
+- emp_share_public_social_services_pct: MEX keeps 19.39 (2026), the source gave 19.024 (2025)
+- emp_share_public_social_services_pct: MCO keeps 18.61 (2022), the source gave no value
+- emp_share_public_social_services_pct: OMN keeps 16.02 (2022), the source gave 37.908 (2010)
+- emp_share_public_social_services_pct: SMR keeps 31.78 (2022), the source gave no value
+- gdp_current_busd: XKX keeps 11.15 (2024), the source gave no value
