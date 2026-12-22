@@ -8,7 +8,7 @@ and the yearly outcomes of the indicators that public_data.py does not cover.
 To put the page live, replace the numbers in the workbook (same sheets, same indicator ids), set
 Settings > sample to "no" and run build_data.py. Needs openpyxl.
 """
-import os, random
+import json, os, random
 from public_data import FORECASTS, OUTCOMES, RATINGS
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -169,6 +169,13 @@ for k, sec, name, unit, dec, chart, mode, freq, *_ in IND:
         s = split({y: A[k][y] for y in range(2023, 2027)}, 12, mode, k, noise * 1.3)
         M[k] = {f"{y}-{j+1:02d}": round(v, max(dec, 1) + (1 if mode == "sum" else 0)) if dec else int(round(v)) for y in s for j, v in enumerate(s[y]) if f"{y}-{j+1:02d}" <= LASTM}
         if k == "rate": M[k] = {p: round(v * 4) / 4 for p, v in M[k].items()}
+for k in M:                                       # quarters that have months are worked out from them
+    if k not in Q: continue
+    for p in Q[k]:
+        ms = [M[k].get(f"{p[:4]}-{(int(p[5]) - 1) * 3 + j:02d}") for j in (1, 2, 3)]
+        if None in ms: continue
+        mode = META[k][6]; v = ms[2] if mode == "eop" else sum(ms) / (3 if mode == "avg" else 1)
+        Q[k][p] = round(v, max(DEC[k], 1) + (1 if mode == "sum" else 0)) if DEC[k] else int(round(v))
 Q["tb"] = {p: round(Q["x"][p] - Q["m"][p], 2) for p in Q["x"]}
 M["tb"] = {p: round(M["x"][p] - M["m"][p], 2) for p in M["x"]}
 
@@ -177,14 +184,15 @@ def band(k, y):
     if META[k][3].split(",")[0].split()[0] in ("AMD", "USD", "Thousand"): w = abs(A[k][y]) * w / 100
     return r(k, A[k][y] - w), r(k, A[k][y] + w)
 
-EDS = ["March 2025", "June 2025", "September 2025", "December 2025", "March 2026", "June 2026", "September 2026"]
+EDS = ["March 2024", "June 2024", "September 2024", "December 2024", "March 2025", "June 2025", "September 2025", "December 2025", "March 2026", "June 2026", "September 2026"]
 prev = []
 for k in A:
-    for y in (2026, 2027, 2028):
+    for y in (2025, 2026, 2027, 2028):
         v = A[k][y]
         for i, e in reversed(list(enumerate(EDS))):
-            if y == 2028 and i < 3: break
-            lo, hi = band(k, y); v += random.gauss(0, (hi - lo) * .17); prev.append((e, k, y, round(v * 4) / 4 if k == 'rate' else r(k, v)))
+            if i < {2025: 0, 2026: 4, 2027: 4, 2028: 7}[y]: break
+            if y == 2025 and i > 7: continue            # no more forecasts once the year is over
+            lo, hi = band(k, max(y, 2026)); v += random.gauss(0, (hi - lo) * .17); prev.append((e, k, y, round(v * 4) / 4 if k == 'rate' else r(k, v)))
 prev.sort(key=lambda t: (EDS.index(t[0]), t[1], t[2]))
 
 # ---------- workbook ----------
@@ -224,7 +232,10 @@ grid("Annual high", [y for y in YEARS if y > YL], lambda k, y: band(k, y)[1], la
 grid("Quarterly", QS, lambda k, p: Q.get(k, {}).get(p), lambda p: p > LASTQ)
 grid("Monthly", [m for m in MS if m <= LASTM], lambda k, p: M.get(k, {}).get(p), lambda p: False)
 sheet("Earlier forecasts", [["edition", "id", "year", "value"]] + [list(p) for p in prev], [18, 10, 8, 10])
-sheet("Other forecasters", [["forecaster", "id", "year", "value", "low", "high", "published", "link"]] + [list(o) for o in FORECASTS], [28, 10, 8, 10, 8, 8, 18, 90])
-sheet("Ratings", [["agency", "rating", "outlook", "date", "link"]] + [list(x) for x in RATINGS], [24, 12, 14, 18, 60])
+sheet("Other forecasters", [["forecaster", "id", "year", "value", "low", "high", "published", "link", "read_at"]] + [list(o) for o in FORECASTS], [28, 10, 8, 10, 8, 8, 18, 90, 20])
+sheet("Ratings", [["agency", "rating", "outlook", "date", "link", "read_at"]] + [list(x) for x in RATINGS], [24, 12, 14, 18, 60, 20])
 sheet("Commentary", [["topic", "text"], ["gdp_g"], ["cpi"], ["rate"], ["usd"], ["bal"]], [12, 120])
-wb.save(OUT); print("wrote", OUT)
+wb.save(OUT)
+with open(os.path.join("web", "armenia", "sample_forecasts.json"), "w") as f:   # lets build_data.py recognise these invented numbers
+    json.dump([[k, y, A[k][y]] for k in A for y in FY], f, separators=(",", ":"))
+print("wrote", OUT)

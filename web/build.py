@@ -658,7 +658,8 @@ def seo_head(here, title, desc, body):
 # Armenia's Economy (data/armenia/). While its workbook still holds sample numbers ("sample": true in web/assets/armenia/data.js)
 # the page and its card are left out, so invented numbers can never be published. PREVIEW=1 builds it anyway, for a preview.
 ARM_JS = os.path.join(WEB, "assets", "armenia", "data.js")
-ARM_ON = os.path.exists(ARM_JS) and ('"sample":true' not in open(ARM_JS, encoding="utf-8").read() or os.environ.get("PREVIEW") == "1")
+ARM_SAMPLE = os.path.exists(ARM_JS) and '"sample":true' in open(ARM_JS, encoding="utf-8").read()
+ARM_ON = os.path.exists(ARM_JS) and (not ARM_SAMPLE or os.environ.get("PREVIEW") == "1")
 if not ARM_ON:
     note("Armenia's Economy left out: its data is still sample data.")
 for dirpath, _, files in os.walk(PAGES):
@@ -698,7 +699,7 @@ for dirpath, _, files in os.walk(PAGES):
             body = body.replace("{{prod_chart}}", prod_chart(root))
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
-        body = re.sub(r"\{\{#armenia\}\}(.*?)\{\{/armenia\}\}", (lambda m: m.group(1)) if ARM_ON else "", body, flags=re.S)
+        body = re.sub(r"\{\{#armenia\}\}(.*?)\{\{/armenia\}\}", (lambda m: m.group(1)) if ARM_ON else "", body, flags=re.S).replace("{{armenia_tag}}", " (mockup)" if ARM_SAMPLE else "")
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
         body = (body.replace("{{name}}", E(NAME)).replace("{{full}}", E(FULL)).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))

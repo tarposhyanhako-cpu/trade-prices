@@ -63,6 +63,9 @@ FORECASTS += [
  ("EBRD", "gdp_g", 2026, 5.5, None, None, "June 2026", _EBRD), ("EBRD", "gdp_g", 2027, 5.5, None, None, "June 2026", _EBRD),
  ("Eurasian Development Bank", "gdp_g", 2026, 6.0, None, None, "June 2026", _EDB), ("Eurasian Development Bank", "gdp_g", 2027, 5.7, None, None, "June 2026", _EDB),
 ]
-# agency, rating, outlook, last decision, link
-RATINGS = [("Fitch Ratings", "BB-", "Positive", "December 2026", _FITCH), ("Moody's Ratings", "Ba3", "Positive", "July 2026", "https://armbanks.am/en/2026/07/29/277211/"),
-           ("S&P Global Ratings", "BB-", "Positive", "August 2026", "https://armbanks.am/en/2026/08/24/278426/")]
+# where the figure was read, shown beside the link
+READ = {_IMF: "IMF", _FITCH: "ArmBanks", _CBA: "Finport", _SP: "Zartonk Media", _ADB: "ADB", _EBRD: "EU Neighbours East", _EDB: "ARKA"}
+FORECASTS = [f + (READ[f[7]],) for f in FORECASTS]
+# agency, rating, outlook, last decision, link, read at
+RATINGS = [("Fitch Ratings", "BB-", "Positive", "December 2026", _FITCH, "ArmBanks"), ("Moody's Ratings", "Ba3", "Positive", "July 2026", "https://armbanks.am/en/2026/07/29/277211/", "ArmBanks"),
+           ("S&P Global Ratings", "BB-", "Positive", "August 2026", "https://armbanks.am/en/2026/08/24/278426/", "ArmBanks")]
