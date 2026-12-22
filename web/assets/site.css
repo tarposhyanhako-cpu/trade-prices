@@ -941,7 +941,7 @@ body:has(.nvx) .hd,body:has(.nvx) .ft,body:has(.nvx) #itp-bar{display:none}
 .nvx-n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--blue);border-radius:50%;font:700 20px/1 var(--sans);color:var(--blue);margin-right:16px;vertical-align:middle;position:relative;top:-4px}
 .nvx-t>p{font:400 20px/1.5 var(--sans);color:var(--navy);max-width:460px}
 .nvx-t>p+p{margin-top:16px}
-.nvx-t>p.nvx-org{font:700 16px/1.3 var(--sans)}
+.nvx-t>p.nvx-org{font:700 16px/1.3 var(--sans);margin-bottom:8px}
 .nvx-t>p.nvx-lead{font:600 26px/1.35 var(--sans);margin-bottom:16px;max-width:520px}
 .nvx-ul{margin:0;padding-left:24px;max-width:480px}
 .nvx-ul li{font:400 21px/1.5 var(--sans);color:var(--navy);margin-bottom:12px}
