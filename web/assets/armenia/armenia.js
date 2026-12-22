@@ -66,6 +66,7 @@
     o.pts.forEach(function (q) { if (q.v !== null) vals.push(q.v); if (o.range && q.lo !== undefined) vals.push(q.lo, q.hi); if (q.c !== undefined) vals.push(q.c); });
     if (o.out !== undefined) vals.push(o.out);
     var lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals), bar = o.type === 'bar';
+    if (o.evo) { var need = 10 / Math.pow(10, o.dec) - (hi - lo); if (need > 0) { lo -= need / 2; hi += need / 2; } }   /* a change of 0.1 must not look like a cliff */
     if (bar) { lo = Math.min(0, lo); hi = Math.max(0, hi); } else { var pad = (hi - lo) * .08 || 1; if (lo >= 0 && lo - pad < 0) lo = 0; else lo -= pad; hi += pad; }
     var tk = ticks(lo, hi, H < 320 ? 4 : 5), y0 = tk.v[0], y1 = tk.v[tk.v.length - 1];
     var wide = Math.max.apply(0, tk.v.map(function (v) { return num(v, tk.dec).length; }));

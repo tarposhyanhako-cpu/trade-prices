@@ -192,7 +192,7 @@ for k in A:
         for i, e in reversed(list(enumerate(EDS))):
             if i < {2025: 0, 2026: 4, 2027: 4, 2028: 7}[y]: break
             if y == 2025 and i > 7: continue            # no more forecasts once the year is over
-            lo, hi = band(k, max(y, 2026)); v += random.gauss(0, (hi - lo) * .17); prev.append((e, k, y, round(v * 4) / 4 if k == 'rate' else r(k, v)))
+            lo, hi = band(k, max(y, 2026)); v += random.gauss(0, (hi - lo) * (.6 if y == 2025 else .17)); prev.append((e, k, y, round(v * 4) / 4 if k == 'rate' else r(k, v)))
 prev.sort(key=lambda t: (EDS.index(t[0]), t[1], t[2]))
 
 # ---------- workbook ----------
