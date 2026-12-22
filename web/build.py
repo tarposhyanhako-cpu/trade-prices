@@ -655,7 +655,15 @@ def seo_head(here, title, desc, body):
     elif here == "about/":
         out.append(ld_script(org_ld(), {"@type": "AboutPage", "url": url, "about": {"@id": SITE_URL + "#org"}}))
     return "".join(out)
+# Armenia's Economy (data/armenia/). While its workbook still holds sample numbers ("sample": true in web/assets/armenia/data.js)
+# the page and its card are left out, so invented numbers can never be published. PREVIEW=1 builds it anyway, for a preview.
+ARM_JS = os.path.join(WEB, "assets", "armenia", "data.js")
+ARM_ON = os.path.exists(ARM_JS) and ('"sample":true' not in open(ARM_JS, encoding="utf-8").read() or os.environ.get("PREVIEW") == "1")
+if not ARM_ON:
+    note("Armenia's Economy left out: its data is still sample data.")
 for dirpath, _, files in os.walk(PAGES):
+    if not ARM_ON and os.path.relpath(dirpath, PAGES).replace(os.sep, "/") == "data/armenia":
+        continue
     for f in files:
         if not f.endswith(".html"):   # files beside a page (for example a CSV download) are copied as they are
             rel_f = os.path.relpath(os.path.join(dirpath, f), PAGES)
@@ -690,6 +698,7 @@ for dirpath, _, files in os.walk(PAGES):
             body = body.replace("{{prod_chart}}", prod_chart(root))
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
+        body = re.sub(r"\{\{#armenia\}\}(.*?)\{\{/armenia\}\}", (lambda m: m.group(1)) if ARM_ON else "", body, flags=re.S)
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
         body = (body.replace("{{name}}", E(NAME)).replace("{{full}}", E(FULL)).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
@@ -804,6 +813,10 @@ open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write("\n".join(line
 
 # ---------- 3. assets ----------
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
+if not ARM_ON:
+    shutil.rmtree(os.path.join(SITE, "assets", "armenia"), ignore_errors=True)
+    if os.path.exists(os.path.join(SITE, "assets", "tools", "armenia.jpg")):
+        os.remove(os.path.join(SITE, "assets", "tools", "armenia.jpg"))
 
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js",
