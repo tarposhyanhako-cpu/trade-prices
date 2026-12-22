@@ -184,12 +184,13 @@
     }).catch(function () { return ''; });
     return fontCss;
   }
-  function png(o, title, unit, src, name) {
+  function png(o, title, unit, src, name, key) {   /* key: the chart's legend list, drawn into the picture too */
     font().then(function (css) {
+      var kx = 32, leg = [].map.call(key.children, function (li) { var i = li.querySelector('svg'), w = +i.getAttribute('width'), h = +i.getAttribute('height'), t = '<g transform="translate(' + kx + ',' + (570 - h / 2) + ')">' + i.innerHTML + '</g><text x="' + (kx + w + 8) + '" y="575">' + esc(li.textContent) + '</text>'; kx += w + 40 + li.textContent.length * 8.4; return t; }).join('');
       var W = 1000, H = 460, q = Object.assign({}, o, { W: W, H: H }), g = draw(q), K = 2;
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (W + 64) * K + '" height="' + (H + 170) * K + '" viewBox="0 0 ' + (W + 64) + ' ' + (H + 170) + '"><style>' + css + 'text{font:400 16px Inter,Arial,sans-serif;fill:#00053D}.b{font-weight:600}</style><rect width="100%" height="100%" fill="#fff"/>'
-        + '<text x="32" y="48" style="font-size:24px;font-weight:600">' + esc(title) + '</text><text x="32" y="76">' + esc(unit) + '</text><g transform="translate(32,92)">' + g.svg + '</g>'
-        + '<text x="32" y="' + (H + 126) + '">' + esc(src) + '</text><text x="32" y="' + (H + 150) + '" class="b">Productica, Institute for Competitiveness and Productivity</text></svg>';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (W + 64) * K + '" height="' + (H + 206) * K + '" viewBox="0 0 ' + (W + 64) + ' ' + (H + 206) + '"><style>' + css + 'text{font:400 16px Inter,Arial,sans-serif;fill:#00053D}.b{font-weight:600}</style><rect width="100%" height="100%" fill="#fff"/>'
+        + '<text x="32" y="48" style="font-size:24px;font-weight:600">' + esc(title) + '</text><text x="32" y="76">' + esc(unit) + '</text><g transform="translate(32,92)">' + g.svg + '</g>' + leg
+        + '<text x="32" y="' + (H + 162) + '">' + esc(src) + '</text><text x="32" y="' + (H + 186) + '" class="b">Productica, Institute for Competitiveness and Productivity</text></svg>';
       var im = new Image(); im.onload = function () {
         var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0);
         c.toBlob(function (b) { save(name, b); }, 'image/png');
@@ -292,7 +293,7 @@
     var rb = box('Forecast range', 'range'), cb = box(REF + ' forecast', 'ref'), nb = box('All numbers', 'labels');
     chk.insertBefore(frl, chk.firstChild);
     function link(name, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ae-lk'; b.textContent = name; b.addEventListener('click', fn); return b; }
-    act.appendChild(link('Download chart', function () { png(P.opts(), q('.ae-ft h3').textContent, q('.ae-ft p').textContent, q('.ae-src').textContent, 'productica_' + S.ind.id + '_' + (S.view === 'rev' ? 'revisions-' + S.yr : FREQ[S.f].toLowerCase()) + tag + '.png'); }));
+    act.appendChild(link('Download chart', function () { png(P.opts(), q('.ae-ft h3').textContent, q('.ae-ft p').textContent, q('.ae-src').textContent, 'productica_' + S.ind.id + '_' + (S.view === 'rev' ? 'revisions-' + S.yr : FREQ[S.f].toLowerCase()) + tag + '.png', q('.ae-key')); }));
     act.appendChild(link('Download table (CSV)', table_csv));
     if (document.fullscreenEnabled) act.appendChild(link('Full screen', function () { q('.ae-fig').requestFullscreen().catch(function () {}); }));
 
