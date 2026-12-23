@@ -97,6 +97,11 @@ def with_bar(page, root, home, here="tools/", after=""):
         out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + f'<div lang="en">{header(root, here)}</div>', page, count=1)
         if n != 1 or "</body>" not in out:
             fail("a tool page has no place to put the site header or footer in.")
+        early = "".join(f'<link rel="preload" href="{root}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in ("inter-latin-wght-normal", "newsreader-display-latin"))
+        if '<html lang="hy"' in page:   # opens in Armenian unless the address says ?lang=en
+            early += ('<script>if(!/[?&]lang=en/.test(location.search))["noto-sans-armenian-wght","noto-serif-armenian-wght"].forEach(function(f){var l=document.createElement("link");'
+                      f'l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="{root}assets/fonts/"+f+".woff2";document.head.appendChild(l)}})</script>\n')
+        out = out.replace('<link rel="stylesheet"', early + '<link rel="stylesheet"', 1)
         out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/motion.css">\n<script>document.documentElement.classList.add("js")</script>\n'
                           f'<script src="{root}assets/site.js" defer></script>\n</head>', 1)
         i = out.rindex("</main>")

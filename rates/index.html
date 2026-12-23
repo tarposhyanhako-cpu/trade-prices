@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../assets/tool.css">
 </head>
 <body>
-<main id="main">
+<main id="main" class="load">
 <section class="ph ph-tool">
   <picture class="ph-art"><source media="(max-width:860px)" srcset="../assets/art/dram-tile-1200.webp" width="1200" height="900"><img src="../assets/art/dram-band-1920.webp" srcset="../assets/art/dram-band-1920.webp 1920w, ../assets/art/dram-band-2880.webp 2880w" sizes="1920px" width="2880" height="840" alt="" fetchpriority="high"></picture>
   <div class="in">
@@ -65,7 +65,7 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}–${b}`,
  stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ ամիսների, 2009 թվականից։',
  metaL:(a,b)=>`Թարմացվել է ${a}։ Վերջին օրը, որի համար տվյալներ կան՝ ${b}։`,
- bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
+ wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}–${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
  about:'Որտեղից են վերցված փոխարժեքները',intro:(n,c)=>`<p>rate.am կայքը ամեն օր ցույց է տալիս, թե ինչ գնով են բանկերն ու փոխանակման կետերը գնում և վաճառում արտարժույթը։ Կայքը նախորդ օրերի փոխարժեքները չի պահում։ Ինտերնետ արխիվը 2009 թվականից պահպանել է կայքի էջերի պատճենները։ Մենք կարդացել ենք ${c} պատճեն և ստացել ենք ${n} օրվա փոխարժեքներ։</p>
  <p><b>Պատճենները ամեն օրվա համար չեն։</b> Միջինում շաբաթական մեկ պատճեն ենք վերցնում բանկերի և մեկ պատճեն՝ փոխանակման կետերի համար։ Ամսվա թիվը այդ ամսվա՝ պատճեն ունեցող օրերի միջինն է։ Օրերի թիվը նշված է ամեն ամսվա կողքին։ Առանց պատճենի ամիսները դատարկ են։ Մենք դրանք չենք լրացնում։</p>`,
@@ -98,7 +98,7 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  dtitle:(a,b)=>`Dram Strength Monitor, ${a}–${b}`,
  stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, month by month since 2009.',
  metaL:(a,b)=>`Updated on ${a}. The latest day with data is ${b}.`,
- bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
+ wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}–${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
  about:'Where the rates come from',intro:(n,c)=>`<p>Every day rate.am shows the rates at which banks and exchange points buy and sell foreign currency. The site does not keep past rates. The Internet Archive has saved copies of its pages since 2009. We read ${c} of these copies and got the rates of ${n} days.</p>
  <p><b>The copies do not cover every day.</b> We take about one copy a week for banks and one for exchange points. A month’s figure is the average of the days of that month that have a copy, and the number of days is shown with every month. Months without a copy are left empty. We do not fill them in.</p>`,
@@ -142,6 +142,7 @@ const parts=h=>h.split('<h2>').slice(1).map(x=>{const k=x.indexOf('</h2>');retur
 const sect=(h,b,paper)=>`<section class="sec${paper?' paper':''}"><div class="in two"><div class="sh"><h2>${h}</h2></div><div class="two-b">${b}</div></div></section>`;
 // The words stand at once; numbers follow when the data file is in.
 function head(){
+  document.querySelector('.ph+.sec').dataset.wait=t('wait');
   document.documentElement.lang=L;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   const a=D?D.first.slice(0,4):'2009',z=D?D.last.slice(0,4):'2026',bd=D?day(D.built):'',cr=t('crumb');
@@ -156,7 +157,7 @@ function head(){
   $('text').innerHTML=sect(t('about'),t('intro')(fmt(D.days,0),fmt(D.copies,0)),true)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===1)).join('');
 }
 function draw(){
-  head();
+  $('main').classList.remove('load');head();
   $('segC').innerHTML=D.cur.map(c=>`<button type="button" data-c="${c}" class="${c===C?'on':''}" aria-pressed="${c===C}" title="${t('cn')[c]}">${c}</button>`).join('');
   $('segS').innerHTML=D.series.map(s=>`<button type="button" data-s="${s}" class="${s===S?'on':''}" aria-pressed="${s===S}">${t('sn')[s]}</button>`).join('');
   const r=ser(S,C),l=r.at(-1);
@@ -253,7 +254,7 @@ addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>
 addEventListener('hashchange',()=>{if(D){readHash();draw()}});
 head();
 // No data, no empty charts: one line says what happened.
-const failed=()=>{const s=document.querySelectorAll('main>.sec:not(.next)');s.forEach((e,i)=>{if(i)e.remove()});s[0].firstElementChild.innerHTML=`<p class="fail">${t('fail')}</p>`};
+const failed=()=>{$('main').classList.remove('load');const s=document.querySelectorAll('main>.sec:not(.next)');s.forEach((e,i)=>{if(i)e.remove()});s[0].firstElementChild.innerHTML=`<p class="fail">${t('fail')}</p>`};
 const ok=r=>{if(!r.ok)throw new Error(r.status);return r.json()};
 fetch('data/rates.json').then(ok).then(j=>{D=j;readHash();draw()}).catch(failed);
 </script>

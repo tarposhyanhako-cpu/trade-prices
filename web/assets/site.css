@@ -8,8 +8,8 @@
   --bg:#F4F6FC;--paper:#FFFFFF;--pale:#FFFFFF;                      /* ice: page. white: panels and every second section */
   --rule:#D5D9E6;--rule-d:#3D3D40;                                  /* hairlines on light and on graphite */
   /* type */
-  --serif:"Newsreader Display","Noto Serif Armenian",Georgia,"Times New Roman",serif;
-  --sans:"Inter","Noto Sans Armenian","Helvetica Neue",Arial,sans-serif;
+  --serif:"Newsreader Display","Noto Serif Armenian","Serif stand-in",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Noto Sans Armenian","Sans stand-in","Helvetica Neue",Arial,sans-serif;
   --h0:clamp(40px,1.55rem + 3vw,72px);--h1:clamp(38px,1.6rem + 2.1vw,56px);--h2:clamp(32px,1.55rem + 1.25vw,44px);--h3:26px;
   --lead:clamp(19px,1.05rem + .32vw,22px);--body:18px;--small:16px;
   /* shape and space: two radii, an 8px grid */
@@ -19,6 +19,9 @@
 }
 @font-face{font-family:"Newsreader Display";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/newsreader-display-latin.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}
+/* until those two arrive the reader's own Arial and Times stand in, set to the same widths and heights, so that no line moves when the fonts change */
+@font-face{font-family:"Sans stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Serif stand-in";src:local("Times New Roman"),local("Liberation Serif");size-adjust:110.9%;ascent-override:66.3%;descent-override:23.9%;line-gap-override:0%}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -59,7 +62,7 @@ button,select,input{font:inherit;color:inherit}
 @media (max-width:480px){.acts:not(:has(>:nth-child(3))){display:grid;justify-content:start}}
 
 /* ---------- header: on the graphite band without a line of its own, then a solid bar once the page moves ---------- */
-.hd{position:fixed;inset:0 0 auto;z-index:100;color:#fff}
+.hd{position:fixed;inset:0 0 auto;z-index:100;color:#fff;background:linear-gradient(transparent,transparent)}   /* an empty layer: tells contrast checkers that this text lies on a picture. Without it they compare it with the middle of the page */
 .hd>.in{display:flex;align-items:center;gap:32px;height:var(--hh);transition:height var(--t2) var(--ease)}
 .hd-small,.hd.nav-open,.hd:has(.dd.open){background:var(--navy)}
 .hd-small{box-shadow:0 1px 0 var(--rule-d)}

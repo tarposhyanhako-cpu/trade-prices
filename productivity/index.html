@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../assets/tool.css">
 </head>
 <body>
-<main id="main">
+<main id="main" class="load">
 <section class="ph ph-tool">
   <picture class="ph-art"><source media="(max-width:860px)" srcset="../assets/art/output-tile-1200.webp" width="1200" height="900"><img src="../assets/art/output-band-1920.webp" srcset="../assets/art/output-band-1920.webp 1920w, ../assets/art/output-band-2880.webp 2880w" sizes="1920px" width="2880" height="840" alt="" fetchpriority="high"></picture>
   <div class="in">
@@ -60,7 +60,7 @@ hy:{brand:'Արտադրողականություն',
  dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025',
  stand:'Որքան է արտադրվում մեկ աշխատաժամում Հայաստանում և 26 այլ երկրներում։ Excel ֆայլում կան նաև ՀՆԱ-ն մեկ շնչի և մեկ զբաղվածի հաշվով, կապիտալը, աշխատաժամերը և համախառն գործոնային արտադրողականությունը։',
  metaL:(a,b)=>`Հրապարակվել է ${a}, թարմացվել է ${b}։`,
- bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
+ wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:b=>`Productica (${b.slice(-4)})։ «Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/productivity/`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3>Բազան ներառում է հետևյալ տվյալները</h3>
@@ -105,7 +105,7 @@ en:{brand:'Productivity Monitor',
  dtitle:'Productivity in Armenia and 26 countries, 1990–2025',
  stand:'What one hour of work produces in Armenia and in 26 other countries. The Excel file adds output per person and per worker, capital, hours and total factor productivity.',
  metaL:(a,b)=>`Published on ${a}, updated on ${b}.`,
- bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
+ wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:b=>`Productica (${b.slice(-4)}). Productivity Monitor, 1990–2025. Dataset, updated ${b}. https://productica.org/productivity/?lang=en`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3>The database includes the following data</h3>
@@ -168,6 +168,7 @@ function writeHash(){history.replaceState(null,'',`${location.pathname}${locatio
 const parts=h=>h.split('<h2>').slice(1).map(x=>{const k=x.indexOf('</h2>');return [x.slice(0,k),x.slice(k+5)]});
 const sect=(h,b,paper)=>`<section class="sec${paper?' paper':''}"><div class="in two"><div class="sh"><h2>${h}</h2></div><div class="two-b">${b}</div></div></section>`;
 function head(){
+  document.querySelector('.ph+.sec').dataset.wait=t('wait');
   document.documentElement.lang=L;document.title=`${t('dtitle')} | Productica`;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   const bd=D?day(D.built):'',cr=t('crumb');
@@ -181,7 +182,7 @@ function head(){
   $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));
 }
 function draw(){
-  slots();head();
+  $('main').classList.remove('load');slots();head();
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
   $('big').innerHTML=`<b>${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</b><span>${t('big')[M]}, ${nm(HOME)}, ${y}${est?` (${t('est1')})`:''}</span>`;
   $('chips').innerHTML=`<li class="yr"><span>${t('ctryL')}</span><b>${y}</b><span></span></li>`+[HOME,...SEL].map(i=>{const lv=val(i,y);return `<li><i style="background:${colOf(i)}"></i><span>${nm(i)}</span><b>${lv==null?'–':money(lv)}</b>${i===HOME?'<span></span>':`<button type="button" class="x" data-x="${i}" aria-label="${t('remove')}: ${nm(i)}">×</button>`}</li>`}).join('');
@@ -272,7 +273,7 @@ document.addEventListener('click',e=>{
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>D&&draw(),150)});
 addEventListener('hashchange',()=>{if(D){readHash();draw()}});
 // No data, no empty charts: one line says what happened.
-const failed=()=>{const s=document.querySelectorAll('main>.sec:not(.next)');s.forEach((e,i)=>{if(i)e.remove()});s[0].firstElementChild.innerHTML=`<p class="fail">${t('fail')}</p>`};
+const failed=()=>{$('main').classList.remove('load');const s=document.querySelectorAll('main>.sec:not(.next)');s.forEach((e,i)=>{if(i)e.remove()});s[0].firstElementChild.innerHTML=`<p class="fail">${t('fail')}</p>`};
 const ok=r=>{if(!r.ok)throw new Error(r.status);return r.json()};
 head();
 fetch('data.json').then(ok).then(j=>{D=j;D.countries.forEach(c=>CI[c.iso3]=c);readHash();draw();if(document.fonts)document.fonts.ready.then(lineChart)}).catch(failed);

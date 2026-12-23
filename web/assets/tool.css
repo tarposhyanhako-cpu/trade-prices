@@ -9,7 +9,11 @@
 .lang button{min-width:58px;min-height:40px;padding:0 12px;border:0;border-radius:7px;background:none;color:#fff;font:600 16px/1 var(--sans);cursor:pointer;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
 .lang button:hover{color:var(--violet-l)}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.ph .when{margin:20px 0 0;font-size:17px}
+.ph .when{margin:20px 0 0;font-size:17px;min-height:1.6em}
+@media (max-width:620px){.ph .when{min-height:3.2em}}
+.load>.ph~*{visibility:hidden}.load>.ph+.sec{min-height:100vh}   /* until the data file is in */
+.load>.ph+.sec::before{content:attr(data-wait);display:block;width:min(100% - 2*var(--gut),var(--w));margin:0 auto;visibility:visible;animation:late 0s .4s both}
+@keyframes late{from{opacity:0}to{opacity:1}}
 .ph-tool .acts{margin-top:28px}
 @media (max-width:620px){.ph-tool .more{display:none}}   /* a phone shares by itself, and the citation stands at the end of the page */
 .cite{max-width:640px;margin:20px 0 0;padding:16px 20px;border:1.5px solid #fff;border-radius:var(--r);font-size:17px;line-height:1.5}

@@ -108,7 +108,7 @@
 :lang(hy) .wait .qbox{min-height:75px}
 @media (max-width:860px){.wait .answer{min-height:107px}:lang(hy) .wait .answer{min-height:193px}}
 @media (max-width:620px){.wait .qbox{align-items:flex-start;min-height:99px}:lang(hy) .wait .qbox{min-height:123px}.wait .answer,:lang(hy) .wait .answer{min-height:222px}}
-.failed .find,.failed .find2,.failed .morepanel,.failed :is(.mapbox,.mapcap),.failed .pm~.sec:not(.next),.no-map :is(.mapbox,.mapcap){display:none}
+.failed .find,.failed .find2,.failed .morepanel,.failed :is(.mapbox,.mapcap,.trend),.failed .pm~.sec:not(.next),.no-map :is(.mapbox,.mapcap){display:none}
 .noanim *{transition:none!important;animation:none!important}
 .trend{margin-top:clamp(56px,6vw,88px)}.trend[hidden]{display:none}
 #trb svg{touch-action:pan-y}
@@ -279,7 +279,7 @@ Promise.all([GET.list,GET.parts]).then(([pj,parts])=>{
   load(start.hs);
 }).catch(()=>{$('main').classList.add('failed');failed()});
 GET.world.then(w=>{WORLD=topojson.feature(w,w.objects.countries);initMap();if(R)drawMap(true)}).catch(()=>$('main').classList.add('no-map'));
-function failed(){document.querySelector('.pm').classList.remove('wait');$('answer').innerHTML=`<p class="plabel">${t('fail')}</p>`}
+function failed(){document.querySelector('.pm').classList.remove('wait');$('answer').innerHTML=`<p class="fail">${t('fail')}</p>`}
 
 /* ---------- language ---------- */
 function setLang(l){
