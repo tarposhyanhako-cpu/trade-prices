@@ -55,7 +55,6 @@ stacks. Nothing else may set columns of its own.
 | `.zb` / `.zb.zb-2` | First button (violet) / second button (outline). At most one violet button in a group |
 | `.close` | The one violet block, at the end of Home |
 | `.seg`, `.xp`, `.ch`, `.tbl`, `.br`, `.pick` | Tool pages: switch, explorer, chart, table, bar list, country picker |
-| `.gap` | A fact that only Jigyar can give: dashed violet box, `{{gap:NAME}}`. It shows only in a build with `PREVIEW=1`, never on the public site |
 
 A title band has one action, the next thing a visitor can do. On Tools and Data the band lists the products instead (`.ph-nav`).
 On a laptop the heading in the left column stays in view while its matter scrolls. A linked name is underlined.

@@ -417,14 +417,6 @@ def open_now(root, arg=""):
             f'{items}</div></section>')
 
 
-def gap(name):
-    """A fact only Jigyar can give. It shows in a preview (PREVIEW=1 python3 web/build.py) and never on the public site."""
-    if os.environ.get("PREVIEW") != "1":
-        return ""
-    text = {"funding": "who founded Productica, in which year (your message of 22 December says 2026, the Wikipedia draft December 2025), and who has paid for its work so far."}[name]
-    return f'<p class="gap"><strong>Gap to fill in:</strong> {E(text)} Only this preview shows this note.</p>'
-
-
 # At the end of a tool or a dataset: the three others that its reader needs next.
 SEE_ALSO = {
     "trade/": ["tools/navigator/", "tools/edge/", "rates/"],
@@ -827,7 +819,6 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{shot:([a-z-]+)\}\}", lambda m: shot(root, m.group(1)), body)
         body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
         body = re.sub(r"\{\{open_now(?::([^}]*))?\}\}", lambda m: open_now(root, m.group(1) or ""), body)
-        body = re.sub(r"\{\{gap:([a-z]+)\}\}", lambda m: gap(m.group(1)), body)
         body = body.replace("{{board}}", board()).replace("{{closing}}", closing(root) if "{{closing}}" in body else "")
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))

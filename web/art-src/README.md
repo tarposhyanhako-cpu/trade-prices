@@ -15,6 +15,9 @@ and nothing was made by an image generator.
 | `logos.py` | Logo and icon PNGs and the link picture of the home page (needs Playwright) |
 | `share.py [NAME ...]` | The link picture of every other page: logo, title and the thing from the page's band (needs Playwright; set CHROME if it has no browser) |
 
+The unicorn of Armenia’s Export Edge (`edge`) is built plane by plane in `t_edge`: a row of cross-sections for the head and one for the
+neck, and curves for the locks of the mane. Change a number there and render again.
+
 The eight stones on the Productivity Monitor page are a chart: their heights follow Armenia’s output per hour in every second year up to the
 latest one, from `data/productivity/productivity.csv`. In `things.py` they are called `data`, on the site `output`.
 

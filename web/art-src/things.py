@@ -2,6 +2,7 @@
 import os,sys; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from facets import *
 from scipy.spatial import Delaunay
+from mathutils.bvhtree import BVHTree
 import time, csv
 R_=lambda *a: Matrix.Rotation(*a)
 T=lambda x,y,z: Matrix.Translation((x,y,z))
@@ -244,23 +245,125 @@ def t_price():
         if sx<0: boxf(1.25,1.25,1.12,T(p.x,0,zp+.44)@rz(28),ML,seed=70,s=.55); boxf(1.29,1.29,.10,T(p.x,0,zp+.46)@rz(28),MV,seed=77,s=.5)
         else:
             for k in range(6): lathe([(.66,0),(.69,.05),(.69,.18),(.66,.22)],13,T(p.x+(k%3)*.06-.06,0,zp-.14+.23*k)@rz(11*k),ML if k%2 else MV,seed=80+k)
+def skin(rings,seed=1,jit=0,flip=.3,name='skin',caps=(True,True)):
+    """Skin over a row of rings (lists of points of one length); every four-sided patch is cut into two triangles."""
+    r=random.Random(seed); n=len(rings[0]); V=[Vector(p)+Vector([(r.random()-.5)*2*jit for _ in range(3)]) for ring in rings for p in ring]; F=[]
+    for k in range(len(rings)-1):
+        for i in range(n):
+            j=(i+1)%n; a,b,c,d=k*n+i,k*n+j,(k+1)*n+j,(k+1)*n+i; s=(V[a]-V[c]).length<(V[b]-V[d]).length
+            if r.random()<flip: s=not s
+            F+=[(a,b,c),(a,c,d)] if s else [(a,b,d),(b,c,d)]
+    return shell(V,F,seed,name,[[k*n+i for i in range(n)] for on,k in zip(caps,(0,len(rings)-1)) if on])
+def shell(V,F,seed,name,caps=()):
+    bm=bmesh.new(); vs=[bm.verts.new(v) for v in V]
+    for f in F:
+        if len({tuple(round(x,4) for x in V[i]) for i in f})<3: continue
+        try: bm.faces.new([vs[i] for i in f])
+        except ValueError: pass
+    for ring in caps:
+        c=bm.verts.new(sum((Vector(V[i]) for i in ring),Vector())/len(ring))
+        for a,b in zip(ring,ring[1:]+ring[:1]):
+            try: bm.faces.new((vs[a],vs[b],c))
+            except ValueError: pass
+    bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=1e-4); bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=1e-4)
+    return from_bm(bm,name,tone_mat(),seed,tri=False)
+def tone_mat():
+    """Material whose brightness is set facet by facet (attribute 'v'); black facets do not shine."""
+    m=bpy.data.materials.get('tone')
+    if m: return m
+    m=bpy.data.materials.new('tone'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.5
+    a=nt.nodes.new('ShaderNodeAttribute'); a.attribute_name='v'; nt.links.new(a.outputs['Color'],b.inputs['Base Color'])
+    q=nt.nodes.new('ShaderNodeMapRange'); q.inputs['From Max'].default_value=.12; q.inputs['To Max'].default_value=.3; nt.links.new(a.outputs['Fac'],q.inputs['Value']); nt.links.new(q.outputs['Result'],b.inputs['Specular IOR Level']); return m
+def tone(o,base,vary,seed,foot=None):
+    """A brightness for every facet: base, give or take vary. With foot=(low,high) the light runs out between these two heights."""
+    r=random.Random(seed); q=[]
+    for p in o.data.polygons:
+        f=min(1,max(0,(p.center.z-foot[0])/(foot[1]-foot[0])))**2 if foot else 1
+        q.append(max(.004,base*(1+(r.random()-.5)*2*vary)*f))
+    o.data.attributes['v'].data.foreach_set('value',q); return o
 def t_edge():
-    # a cut stone
-    n=12; M=T(0,0,2.42)@rx(-15)@ry(-12)@rz(9)
-    lathe([(0,-2.45),(1.35,-1.05),(2.62,.12),(2.66,.34),(1.98,.92),(1.36,1.14)],n,M,mat('gem',.55,rough=.22,spec=.7,vary=.5),seed=12)
+    # a unicorn: the rare one among the exports. Head and neck, set plane by plane; the foot of the neck melts into the night
+    M=T(-.55,0,3.45)@rz(18); Q=M.to_3x3(); foot=(.35,2.35)
+    a=math.radians(47); u=Vector((-math.cos(a),0,-math.sin(a))); v=Vector((-math.sin(a),0,math.cos(a))); y=Vector((0,1,0))
+    H=lambda t,n,b: M@(u*t+v*n+y*b)               # t: from the poll to the lips, n: out of the face, b: to the side
+    body=lambda o,s,k=1.0,vr=.30,f=None: tone(o,.62*k,vr,s,f)
+    #      t    front   edge of the face (half width, n)  brow  cheek  edge of the jaw  jaw
+    st=[(-.06,  .06, (.13,.03),  (.24,-.08), (.24,-.26), (.14,-.40), -.44),
+        ( .24,  .27, (.20,.24),  (.38, .06), (.36,-.36), (.20,-.66), -.76),
+        ( .56,  .37, (.25,.33),  (.47, .14), (.43,-.48), (.22,-.92), -1.03),
+        ( .90,  .34, (.25,.31),  (.52, .13), (.43,-.55), (.22,-.97), -1.07),
+        (1.26,  .25, (.18,.22),  (.38,-.02), (.35,-.47), (.17,-.82), -.90),
+        (1.66,  .18, (.13,.155), (.29,-.05), (.26,-.35), (.13,-.58), -.64),
+        (2.08,  .15, (.115,.125),(.23,-.05), (.22,-.24), (.13,-.40), -.44),
+        (2.46,  .19, (.13,.155), (.29,-.01), (.25,-.19), (.13,-.29), -.31),
+        (2.76,  .20, (.14,.16),  (.31, .00), (.27,-.18), (.13,-.29), -.31),
+        (2.95,  .15, (.13,.11),  (.27,-.03), (.24,-.19), (.13,-.30), -.32),
+        (3.07,  .06, (.10,.02),  (.20,-.07), (.19,-.19), (.11,-.28), -.30),
+        (3.14, -.07, (.05,-.08), (.10,-.11), (.10,-.18), (.05,-.23), -.24)]
+    R=[]
+    for t,f,(w1,n1),(w2,n2),(w3,n3),(w4,n4),j in st:
+        q=[(f,0),(n1,w1),(n2,w2),(n3,w3),(n4,w4),(j,0)]; off=[0,.05,-.05,.07,-.03,.03] if t<2.9 else [0]*6
+        R.append([H(t+o,n,-w) for (n,w),o in zip(q,off)]+[H(t+o,n,w) for (n,w),o in list(zip(q,off))[4:0:-1]])
+    head=body(skin(R,seed=11,jit=.012,name='head'),1); tree=BVHTree.FromPolygons([p.co for p in head.data.vertices],[tuple(p.vertices) for p in head.data.polygons])
+    chin=[(1.86,(-.30,.18),(-.42,.15),(-.50,.06)),(2.20,(-.27,.19),(-.42,.15),(-.49,.06)),(2.52,(-.28,.20),(-.47,.16),(-.55,.06)),(2.74,(-.28,.18),(-.45,.14),(-.51,.05)),(2.90,(-.28,.12),(-.38,.09),(-.41,.03))]
+    body(skin([[H(t,n,-w) for n,w in q]+[H(t,n,w) for n,w in q[::-1]] for t,*q in chin],seed=14,jit=.005,name='chin'),2,.9)
+    # neck: a point of the crest, a point of the throat, half the width; rows get shorter towards the foot
+    ne=[((.02,-.02),(-.02,-.62),.24),((.52,.02),(.16,-.98),.33),((1.02,-.24),(.24,-1.36),.38),((1.42,-.78),(.16,-1.80),.43),((1.68,-1.42),(-.02,-2.20),.49),((1.80,-1.96),(-.18,-2.50),.55),((1.90,-2.38),(-.32,-2.78),.60),((2.00,-2.78),(-.45,-3.05),.66),((2.12,-3.18),(-.58,-3.34),.73),((2.36,-4.1),(-.80,-4.2),.86)]
+    N=[]; prof=[(0,.10),(.14,.62),(.42,1.0),(.70,.92),(.92,.52),(1.0,.12)]; P3=lambda q: Vector((q[0],0,q[1]))
+    for k,(c,q,w) in enumerate(ne):
+        c,q=P3(c),P3(q); dn=(P3(ne[min(k+1,len(ne)-1)][0])-P3(ne[max(k-1,0)][0])).normalized(); o=[(.13 if i%2 else -.13)*min(1,k/4) for i in range(6)]
+        N.append([M@(c.lerp(q,s_)-y*w*e+dn*oo) for (s_,e),oo in zip(prof,o)]+[M@(c.lerp(q,s_)+y*w*e+dn*oo) for (s_,e),oo in list(zip(prof,o))[::-1]])
+    body(skin(N,seed=21,jit=.03,name='neck'),3,f=foot)
+    for sg in (-1,1):                               # ears
+        base=H(.02,.08,.21*sg); up=(Q@(-u*.74+v*.58+y*.30*sg)).normalized(); fw=(Q@(u*.6+v*.5+y*.75*sg)).normalized(); side=up.cross(fw).normalized(); fw=side.cross(up).normalized()
+        P=lambda l,s_,f: base+up*l*.84+side*s_+fw*f
+        body(skin([[P(-.12,-.13,.03),P(-.12,0,-.13),P(-.12,.13,.03),P(-.12,0,.05)],[P(.32,-.19,.07),P(.34,0,-.13),P(.32,.19,.07),P(.34,0,-.03)],[P(.70,-.11,.03),P(.70,0,-.08),P(.70,.11,.03),P(.70,0,-.03)],[P(1,0,0)]*4],seed=31+sg,jit=.004,name='ear',flip=0),4+sg)
+    # horn: one ridge that winds up to the point
+    e=math.radians(60); K=Matrix.Translation(H(.48,.30,0))@(Q@Vector((-math.cos(e),0,math.sin(e)))).to_track_quat('Z','Y').to_matrix().to_4x4()
+    Lh,R0,n,turns=2.5,.215,7,7; V=[];F=[]; tot=(turns+1)*n
+    def pt(tau,k,i): z=min(Lh,(tau-1)*Lh/turns); r_=R0*max(0,1-z/Lh)**.88*k; th=2*math.pi*i/n; return K@Vector((r_*math.cos(th),r_*math.sin(th),z))
+    for m in range(tot+1): V+=[pt(m/n,1.0,m),pt(m/n+.80,.74,m)]
+    for m in range(tot):
+        F+=[(2*m,2*m+2,2*m+3),(2*m,2*m+3,2*m+1)]
+        if m+n+1<=tot: F+=[(2*m+1,2*m+3,2*(m+n+1)),(2*m+1,2*(m+n+1),2*(m+n))]
+    tone(shell(V,F,41,'horn'),.80,.12,7)
+    # mane: locks along a curve (four control points), thick at the root, pointed at the end
+    def lock(P,w,th,seed,k=1.0,n=6):
+        P=[Vector(q) for q in P]; B=lambda f:P[0]*(1-f)**3+P[1]*3*f*(1-f)**2+P[2]*3*f*f*(1-f)+P[3]*f**3; rings=[]
+        for i in range(n+1):
+            f=i/n; c=B(f); d=(B(min(1,f+.02))-B(max(0,f-.02))).normalized(); sd=Vector((-d.z,0,d.x)).normalized(); nn=d.cross(sd).normalized(); nn=nn if nn.y>0 else -nn; wd=w*(.62+1.8*f*(1-f))*(1-f**2.2); t_=th*(1-f**1.8)
+            rings.append([M@c]*4 if i==n else [M@(c+sd*wd*.5),M@(c-nn*t_*.5+sd*wd*(.10 if i%2 else -.12)),M@(c-sd*wd*.5),M@(c+nn*t_*.5)])
+        tone(skin(rings,seed=seed,jit=.016,name='lock'),.27*k,.48,seed,foot)
+    for i,(P,w,th) in enumerate((                   # behind the crest, blown back
+        (((.00,.02,.00),(.35,0,.46),(1.00,0,.34),(1.82,0,.42)),.42,.34),(((.36,0,-.02),(.90,0,.40),(1.62,0,.12),(2.38,0,-.12)),.48,.38),(((.70,0,-.10),(1.30,0,.16),(1.95,0,-.32),(2.58,0,-.88)),.52,.40),
+        (((1.00,0,-.28),(1.62,0,-.12),(2.16,0,-.86),(2.74,0,-1.60)),.54,.42),(((1.24,0,-.58),(1.82,0,-.60),(2.14,0,-1.45),(2.50,0,-2.30)),.56,.44),(((1.42,0,-.95),(1.98,0,-1.15),(2.32,0,-2.00),(2.80,0,-2.80)),.58,.46),(((1.58,0,-1.40),(2.05,0,-1.75),(2.22,0,-2.60),(2.48,0,-3.40)),.60,.48))): lock(P,w,th,51+i)
+    for i,(P,w,th) in enumerate((                   # over the near side of the neck
+        (((.40,-.10,.04),(.72,-.48,-.10),(.92,-.58,-.75),(.66,-.40,-1.40)),.36,.20),(((.78,-.12,-.08),(1.16,-.55,-.30),(1.22,-.68,-1.05),(.90,-.49,-1.88)),.42,.22),
+        (((1.12,-.12,-.36),(1.48,-.55,-.70),(1.50,-.74,-1.55),(1.14,-.60,-2.42)),.46,.24),(((1.42,-.12,-.86),(1.74,-.55,-1.30),(1.72,-.84,-2.15),(1.40,-.74,-3.02)),.50,.26))): lock(P,w,th,71+i,1.15)
+    # eye between two lids, with a glint, and the nostril: laid on the surface of the head
+    for sg in (-1,1):
+        def on(t,n,lift): p,nn,_,_=tree.ray_cast(H(t,n,1.5*sg),Q@(y*-sg)); return p+(nn if nn.dot(Q@(y*sg))>0 else -nn)*lift
+        def spot(at,pts): (t0,n0,rot)=at; c_,s_=math.cos(math.radians(rot)),math.sin(math.radians(rot)); return [on(t0+p*c_-q*s_,n0+p*s_+q*c_,l) for p,q,l in pts]
+        def patch(at,pts,lift,mid,col,seed): P=spot(at,[(*p,lift) for p in pts])+[on(at[0],at[1],mid)]; m=len(pts); tone(obj('patch',P,[(i,(i+1)%m,m) for i in range(m)],tone_mat(),seed),col,.25,seed)
+        def lid(at,outer,inner,lift,col,seed):
+            P=spot(at,[(*p,-.01) for p in outer]+[(*p,lift) for p in inner]); k=len(outer); tone(obj('lid',P,[f for i in range(k-1) for f in ((i,i+1,k+i+1),(i,k+i+1,k+i))],tone_mat(),seed),col,.12,seed)
+        E=(.93,-.01,20); top=[(-.18,-.01),(-.10,.095),(.04,.115),(.17,.0)]; low=[(-.18,-.01),(-.09,-.095),(.06,-.095),(.17,.0)]
+        patch(E,top+low[2:0:-1],.012,.03,.018,81); tone(obj('glint',spot(E,[(.035,.085,.034),(.095,.045,.030),(.02,.030,.040)]),[(0,1,2)],tone_mat(),82),1.0,0,82)
+        lid(E,[(-.28,-.03),(-.13,.18),(.06,.20),(.26,.0)],top,.045,.72,83); lid(E,[(-.28,-.03),(-.11,-.16),(.08,-.16),(.26,.0)],low,.028,.60,87)
+        patch((2.80,.05,-50),[(-.09,.0),(-.03,.036),(.04,.04),(.08,.008),(.03,-.028),(-.03,-.024)],.01,.012,.03,85)
 THINGS={k[2:]:v for k,v in list(globals().items()) if k.startswith('t_')}
-FRAME={'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'support':(0,1.4),'support3':(0,1.7),'price':(0,2.45),'edge':(0,2.5),'dram':(0,1.95),'industry':(.35,1.75)}
+FRAME={'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'support':(0,1.4),'support3':(0,1.7),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
 if __name__=='__main__':
     name,mode,w,h,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]); s=reset(w,h,spp); mats()
     THINGS[name](); ground(seed={'about':12,'report':4,'data':21,'events':9,'careers':16,'tools':27,'lost':12,'podcast':33,'blog':6,'support3':18,'price':41,'edge':30,'dram':52,'industry':24,'hour':16}.get(name,7)); std_lights(key=float(os.environ.get('KEY','3.4')),fill=float(os.environ.get('FILL','.55')))
     x,z=FRAME[name]
-    if name=='edge': sun((.25,.95,.18),1.5,.1)
-    elev=float(os.environ.get('EL',{'events':'36','support':'30','edge':'16'}.get(name,'13'))); D_=26; tz=z*.92
-    # the chairs need a little more room in the 4:3 picture, or phones cut off their backs
-    lens=float(os.environ.get('LENS',({'careers':'84','events':'85'}.get(name) if mode=='tile' else None) or {'events':'92','careers':'96','tools':'88','price':'100','blog':'98','support3':'98','data':'104','about':'93','lost':'92','report':'96','edge':'104','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
+    if name=='edge': sun((.35,.9,.12),.6,.1)      # a little light from the front, for the muzzle
+    elev=float(os.environ.get('EL',{'events':'36','support':'30','edge':'11'}.get(name,'13'))); D_=26; tz=z*.92
+    # the chairs and the horn need a little more room in the 4:3 picture, or phones and the menu cut them off
+    lens=float(os.environ.get('LENS',({'careers':'84','events':'85','edge':'108'}.get(name) if mode=='tile' else None) or {'events':'92','careers':'96','tools':'88','price':'100','blog':'98','support3':'98','data':'104','about':'93','lost':'92','report':'96','edge':'112','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
     if mode=='tile': cam((x+0,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens)
     else:   # band, 24:7, anchored to the middle of the page: the thing stands 17% right of the middle, clear of the menu above it
-        c=cam((x,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens*float(os.environ.get('SCALE','.80')),shift=(float(os.environ.get('SX','-.17')),float(os.environ.get('SY','.022')))); c.data.sensor_width=36*w/h/1.3333
+        c=cam((x,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens*float(os.environ.get('SCALE',{'edge':'.92'}.get(name,'.80'))),shift=(float(os.environ.get('SX','-.17')),float(os.environ.get('SY','.022')))); c.data.sensor_width=36*w/h/1.3333
     t=time.time(); a=render(f'{name}-{mode}')
     q=np.linspace(0,1,w); sm=lambda a,b: (lambda t:t*t*(3-2*t))(np.clip((q-a)/(b-a),0,1))
     g_=(.20+.80*sm(.26,.56))*sm(0,.12)*(1-sm(.90,1))      # darker under the text, and gone at both ends

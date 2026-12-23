@@ -302,7 +302,6 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .cols3 p{margin-top:12px}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--g)}   /* stands in the two right-hand columns of .two */
 .ways>div{display:flex;flex-direction:column;align-items:flex-start;padding-top:20px;border-top:2px solid var(--ink)}.ways p:not(.acts){margin:12px 0 0;max-width:520px;font-size:var(--lead);line-height:1.55}.ways .acts{margin-top:auto;padding-top:24px}
-.gap{margin:20px 0 0;padding:16px 18px;border:2px dashed var(--violet);border-radius:var(--r);font-size:17px;line-height:1.5}   /* a fact still missing: previews only */
 @media (max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.cols2{grid-template-columns:minmax(0,1fr)}}
 
