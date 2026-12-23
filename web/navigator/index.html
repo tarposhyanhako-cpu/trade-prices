@@ -40,14 +40,14 @@
 .nv-h{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px var(--g);align-items:end;margin-bottom:40px}
 .nv-h h2{font-size:var(--h2)}
 .nv-h p{max-width:760px;text-wrap:pretty;margin:14px 0 0;font-size:var(--lead);line-height:1.5}
-.nv-h>.r{justify-self:end}
+.nv-h>.r{justify-self:end}#prefill{white-space:nowrap}
 .progress-pill{font:460 26px/1.2 var(--serif)}
 .nv-names .cb{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}
 .nv-names .cb:hover{color:var(--violet)}
 .nv-names p:first-child{max-width:920px;font-size:clamp(20px,1.75vw,24px);line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;margin-top:40px}
 .actions .a-right{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px}
-.qneed{font-size:17px;line-height:1.5}
+.qneed{font-size:17px;line-height:1.5;text-wrap:pretty}
 @keyframes shakex{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 .qneed.shake{animation:shakex .42s}
 
@@ -78,6 +78,7 @@
 .opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 18px;border:1.5px solid #B4B7C6;border-radius:var(--r);background:var(--paper);color:var(--ink);font:500 17px/1.35 var(--sans);text-align:left;cursor:pointer;transition:border-color var(--t2) var(--ease),background-color var(--t2) var(--ease)}
 .opt:hover{border-color:var(--ink)}
+.opt .ol{text-wrap:balance}
 .opt .bx{display:grid;place-items:center;flex:none;width:22px;height:22px;border:1.5px solid var(--ink);background:#fff;color:#fff}
 .opt .bx.r{border-radius:50%}.opt .bx.s{border-radius:5px}
 .opt .bx svg{width:13px;height:13px;opacity:0}
@@ -326,7 +327,7 @@
   .nv-bar{position:sticky;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px calc(50% - 50vw) 0;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--paper);font-size:17px}
   .nv-bar b{display:block;font:460 30px/1 var(--serif);color:var(--violet)}
   .bigbox{padding:22px}.railh,.fr,.frk,.warns{padding-left:22px;padding-right:22px}
-  .actions,.actions .a-right{flex-direction:column;align-items:stretch;gap:12px;width:100%}
+  .actions,.actions .a-right{flex-direction:column;align-items:stretch;gap:16px;width:100%}
   .actions .btn{width:100%}
   .fscat{gap:10px 8px;padding:0 0 20px}.rflag.big{width:44px;height:44px;font-size:32px}
   .cwrap{margin:16px -8px 8px}.ctip{width:290px;padding:16px}
@@ -346,12 +347,12 @@
   <section class="ph ph-plain side" aria-label="Go-to-Market Navigator">
     <div class="in">
       <nav class="crumb" aria-label="Breadcrumb"><a href="../../../">Home</a> <span aria-hidden="true">›</span> <a href="../../">Tools</a> <span aria-hidden="true">›</span> <a href="../">Go-to-Market Navigator</a></nav>
-      <h1>Go-to-Market Navigator</h1>
+      <h1><span class="nw">Go-to-Market</span> Navigator</h1>
       <nav class="steps" aria-label="Steps">
         <button type="button" class="step active" data-step="1"><span class="num">1</span><span>Questionnaire<small>What you sell</small></span></button>
         <button type="button" class="step" data-step="2"><span class="num">2</span><span>Choose criteria<small>What to compare</small></span></button>
         <button type="button" class="step" data-step="3"><span class="num">3</span><span>Set limits<small>How strict to be</small></span></button>
-        <button type="button" class="step" data-step="4"><span class="num">4</span><span>Shortlist<small>The countries that fit</small></span></button>
+        <button type="button" class="step" data-step="4"><span class="num">4</span><span>Shortlist<small>Countries that fit</small></span></button>
       </nav>
     </div>
   </section>
@@ -516,13 +517,18 @@ function qrank(id,val){ const s=sorted(id); if(!s.length)return 0;
 /* numbers as they are shown: a true minus sign, no space before %, an index with its range in brackets */
 const fmt=(id,v)=>v==null?null:fmtRaw(id,v).replace(/^-/,'\u2212');
 const withUnit=(v,u)=>!u?v:u[0]==='%'?v+u:/^index /.test(u)?v+' ('+u+')':v+' '+(u==='millions'?'million':u==='thousands'?'thousand':u);
-function fmtRaw(id,v){ const a=Math.abs(v);
-  if(Number.isInteger(v)&&a<1e6) return v.toLocaleString('en-US');
+/* every figure of one variable has the same number of decimals, set by the size of its middle value */
+const DEC={};
+function decs(id){ if(DEC[id]==null){ const s=sorted(id), m=s.map(Math.abs).sort((a,b)=>a-b)[s.length>>1];
+    DEC[id]=s.every(Number.isInteger)?0:vmeta(id).unit==='millions'?1:m>=100?0:m>=10?1:m>=.05?2:3; }
+  return DEC[id]; }
+function fmtRaw(id,v){ const a=Math.abs(v), d=decs(id);
   if(a>=1e6)return (v/1e6).toFixed(2)+'M';
-  if(a>=1000)return Math.round(v).toLocaleString('en-US');
-  if(a>=10)return v.toFixed(1);
-  if(a>=1)return v.toFixed(2);
-  return v.toFixed(3); }
+  if(v&&a<.5*10**-d)return String(+v.toPrecision(2));
+  return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+/* the ends of a scale, and a limit as it was typed: no zeros added */
+const ends=(id,v)=>v==null?null:v.toLocaleString('en-US',{maximumFractionDigits:Math.max(decs(id),v&&Math.abs(v)<.1?3:0)}).replace(/^-/,'\u2212');
+const lim=v=>v.toLocaleString('en-US',{maximumFractionDigits:6}).replace(/^-/,'\u2212');
 function niceStep(id){ const s=sorted(id), r=s[s.length-1]-s[0];
   if(r>=100000)return 1000; if(r>=10000)return 100; if(r>=1000)return 10;
   if(r>=100)return 1; if(r>=10)return .5; if(r>=1)return .05; return .01; }
@@ -965,8 +971,8 @@ const SRC={'World Bank WDI/WGI':'World Bank','World Bank Global Findex':'World B
  'ILOSTAT':'International Labour Organization','IMF AI Preparedness Index':'International Monetary Fund',
  'WEF Global Gender Gap 2025':'World Economic Forum, 2025','UNCTAD TRAINS / GTAP11 AVE':'UNCTAD and GTAP',
  'OECD Taxing Wages':'OECD, Taxing Wages'};
-/* a range such as 15-64 never breaks over two lines */
-const keep=h=>h.replace(/\(?\d+\u2013\d+\)?,?|international \$/g,'<span class="nw">$&</span>');
+/* a range such as 15-64 or a word such as ad-valorem never breaks over two lines */
+const keep=h=>h.replace(/\(?\d+\u2013\d+\)?,?|international \$|[A-Za-z]+-[a-z]+/g,'<span class="nw">$&</span>');
 const nameH=id=>keep(esc(sname(id)));
 const srcName=id=>SRC[vmeta(id).source]||vmeta(id).source;
 
@@ -996,7 +1002,7 @@ function qGateUI(){
     note.className='qneed'+(QREADY.ok?' ok':'');
     note.innerHTML=QREADY.ok
       ? 'The tool can now suggest your criteria.'
-      : `<b>${left}</b> more answer${left>1?'s':''} needed before the tool can suggest your criteria.`;
+      : `<b>${left}</b> more answer${left>1?'s':''} needed before the tool can suggest your criteria.${QREADY.asked-QREADY.need===1?' One question may stay open.':''}`;
   }
 }
 function renderQ(){
@@ -1164,7 +1170,8 @@ function addVar(id){
 
 /* ---------------- step 3 ---------------- */
 /* a country leaves the list for one of two reasons, and both are said: it misses the limit, or nobody publishes the figure */
-const cutText=s=>`Removes ${s.cut} of ${s.before}`+(s.nd?`; ${s.nd} more ${s.nd===1?'has':'have'} no figure`:'');
+/* two halves that never break inside: "Removes 45 of 94;" and "4 more have no figure" */
+const cutText=s=>[`Removes ${s.cut} of ${s.before}${s.nd?';':''}`,s.nd?`${s.nd} more ${s.nd===1?'has':'have'} no figure`:''].map(x=>x.replace(/ /g,'\u00A0')).join(' ').trim();
 function renderFilters(){
   const f=$('#filters');
   if(!state.crit.length){f.innerHTML='<div class="card empty">No criteria are selected. Go back to step 2 and choose at least one.</div>';return;}
@@ -1189,7 +1196,7 @@ function renderFilters(){
             <b data-cut="${k}">${st?cutText(st):''}</b></div>
           <div class="hist">${bars}<span class="mk" style="left:calc(${toPos(sc,c.val)*100}% - 1px)"></span></div>
           <input class="range" type="range" min="0" max="1000" step="1" value="${Math.round(toPos(sc,c.val)*1000)}" data-slide="${k}" aria-label="Threshold for ${esc(m.label)}">
-          <div class="range-labels"><span>${fmt(c.id,sc.lo)}</span><span>Figures for ${m.cov} of 217 countries</span><span>${fmt(c.id,sc.hi)}</span></div>
+          <div class="range-labels"><span>${ends(c.id,sc.lo)}</span><span>Figures for ${m.cov} of 217 countries</span><span>${ends(c.id,sc.hi)}</span></div>
         </div>
         <button type="button" class="btn direction" data-dir="${k}"
           title="${c.dir==='min'?'Switch to keeping the lower values':'Switch to keeping the higher values'}"
@@ -1246,7 +1253,7 @@ function renderFunnelChart(){
        `<text class="fn-in" x="${CX}" y="${yT+H/2}">${step.after}</text>`+
        `<line class="fn-arrow" x1="${lx}" y1="${my}" x2="${ax}" y2="${my}"/>`+
        ln.map((t,j)=>`<text class="fn-lab" x="${tx}" y="${my+4-up/2+j*22}" text-anchor="${anch}">${esc(t)}</text>`).join('')+
-       `<text class="fn-lab fn-sub" x="${tx}" y="${my+26+up/2}" text-anchor="${anch}">${step.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(fmt(step.c.id,step.c.val),vmeta(step.c.id).unit))}</text>`+
+       `<text class="fn-lab fn-sub" x="${tx}" y="${my+26+up/2}" text-anchor="${anch}">${step.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(lim(step.c.val),vmeta(step.c.id).unit))}</text>`+
        (step.cut?`<text class="fn-cut" x="${tx}" y="${my-18-up/2}" text-anchor="${anch}">\u2212${step.cut}${step.nd?`<tspan class="fn-nd">, and ${step.nd} without a figure</tspan>`:''}</text>`:step.nd?`<text class="fn-cut fn-nd" x="${tx}" y="${my-18-up/2}" text-anchor="${anch}">\u2212${step.nd} without a figure</text>`:'')+
        `<rect class="fnhit" x="${CX-TOP/2}" y="${yT}" width="${TOP}" height="${H}"/>`+
        `</g>`;
@@ -1265,7 +1272,7 @@ function renderFunnelChart(){
   box.innerHTML=`<h3>Funnel for shortlisting</h3>`+
     `<div class="fsub">Each criterion is applied in turn to every country. Red figures are the countries that miss the limit at that step. A country without a published figure drops out as well.</div>`+
     svg+
-    '<ol class="fn-list">'+st.map(x=>`<li><b>\u2212${x.cut}</b><span><strong>${nameH(x.c.id)}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(fmt(x.c.id,x.c.val),vmeta(x.c.id).unit))}${x.nd?`<br>${x.nd} more without a figure`:''}</span></li>`).join('')+'</ol>'+
+    '<ol class="fn-list">'+st.map(x=>`<li><b>\u2212${x.cut}</b><span><strong>${nameH(x.c.id)}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(lim(x.c.val),vmeta(x.c.id).unit))}${x.nd?`<br>${x.nd} more without a figure`:''}</span></li>`).join('')+'</ol>'+
     flags;
 }
 /* ================= minimal XLSX writer (store-only zip) ================= */
@@ -1329,7 +1336,7 @@ function buildXlsx(){
   let r9=cell(9,2,'Selection criteria',3);
   r9+=cell(9,3,'',3)+cell(9,4,'',3);
   cols.forEach((id,k)=>{ const c=crit[k];
-    r9+=cell(9,5+k,(c.dir==='min'?'\u2265 ':'\u2264 ')+fmt(id,c.val),4); });
+    r9+=cell(9,5+k,(c.dir==='min'?'\u2265 ':'\u2264 ')+lim(c.val),4); });
   L.push(`<row r="9">${r9}</row>`);
   let r10=cell(10,2,'Country',5)+cell(10,3,'Region',5)+cell(10,4,'On the shortlist',5);
   cols.forEach((id,k)=>{ r10+=cell(10,5+k,sname(id)+' ('+vmeta(id).unit+')',5); });
@@ -1444,7 +1451,7 @@ function fullCsv(){
   const crit=state.crit, cols=crit.map(c=>c.id), pass=new Set(R.pool);
   const q=v=>{const s=String(v??''); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const out=[['Market shortlist'],[],
-    ['Selection criteria','',...cols.map((id,k)=>(crit[k].dir==='min'?'>= ':'<= ')+fmt(id,crit[k].val))],
+    ['Selection criteria','',...cols.map((id,k)=>(crit[k].dir==='min'?'>= ':'<= ')+lim(crit[k].val))],
     ['Country','Region','On the shortlist',...cols.map(id=>sname(id)+' ('+vmeta(id).unit+')')]];
   Array.from({length:N},(_,i)=>i)
     .sort((a,b)=>(pass.has(b)-pass.has(a))||CO[a][1].localeCompare(CO[b][1])).forEach(i=>{
@@ -1559,7 +1566,7 @@ function renderResults(){
     if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*sdir;});
   const th=id=>{const m=vmeta(id),c=state.crit.find(z=>z.id===id),on=sortId===id;
     return `<th class="srt" data-sort="${id}" title="${esc(sname(id))}" style="text-align:right">${nameH(id)}${on?(sdir<0?' \u25bc':' \u25b2'):''}
-      <span class="thr2">${c?`${c.dir==='min'?'at least':'at most'} ${keep(esc(withUnit(fmt(id,c.val),m.unit)))}`:keep(esc(m.unit))}</span></th>`;};
+      <span class="thr2">${c?`${c.dir==='min'?'at least':'at most'} ${keep(esc(withUnit(lim(c.val),m.unit)))}`:keep(esc(m.unit))}</span></th>`;};
   W.innerHTML=`<table class="data-table"><thead><tr><th>Country</th>
     ${cols.map(th).join('')}</tr></thead><tbody>`+
     rows.map(r=>{const i=r.i;
@@ -1586,7 +1593,7 @@ function openDetail(i){
         '<div class="vt">'+nameH(c.id)+'</div>'+
         '<div class="vb"><b>'+(v==null?'no figure':esc(fmt(c.id,v)))+'</b>'+
         '<span class="vs">'+(v==null?'cannot be tested':ok?'meets it':'misses it')+'</span></div>'+
-        '<div class="vr">Needs '+(c.dir==='min'?'at least':'at most')+' '+esc(withUnit(fmt(c.id,c.val),vmeta(c.id).unit))+'</div>'+
+        '<div class="vr">Needs '+(c.dir==='min'?'at least':'at most')+' '+esc(withUnit(lim(c.val),vmeta(c.id).unit))+'</div>'+
         '</div>';}).join('')+'</div></div>';
 
   /* everything else, folded away by group so the page is readable */
@@ -1605,7 +1612,7 @@ function openDetail(i){
   h+='</div>';
   $('#detailBody').innerHTML=h;
   $('#countryDetail').classList.remove('hidden');
-  $('#countryDetail').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#countryDetail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 }
 function csvOut(){
   const cols=state.view==='crit'?state.crit.map(c=>c.id):VARS.map(v=>v.id);

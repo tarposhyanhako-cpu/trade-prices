@@ -136,7 +136,7 @@
 .ed-near th[scope=row]{width:22%}
 .ed-dl{margin:32px 0;border-top:1px solid var(--rule)}
 .ed-dl dt{font:500 24px/1.25 var(--serif);padding-top:20px}
-.ed-dl dd{margin:8px 0 0;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.ed-dl dd{text-wrap:pretty;margin:8px 0 0;padding-bottom:20px;border-bottom:1px solid var(--rule)}
 @media (max-width:1100px){.ed-t{font-size:16px}.ed-t thead th.n,.ed-t .n{padding-left:16px}}
 /* up to 900 px a table of eight columns no longer fits: the five products list their values, the longer list keeps three columns */
 @media (max-width:900px){.ed-t th[scope=row],.ed-near th[scope=row]{width:auto}
@@ -147,6 +147,7 @@
   .ed-all td.n{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding:5px 0;border:0;white-space:normal;text-align:left}
   .ed-all td.n::before{content:attr(data-h)}
   .ed-near tr>*:nth-child(n+4),.ed-b{display:none}}
+@media (min-width:621px) and (max-width:900px){.ed-all tr{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.ed-all td.n{grid-column:auto}}
 @media (max-width:700px){.ch svg.ed-w{display:none}.ch svg.ed-m{display:block}
   .ed-ch .l,.ed-ch .e{font-size:16px}
   .ed-l li{grid-template-columns:26px minmax(0,1fr) auto}.ed-l i{display:grid;place-items:center;width:26px;height:26px;color:#fff;font:700 16px/1 var(--sans)}

@@ -392,7 +392,7 @@ def board():
 def strip(root, hrefs):
     """Three tools or datasets side by side: a small picture ("art"), the name and one line, all from config.json."""
     by = {t["href"]: t for t in tools}
-    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, by[h]["art"])}<span class="do-h">{E(by[h]["label"])}</span>'
+    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, by[h]["art"])}<span class="do-h">{E(by[h]["label"]).replace("Go-to-Market", '<span class="nw">Go-to-Market</span>')}</span>'
                     f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h in hrefs if h in by)
     return f'<div class="three mini">{items}</div>' if items else ""
 
@@ -437,6 +437,12 @@ def closing(root):
             f'<p class="acts"><a class="zb" href="{root}data/">Explore the data</a><a class="zb zb-2" href="{root}tools/">See the tools</a></p></div></section>')
 
 
+def years(href):
+    """", 1990–2025" after a dataset's name, read from the data so that it never goes out of date."""
+    d = PF if href == "productivity/" else RT
+    return f', <span class="nw">{str(d["first"])[:4]}&ndash;{str(d["last"])[:4]}</span>' if d else ""
+
+
 def facts(root, href):
     """Data page: what a dataset covers, where it comes from and its files. All from the checked data."""
     t = next(t for t in CFG["tools"] if t["href"] == href)
@@ -451,7 +457,8 @@ def facts(root, href):
         files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx"), ("data/months.csv", "CSV", "productica-dram-rates-monthly.csv")]
     files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
     dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
-    dd = "".join(f"<dt>{k}</dt><dd>{E(v)}</dd>" for k, v in rows)
+    keep = lambda v: re.sub(r"\d{4} to \d{4}", r'<span class="nw">\g<0></span>', E(v))   # a range of years stays on one line
+    dd = "".join(f"<dt>{k}</dt><dd>{keep(v)}</dd>" for k, v in rows)
     return (f'<dl class="facts">{dd}</dl>' if dd else "") + (
         f'<p class="acts"><a class="zb" href="{tool_url(root, t)}">Open the data<span class="vh">: {E(t["label"])}</span></a>{dl}</p>')
 
@@ -788,6 +795,7 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
         body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
+        body = re.sub(r"\{\{years:([a-z/]+)\}\}", lambda m: years(m.group(1)), body)
         body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
         body = re.sub(r"\{\{open_now(?::([^}]*))?\}\}", lambda m: open_now(root, m.group(1) or ""), body)
         body = re.sub(r"\{\{gap:([a-z]+)\}\}", lambda m: gap(m.group(1)), body)

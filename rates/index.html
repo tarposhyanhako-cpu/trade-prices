@@ -153,7 +153,7 @@ function head(){
   CITE=t('cite')(bd,a,z);cite(CITE);$('bCopy').textContent=t('copy');$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lSer').textContent=t('ser');
   if(!D)return;
   const m=parts(t('method'));
-  $('text').innerHTML=sect(t('about'),t('intro')(fmt(D.days,0),fmt(D.copies,0)),true)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:x,k%2===1)).join('');
+  $('text').innerHTML=sect(t('about'),t('intro')(fmt(D.days,0),fmt(D.copies,0)),true)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===1)).join('');
 }
 function draw(){
   head();
@@ -236,7 +236,7 @@ function latest(){
 // The text goes to the clipboard; where a browser refuses, it is marked on the page, ready to copy.
 const copy=x=>navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject();
 const mark=id=>{const r=document.createRange(),s=getSelection();r.selectNodeContents($(typeof id==='string'?id:'citeT'));s.removeAllRanges();s.addRange(r)};
-const keep=x=>x.replace(/\d{4}–\d{4}/g,'<span class="nw">$&</span>');   // a range of years stays on one line
+const keep=x=>x.replace(/\d{4}–\d{4}|CC BY 4\.0/g,'<span class="nw">$&</span>');   // a range of years and the name of the licence stay on one line
 const cite=x=>{$('citeT').innerHTML=keep(x)};
 const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},2200)};
 const back=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true})};   // the buttons are drawn anew: the pressed one keeps the focus

@@ -177,7 +177,7 @@ function head(){
   $('btns').innerHTML=`<a class="zb" href="productivity.xlsx" download="productica-productivity.xlsx">${t('bDl')}</a><a class="zb zb-2" href="productivity.csv" download="productica-productivity.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
   cite(t('cite')(bd));$('bCopy').textContent=t('copy');$('pickX').textContent=t('close');$('tEx').textContent=shy(t('tEx'));
   const [,why,rest]=t('intro').match(/^<p>([^]*?[.։]) ([^]*)$/),m=parts(t('method'));   // the first sentence stands large
-  $('text').innerHTML=sect(t('about'),`<p class="big">${why}</p><p>${rest}`)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:x,k%2===0)).join('');
+  $('text').innerHTML=sect(t('about'),keep(`<p class="big">${why}</p><p>${rest}`))+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===0)).join('');
   $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));
 }
 function draw(){
@@ -252,7 +252,7 @@ function picker(){
 // The text goes to the clipboard; where a browser refuses, it is marked on the page, ready to copy.
 const copy=x=>navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject();
 const mark=id=>{const r=document.createRange(),s=getSelection();r.selectNodeContents($(typeof id==='string'?id:'citeT'));s.removeAllRanges();s.addRange(r)};
-const keep=x=>x.replace(/\d{4}–\d{4}/g,'<span class="nw">$&</span>');   // a range of years stays on one line
+const keep=x=>x.replace(/\d{4}–\d{4}|CC BY 4\.0/g,'<span class="nw">$&</span>');   // a range of years and the name of the licence stay on one line
 const cite=x=>{$('citeT').innerHTML=keep(x)};
 const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},2200)};
 document.addEventListener('click',e=>{
