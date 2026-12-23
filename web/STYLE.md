@@ -17,7 +17,10 @@ Navigator) load `web/assets/tool.css` as well.
 | Lines | `#D5D9E6` / `#3D3D40` | Hairlines on light / on graphite |
 
 Charts: Armenia is violet. Other countries, in this order: `#161616`, `#7C7C86`, `#B57BF0`, `#C97F00`. Bars that are not
-Armenia are `#B9BAC4`. Text is never grey and never smaller than 16px. No gradients, shadows or glows as decoration.
+Armenia are `#B9BAC4`. On a page where every line is Armenia (the economy page), graphite is what is published and violet
+is what is expected. Maps go from light violet `#DCC4F8` (low) to `#45107F` (high); countries without data are
+`#E1E4ED`. Text is never grey and never smaller than 16px (the line under the logo is
+15px). No gradients, shadows or glows as decoration.
 
 ## Type
 
@@ -28,22 +31,35 @@ Sizes are tokens: `--h0` home headline, `--h1` page title, `--h2` section, `--h3
 ## Shape and space
 
 Two radii: `--r` 10px for things you press, `--rl` 16px for pictures and panels. Buttons are 52px tall. One page width
-(`--w` 1240px), one column gap (`--g` 32px), one space between sections (`--sec`). The menu becomes a button at 1080px.
+(`--w` 1240px), one space between sections (`--sec`). The menu becomes a button at 1080px.
+
+**One grid: three equal columns with a gap of `--g` (32px) on every page.** A heading takes one column and its matter two
+(`.two`, `.xp`, `.who`), a dataset turns that round (`.row`: picture two, text one), and three things take one each
+(`.three`, `.mv`, `.cols3`). So the left edge of a text always meets a text or a picture above it. Below 860px everything
+stacks. Nothing else may set columns of its own.
 
 ## Parts
 
 | Class | What it is |
 | --- | --- |
-| `.ph` | Title band: graphite, one lit object on the right (`{{art:NAME}}`), breadcrumb, `h1`, `.intro`, buttons. `.ph-plain` has no picture |
+| `.ph` | Title band: graphite, one lit object on the right (`{{art:NAME}}`), breadcrumb, `h1`, `.intro`, buttons. The breadcrumb and the title stand at the same height on every page. `.ph-plain` has no picture |
+| `.ph.ph-tool` | The lower band of a tool or a dataset, so that its first number is on the first screen. Its name is the headline. No picture on phones and tablets |
 | `.sec` / `.sec.paper` | A section on ice / on white. Alternate them |
 | `.two` | Heading in the left third, matter in the right two thirds |
 | `.mv` | A row of heading, statement and line drawing (About, Podcasts, Blog) |
 | `.three` + `.do` | Three things side by side, each with a picture |
+| `.three.mini` | The same as a low strip: small picture, name, one line. `{{open_now:Heading\|href,href,href}}` on pages that have nothing of their own yet, "See also" at the end of a tool |
+| `.ways` | Two ways to act side by side (Support) |
 | `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
 | `.wl` | A list. The bullet is the wedge of the logo |
 | `.zb` / `.zb.zb-2` | First button (violet) / second button (outline). At most one violet button in a group |
 | `.close` | The one violet block, at the end of Home |
 | `.seg`, `.xp`, `.ch`, `.tbl`, `.br`, `.pick` | Tool pages: switch, explorer, chart, table, bar list, country picker |
+| `.gap` | A fact that only Jigyar can give: dashed violet box, `{{gap:NAME}}`. It shows only in a build with `PREVIEW=1`, never on the public site |
+
+Every tool ends the same way: where the numbers come from, how to cite them (with a Copy button that says "Copied" for two
+seconds), the downloads, "See also". While data loads the page says "Loading the data"; if it fails it says so and asks to
+reload the page. On phones the header is solid graphite, tables show their most important columns, and nothing scrolls sideways.
 
 ## Pictures
 

@@ -1,4 +1,5 @@
-"""Renders in out/ -> the pictures in web/assets/art. python export.py [names]; without names it takes everything in out/."""
+"""Renders in out/ -> the pictures in web/assets/art. python export.py [names]; without names it takes everything in out/.
+Three renders have another name on the site: support3 is `support`, data (the eight stones) is `output`, abacus is `data`."""
 import sys,os; HERE=os.path.dirname(os.path.abspath(__file__))
 import numpy as np
 from PIL import Image
@@ -27,9 +28,11 @@ for f in sorted(os.listdir(O)):
     else:
         if im.width<1200: continue
         sz_=(1200,640)
-    n=n.replace('support3','support')
+    k,part=n.split('-'); n={'support3':'support','data':'output','abacus':'data'}.get(k,k)+'-'+part
     for W in sz_: save(im if W==im.width else im.resize((W,round(im.height*W/im.width)),Image.LANCZOS),f'{n}-{W}.webp',95 if n.endswith('band') else 92)
     sz[n]=os.path.getsize(A+f'{n}-{sz_[0]}.webp')//1024
-if not only or 'close' in only: save(Image.open(O+'close.png').convert('RGB'),'close.webp')
+for n in ('gov','biz','res','don','med'):   # the audience pictures are square
+    if (not only or n in only) and os.path.exists(O+n+'-sq.png'): save(Image.open(O+n+'-sq.png').convert('RGB'),f'audience-{n}.webp',92)
+if (not only or 'close' in only) and os.path.exists(O+'close.png'): save(Image.open(O+'close.png').convert('RGB'),'close.webp')
 print(sz); 
 b=np.asarray(Image.open(A+'ararat-2000.webp').convert('RGB')); print('bg',b[3,3],b[200,300],[os.path.getsize(A+f'ararat-{W}.webp')//1024 for W in(3200,2000,1400,'phone')])

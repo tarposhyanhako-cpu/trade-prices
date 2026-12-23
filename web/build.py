@@ -389,14 +389,10 @@ def board():
     return f'<ul class="bd" aria-label="Board members, to be named">{li * 4}</ul>'
 
 
-# The object that stands for each tool and dataset, on cards and in strips (files: assets/art/NAME-tile-*.webp).
-TILE = {"productivity/": "output", "trade/": "price", "tools/navigator/": "tools", "tools/edge/": "edge", "rates/": "dram"}
-
-
 def strip(root, hrefs):
-    """Three tools or datasets side by side: a small picture, the name and one line, all from config.json."""
+    """Three tools or datasets side by side: a small picture ("art"), the name and one line, all from config.json."""
     by = {t["href"]: t for t in tools}
-    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, TILE[h])}<span class="do-h">{E(by[h]["label"])}</span>'
+    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, by[h]["art"])}<span class="do-h">{E(by[h]["label"])}</span>'
                     f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h in hrefs if h in by)
     return f'<div class="three mini">{items}</div>' if items else ""
 
