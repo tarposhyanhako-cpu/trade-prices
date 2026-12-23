@@ -65,7 +65,7 @@ reload the page. On phones the header is solid graphite, tables show their most 
 
 One landscape, many things: every band is the same night scene of faceted hills with one object. How they are made:
 `web/art-src/README.md`. A new page gets a new object, rendered with the same light and camera, never a photo.
-A tool or dataset is shown by a screenshot of its page (`web/screenshots.py`).
+A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
 On white rows use a line drawing instead (`<figure class="fig" data-hl="NAME">`, from `web/assets/hairline/`).
 
 ## Motion

@@ -1,8 +1,8 @@
 """Pictures of the tools for the Tools and Data pages (web/assets/tools/), taken from the live site.
 
 Each picture is the top of the tool's page as a visitor sees it on a laptop: a 1440 x 1080 window, taken at
-double resolution and scaled down so text stays sharp. Two more pictures show the Price Monitor at work, for its
-landing page: a part of the page with an even margin around it, in full double resolution. Run every month by .github/workflows/screenshots.yml; it only saves a picture whose content changed.
+double resolution and scaled down to 1920 px, with a copy of 1080 px for phones. Two more pictures show the Price
+Monitor at work, for its landing page: a part of the page with an even margin around it, in full double resolution. Run every month by .github/workflows/screenshots.yml; it only saves a picture whose content changed.
 
 Run from the repository root:
   python3 web/screenshots.py [site address, default https://productica.org/] [output folder, default web/assets/tools] [names, default all]
@@ -17,18 +17,18 @@ SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://productica.org/").rstrip(
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "tools")
 ONLY = sys.argv[3:]
 SHOTS = {   # picture file: (page in English, width and height of the window[, from the top of this element, to the foot of that one, margin])
-    "price-monitor.jpg": ("tools/trade/", 1440, 1080),   # the landing page: what opens from the Tools page
-    "navigator.jpg": ("tools/navigator/", 1440, 1080),   # the landing page, as above
-    "edge.jpg": ("tools/edge/", 1440, 1080),
-    "productivity.jpg": ("productivity/?lang=en", 1440, 1080),
-    "rates.jpg": ("rates/?lang=en", 1440, 1080),
+    "price-monitor.webp": ("tools/trade/", 1440, 1080),   # the landing page: what opens from the Tools page
+    "navigator.webp": ("tools/navigator/", 1440, 1080),   # the landing page, as above
+    "edge.webp": ("tools/edge/", 1440, 1080),
+    "productivity.webp": ("productivity/?lang=en", 1440, 1080),
+    "rates.webp": ("rates/?lang=en", 1440, 1080),
     "price-monitor-tool.webp": ("trade/?lang=en", 1440, 860, ".pm .in", "#map", 24),   # from the search box to the foot of the map
     "price-monitor-phone.webp": ("trade/?lang=en", 390, 844, ".pm .in", "#answer", 20),   # the search box and the price, for readers on a phone
 }
 
 
 def same(a, b):
-    """True when two pictures differ only by JPEG noise."""
+    """True when two pictures differ only by the noise of the file format."""
     if a.size != b.size:
         return False
     red, green, blue = ImageChops.difference(a, b).split()   # the largest difference of the three, so a new colour counts too
@@ -69,7 +69,7 @@ def main():
                     raise RuntimeError("the page came back almost empty")
                 img = Image.open(io.BytesIO(page.screenshot(full_page=bool(clip), clip=clip) if clip else page.screenshot())).convert("RGB")
                 if not clip:
-                    img = img.resize((W, H), Image.LANCZOS)
+                    img = img.resize((1920, 1440), Image.LANCZOS)
             except Exception as e:
                 failed.append(f"{name} ({SITE + path}): {e}")
                 continue
@@ -77,7 +77,9 @@ def main():
             if os.path.exists(dst) and same(img, Image.open(dst).convert("RGB")):
                 print(f"{name}: unchanged")
                 continue
-            img.save(dst, **({"quality": 84, "method": 6} if name.endswith(".webp") else {"quality": 85, "progressive": True}))
+            img.save(dst, quality=84, method=6)
+            if not part:   # the size a phone loads
+                img.resize((1080, 810), Image.LANCZOS).save(dst.replace(".webp", "-1080.webp"), quality=84, method=6)
             changed.append(name)
             print(f"{name}: new picture saved")
         browser.close()

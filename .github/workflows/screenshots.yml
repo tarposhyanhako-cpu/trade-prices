@@ -46,14 +46,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tool-pictures
-          path: web/assets/tools/*.jpg
+          path: web/assets/tools/*.webp
       - name: Save pictures
         id: save
         if: env.SAVE == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/assets/tools/*.jpg
+          git add web/assets/tools/*.webp
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "New tool pictures $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 20; done

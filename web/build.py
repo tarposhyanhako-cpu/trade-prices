@@ -378,6 +378,13 @@ def art_tile(root, name):
             f'sizes="(max-width:860px) 100vw, 400px" width="1200" height="900" alt="" loading="lazy"></span>')
 
 
+def shot(root, name):
+    """The picture of a tool on its card (web/screenshots.py). The first card of the Tools page is on the first screen, so it is not lazy."""
+    a = f"{root}assets/tools/{name}"
+    return (f'<img src="{a}-1080.webp" srcset="{a}-1080.webp 1080w, {a}.webp 1920w" sizes="(max-width:860px) calc(100vw - 40px), 816px" '
+            f'width="1920" height="1440" alt=""' + ("" if name == "price-monitor" else ' loading="lazy"') + ">")
+
+
 def who_pic(root, name):
     a = f"{root}assets/art/audience-{name}"
     return f'<img src="{a}.webp" width="1200" height="1200" alt="" loading="lazy">'
@@ -796,6 +803,7 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
         body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
         body = re.sub(r"\{\{years:([a-z/]+)\}\}", lambda m: years(m.group(1)), body)
+        body = re.sub(r"\{\{shot:([a-z-]+)\}\}", lambda m: shot(root, m.group(1)), body)
         body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
         body = re.sub(r"\{\{open_now(?::([^}]*))?\}\}", lambda m: open_now(root, m.group(1) or ""), body)
         body = re.sub(r"\{\{gap:([a-z]+)\}\}", lambda m: gap(m.group(1)), body)
