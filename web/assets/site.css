@@ -320,17 +320,22 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
 @media print{.hd,.ft,.close,.acts{display:none}body{background:#fff}.ph,.hero{background:#fff;color:#000;min-height:0}.ph-art,.hero-art{display:none}}
 
 /* ---------- Go-to-Market Navigator, landing page: four screens over one world map (its own small header) ---------- */
-html:has(.nvx){scroll-snap-type:y mandatory;background:var(--bg)}
+html:has(.nvx){scroll-snap-type:y mandatory;scroll-padding-top:0;background:var(--bg)}
 body:has(.nvx) :is(.hd,.ft){display:none}
-.nvx-hd{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;height:var(--hh);padding:0 var(--gut)}
+.nvx-hd{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;height:var(--hh);padding:0 max(var(--gut),50% - var(--w)/2)}
 .nvx-logo{color:var(--ink)}.nvx-logo:hover{color:var(--ink)}
 .nvx-logo .mk-w{fill:var(--violet)}
 .nvx-hd .zb{min-height:44px;padding:0 20px}
 .nvx-bg{position:fixed;inset:0;z-index:0;background:var(--bg);overflow:hidden}
 /* The same map twice: soft under the words, sharp away from them. Fading the map itself, and not a veil over it, keeps the sea one even colour. */
-.nvx-far{filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.34) 40%,rgba(0,0,0,.7) 56%,transparent 80%);mask-image:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.34) 40%,rgba(0,0,0,.7) 56%,transparent 80%)}
-.nvx-near{-webkit-mask-image:linear-gradient(90deg,transparent 48%,#000 80%);mask-image:linear-gradient(90deg,transparent 48%,#000 80%)}
+.nvx-map{--m0:#DEDEE6;--m1:#D3B2F7;--m2:var(--violet)}
+.nvx-far{--m1:#DEDEE6;--m2:#DEDEE6;filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 44%,transparent 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 44%,transparent 60%)}
+.nvx-near{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 60%);mask-image:linear-gradient(90deg,transparent 46%,#000 60%)}
 .nvx-map{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);max-width:none}
+.nvx-cap{position:absolute;right:calc(var(--gut) + 52px);bottom:28px;display:grid;gap:6px;max-width:44%;margin:0;font-size:16px;line-height:1.4;text-wrap:balance}
+.nvx-cap span{position:relative;padding-left:24px}
+.nvx-cap span::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:3px;background:var(--violet)}
+.nvx-cap .k1::before{background:#D3B2F7}
 .nvx-s{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;scroll-margin-top:0}
 .nvx-in{width:min(var(--w),100% - 2*var(--gut));margin-inline:auto;padding:calc(var(--hh) + 24px) 0 88px}
 .nvx-t{max-width:600px}
@@ -356,7 +361,10 @@ body:has(.nvx) :is(.hd,.ft){display:none}
   .nvx-hd{background:rgba(244,246,252,.94)}
   .nvx-dots,.nvx-next{display:none}
   .nvx-s{min-height:0;padding:0}.nvx-s .nvx-in{padding:40px 0}.nvx-open .nvx-in{padding-top:calc(var(--hh) + 40px)}.nvx-s:last-of-type .nvx-in{padding-bottom:88px}
-  .nvx-near{display:none}.nvx-far{opacity:.16;-webkit-mask-image:none;mask-image:none}
+  /* on a phone the text needs the whole width, so the map stands after the first screen instead of behind it */
+  .nvx{display:flex;flex-direction:column}.nvx-open{order:0}.nvx-bg{order:1;position:static}.nvx-open~.nvx-s{order:2}
+  .nvx-far{display:none}.nvx-near{position:static;display:block;width:121%;height:auto;margin:-24px 0 -48px -18%;-webkit-mask-image:none;mask-image:none}
+  .nvx-cap{position:relative;right:auto;bottom:auto;max-width:none;margin:20px var(--gut) 24px}
 }
 @media (max-width:480px){.nvx-act{display:grid;justify-content:start}.nvx-hd .zb{display:none}.nvx-n{width:42px;height:42px;font-size:19px}.nvx-t h2{gap:14px}}
 @media (prefers-reduced-motion:reduce){html:has(.nvx){scroll-snap-type:none}}

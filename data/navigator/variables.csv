@@ -94,13 +94,10 @@ emp_share_construction_pct,Employment in construction,Labour market,% of employm
 emp_share_mining_utilities_pct,Employment in mining & utilities,Labour market,% of employment,ILOSTAT,mining energy utilities extractive,min,automatic,"ILOSTAT, downloaded 2026-12-20"
 emp_share_trade_transport_business_pct,"Employment in trade, transport & business services",Labour market,% of employment,ILOSTAT,retail wholesale logistics business services corporate employers offices white collar,min,automatic,"ILOSTAT, downloaded 2026-12-20"
 emp_share_public_social_services_pct,Employment in public & social services,Labour market,% of employment,ILOSTAT,public sector government health education social services,min,automatic,"ILOSTAT, downloaded 2026-12-20"
-gem_established_business_pct,Established business owners,Entrepreneurship,% of adults 18–64,GEM APS (2002-2022 pooled),established businesses smb owners existing companies partners distributors,min,fixed,
-gem_nascent_startup_pct,Nascent entrepreneurs,Entrepreneurship,% of adults 18–64,GEM APS (2002-2022 pooled),new founders early startups nascent entrepreneurs smb,min,fixed,
-gem_startup_intention_pct,Intend to start a business,Entrepreneurship,% of adults 18–64,GEM APS (2002-2022 pooled),intent to start business entrepreneurial appetite,min,fixed,
 gem_tea_pct,Early-stage entrepreneurial activity (TEA),Entrepreneurship,% of adults 18–64,GEM APS (2002-2022 pooled),entrepreneurship startups new businesses founders small business smb,min,fixed,
 gender_gap_index,Gender gap index,Institutions & society,score 0–1,WEF Global Gender Gap 2025,gender equality women diversity inclusion female participation,min,fixed,
 gender_gap_rank,Gender gap rank,Institutions & society,rank of 148,WEF Global Gender Gap 2025,gender equality rank women,min,fixed,
 gdp_current_busd,"GDP, total",Economy,billion current US$,UNSD National Accounts (AMA),market size economy total gdp big large economy size,min,automatic,"UNSD National Accounts (AMA), downloaded 2026-12-20"
 emigrant_stock_thousands,Emigrants living abroad,Demographics,thousands of people,UN DESA Int'l Migrant Stock 2024,diaspora emigration brain drain migrants abroad expats,min,fixed,
 ntm_ave_import_pct,"Non-tariff measures, tariff equivalent",Trade barriers,%,UNCTAD TRAINS / GTAP11 AVE,non tariff barriers standards certification customs friction regulation imports,max,fixed,
-data_coverage_count,Data coverage — variables published,Data quality,of 104 variables,Master table,data coverage completeness missing gaps quality reliability comparable,min,,
+data_coverage_count,Data coverage — variables published,Data quality,of 101 variables,Master table,data coverage completeness missing gaps quality reliability comparable,min,,

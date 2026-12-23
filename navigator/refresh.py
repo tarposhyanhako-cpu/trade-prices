@@ -292,6 +292,10 @@ FIXED = {   # no download route: kept as they are, and the report shows how old 
     "UN DESA Int'l Migrant Stock 2024": "a fixed release, every few years; un.org refuses downloads from data centres",
     "UNCTAD TRAINS / GTAP11 AVE": "a fixed research file behind a login",
 }
+# Left out since 23 December 2026: the GEM rates of nascent entrepreneurs, established business owners and people who
+# intend to start a business. The file they came from does not match GEM's own reports: for Armenia in 2019 it said 35.4%
+# nascent and 21.0% established, the national report says 14.0% and 7.8%. The total early-stage rate (gem_tea_pct) does
+# match and stays. Bring the others back only from GEM's published tables, and check that nascent never exceeds the total.
 
 # ---------------------------------------------------------------- checks
 

@@ -5,7 +5,7 @@ The tool (web/navigator/index.html) carries its data as one JSON block,
 This file reads and writes that block from the tables in data/navigator/:
 
   countries.csv   iso3, name, region, income_group, flag   (217 rows, order = order in the tool)
-  variables.csv   id, label, group, unit, source, tags, dir, method, vintage   (105 rows, order = order in the tool)
+  variables.csv   id, label, group, unit, source, tags, dir, method, vintage   (102 rows, order = order in the tool)
   values.csv      iso3, var, value, year   (one row per country and variable that has a value)
 
 Run from the repository root:
