@@ -1068,16 +1068,16 @@ function renderQ(){
       const maxlen=Math.max.apply(null,o.map(x=>x.length));
       const cls=(o.length<=3&&maxlen<=16)?' narrow':(maxlen>30?' wide':'');
       const shape=q.t==='one'?'r':'s';
-      f=`<div class="opts${cls}">${o.map(x=>{
+      f=`<div class="opts${cls}" role="group" aria-labelledby="qh-${q.id}">${o.map(x=>{
         const on=q.t==='multi'?A[q.id].includes(x):A[q.id]===x;
         return `<button type="button" class="opt${MUTED.indexOf(x)>=0?' mute':''}" aria-pressed="${on}"
           data-q="${q.id}" data-o="${esc(x)}"><span class="bx ${shape}">${TICK}</span><span class="ol">${esc(x)}</span></button>`;
       }).join('')}</div>`;
-    } else f=`<textarea class="textarea" data-q="${q.id}" rows="3">${esc(A[q.id]||'')}</textarea>`;
+    } else f=`<textarea class="textarea" data-q="${q.id}" rows="3" aria-labelledby="qh-${q.id}">${esc(A[q.id]||'')}</textarea>`;
     const cap=q.cap?`<span class="cap${A[q.id].length>=q.cap?' full':''}">${A[q.id].length} of ${q.cap}</span>`:'';
     h+=`<div class="qc${answered?' done':''}">
       <div class="gut"><span class="num">${shown.indexOf(q)+1}</span><span class="topic">${esc(q.topic)}</span></div>
-      <div><h3>${esc(val(q.q))}${cap}</h3>
+      <div><h3 id="qh-${q.id}">${esc(val(q.q))}${cap}</h3>
       ${hint?`<p class="hint">${esc(hint)}</p>`:''}
       ${f}</div></div>`;
   }

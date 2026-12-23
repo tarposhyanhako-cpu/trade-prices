@@ -85,7 +85,7 @@ def icons(root):
             f'<link rel="apple-touch-icon" href="{root}assets/icon-180.png">\n')
 
 
-def with_bar(page, root, home, here="tools/"):
+def with_bar(page, root, home, here="tools/", after=""):
     """Put the site header on top of a tool page and the site footer under it.
     A tool page that uses site.css (productivity, rates, trade) gets them as they are on every other page. A tool with
     its own CSS (the Navigator) gets them in shadow roots."""
@@ -99,8 +99,8 @@ def with_bar(page, root, home, here="tools/"):
             fail("a tool page has no place to put the site header or footer in.")
         out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/motion.css">\n<script>document.documentElement.classList.add("js")</script>\n'
                           f'<script src="{root}assets/site.js" defer></script>\n</head>', 1)
-        i = out.rindex("</main>") + len("</main>")
-        return out[:i] + f'\n<div lang="en">{footer(root)}</div>' + out[i:]
+        i = out.rindex("</main>")
+        return out[:i] + after + "</main>" + f'\n<div lang="en">{footer(root)}</div>' + out[i + len("</main>"):]
     if 'id="pq-hd"' in page:
         return page
     bar = (f'<div id="pq-hd" lang="en">'
@@ -401,6 +401,26 @@ def open_now(root, head=""):
             f'<div class="three">{items}</div></div></section>')
 
 
+# At the end of a tool or a dataset: the three others that its reader needs next. (href, picture)
+SEE_ALSO = {
+    "trade/": [("tools/navigator/", "tools"), ("tools/edge/", "edge"), ("rates/", "dram")],
+    "tools/edge/": [("trade/", "price"), ("tools/navigator/", "tools"), ("productivity/", "data")],
+    "productivity/": [("tools/edge/", "edge"), ("trade/", "price"), ("rates/", "dram")],
+    "rates/": [("trade/", "price"), ("productivity/", "data"), ("tools/navigator/", "tools")],
+}
+
+
+def see_also(root, href, paper=True):
+    """In English only, as the names and lines in config.json: an Armenian page leaves it out (.next in site.css)."""
+    by = {t["href"]: t for t in tools}
+    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, a)}<span class="do-h">{E(by[h]["label"])}</span>'
+                    f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h, a in SEE_ALSO.get(href, []) if h in by)
+    if not items:
+        return ""
+    return (f'<section class="sec next{" paper" if paper else ""}" lang="en"><div class="in"><div class="sh"><h2>See also</h2></div>'
+            f'<div class="three">{items}</div></div></section>\n')
+
+
 def closing(root):
     return (f'<section class="close"><img class="close-art" src="{root}assets/art/close.webp" width="1800" height="560" alt="" loading="lazy">'
             f'<div class="in"><h2>Our research, data and tools are free to read and use</h2>'
@@ -506,7 +526,8 @@ for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied
     tp = os.path.join(SITE, t["href"], "index.html")
     page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
     root = "" if t["href"] == "trade/" else "../" * t["href"].count("/")   # the trade page has <base href="../">
-    open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", here="data/" if t.get("kind") == "dataset" else "tools/"))
+    open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", here="data/" if t.get("kind") == "dataset" else "tools/",
+                                                          after=see_also(root, t["href"], paper=t["href"] != "productivity/")))   # the section above it there is white
 if os.path.exists(NAV_TOOL):   # the Navigator tool itself, one level below its landing page
     page = open(NAV_TOOL, encoding="utf-8").read()
     open(NAV_TOOL, "w", encoding="utf-8").write(with_bar(page, "../../../", "../../../"))
@@ -755,6 +776,7 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
         body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
+        body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
         body = re.sub(r"\{\{open_now(?::([^}]*))?\}\}", lambda m: open_now(root, m.group(1) or ""), body)
         body = body.replace("{{board}}", board()).replace("{{closing}}", closing(root) if "{{closing}}" in body else "")
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool

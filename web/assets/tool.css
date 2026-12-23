@@ -12,7 +12,13 @@
 .ph .facts{margin:32px 0 0;gap:4px 20px}
 .ph .facts+.acts{margin-top:28px}
 .cite{max-width:640px;margin:20px 0 0;padding:16px 20px;border:1.5px solid #fff;border-radius:var(--r);font-size:17px;line-height:1.5}
+.fail{font-size:var(--lead);max-width:34em}
+.cite{display:flex;align-items:center;justify-content:space-between;gap:14px 24px}
 .cite[hidden]{display:none}
+.cite p{margin:0}
+.cite button{flex:none;min-height:44px;padding:0 18px;border:1.5px solid #fff;border-radius:var(--r);background:none;color:#fff;font:600 17px/1 var(--sans);cursor:pointer;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
+.cite button:hover{background:#fff;color:var(--ink)}
+@media (max-width:620px){.cite{flex-direction:column;align-items:flex-start}}
 
 /* one choice out of a few */
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;max-width:100%;padding:2px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper)}

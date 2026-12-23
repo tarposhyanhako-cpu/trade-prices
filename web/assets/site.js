@@ -37,7 +37,8 @@
   dd.addEventListener('mouseleave', function () { if (hover.matches) { clearTimeout(t); t = setTimeout(function () { setDD(false); }, 250); } });
   dd.addEventListener('focusout', function (e) { if (wide.matches && e.relatedTarget && !dd.contains(e.relatedTarget)) setDD(false); });
   }
-  document.addEventListener('click', function (e) {
+  // Pointerdown, not click: an iPad sends no click for a tap on plain text.
+  document.addEventListener('pointerdown', function (e) {
     if (wide.matches) { if (hasDD && !inside(e, dd)) setDD(false); }
     else if (!inside(e, hd) && hd.classList.contains('nav-open')) setNav(false);
   });

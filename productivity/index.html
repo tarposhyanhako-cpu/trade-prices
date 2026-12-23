@@ -17,7 +17,7 @@
     <h1 id="title"></h1>
     <p class="intro" id="stand"></p>
     <p class="acts" id="btns"></p>
-    <p class="cite" id="citeBox" hidden></p>
+    <div class="cite" id="citeBox" hidden><p id="citeT"></p><button type="button" id="bCopy"></button></div>
     <dl class="facts" id="meta"></dl>
   </div>
 </section>
@@ -60,7 +60,7 @@ hy:{brand:'Արտադրողականություն',
  dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025',
  stand:'Որքան է Հայաստանն արտադրում մեկ շնչի, մեկ զբաղվածի և մեկ աշխատաժամի հաշվով, որքան կապիտալ է օգտագործում և որքան արագ է աճում համախառն գործոնային արտադրողականությունը (ՀԳԱ)՝ համեմատած հարևանների, նախկին ԽՍՀՄ երկրների, ԵՄ նոր անդամների և զարգացած տնտեսությունների հետ։',
  metaL:['Հրապարակման ամսաթիվ','Վերջին թարմացում'],
- bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',copied:'Հղումը պատճենվեց',
+ bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',
  cite:b=>`Productica (${b.slice(-4)})։ «Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/productivity/`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3>Բազան ներառում է հետևյալ տվյալները</h3>
@@ -91,7 +91,7 @@ dec:',',grp:' ',full:'։',
  add:'Ավելացնել երկիր',close:'Փակել',onOff:n=>`${n}՝ ավելացնել գծապատկերին կամ հեռացնել`,maxN:'Առավելագույնը 4 երկիր։ Նորն ավելացնելու համար հեռացրեք մեկը ×-ով։',pick:'Ընտրեք երկիրը',remove:'Հեռացնել',tLine:m=>`${m}, <span class="nw">1990–2025</span>`,
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
- late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
+ and:' և ',late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
  tRank:(m,n,y)=>`${m}՝ ըստ երկրների, ${y}`,sRank:'Հայաստանը՝ մանուշակագույն, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
  tGa:'Աճի աղբյուրները',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%), բաժանված երեք մասի։ Մասերի գումարը հավասար է ՀՆԱ-ի աճին։',
  ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ աշխատաժամի հաշվով',t:'ՀԳԱ',g:'ՀՆԱ'},
@@ -106,7 +106,7 @@ en:{brand:'Productivity Monitor',
  dtitle:'Productivity in Armenia and 26 countries, 1990–2025',
  stand:'How much Armenia produces per person, per worker and per hour of work, how much capital it uses, and how fast its total factor productivity grows, compared with its neighbours, other former Soviet countries, new EU members and advanced economies.',
  metaL:['Publishing date','Latest update'],
- bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',copied:'Link copied',
+ bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',
  cite:b=>`Productica (${b.slice(-4)}). Productivity Monitor, 1990–2025. Dataset, updated ${b}. https://productica.org/productivity/`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3>The database includes the following data</h3>
@@ -136,7 +136,7 @@ dec:'.',grp:',',full:'.',
  add:'Add a country',close:'Close',onOff:n=>`${n}: add to the chart or remove`,maxN:'Up to 4 countries. To add another, remove one with ×.',pick:'Choose a country',remove:'Remove',tLine:m=>`${m}, <span class="nw">1990–2025</span>`,
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
- late:x=>`Data start in ${x.map(([y,n])=>`${y} for ${n}`).join(', ').replace(/, (?=[^,]*$)/,' and ')}.`,
+ and:' and ',late:x=>`Data start in ${and(x.map(([y,n])=>`${y} for ${n}`))}.`,
  tRank:(m,n,y)=>`${m} by country, ${y}`,sRank:'Armenia in violet, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
  tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. The parts add up to GDP growth.',
  ga:{h:'Hours worked',k:'Capital per hour worked',t:'TFP',g:'GDP'},
@@ -147,13 +147,14 @@ dec:'.',grp:',',full:'.',
  dl:'Download the full dataset (Excel)',
  groups:{}}};
 const DEF=['GEO','TUR','POL'];
+const and=(x,w=' and ')=>x.length<2?x.join(''):x.slice(0,-1).join(', ')+w+x.at(-1);   // a, b and c
 
 let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,CI={},M='gdp_ph',SEL=DEF.slice(),SLOT={};
 // A country keeps its colour while it is on the chart, also when another one leaves.
 function slots(){Object.keys(SLOT).forEach(i=>{if(!SEL.includes(i))delete SLOT[i]});SEL.forEach(i=>{if(SLOT[i]==null){const used=Object.values(SLOT);SLOT[i]=[0,1,2,3].find(k=>!used.includes(k))}})}
 const $=id=>document.getElementById(id),t=k=>T[L][k];
 const nm=i=>CI[i][L==='en'?'en':'hy'];
-const fmt=(v,d)=>{if(v==null||!isFinite(v))return '-';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'−':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
+const fmt=(v,d)=>{if(v==null||!isFinite(v))return '–';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'−':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
 const dig=()=>({gdp_ph:1,tfp_rel:0,k_ph:0}[M]??0);
 const val=(i,y,m=M)=>{const s=D.series[m][i];if(!s)return null;const v=s[D.years.indexOf(y)];return v==null?null:v};
 const last=(i,m=M)=>{for(let k=D.years.length-1;k>=0;k--){const v=val(i,D.years[k],m);if(v!=null)return [D.years[k],v]}return [null,null]};
@@ -176,7 +177,7 @@ function head(){
   $('title').textContent=shy(t('dtitle'));$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd>${day('2026-11-30')}</dd><dt>${ml[1]}</dt><dd>${bd}</dd>`;
   $('btns').innerHTML=`<a class="zb" href="productivity.xlsx" download="productica-productivity.xlsx">${t('bDl')}</a><a class="zb zb-2" href="productivity.csv" download="productica-productivity.csv">${t('bCsv')}</a><button type="button" class="zb zb-2" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2" id="bShare">${t('bShare')}</button>`;
-  $('citeBox').textContent=t('cite')(bd);$('tEx').textContent=shy(t('tEx'));$('sEx').textContent=t('sEx');
+  cite(t('cite')(bd));$('bCopy').textContent=t('copy');$('tEx').textContent=shy(t('tEx'));$('sEx').textContent=t('sEx');
   const [,why,rest]=t('intro').match(/^<p>([^]*?[.։]) ([^]*)$/),m=parts(t('method'));   // the first sentence stands large
   $('text').innerHTML=sect(t('about'),`<p class="big">${why}</p><p>${rest}`)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p>${t('cite')(bd)}</p>`:x,k%2===0)).join('');
   $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));
@@ -185,12 +186,12 @@ function draw(){
   slots();head();
   const [y,v]=last(HOME),u=t('unit')[M],est=ILO_M.includes(M)&&y>=D.estimate_from&&!(D.no_estimate||[]).includes(HOME);
   $('big').innerHTML=`<b>${u==='$'?'$':''}${fmt(v,dig())}${u&&u!=='$'?`<small>${u}</small>`:''}</b><span>${t('big')[M]}, ${nm(HOME)}, ${y}${est?` (${t('est1')})`:''}</span>`;
-  $('chips').innerHTML=[HOME,...SEL].map(i=>{const lv=val(i,y);return `<li><i style="background:${colOf(i)}"></i><span>${nm(i)}</span><b>${lv==null?'-':money(lv)}</b>${i===HOME?'<span></span>':`<button type="button" class="x" data-x="${i}" aria-label="${t('remove')}: ${nm(i)}">×</button>`}</li>`}).join('');
+  $('chips').innerHTML=[HOME,...SEL].map(i=>{const lv=val(i,y);return `<li><i style="background:${colOf(i)}"></i><span>${nm(i)}</span><b>${lv==null?'–':money(lv)}</b>${i===HOME?'<span></span>':`<button type="button" class="x" data-x="${i}" aria-label="${t('remove')}: ${nm(i)}">×</button>`}</li>`}).join('');
   $('addP').innerHTML=SEL.length<4?`<button type="button" class="zb zb-2" id="add">${t('add')}</button>`:esc(t('maxN'));
   const unitNote=(M==='avh'||M==='tfp_rel')?t('sub')[M]:t('usd')+t('full');
   $('sLine').textContent=unitNote;
   const late={};[HOME,...SEL].forEach(i=>{const s=D.series[M][i];if(!s)return;const k=s.findIndex(v=>v!=null);if(k>=0&&D.years[k]>1991)(late[D.years[k]]=late[D.years[k]]||[]).push(nm(i))});
-  $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',Object.keys(late).length?t('late')(Object.entries(late).map(([y,n])=>[y,n.join(', ')])):''].filter(Boolean).join(' ');
+  $('estLine').textContent=[ILO_M.includes(M)?t('est'):'',Object.keys(late).length?t('late')(Object.entries(late).map(([y,n])=>[y,and(n,t('and'))])):''].filter(Boolean).join(' ');
   lineChart();rank();
   writeHash();
 }
@@ -250,7 +251,11 @@ function picker(){
   $('panel').innerHTML=groups.map(g=>`<p class="pick-g">${t('groups')[g]||g}</p>`+D.countries.filter(c=>c.group===g&&!SEL.includes(c.iso3)).map(c=>`<button type="button" data-c="${c.iso3}">${nm(c.iso3)}</button>`).join('')).join('');
   $('pick').showModal();$('panel').scrollTop=0;
 }
-const flash=(b,x)=>{const o=t('bShare');b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},2200)};
+// The text goes to the clipboard; where a browser refuses, it is marked on the page, ready to copy.
+const copy=x=>navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject();
+const mark=()=>{const r=document.createRange(),s=getSelection();r.selectNodeContents($('citeT'));s.removeAllRanges();s.addRange(r)};
+const cite=x=>{$('citeT').innerHTML=x.replace(/\d{4}–\d{4}/g,'<span class="nw">$&</span>')};
+const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},2200)};
 document.addEventListener('click',e=>{
   if(e.target===$('pick')){$('pick').close();return}   // a press outside the panel closes it
   const b=e.target.closest('button');if(!b||!D)return;
@@ -258,15 +263,19 @@ document.addEventListener('click',e=>{
   else if(b.dataset.x){SEL=SEL.filter(i=>i!==b.dataset.x);draw();($('add')||$('line')).focus({preventScroll:true})}
   else if(b.id==='add')picker();
   else if(b.id==='pickX')$('pick').close();
-  else if(b.id==='bCite'){const c=$('citeBox');c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
-  else if(b.id==='bShare'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>flash(b,t('copied'))).catch(()=>{const c=$('citeBox');c.textContent=u;c.hidden=false})}
+  else if(b.id==='bCite'){const c=$('citeBox');cite(t('cite')(day(D.built)));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
+  else if(b.id==='bCopy')copy($('citeT').textContent).then(()=>flash(b,t('done'),t('copy'))).catch(mark);
+  else if(b.id==='bShare'){const u=location.href;copy(u).then(()=>flash(b,t('copied'),t('bShare'))).catch(()=>{$('citeT').textContent=u;$('citeBox').hidden=false;mark()})}
   else if(b.dataset.c&&SEL.length<4&&!SEL.includes(b.dataset.c)){SEL.push(b.dataset.c);$('pick').close();draw()}
   else if(b.dataset.r){const i=b.dataset.r;if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else if(SEL.length<4)SEL.push(i);else return;draw();const n=document.querySelector(`[data-r="${i}"]`);if(n)n.focus({preventScroll:true})}
 });
 addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>D&&draw(),150)});
 addEventListener('hashchange',()=>{if(D){readHash();draw()}});
+// No data, no empty charts: one line says what happened.
+const failed=()=>{const s=document.querySelectorAll('main>.sec:not(.next)');s.forEach((e,i)=>{if(i)e.remove()});s[0].firstElementChild.innerHTML=`<p class="fail">${t('fail')}</p>`};
+const ok=r=>{if(!r.ok)throw new Error(r.status);return r.json()};
 head();
-fetch('data.json').then(r=>r.json()).then(j=>{D=j;D.countries.forEach(c=>CI[c.iso3]=c);readHash();draw();if(document.fonts)document.fonts.ready.then(lineChart)});
+fetch('data.json').then(ok).then(j=>{D=j;D.countries.forEach(c=>CI[c.iso3]=c);readHash();draw();if(document.fonts)document.fonts.ready.then(lineChart)}).catch(failed);
 </script>
 </body>
 </html>
