@@ -177,7 +177,7 @@ function head(){
   $('title').textContent=shy(t('dtitle'));$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd>${day('2026-11-30')}</dd><dt>${ml[1]}</dt><dd>${bd}</dd>`;
   $('btns').innerHTML=`<a class="zb" href="productivity.xlsx" download="productica-productivity.xlsx">${t('bDl')}</a><a class="zb zb-2" href="productivity.csv" download="productica-productivity.csv">${t('bCsv')}</a><button type="button" class="zb zb-2" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2" id="bShare">${t('bShare')}</button>`;
-  cite(t('cite')(bd));$('bCopy').textContent=t('copy');$('tEx').textContent=shy(t('tEx'));$('sEx').textContent=t('sEx');
+  cite(t('cite')(bd));$('bCopy').textContent=t('copy');$('pickX').textContent=t('close');$('tEx').textContent=shy(t('tEx'));$('sEx').textContent=t('sEx');
   const [,why,rest]=t('intro').match(/^<p>([^]*?[.։]) ([^]*)$/),m=parts(t('method'));   // the first sentence stands large
   $('text').innerHTML=sect(t('about'),`<p class="big">${why}</p><p>${rest}`)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p>${t('cite')(bd)}</p>`:x,k%2===0)).join('');
   $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));

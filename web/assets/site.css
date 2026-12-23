@@ -316,6 +316,7 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
 @media (max-width:1080px){.ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-brand{grid-column:1/-1}}
 @media (max-width:620px){.ft .wm-d{white-space:normal}.ft-top{grid-template-columns:minmax(0,8fr) minmax(0,9fr);gap:32px 16px}.ft-top>div:nth-child(n+4){grid-column:1/-1}.ft-top>div:nth-child(4) ul{display:grid;grid:auto auto/auto-flow;grid-auto-columns:minmax(0,8fr) minmax(0,9fr);column-gap:16px}.ft li a,.ft-ad a{min-height:44px}}
 
+@media (max-width:359px){.ft-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media print{.hd,.ft,.close,.acts{display:none}body{background:#fff}.ph,.hero{background:#fff;color:#000;min-height:0}.ph-art,.hero-art{display:none}}
 
 /* ---------- Go-to-Market Navigator, landing page: four screens over one world map (its own small header) ---------- */

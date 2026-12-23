@@ -27,38 +27,38 @@ def errors(pg):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
 
     # ---------- User 1: Anna, economist at the Ministry, Armenian, laptop ----------
     who = "Anna (ministry, Armenian, laptop)"
     ctx = b.new_context(viewport={"width": 1366, "height": 800}, accept_downloads=True)
     pg = ctx.new_page(); err = errors(pg)
-    pg.goto(URL); pg.wait_for_selector("#big .v"); pg.wait_for_timeout(600)
+    pg.goto(URL); pg.wait_for_selector("#big b"); pg.wait_for_timeout(600)
     pg.screenshot(path=f"{OUT}/1_anna_first_screen.png")
-    note(who, "sees the title in Armenian at once", pg.inner_text("#title").startswith("Արտադրողականությունը"))
-    big = pg.inner_text("#big .v")
+    note(who, "sees the title in Armenian at once", pg.inner_text("#title").replace("\u00ad", "").startswith("Արտադրողականությունը"))
+    big = pg.inner_text("#big b")
     note(who, "sees Armenia's GDP per hour as the first number", "$" in big, big)
     note(who, "publishing and update dates shown only once (in the header)", pg.locator("#dates").count() == 0 and "Առաջին հրապարակում" not in pg.inner_text("body"))
-    note(who, "sees that Armenia's numbers come from Armstat", "Հայաստանի տվյալների աղբյուրը Արմստատն է" in pg.inner_text("#intro"))
+    note(who, "sees that Armenia's numbers come from Armstat", "Հայաստանի տվյալների աղբյուրը Արմստատն է" in pg.inner_text("#text .sec:first-child"))
     note(who, "no label said twice in the header", pg.inner_text("header").count("Տվյալների բազա") <= 1, pg.inner_text("header")[:120])
-    note(who, "sees one clear measure: labour productivity, GDP per hour worked", pg.locator("button[data-m]").count() == 0 and pg.inner_text("#tEx") == "Աշխատանքի արտադրողականություն" and pg.inner_text("#big .l").startswith("ՀՆԱ մեկ աշխատաժամում"), pg.inner_text("#big .l"))
+    note(who, "sees one clear measure: labour productivity, GDP per hour worked", pg.locator("button[data-m]").count() == 0 and pg.inner_text("#tEx").replace("\u00ad", "") == "Աշխատանքի արտադրողականություն" and pg.inner_text("#big span").startswith("ՀՆԱ մեկ աշխատաժամում"), pg.inner_text("#big span"))
     note(who, "is told where the other measures are (Excel)", "Excel" in pg.inner_text("#sEx"), pg.inner_text("#sEx"))
-    note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#maxn"),
-         pg.inner_text("#maxn") if pg.locator("#maxn").count() else "no Add button and no message")
-    pg.click("#chips button[data-x=DEU]"); pg.wait_for_timeout(200)
+    note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#addP"),
+         pg.inner_text("#addP") if pg.locator("#addP").count() else "no Add button and no message")
+    pg.click("#chips button[data-x=POL]"); pg.wait_for_timeout(200)
     titles_ok = pg.inner_text("#tLine") == "ՀՆԱ մեկ աշխատաժամում, 1990–2025" and pg.inner_text("#tRank").startswith("ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների,")
     note(who, "chart and ranking titles name the measure and years", titles_ok, pg.inner_text("#tLine") + " | " + pg.inner_text("#tRank"))
     note(who, "reads only Armenian terms: no 'TFP' on the Armenian page", "TFP" not in pg.inner_text("body"))
     pg.click("#add"); pg.wait_for_timeout(200)
-    pg.click("#panel .it[data-c=KAZ]"); pg.wait_for_timeout(300)
-    note(who, "removes Germany, adds Kazakhstan, sees it in the chart", "KAZ" in pg.evaluate("location.hash") and pg.locator("#chips .chip").count() == 5)
+    pg.click("#panel button[data-c=KAZ]"); pg.wait_for_timeout(300)
+    note(who, "removes Poland, adds Kazakhstan, sees it in the chart", "KAZ" in pg.evaluate("location.hash") and pg.locator("#chips li").count() == 4)
     pg.locator("#rank").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
     pg.screenshot(path=f"{OUT}/2_anna_ranking.png")
     note(who, "no year filter above the ranking", pg.locator("#ry").count() == 0 and "Տարի" not in pg.inner_text("#rank").split("\n")[0])
     ranks = pg.eval_on_selector_all("#rank .br", "e=>e.map(x=>x.dataset.r)")
     note(who, "finds Armenia in the ranking", "ARM" in ranks, f"place {ranks.index('ARM') + 1} of {len(ranks)}" if "ARM" in ranks else "")
     with pg.expect_download() as d:
-        pg.click("#btns a.dl")
+        pg.click("#btns a.zb")
     f = f"{OUT}/anna_download.xlsx"; d.value.save_as(f)
     wb = openpyxl.load_workbook(f, data_only=True)
     note(who, "Excel file opens", True, f"{len(wb.sheetnames)} sheets: " + ", ".join(wb.sheetnames))
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     arm = next(r for r in ws.iter_rows(values_only=True) if r[0] in ("Armenia", "ARM"))
     last_year = max(i for i, v in enumerate(arm) if isinstance(v, (int, float)) and i > 1)
     xl = arm[last_year]
-    page_v = num(pg.inner_text("#big .v").split("ժամ")[0])
+    page_v = num(pg.inner_text("#big b").split("ժամ")[0])
     note(who, "Armenia's latest GDP per hour in Excel = the number on the page", abs(round(xl, 1) - page_v) < 0.051, f"Excel {head[last_year]}: {xl:.2f}, page: {page_v}")
     pg.click("#bCite"); pg.wait_for_timeout(200)
     note(who, "gets a citation to paste in her note", pg.is_visible("#citeBox") and len(pg.inner_text("#citeBox")) > 40, pg.inner_text("#citeBox")[:90])
@@ -76,35 +76,35 @@ with sync_playwright() as p:
 
     # ---------- Same design in both languages ----------
     who = "Anna and Mark (same design in Armenian and English)"
-    SEL_ = ["#brand", "#crumb", "#title", "#stand", ".meta dt", ".pill", "#intro p", "#intro li", "#tEx", "#sEx", "#big .l", "#big .v",
-            ".chip", "#tLine", "#sLine", "svg text", "#tRank", "#sRank", ".bn", ".bv", "#method h2", "#method li"]
+    SEL_ = ["#title", "#crumb", "#title", "#stand", "#meta dt", "#btns a", "#text .sec:first-child p", "#text .sec:first-child li", "#tEx", "#sEx", "#big span", "#big b",
+            "#chips li", "#tLine", "#sLine", "svg text", "#tRank", "#sRank", "#rank .br span", "#rank .br b", "#text h2", "#text li"]
     def look(lang):
         c = b.new_context(viewport={"width": 1200, "height": 900}); q = c.new_page()
-        q.goto(URL + ("?lang=en" if lang == "en" else "")); q.wait_for_selector("#big .v"); q.wait_for_timeout(500)
+        q.goto(URL + ("?lang=en" if lang == "en" else "")); q.wait_for_selector("#big b"); q.wait_for_timeout(500)
         st = {k: q.eval_on_selector(k, "e=>{const c=getComputedStyle(e);return [c.fontFamily,c.fontSize,c.fontWeight,c.lineHeight,c.letterSpacing,c.textTransform,c.color].join(' | ')}") for k in SEL_}
         q.screenshot(path=f"{OUT}/7_design_{lang}.png"); c.close(); return st
     hy, en = look("hy"), look("en")
     diff = [k for k in SEL_ if hy[k] != en[k]]
     note(who, "every text element has the same font, size, weight and colour in both languages", not diff, "; ".join(f"{k}: {hy[k]} vs {en[k]}" for k in diff[:3]))
-    fams = {v.split(" | ")[0] for v in list(hy.values()) + list(en.values())}
-    note(who, "one font pair only, with matching Latin and Armenian letters (Noto Sans + Noto Sans Armenian)", fams == {'"Noto Sans", "Noto Sans Armenian", Arial, sans-serif'}, fams)
+    fams = {v.split(" | ")[0].split(",")[0].strip('"') for v in list(hy.values()) + list(en.values())}
+    note(who, "one font pair only (Newsreader Display and Inter)", fams == {"Newsreader Display", "Inter"}, fams)
 
     # ---------- User 2: Mark, journalist, English, phone ----------
     who = "Mark (journalist, English, phone)"
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, accept_downloads=True,
                         permissions=["clipboard-read", "clipboard-write"])
     pg = ctx.new_page(); err = errors(pg)
-    pg.goto(URL); pg.wait_for_selector("#big .v"); pg.wait_for_timeout(600)
+    pg.goto(URL); pg.wait_for_selector("#big b"); pg.wait_for_timeout(600)
     pg.click(".lang button[data-l=en]"); pg.wait_for_timeout(500)
     pg.screenshot(path=f"{OUT}/3_mark_phone_english.png")
     note(who, "page switches to English", "Productivity" in pg.inner_text("#title"), pg.inner_text("#title"))
     note(who, "no sideways scrolling on the phone", pg.evaluate("document.documentElement.scrollWidth") <= 390)
-    note(who, "big number label matches the Armenian one (GDP per hour worked)", pg.inner_text("#big .l").startswith("GDP per hour worked"), pg.inner_text("#big .l"))
+    note(who, "big number label matches the Armenian one (GDP per hour worked)", pg.inner_text("#big span").startswith("GDP per hour worked"), pg.inner_text("#big span"))
     note(who, "chart subtitle reads cleanly (no text glued in)", "Up to 4" not in pg.inner_text("#sLine") and not re.search(r"[a-z][A-Z]", pg.inner_text("#sLine")), pg.inner_text("#sLine"))
     note(who, "chart title keeps the years together (no line break inside 1990–2025)", pg.evaluate("(()=>{const s=document.querySelector('#tLine .nw');return !!s&&s.getClientRects().length===1})()"))
-    q = ctx.new_page(); q.goto(URL + "?lang=hy"); q.wait_for_selector("#big .v"); q.wait_for_timeout(400)
-    hb = [q.evaluate("(()=>{const b=document.querySelector('#brand');return b.scrollWidth<=b.clientWidth+1})()"), pg.evaluate("(()=>{const b=document.querySelector('#brand');return b.scrollWidth<=b.clientWidth+1})()")]
-    note(who, "page name in the phone top bar is not cut off (Armenian and English)", all(hb), q.inner_text("#brand")); q.close()
+    q = ctx.new_page(); q.goto(URL + "?lang=hy"); q.wait_for_selector("#big b"); q.wait_for_timeout(400)
+    hb = [q.evaluate("(()=>{const b=document.querySelector('#title');return b.scrollWidth<=b.clientWidth+1})()"), pg.evaluate("(()=>{const b=document.querySelector('#title');return b.scrollWidth<=b.clientWidth+1})()")]
+    note(who, "page name in the phone top bar is not cut off (Armenian and English)", all(hb), q.inner_text("#title")); q.close()
     note(who, "no instruction line above the chart", "Move the mouse" not in pg.inner_text("#line") and "Մկնիկը" not in pg.inner_text("#line"))
     pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
     pg.touchscreen.tap(bb["x"] + bb["width"] * 0.9, bb["y"] + bb["height"] * 0.5); pg.wait_for_timeout(300)
@@ -114,7 +114,7 @@ with sync_playwright() as p:
     pg.click("#bShare"); pg.wait_for_timeout(300)
     shared = pg.evaluate("navigator.clipboard.readText()")
     note(who, "Share copies a link", shared.startswith("http"), shared)
-    pg2 = ctx.new_page(); pg2.goto(shared); pg2.wait_for_selector("#big .v"); pg2.wait_for_timeout(500)
+    pg2 = ctx.new_page(); pg2.goto(shared); pg2.wait_for_selector("#big b"); pg2.wait_for_timeout(500)
     note(who, "his editor opens the link and sees the same view", pg2.evaluate("location.hash") == pg.evaluate("location.hash") and "lang=en" in pg2.url)
     with pg.expect_download() as d:
         pg.click('#btns a[href="productivity.csv"]')
@@ -128,14 +128,14 @@ with sync_playwright() as p:
     who = "Lena (researcher, English, big screen)"
     ctx = b.new_context(viewport={"width": 1920, "height": 1080}, accept_downloads=True)
     pg = ctx.new_page(); err = errors(pg)
-    pg.goto(URL + "?lang=en#tfp_rel/EST,LVA,LTU"); pg.wait_for_selector("#big .v"); pg.wait_for_timeout(600)
-    note(who, "a link with countries opens with those countries", pg.locator("#chips .chip").count() == 4, pg.inner_text("#chips").replace("\n", ", "))
+    pg.goto(URL + "?lang=en#tfp_rel/EST,LVA,LTU"); pg.wait_for_selector("#big b"); pg.wait_for_timeout(600)
+    note(who, "a link with countries opens with those countries", pg.locator("#chips li").count() == 4, pg.inner_text("#chips").replace("\n", ", "))
     pg.screenshot(path=f"{OUT}/5_lena_baltics_tfp.png", full_page=False)
     pg.click("#rank .br[data-r=POL]"); pg.wait_for_timeout(300)
     note(who, "clicking Poland in the ranking adds it", "POL" in pg.evaluate("location.hash"))
     pg.goto(URL + "?lang=en#gdp_ph/GEO"); pg.reload(); pg.wait_for_timeout(800)
     ticks = pg.eval_on_selector_all("#line .ax", "e=>e.map(g=>[+g.querySelector('line').getAttribute('y1'),g.querySelector('text').textContent])")
-    vals = [float(x[1].replace(",", "")) for x in ticks]; steps = {round(vals[i + 1] - vals[i], 6) for i in range(len(vals) - 1)}
+    vals = [float(x[1].replace(",", "").replace("$", "")) for x in ticks]; steps = {round(vals[i + 1] - vals[i], 6) for i in range(len(vals) - 1)}
     note(who, "chart axis numbers are exact, evenly spaced, on a 1-2-5 step (no rounded 2.5s)", len(steps) == 1 and str(list(steps)[0]).rstrip("0").rstrip(".") in ("1", "2", "5", "10", "20", "50", "100"), [x[1] for x in ticks])
     pg.locator("#line svg").scroll_into_view_if_needed(); bb = pg.locator("#line svg").bounding_box()
     pg.mouse.move(bb["x"] + bb["width"] * 0.02, bb["y"] + bb["height"] * 0.5); pg.wait_for_timeout(200)
@@ -144,13 +144,13 @@ with sync_playwright() as p:
     pg.evaluate("window.scrollTo(0,0);document.activeElement&&document.activeElement.blur()"); pg.wait_for_timeout(100)
     pg.keyboard.press("Tab"); pg.keyboard.press("Tab")
     note(who, "keyboard: Tab moves to a control", pg.evaluate("document.activeElement.tagName") in ("A", "BUTTON", "INPUT"))
-    pg.locator("#method").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
-    mt = pg.inner_text("#method")
+    pg.locator("#text").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+    mt = pg.inner_text("#text")
     note(who, "reads the method and the sources", "Method" in mt and "Sources" in mt and "How we checked" not in mt)
     note(who, "finds the Armstat tables she can cite", all(t in mt for t in ["Armstat", "PS-eu-13-2024", "PS-eu-17-2024", "EF-NA-08A"]))
     pg.screenshot(path=f"{OUT}/6_lena_method.png")
     with pg.expect_download() as d:
-        pg.click("#btns a.dl")
+        pg.click("#btns a.zb")
     f = f"{OUT}/lena_download.xlsx"; d.value.save_as(f)
     wb = openpyxl.load_workbook(f, data_only=True)
     note(who, "Excel has a Read me sheet first", wb.sheetnames[0] == "Read me", wb.sheetnames[0])

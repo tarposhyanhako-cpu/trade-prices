@@ -87,7 +87,7 @@
 .ct .th-b{padding:0;border:0;background:none;font:inherit;font-weight:650;cursor:pointer;text-align:right}
 .ct .th-b:hover{color:var(--violet)}
 .ct .th-b[aria-pressed=true]{color:var(--violet-d);box-shadow:0 2px 0 var(--violet)}
-.ct th.n{white-space:nowrap}.ct td{vertical-align:middle;padding-top:0;padding-bottom:0;height:54px}
+.ct td{vertical-align:middle;padding-top:0;padding-bottom:0;height:54px}
 .ct tr[data-c]{cursor:pointer}.ct tr[data-c]:hover{background:var(--bg)}
 .ct .nm{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .ct .nm::before{content:"";flex:none;width:8px;height:8px;margin-left:2px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform var(--t2) var(--ease)}
@@ -109,6 +109,8 @@
 .failed .find,.failed .find2,.failed .morepanel,.failed :is(.mapbox,.mapcap),.failed .pm~.sec:not(.next),.no-map :is(.mapbox,.mapcap){display:none}
 .noanim *{transition:none!important;animation:none!important}
 @media (max-width:860px){.find{grid-template-columns:1fr}.morepanel{grid-template-columns:1fr}.answer{margin:36px 0 28px}.mapbox{height:clamp(320px,50vh,460px)}}
+@media (min-width:360px){.ct th.n{white-space:nowrap}}
+@media (max-width:359px){.ct{font-size:16px}.ct .n{padding-left:12px}.ct .nm{gap:8px}}
 @media (max-width:620px){.pm>.in{display:flex;flex-direction:column}.pm .find,.pm .answer{order:-1}.pm .answer{margin:28px 0 20px}.pm .find2{margin:0 0 28px}#pchips{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr) minmax(0,9fr)}#pchips button{padding:0 4px;white-space:nowrap}.find .seg button{flex:1;padding:0 8px}.find2 .seg{width:100%}.find2 .seg button{flex:1 1 30%}.pf{gap:20px 32px}.pf div{min-width:0}
   .ct .n:nth-child(4){display:none}.list div{grid-template-columns:66px minmax(0,1fr)}.list em{grid-column:2}
   .legend{left:10px;bottom:10px;padding:8px 12px}.legend .ramp{width:116px}.zoom{right:10px;top:10px}}
