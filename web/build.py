@@ -748,6 +748,22 @@ def ld_script(*items):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
 
+# the picture shown when the link of a page is shared; pages that are not listed show Mount Ararat (web/art-src/share.py makes them)
+SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "events", "podcasts/": "podcasts", "blog/": "blog",
+         "about/": "about", "careers/": "careers", "support/": "support", "trade/": "price-monitor", "tools/trade/": "price-monitor",
+         "tools/navigator/": "navigator", "tools/navigator/start/": "navigator", "tools/edge/": "export-edge",
+         "productivity/": "productivity", "rates/": "dram"}
+
+
+def share_tags(url):
+    here = url[len(SITE_URL):].split("?")[0]
+    pic = f"assets/share/{SHARE[here]}.jpg" if here in SHARE else "assets/share.jpg"
+    if not os.path.exists(os.path.join(WEB, pic)):
+        fail(f"{here or 'home page'}: the link picture web/{pic} is missing. Run web/art-src/share.py.")
+    return (f'<meta property="og:image" content="{SITE_URL}{pic}">\n<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n')
+
+
 def seo_head(here, title, desc, body):
     """Canonical link, link previews (Open Graph) and structured data for an institute page."""
     url = SITE_URL + here
@@ -758,7 +774,7 @@ def seo_head(here, title, desc, body):
     out = [f'<link rel="canonical" href="{canon}">\n']
     out.append(f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
                f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
-               f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE_URL}assets/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+               f'<meta property="og:url" content="{canon}">\n' + share_tags(canon) +
                '<meta name="twitter:card" content="summary_large_image">\n')
     if here == "":
         out.append(ld_script(org_ld(), {"@type": "WebSite", "@id": SITE_URL + "#site", "name": NAME, "alternateName": FULL,
@@ -856,7 +872,7 @@ def add_head(path, tags):
 def og_tags(url, title, desc):
     return (f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
             f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
-            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE_URL}assets/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:url" content="{url}">\n' + share_tags(url) +
             '<meta name="twitter:card" content="summary_large_image">\n')
 
 

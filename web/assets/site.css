@@ -343,7 +343,23 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
 @media (max-width:620px){.ft-top{grid-template-columns:minmax(0,8fr) minmax(0,9fr);gap:32px 16px}.ft-top>div:nth-child(n+4){grid-column:1/-1}.ft-top>div:nth-child(4) ul{display:grid;grid:auto auto/auto-flow;grid-auto-columns:minmax(0,8fr) minmax(0,9fr);column-gap:16px}.ft li a,.ft-ad a{min-height:44px}}
 
 @media (max-width:359px){.ft-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-@media print{.hd,.ft,.close,.acts{display:none}body{background:#fff}.ph,.hero{background:#fff;color:#000;min-height:0}.ph-art,.hero-art{display:none}}
+/* ---------- On paper: white ground, the logo on top, no buttons, chart colours as on screen ---------- */
+@media print{
+  @page{margin:15mm}
+  *,::before,::after{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+  .skip,.menu-btn,.hd nav,.ft,.close,.acts,.ph-nav,.ph-art,.hero-art,.crumb,.zb,.next,.btns{display:none!important}
+  html,body,.sec,.ph,.hero,.hd{background:#fff!important}
+  body,.ph,.ph :is(h1,p,a,b,span,small),.hero :is(h1,p){color:var(--ink)!important}
+  .hd{position:static}.hd>.in{height:auto;padding-bottom:6mm}.hd .logo{color:var(--ink)}.hd .mk-w{fill:var(--violet)}.hd .wm-d{display:block}
+  .in{max-width:none;padding-left:0;padding-right:0}
+  .ph,.hero{display:block;min-height:0;padding:0}.ph>.in,.hero>.in{padding-top:0;padding-bottom:0}.ph :is(h1,.intro,.ph-lead),.hero :is(h1,p){max-width:none}
+  .sec{padding:9mm 0 0}.sec.next{display:none}
+  .two,.xp,.row{display:block!important}
+  .two>.sh,.xp-l{margin-bottom:5mm}
+  h1,h2,h3,h4,.sh,.sh p,.sub,.key,dt,thead{break-after:avoid}
+  h1,h2,h3,h4,p,li,tr,figure,img,svg,.pic{break-inside:avoid}
+  p,li{orphans:3;widows:3}
+}
 
 /* ---------- Go-to-Market Navigator, landing page: four screens over one world map (its own small header) ---------- */
 html:has(.nvx){scroll-padding-top:0;background:var(--bg)}

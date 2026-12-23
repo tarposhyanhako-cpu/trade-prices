@@ -158,3 +158,10 @@
   .ed-ch .l,.ed-ch .e{font-size:16px}
   .ed-t th[scope=row],.ed-t thead th:first-child{padding-right:10px}.ed-near{table-layout:fixed}.ed-near th[scope=row]{width:auto}.ed-near thead th:nth-child(2){width:33%}.ed-near thead th:nth-child(3){width:23%}
   .ed-near thead th.n,.ed-near .n{padding-left:0}.ed-near td{white-space:normal;padding-right:10px}.ed-near td.n{white-space:nowrap;padding-right:0}}
+
+/* on paper: the wide charts, and no controls that only work on screen */
+@media print{
+  .ch svg.ed-w{display:block}.ch svg.ed-m{display:none}
+  .xp-l .btn,.lang,.pick,.zoom,#chips button{display:none!important}
+  .ed-near tr[hidden]{display:table-row!important}
+}

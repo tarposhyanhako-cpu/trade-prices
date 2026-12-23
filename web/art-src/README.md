@@ -12,7 +12,8 @@ and nothing was made by an image generator.
 | `close.py` | The hills in the violet block at the end of the home page |
 | `audience.py NAME sq 1200 1200 48` | The five pictures of "Who our work serves" on Home: gov, biz, res, don, med. `audience.py abacus …` makes the abacus of the Data page. The exact calls stand at the top of the file |
 | `export.py [NAME ...]` | Turns the renders in `out/` into the WebP files in `web/assets/art/` |
-| `logos.py` | Logo and icon PNGs and the link-preview picture (needs Playwright) |
+| `logos.py` | Logo and icon PNGs and the link picture of the home page (needs Playwright) |
+| `share.py [NAME ...]` | The link picture of every other page: logo, title and the thing from the page's band (needs Playwright; set CHROME if it has no browser) |
 
 The eight stones on the Productivity Monitor page are a chart: their heights follow Armenia’s output per hour in every second year up to the
 latest one, from `data/productivity/productivity.csv`. In `things.py` they are called `data`, on the site `output`.
