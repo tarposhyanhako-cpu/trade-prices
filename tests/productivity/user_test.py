@@ -35,14 +35,14 @@ with sync_playwright() as p:
     pg = ctx.new_page(); err = errors(pg)
     pg.goto(URL); pg.wait_for_selector("#big b"); pg.wait_for_timeout(600)
     pg.screenshot(path=f"{OUT}/1_anna_first_screen.png")
-    note(who, "sees the title in Armenian at once", pg.inner_text("#title").replace("\u00ad", "").startswith("Արտադրողականությունը"))
+    note(who, "sees the title in Armenian at once", pg.inner_text("#title").replace("\u00ad", "").startswith("Արտադրողականություն"))
     big = pg.inner_text("#big b")
     note(who, "sees Armenia's GDP per hour as the first number", "$" in big, big)
     note(who, "publishing and update dates shown only once (in the header)", pg.locator("#dates").count() == 0 and "Առաջին հրապարակում" not in pg.inner_text("body"))
     note(who, "sees that Armenia's numbers come from Armstat", "Հայաստանի տվյալների աղբյուրը Արմստատն է" in pg.inner_text("#text .sec:first-child"))
     note(who, "no label said twice in the header", pg.inner_text("header").count("Տվյալների բազա") <= 1, pg.inner_text("header")[:120])
     note(who, "sees one clear measure: labour productivity, GDP per hour worked", pg.locator("button[data-m]").count() == 0 and pg.inner_text("#tEx").replace("\u00ad", "") == "Աշխատանքի արտադրողականություն" and pg.inner_text("#big span").startswith("ՀՆԱ մեկ աշխատաժամում"), pg.inner_text("#big span"))
-    note(who, "is told where the other measures are (Excel)", "Excel" in pg.inner_text("#sEx"), pg.inner_text("#sEx"))
+    note(who, "is told where the other measures are (Excel)", "Excel" in pg.inner_text("#stand"), pg.inner_text("#stand"))
     note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#addP"),
          pg.inner_text("#addP") if pg.locator("#addP").count() else "no Add button and no message")
     pg.click("#chips button[data-x=POL]"); pg.wait_for_timeout(200)
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     note(who, "reads only Armenian terms: no 'TFP' on the Armenian page", "TFP" not in pg.inner_text("body"))
     pg.click("#add"); pg.wait_for_timeout(200)
     pg.click("#panel button[data-c=KAZ]"); pg.wait_for_timeout(300)
-    note(who, "removes Poland, adds Kazakhstan, sees it in the chart", "KAZ" in pg.evaluate("location.hash") and pg.locator("#chips li").count() == 4)
+    note(who, "removes Poland, adds Kazakhstan, sees it in the chart", "KAZ" in pg.evaluate("location.hash") and pg.locator("#chips li:not(.yr)").count() == 4)
     pg.locator("#rank").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
     pg.screenshot(path=f"{OUT}/2_anna_ranking.png")
     note(who, "no year filter above the ranking", pg.locator("#ry").count() == 0 and "Տարի" not in pg.inner_text("#rank").split("\n")[0])
@@ -76,8 +76,8 @@ with sync_playwright() as p:
 
     # ---------- Same design in both languages ----------
     who = "Anna and Mark (same design in Armenian and English)"
-    SEL_ = ["#title", "#crumb", "#title", "#stand", "#meta dt", "#btns a", "#text .sec:first-child p", "#text .sec:first-child li", "#tEx", "#sEx", "#big span", "#big b",
-            "#chips li", "#tLine", "#sLine", "svg text", "#tRank", "#sRank", "#rank .br span", "#rank .br b", "#text h2", "#text li"]
+    SEL_ = ["#title", "#crumb", "#title", "#stand", "#meta", "#btns a", "#text .sec:first-child p", "#text .sec:first-child li", "#tEx", "#big span", "#big b",
+            "#chips li:not(.yr)", "#tLine", "#sLine", "svg text", "#tRank", "#sRank", "#rank .br span", "#rank .br b", "#text h2", "#text li"]
     def look(lang):
         c = b.new_context(viewport={"width": 1200, "height": 900}); q = c.new_page()
         q.goto(URL + ("?lang=en" if lang == "en" else "")); q.wait_for_selector("#big b"); q.wait_for_timeout(500)
@@ -111,9 +111,8 @@ with sync_playwright() as p:
     pg.screenshot(path=f"{OUT}/4_mark_taps_chart.png")
     tip = pg.inner_text("#line .tip") if pg.is_visible("#line .tip") else ""
     note(who, "tapping the chart shows the year and values", bool(re.match(r"\d{4}", tip)), tip.replace("\n", " | ")[:100])
-    pg.click("#bShare"); pg.wait_for_timeout(300)
-    shared = pg.evaluate("navigator.clipboard.readText()")
-    note(who, "Share copies a link", shared.startswith("http"), shared)
+    shared = pg.evaluate("location.href")   # phones share the page's own address; the Share button is for wider screens
+    note(who, "the address he can share holds the countries and the language", "#gdp_ph/" in shared and "lang=en" in shared, shared)
     pg2 = ctx.new_page(); pg2.goto(shared); pg2.wait_for_selector("#big b"); pg2.wait_for_timeout(500)
     note(who, "his editor opens the link and sees the same view", pg2.evaluate("location.hash") == pg.evaluate("location.hash") and "lang=en" in pg2.url)
     with pg.expect_download() as d:
@@ -129,7 +128,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 1920, "height": 1080}, accept_downloads=True)
     pg = ctx.new_page(); err = errors(pg)
     pg.goto(URL + "?lang=en#tfp_rel/EST,LVA,LTU"); pg.wait_for_selector("#big b"); pg.wait_for_timeout(600)
-    note(who, "a link with countries opens with those countries", pg.locator("#chips li").count() == 4, pg.inner_text("#chips").replace("\n", ", "))
+    note(who, "a link with countries opens with those countries", pg.locator("#chips li:not(.yr)").count() == 4, pg.inner_text("#chips").replace("\n", ", "))
     pg.screenshot(path=f"{OUT}/5_lena_baltics_tfp.png", full_page=False)
     pg.click("#rank .br[data-r=POL]"); pg.wait_for_timeout(300)
     note(who, "clicking Poland in the ranking adds it", "POL" in pg.evaluate("location.hash"))

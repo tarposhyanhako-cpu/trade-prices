@@ -64,6 +64,7 @@ button,select,input{font:inherit;color:inherit}
 .hd-small,.hd.nav-open,.hd:has(.dd.open){background:var(--navy)}
 .hd-small{box-shadow:0 1px 0 var(--rule-d)}
 @media (max-width:860px){.hd{background:var(--navy)}}   /* no picture behind it on phones and tablets */
+@media (max-width:359px){.hd>.in{gap:12px}}   /* the menu button ends on the page margin */
 .hd-small>.in{height:68px}
 .logo{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:none}
 .logo:hover{color:#fff}

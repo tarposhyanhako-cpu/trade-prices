@@ -44,12 +44,12 @@ with sync_playwright() as p:
     check(12, "line chart: Armenia's last point read back from the axis", abs(val - v) < 0.01 * num(l1), (val, v))
     check(13, "axis labels are not cut off", pg.evaluate("[...document.querySelectorAll('#line .ax text')].every(e=>e.getBBox().x>=0)"))
     pg.evaluate("location.hash='#gdp_ph/UKR,GEO'"); pg.wait_for_timeout(300)
-    check(14, "a country without data is named, not dropped", pg.locator("#chips li").count() == 3 and "Ուկրաինա" in pg.inner_text("#chips") and "Ուկրաինա" in pg.inner_text("#sRank"), pg.inner_text("#sRank"))
+    check(14, "a country without data is named, not dropped", pg.locator("#chips li:not(.yr)").count() == 3 and "Ուկրաինա" in pg.inner_text("#chips") and "Ուկրաինա" in pg.inner_text("#sRank"), pg.inner_text("#sRank"))
     for bad in ["#toString/GEO", "#gdp_ph/constructor", "#gdp_ph/GEO,GEO,GEO", "#nonsense/XXX"]:
         pg.evaluate(f"location.hash='{bad}'"); pg.wait_for_timeout(200)
-    check(15, "bad web addresses cause no errors and no duplicates", not errs and pg.locator("#chips li").count() <= 5, errs)
+    check(15, "bad web addresses cause no errors and no duplicates", not errs and pg.locator("#chips li:not(.yr)").count() <= 5, errs)
     pg.goto(URL + "#tfp_rel/"); pg.wait_for_timeout(600)
-    check(16, "an empty comparison stays empty after reload", pg.locator("#chips li").count() == 1)
+    check(16, "an empty comparison stays empty after reload", pg.locator("#chips li:not(.yr)").count() == 1)
     pg.goto(URL + "#gdp_pc/GEO"); pg.wait_for_timeout(600)
     check(17, "old link to another measure shows GDP per hour", pg.inner_text("#big span").startswith("ՀՆԱ մեկ աշխատաժամում"), pg.inner_text("#big span"))
     check(18, "estimate note names the ILO", "ԱՄԿ" in pg.inner_text("#estLine"), pg.inner_text("#estLine"))
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     check(22, "Excel and CSV downloads work", pg.request.get(URL + "productivity.xlsx").status == 200 and pg.request.get(URL + "productivity.csv").status == 200)
     for w in (320, 390, 768):
         pg.set_viewport_size({"width": w, "height": 800}); pg.goto(URL); pg.wait_for_timeout(500)
-        sw = pg.evaluate("document.documentElement.scrollWidth"); ov = pg.evaluate("(()=>{const a=document.querySelector('#crumb').getBoundingClientRect(),b=document.querySelector('.lang').getBoundingClientRect();return a.right>b.left})()")
+        sw = pg.evaluate("document.documentElement.scrollWidth"); ov = pg.evaluate("(()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('#crumb'));const b=document.querySelector('.lang').getBoundingClientRect();return [...r.getClientRects()].some(a=>a.width&&a.right>b.left&&a.bottom>b.top&&a.top<b.bottom)})()")
         if sw > w or ov: check(23, f"no sideways scroll and no header overlap at {w}px", False, (sw, ov)); break
     else: check(23, "no sideways scroll and no header overlap at 320, 390, 768 px", True)
     check(24, "still no script errors at the end", not errs, errs)

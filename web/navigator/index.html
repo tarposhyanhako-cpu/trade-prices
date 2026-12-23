@@ -465,6 +465,7 @@ const YR=(id,i)=>YRS[VI[id]][i];
 /* The data carries its own copy. Thirteen variable labels use an em dash, which
    reads as machine-written wherever the label is shown, and one unit hard-codes
    the size of the table. Both are cleaned once, here, at load. */
+CO.forEach(c=>{ c[1]=c[1].replace('Cote d','C\u00f4te d').replace(/'/g,'\u2019'); });
 VARS.forEach(v=>{
   if(v.label) v.label=v.label.replace(/\s+\u2014\s+/g,', ').replace(/\u2014/g,'-');
   if(v.unit)  v.unit =v.unit.replace(/\s+\u2014\s+/g,', ').replace(/\u2014/g,'-');
