@@ -57,6 +57,9 @@ stacks. Nothing else may set columns of its own.
 | `.seg`, `.xp`, `.ch`, `.tbl`, `.br`, `.pick` | Tool pages: switch, explorer, chart, table, bar list, country picker |
 | `.gap` | A fact that only Jigyar can give: dashed violet box, `{{gap:NAME}}`. It shows only in a build with `PREVIEW=1`, never on the public site |
 
+A title band has one action, the next thing a visitor can do. On Tools and Data the band lists the products instead (`.ph-nav`).
+On a laptop the heading in the left column stays in view while its matter scrolls. A linked name is underlined.
+
 Every tool ends the same way: where the numbers come from, how to cite them (with a Copy button that says "Copied" for two
 seconds), the downloads, "See also". While data loads the page says "Loading the data"; if it fails it says so and asks to
 reload the page. On phones the header is solid graphite, tables show their most important columns, and nothing scrolls sideways.
@@ -67,6 +70,15 @@ One landscape, many things: every band is the same night scene of faceted hills 
 `web/art-src/README.md`. A new page gets a new object, rendered with the same light and camera, never a photo.
 A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
 On white rows use a line drawing instead (`<figure class="fig" data-hl="NAME">`, from `web/assets/hairline/`).
+
+Phones get pictures of their own where a scaled-down one would be unreadable: `ararat-phone.webp`, `price-monitor-phone.webp`,
+and the 1080 px screenshots. Each page also has a picture for shared links, `web/assets/share/NAME.jpg` (`web/art-src/share.py`).
+
+## Loading and printing
+
+`web/assets/fonts.css` holds two stand-in fonts with the measures of Inter and Newsreader, so nothing moves when the fonts
+arrive. Flags are emoji; where a computer has none (Windows), `fonts/flags.woff2` is loaded. Every page prints with the logo on
+top, charts in colour, no menus and no buttons: the `@media print` block at the end of `site.css`.
 
 ## Motion
 

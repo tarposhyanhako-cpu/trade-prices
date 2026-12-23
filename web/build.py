@@ -421,7 +421,7 @@ def gap(name):
     """A fact only Jigyar can give. It shows in a preview (PREVIEW=1 python3 web/build.py) and never on the public site."""
     if os.environ.get("PREVIEW") != "1":
         return ""
-    text = {"funding": "who founded Productica and in which year, and who has paid for its work so far."}[name]
+    text = {"funding": "who founded Productica, in which year (your message of 22 December says 2026, the Wikipedia draft December 2025), and who has paid for its work so far."}[name]
     return f'<p class="gap"><strong>Gap to fill in:</strong> {E(text)} Only this preview shows this note.</p>'
 
 
