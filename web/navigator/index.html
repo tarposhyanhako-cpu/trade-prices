@@ -137,8 +137,8 @@
 .threshold{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:var(--r);font-size:16px;line-height:1.35}
 .threshold:focus-within{outline:3px solid var(--violet);outline-offset:2px}
 .threshold input{width:100%;padding:0;border:0;outline:0;background:none;font:460 32px/1.2 var(--serif)}
-.th-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:10px;font-size:16px}
-.th-top b{font-weight:600;text-wrap:balance}
+.th-top{margin-bottom:10px;font-size:16px;line-height:1.5}
+.th-top b{display:block;font-weight:600;text-wrap:balance}
 .hist{position:relative;display:flex;align-items:flex-end;gap:2px;height:44px;margin:0 10px}
 .hist i{flex:1;min-height:2px;border-radius:1px 1px 0 0;background:#CFD2DE;transform-origin:bottom}
 .hist i.in{background:var(--violet)}
@@ -204,8 +204,12 @@
   .fn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px;margin:16px 0 24px;padding:0;list-style:none;text-align:left;font-size:17px;line-height:1.4}
   .fn-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}.fn-list li>b{color:#B3261E}.fn-list strong{display:block}
 }
-.fscat{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 10px;padding:8px 26px 26px}
-.rflag{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);font:26px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;overflow:hidden}
+.fscat{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 10px;padding:8px 26px 12px}
+/* Chrome and Edge on Windows write flags as two letters. There, and only there, a small font with nothing but flags is used */
+@font-face{font-family:"Productica Flags";src:url(../../assets/fonts/flags.woff2) format("woff2");font-display:swap}
+:root{--flag:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.noflags{--flag:"Productica Flags",sans-serif}
+.fl{font-family:var(--flag);font-weight:400}
+.rflag{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);font:26px/1 var(--flag);overflow:hidden}
 .rflag.big{width:46px;height:46px;font-size:35px}
 .clustercard{padding:32px 36px 36px;margin-top:32px}
 .clustercard .fsub{margin:10px 0 0}
@@ -214,7 +218,7 @@
 .cwrap .cg{fill:#C6C8D2}
 .cwrap .chit{fill:transparent}
 .cwrap .ctie{stroke-width:1.4;opacity:.35}
-.cwrap .cfl{font-size:23px;text-anchor:middle;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.cwrap .cfl{font-size:23px;text-anchor:middle;font-family:var(--flag)}
 .cmk{cursor:pointer}
 .cmk,.ctie,.cg{transition:opacity var(--t2) var(--ease)}
 .cmk.dim{opacity:.22}.cwrap .ctie.dim{opacity:.08}.cwrap .cg.dim{opacity:.4}
@@ -250,10 +254,13 @@
 .data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
 .data-table th{position:sticky;top:0;z-index:2;padding:14px;border-top:1px solid var(--rule);border-bottom:2px solid var(--ink);background:var(--paper);font-weight:650;text-align:left;vertical-align:bottom;min-width:120px}
 .data-table th:first-child,.data-table td:first-child{padding-left:24px}
+@media (min-width:621px){.data-table th:last-child,.data-table td:last-child{padding-right:24px}}
 .data-table th.srt{min-width:140px;font-size:16px;line-height:1.3;text-wrap:balance;cursor:pointer}.data-table th.srt:hover{color:var(--violet)}
+.sb{padding:0;border:0;background:none;color:inherit;font:inherit;line-height:inherit;text-align:inherit;text-wrap:balance;cursor:pointer}
 .data-table thead th{font-variant-numeric:normal}
 .data-table .thr2{display:block;margin-top:4px;font-weight:400}
 .data-table td{padding:14px;border-bottom:1px solid var(--rule)}
+@media (min-width:1000px) and (max-width:1300px){.data-table td,.data-table th{padding-left:10px;padding-right:10px}.data-table th.srt{min-width:112px}}
 .data-table tbody tr:last-child td{border-bottom:0}
 .data-table .cn{display:flex;align-items:baseline;gap:9px}
 .data-table .rg{display:block;margin:-6px 0 0 30px;font-weight:400;font-size:16px}
@@ -324,7 +331,6 @@
   .range-row{grid-template-columns:1fr;gap:18px}.range-row .direction{grid-column:1}
   .threshold{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:10px}.threshold input{font-size:28px}
   .range-labels{flex-wrap:wrap}.range-labels span:nth-child(2){order:3;flex-basis:100%}
-  .th-top{display:block}.th-top b{display:block}
   .thr-wrap .rail{order:0}.thr-wrap .bigbox,#page3>.actions{display:none}
   .nv-bar{position:sticky;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px calc(50% - 50vw) 0;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--paper);font-size:17px}
   .nv-bar b{display:block;font:460 30px/1 var(--serif);color:var(--violet)}
@@ -518,6 +524,11 @@ const NAMES={'Clothing: Jeans levi s 501 or similar':'Clothing: Jeans (Levi\u201
 VARS.forEach(v=>{ if(NAMES[v.label]) v.label=NAMES[v.label]; });
 if(VI['data_coverage_count']!=null) VARS[VI['data_coverage_count']].unit='of '+(VARS.length-1)+' figures';
 const vmeta=id=>VARS[VI[id]];
+/* does this browser draw flags? In colour the picture is the same whatever the ink; letters change with it */
+(()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true}); if(!c) return;
+  const draw=ink=>{c.clearRect(0,0,60,40);c.fillStyle=ink;c.font='24px '+getComputedStyle(document.documentElement).getPropertyValue('--flag');c.fillText('\u{1F1E6}\u{1F1F2}',2,28);return c.getImageData(0,0,60,40).data.join();};
+  if(draw('#000')!==draw('#f00')) document.documentElement.classList.add('noflags');
+})();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1247,11 +1258,18 @@ function renderWarns(){
 </script>
 <script>
 /* ================= funnel chart (PPT style) ================= */
+// where to break a long name: at the space nearest to its middle, better still after a comma
+const half=s=>{let at=0,best=1e9;for(let i=s.indexOf(' ');i>0;i=s.indexOf(' ',i+1)){const d=Math.abs(i-s.length/2)-(s[i-1]===','?6:0);if(d<best){best=d;at=i;}}return at;};
+let funnelW=0,funnelT;
+addEventListener('resize',()=>{clearTimeout(funnelT);funnelT=setTimeout(()=>{if(R&&funnelW&&innerWidth!==funnelW&&$('#page4').classList.contains('active'))renderFunnelChart();},150);});
 function renderFunnelChart(){
-  const box=$('#funnelCard'); if(!box) return;
+  const box=$('#funnelCard'); if(!box) return; funnelW=innerWidth;
   const st=R.steps;
   if(!st.length){ box.innerHTML='<h3>Funnel for shortlisting</h3><div class="fsub">No criteria applied.</div>'; return; }
   const W=1300, TOP=430, BOT=140, CX=W/2, H=76, y0=96, n=st.length;
+  // on a narrower screen the empty paper left and right is cut, so the letters stay 16 px, and long names take two lines sooner
+  const nv=document.querySelector('.in.nv'), room=nv.clientWidth-2*parseFloat(getComputedStyle(nv).paddingLeft)-50;   // the step may still be hidden, so its parent is measured
+  const VW=innerWidth>1080?Math.min(W,Math.floor(room*17.5/16)):W, LONG=VW<1200?28:42;
   const wAt=i=>TOP+(BOT-TOP)*(i/n);
   const shade=i=>{const t=n<2?0:i/(n-1); const a=[150,62,232], b=[69,16,127];
     return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*t)).join(',')})`;};
@@ -1262,7 +1280,7 @@ function renderFunnelChart(){
     const edge=CX+(left?-1:1)*(wT+wB)/4;
     const ax=edge+(left?-16:16), lx=ax+(left?-14:14);
     const tx=lx+(left?-10:10), anch=left?'end':'start';
-    const nm=sname(step.c.id), cutAt=nm.length>42?nm.lastIndexOf(' ',40):0;   // a long name takes two lines
+    const nm=sname(step.c.id), cutAt=nm.length>LONG?half(nm):0;   // a long name takes two lines
     const ln=cutAt>0?[nm.slice(0,cutAt),nm.slice(cutAt+1)]:[nm], up=ln.length>1?22:0;
     s+=`<g class="fnband" data-band="${i}" style="animation-delay:${i*110}ms">`+
        `<polygon class="fn-band" fill="${shade(i)}" points="${CX-wT/2},${yT} ${CX+wT/2},${yT} ${CX+wB/2},${yB} ${CX-wB/2},${yB}"/>`+
@@ -1275,7 +1293,7 @@ function renderFunnelChart(){
        `</g>`;
   });
   const yEnd=y0+n*H;
-  const svg=`<svg class="fnsvg" viewBox="0 0 ${W} ${yEnd+96}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Shortlisting funnel">
+  const svg=`<svg class="fnsvg" viewBox="${(W-VW)/2} 0 ${VW} ${yEnd+96}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Shortlisting funnel">
     <text class="fn-cap" x="${CX}" y="30">${N} markets</text>
     <text class="fn-capsub" x="${CX}" y="54">every country and territory in the table</text>
     <path d="M${CX-11},63 L${CX+11},63 L${CX+11},74 L${CX+20},74 L${CX},88 L${CX-20},74 L${CX-11},74 Z" fill="#DCDCE0"/>
@@ -1581,7 +1599,8 @@ function renderResults(){
   if(!(state.tab==='near'&&!state.sortBy)) rows.sort((a,b)=>{const x=V(sortId,a.i),y=V(sortId,b.i);
     if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*sdir;});
   const th=id=>{const m=vmeta(id),c=state.crit.find(z=>z.id===id),on=sortId===id;
-    return `<th class="srt" data-sort="${id}" title="${esc(sname(id))}" style="text-align:right">${nameH(id)}${on?(sdir<0?' \u25bc':' \u25b2'):''}
+    const t=nameH(id)+(on?(sdir<0?'\u00a0\u25bc':'\u00a0\u25b2'):'');
+    return `<th class="srt" data-sort="${id}" aria-sort="${on?(sdir<0?'descending':'ascending'):'none'}" title="${esc(sname(id))}" style="text-align:right">${phone?t:`<button type="button" class="sb">${t}</button>`}
       <span class="thr2">${c?`${c.dir==='min'?'at least':'at most'} ${keep(esc(withUnit(lim(c.val),m.unit)))}`:keep(esc(m.unit))}</span></th>`;};
   const phone=state.view==='crit'&&matchMedia('(max-width:620px)').matches,cut=phone&&!state.allRows&&rows.length>8?6:rows.length;
   W.innerHTML=(phone&&rows.length>1?`<p class="psort"><label for="pSort">Order by</label><select id="pSort">${cols.map(id=>`<option value="${id}"${id===sortId?' selected':''}>${esc(sname(id))}</option>`).join('')}</select></p>`:'')+`<table class="data-table${state.view==='crit'?' byc':''}"><thead><tr><th>Country</th>
@@ -1593,13 +1612,13 @@ function renderResults(){
         if(v==null)return `<td class="na" style="text-align:right">${h}no data</td>`;
         const bad=c&&!passes(v,c);
         return `<td class="${bad?'bad':''}" style="text-align:right${(state.view==='all'&&critSet.has(id))?';background:var(--sand2)':''}">${h}${phone?`<b>${fmt(id,v)}${sh?(u[0]==='%'?'%':' '+u):''}</b>`:fmt(id,v)}</td>`;}).join('');
-      return `<tr><td class="country"><span class="cn"><span>${CO[i][4]}</span><button type="button" class="cb" data-country="${i}">${esc(CO[i][1])}</button></span><span class="rg">${esc(regionOf(i))}</span></td>${cells}</tr>`;
+      return `<tr><td class="country"><span class="cn"><span class="fl">${CO[i][4]}</span><button type="button" class="cb" data-country="${i}">${esc(CO[i][1])}</button></span><span class="rg">${esc(regionOf(i))}</span></td>${cells}</tr>`;
     }).join('')+'</tbody></table>'+(cut<rows.length?`<p class="pmore"><button type="button" class="btn" id="pMore">Show all ${rows.length}</button></p>`:'');
 }
 const regionOf=i=>(CO[i][2]||'').trim().replace('Middle East, North Africa, Afghanistan & Pakistan','Middle East & North Africa');
 const NVARS=VARS.filter(v=>!META_VARS[v.id]).length;   /* the count of variables is not one of them */
 function openDetail(i){
-  $('#detailTitle').innerHTML=CO[i][4]+' '+esc(CO[i][1]);
+  $('#detailTitle').innerHTML='<span class="fl">'+CO[i][4]+'</span> '+esc(CO[i][1]);
   const cov=V('data_coverage_count',i)||0;
   $('#detailSub').textContent=[regionOf(i),(CO[i][3]||'').toLowerCase()].filter(Boolean).join(', ')
     +'. '+cov+' of '+NVARS+' figures published.';
@@ -1680,7 +1699,8 @@ document.addEventListener('click',e=>{
   const vb=t.closest('#segView button'); if(vb){state.view=vb.dataset.view;state.sortBy=null;renderResults();return;}
   if(t.id==='pMore'){const y=scrollY;state.allRows=true;renderResults();scrollTo(0,y);return;}
   const so=t.closest('[data-sort]'); if(so){if(state.sortBy===so.dataset.sort)state.sortDir*=-1;
-    else{state.sortBy=so.dataset.sort;state.sortDir=-1;} renderResults();return;}
+    else{state.sortBy=so.dataset.sort;state.sortDir=-1;} renderResults();
+    const sb=document.querySelector(`th[data-sort="${state.sortBy}"] .sb`); if(sb) sb.focus({preventScroll:true}); return;}
   if(t.closest('#cShowAll')){CFOCUS=null;HOVERLOCK=true;paintClusters();return;}
   const gc=t.closest('[data-group]');
   if(gc){const g=+gc.dataset.group;

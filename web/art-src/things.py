@@ -256,7 +256,8 @@ if __name__=='__main__':
     x,z=FRAME[name]
     if name=='edge': sun((.25,.95,.18),1.5,.1)
     elev=float(os.environ.get('EL',{'events':'36','support':'30','edge':'16'}.get(name,'13'))); D_=26; tz=z*.92
-    lens=float(os.environ.get('LENS',{'events':'92','careers':'96','tools':'88','price':'100','blog':'98','support3':'98','data':'104','about':'93','lost':'92','report':'96','edge':'104','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
+    # the chairs need a little more room in the 4:3 picture, or phones cut off their backs
+    lens=float(os.environ.get('LENS',({'careers':'84','events':'85'}.get(name) if mode=='tile' else None) or {'events':'92','careers':'96','tools':'88','price':'100','blog':'98','support3':'98','data':'104','about':'93','lost':'92','report':'96','edge':'104','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
     if mode=='tile': cam((x+0,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens)
     else:   # band, 24:7, anchored to the middle of the page: the thing stands 17% right of the middle, clear of the menu above it
         c=cam((x,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens*float(os.environ.get('SCALE','.80')),shift=(float(os.environ.get('SX','-.17')),float(os.environ.get('SY','.022')))); c.data.sensor_width=36*w/h/1.3333

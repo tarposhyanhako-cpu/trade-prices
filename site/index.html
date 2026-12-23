@@ -190,7 +190,7 @@ const T={
  hy:{wait:"Տվյալները բեռնվում են",none_p:"Ապրանք չի գտնվել։ Փորձեք այլ բառ կամ ԱՏԳ ԱԱ ծածկագիր։",trh:"Գինը ժամանակի ընթացքում",trp:"Յուրաքանչյուր կետը նախորդ 12 ամիսների միջին գինն է։",bot:"Մեկ կիլոգրամի գինը հաշվարկված է շշի հետ միասին։",citel:"Հղում",copy:"Պատճենել հղումը",done:"Պատճենվեց",missl:"Դեռ չհրապարակված",cw:"Գին",cv:"Արժեք",
   cite:(b,x,u)=>`Productica (${b.slice(0,4)})։ «Արտահանման և ներմուծման գներ, Հայաստան»։ ${x}։ ${u}`,fail:"Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։",brand:"Արտահանման և ներմուծման գներ, Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
   avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
-  value:"Արժեք, $",qty:"Քաշ, կգ",country:"Երկիր",price:"$/կգ",share:"Բաժին",
+  value:"Արժեք, $",qty:"Քաշ, կգ",qtyt:"Քաշ, տոննա",country:"Երկիր",price:"$/կգ",share:"Բաժին",
   p3:"3 ամիս",p6:"6 ամիս",p9:"9 ամիս",p12:"12 ամիս",pytd:"Տարեսկզբից",pall:"Բոլորը",endm:"Վերջին ամիսը",cmp:"Համեմատել",cmp0:"Չհամեմատել",cmp1:"1 տարի առաջվա նույն ամիսների հետ",cmp2:"2 տարի առաջվա նույն ամիսների հետ",chgcol:"Արժեքի փոփոխ.",chgs:"և փոփոխ.",newm:"նոր",nocmp:"Այդքան վաղ տվյալներ չկան, համեմատել հնարավոր չէ։",gapc:(a,b)=>`ՄԱԿ-ը դեռ չունի ${a}-ի տվյալները։ Արդար համեմատության համար ${b}-ն էլ հանված է։`,only:(m)=>`Այս ժամանակահատվածում առևտուր եղել է միայն՝ ${m}։`,onlyn:(n,k)=>`Առևտուր եղել է ${k} ամսից միայն ${n}-ում։`,outliers:"Առանց ծայրահեղ գների",more_f:"Այլ ընտրանքներ",crumb:["Գլխավոր","Գործիքներ"],dlh:"Ներբեռնել տվյալները",dlb:"Ներբեռնել (Excel)",ct_hint:"Ընտրեք երկիրը՝ տեսնելու առևտրի արժեքն ըստ տարիների կամ ամիսների։",lead:"Միջին գները, որոնք Հայաստանը ստանում է արտահանման և վճարում ներմուծման համար՝ ըստ ապրանքների և գործընկեր երկրների։",cap_X:n=>`Գույնը ցույց է տալիս մեկ կիլոգրամի միջին գինը։ Գծերը տանում են դեպի արտահանման ${n>8?'ութ խոշորագույն ':''}երկրները․ որքան հաստ է գիծը, այնքան մեծ է արժեքը։`,cap_M:n=>`Գույնը ցույց է տալիս մեկ կիլոգրամի միջին գինը։ Գծերը տանում են դեպի ներմուծման ${n>8?'ութ խոշորագույն ':''}երկրները․ որքան հաստ է գիծը, այնքան մեծ է արժեքը։`,twof:"Քարտեզը տեղաշարժեք երկու մատով։",am:"Հայաստան",top_X:"Ամենամեծ արտահանումը",top_M:"Ամենամեծ ներմուծումը",zin:"Մեծացնել",zout:"Փոքրացնել",zfit:"Վերականգնել քարտեզը",mapT:(p,m)=>`Քարտեզ՝ ${p}, ${m}`,
   period:"Ժամանակահատված",from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
   k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` (×${k})`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
@@ -204,7 +204,7 @@ const T={
  en:{wait:"Loading the data",none_p:"No product found. Try another word or an HS code.",trh:"Price over time",trp:"Each point is the average price over the 12 months before it.",bot:"The price per kilogram counts the weight of the bottle.",citel:"How to cite",copy:"Copy the citation",done:"Copied",missl:"Not published yet",cw:"Price",cv:"Value",
   cite:(b,x,u)=>`Productica (${b.slice(0,4)}). Export and Import Price Monitor: ${x}. ${u}`,fail:"The data did not load. Check your internet connection and reload the page.",brand:"Export and Import Price Monitor",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
-  value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
+  value:"Value, $",qty:"Weight, kg",qtyt:"Weight, tonnes",country:"Country",price:"$/kg",share:"Share",
   p3:"3 months",p6:"6 months",p9:"9 months",p12:"12 months",pytd:"Since January",pall:"All",endm:"Last month",cmp:"Compare",cmp0:"Do not compare",cmp1:"Same months 1 year earlier",cmp2:"Same months 2 years earlier",chgcol:"Change in value",chgs:"and its change",newm:"new",nocmp:"No data that far back, so no comparison.",gapc:(a,b)=>`The UN has no data yet for ${a}. For a fair comparison, ${b} is left out too.`,only:(m)=>`In this period there was trade only in ${m}.`,onlyn:(n,k)=>`There was trade in only ${n} of ${k} months.`,outliers:"Without extreme prices",more_f:"More options",crumb:["Home","Tools"],dlh:"Download the data",dlb:"Download (Excel)",ct_hint:"Choose a country to see its price and value by year or by month.",lead:"The average prices Armenia receives for its exports and pays for its imports, for every traded product and partner country.",cap_X:n=>`Colour shows the average price per kilogram. Lines lead to the ${n>8?'eight largest ':''}destinations: the thicker the line, the larger the value.`,cap_M:n=>`Colour shows the average price per kilogram. Lines lead to the ${n>8?'eight largest ':''}countries of origin: the thicker the line, the larger the value.`,twof:"Use two fingers to move the map.",am:"Armenia",top_X:"Largest exports",top_M:"Largest imports",zin:"Zoom in",zout:"Zoom out",zfit:"Reset the map",mapT:(p,m)=>`World map: ${m} of ${p} by partner country. The same figures are in the table below.`,
   period:"Period",from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
   k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` (×${k})`,none:"All",below:x=>`Without < ${x}/month`,
@@ -376,7 +376,8 @@ function render(fit){
   const onlyTxt=tm.length&&tm.length<avail?(tm.length<=4?t('only')(tm.map(mname).join(', ')):t('onlyn')(tm.length,avail)):'';
   const gapTxt=miss.length?(cmpY&&dropN.length?t('gapc')(miss.join(', '),dropN.filter(x=>!miss.includes(x)).join(', ')):t('gap')(miss.join(', '))):'';
   const C=RC?RC.tot:null;
-  const $en=L==='en',fact=(v,lab,cv,m)=>`<div><b>${m&&$en?'$':''}${t('vfmt')(v)}</b><span>${lab}</span>${C?`<span class="was">${pyr()}${$en?':':'՝'} ${m&&$en?'$':''}${t('vfmt')(cv)}&ensp;${chg(v,cv)}</span>`:''}</div>`;
+  const $en=L==='en',fact=(v,lab,cv,m,f=t('vfmt'))=>`<div><b>${m&&$en?'$':''}${f(v)}</b><span>${lab}</span>${C?`<span class="was">${pyr()}${$en?':':'՝'} ${m&&$en?'$':''}${f(cv)}&ensp;${chg(v,cv)}</span>`:''}</div>`,
+    ton=!isE()&&tot.kg>=1e4,wf=isE()?t('vfmt'):ton?x=>nf(x/1e3,{maximumFractionDigits:tot.kg<1e5?1:0}):x=>nf(Math.round(x));   // heavy goods in tonnes, light ones in kilograms
   // spirits are counted in litres of pure alcohol and drinks are weighed in the bottle, so a price per litre is left out for the first and explained for the second
   const lit=/^22(03|04|05|06)/.test(rec.hs),second=tot.pq&&!/^220[78]/.test(rec.hs)?`<div class="cmpline"><b>${money(tot.pq,uname)}</b>${lit?($en?'. ':'։ ')+t('bot'):''}</div>`:'';
   $('answer').innerHTML=`<div>
@@ -384,7 +385,7 @@ function render(fit){
       <div class="plabel">${t('avg_'+flow)}, <span class="nw">${mname(from)} – ${mname(to)}</span></div>
       ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${money(C.pkg)}</b></div>`:''}${second}
       ${noC&&cmpAsked?`<div class="gapn">${t('nocmp')}</div>`:''}</div>
-      <div class="pf">${fact(tot.v,$en?'Value':t('value'),C&&C.v,1)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
+      <div class="pf">${fact(tot.v,$en?'Value':t('value'),C&&C.v,1)}${fact(tot.kg,t(ton?'qtyt':'qty'),C&&C.kg,0,wf)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);$('mapT').textContent=t('mapT')(prodName(rec),t('avg_'+flow));
   if(svg)drawMap(fit);
   drawTrend();drawTable();
