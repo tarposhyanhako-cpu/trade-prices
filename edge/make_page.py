@@ -3,7 +3,8 @@
   python3 edge/make_page.py             draw the page again from the published CSV and edge/summary.json
   python3 edge/make_page.py <out dir>   first take over a new calculation of edge/compute.py, then draw the page
 
-The chart is drawn twice, for a wide screen and for a phone: labels keep one size and never run into each other.
+The chart is drawn twice, for a wide screen and for a phone. The page's script stretches the one on screen to the width
+it has (data-s says how far each point moves), so letters are 16 px at every width.
 Labels are placed by hand below (WIDE, PHONE). After new data, look at the page and move the ones that collide.
 """
 import csv, html, json, math, os, shutil, sys
@@ -73,34 +74,38 @@ MAX = P[0]["v"]
 # hs code: (dx, dy, text-anchor, line 1, line 2), counted from the centre of the circle
 WIDE = {
  "711319": (-34, 6, "end", "Gold jewellery"), "240411": (-22, 27, "start", "Heated tobacco sticks"), "711590": (2, -46, "start", "Other articles of", "precious metal"),
- "842191": (12, -29, "start", "Parts of", "centrifuges"), "900140": (88, -12, "end", "Glass spectacle lenses"), "260300": (31, 9, "start", "Copper", "ore"),
+ "842191": (2, -32, "start", "Parts of", "centrifuges"), "900140": (88, -12, "end", "Glass spectacle lenses"), "260300": (31, 9, "start", "Copper", "ore"),
  "240220": (-28, -8, "end", "Cigarettes"), "220820": (29, 6, "start", "Brandy"), "720270": (-28, 6, "end", "Ferro-molybdenum"), "261390": (0, -24, "middle", "Molybdenum ore"),
- "261690": (20, 6, "start", "Precious-metal ore"), "760711": (-21, 6, "end", "Aluminium foil"), "271600": (-20, 6, "end", "Electricity"),
+ "261690": (20, 6, "start", "Precious-metal ore"), "760711": (19, 0, "start", "Aluminium", "foil"), "271600": (-20, 6, "end", "Electricity"),
 }
 PHONE = {
  "711319": (0, 6, "middle", "1"), "240411": (10, 9, "start", "2"), "711590": (10, 1, "start", "3"), "842191": (9, 6, "start", "4"), "900140": (6, -7, "start", "5"),
- "260300": (-24, 51, "start", "Copper ore"), "240220": (0, -25, "middle", "Cigarettes"), "220820": (0, 37, "middle", "Brandy"), "261390": (-14, -21, "middle", "Molybdenum ore"),
+ "260300": (0, 55, "middle", "Copper", "ore"), "240220": (0, -25, "middle", "Cigarettes"), "220820": (0, 37, "middle", "Brandy"), "261390": (-24, -21, "middle", "Molybdenum ore"),
  "760711": (0, 30, "middle", "Aluminium", "foil"), "271600": (-15, 6, "end", "Electricity"),
 }
+
+LEADS = {"260300"}      # on the phone chart a short line joins this label to its circle
 
 
 def chart(cls, W, H, L, R, T, B, rmax, labels, wide):
     X = lambda v: L + (v - X0) / (X1 - X0) * (W - L - R)
     Y = lambda v: T + (Y1 - v) / (Y1 - Y0) * (H - T - B)
     rad = lambda v: max(4, rmax * math.sqrt(v / MAX))
-    g = [f'<svg class="ed-ch {cls}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{cls}-t {cls}-d"><title id="{cls}-t">Armenia’s strong exports by complexity and world demand</title>'
+    part = lambda **a: ' data-s="' + " ".join(f"{k}:{v:.1f}" for k, v in a.items()) + '"'      # attribute: its distance from the left edge of the plot
+    full, zero = W - L - R, X(0) - L
+    g = [f'<svg class="ed-ch {cls}" viewBox="0 0 {W} {H}" data-w="{full}" role="img" aria-labelledby="{cls}-t {cls}-d"><title id="{cls}-t">Armenia’s strong exports by complexity and world demand</title>'
          f'<desc id="{cls}-d">{len(P)} products. {word(len(edge)).capitalize()} pass all four tests: {E(", ".join(d["name"] for d in edge))}. The two tables below give the values.</desc>',
-         f'<rect class="ed-q" x="{X(0):.0f}" y="{Y(Y1):.0f}" width="{X(X1) - X(0):.0f}" height="{Y(0) - Y(Y1):.0f}"/>']
+         f'<rect class="ed-q" x="{X(0):.1f}" y="{Y(Y1):.0f}" width="{full - zero:.1f}" height="{Y(0) - Y(Y1):.0f}"{part(x=zero, width=full - zero)}/>']
     for k in range(-3, 4):
         v = k * .2
-        g.append(f'<line class="{"ed-z" if k == 0 else "ed-g"}" x1="{L}" x2="{W - R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}"/><text x="{L - 8}" y="{Y(v) + 6:.0f}" text-anchor="end">{sg(v * 100, 0) + "%" if k else "0%"}</text>')
-    g.append(f'<line class="ed-z" x1="{X(0):.0f}" x2="{X(0):.0f}" y1="{T}" y2="{H - B}"/>')
+        g.append(f'<line class="{"ed-z" if k == 0 else "ed-g"}" x1="{L}" x2="{W - R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}"{part(x2=full)}/><text x="{L - 8}" y="{Y(v) + 6:.0f}" text-anchor="end">{sg(v * 100, 0) + "%" if k else "0%"}</text>')
+    g.append(f'<line class="ed-z" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{T}" y2="{H - B}"{part(x1=zero, x2=zero)}/>')
     for v in (-2, -1, 0, 1):
-        g.append(f'<text x="{X(v):.0f}" y="{H - B + 24}" text-anchor="middle">{sg(v, 0) if v else "0"}</text>')
+        g.append(f'<text x="{X(v):.1f}" y="{H - B + 24}" text-anchor="middle"{part(x=X(v) - L)}>{sg(v, 0) if v else "0"}</text>')
     g.append(f'<text class="b" x="0" y="16">Change in world imports, 2022 to 2024</text>')
-    g.append(f'<text class="b" x="{L}" y="{H - 6}">Less complex</text><text class="b" x="{W - R}" y="{H - 6}" text-anchor="end">More complex</text>')
+    g.append(f'<text class="b" x="{L}" y="{H - 6}">Less complex</text><text class="b" x="{W - R}" y="{H - 6}" text-anchor="end"{part(x=full)}>More complex</text>')
     if wide:
-        g.append(f'<text class="b" x="{X(0) + 14:.0f}" y="{T + 26}">Complex, in growing demand</text>')
+        g.append('<text class="b">' + "".join(f'<tspan x="{X(0) + 14:.1f}" y="{T + 26 + 21 * j}"{part(x=zero)}>{t}</tspan>' for j, t in enumerate(("Complex,", "in growing demand"))) + "</text>")
         # how large a circle is
         bx, by = X(-2.42) + rmax, Y(-.56)
         for v in (500e6, 50e6):
@@ -108,34 +113,41 @@ def chart(cls, W, H, L, R, T, B, rmax, labels, wide):
             g.append(f'<circle class="ed-k" cx="{bx:.0f}" cy="{by - r:.1f}" r="{r:.1f}"/><line class="ed-kl" x1="{bx:.0f}" x2="{bx + rmax + 14:.0f}" y1="{by - 2 * r:.1f}" y2="{by - 2 * r:.1f}"/>'
                      f'<text x="{bx + rmax + 20:.0f}" y="{by - 2 * r + 6:.1f}">${v / 1e6:.0f} million</text>')
     for i, d in enumerate(P):
-        g.append(f'<circle class="{"ed-e" if d["tests"] == 4 else "ed-o"}" data-i="{i}" cx="{X(d["x"]):.1f}" cy="{Y(d["y"]):.1f}" r="{rad(d["v"]):.1f}"/>')
+        g.append(f'<circle class="{"ed-e" if d["tests"] == 4 else "ed-o"}" data-i="{i}" cx="{X(d["x"]):.1f}" cy="{Y(d["y"]):.1f}" r="{rad(d["v"]):.1f}"{part(cx=X(d["x"]) - L)}/>')
     for d in P:
         if d["hs"] in labels:
             dx, dy, anchor, *lines = labels[d["hs"]]
+            if not wide and d["hs"] in LEADS:
+                x, y = X(d["x"]), Y(d["y"])
+                g.append(f'<line class="ed-kl" x1="{x:.1f}" x2="{x:.1f}" y1="{y + rad(d["v"]) + 2:.0f}" y2="{y + dy - 15:.0f}"{part(x1=x - L, x2=x - L)}/>')
             c = ("on" if d["hs"] == "711319" and not wide else "e") if d["tests"] == 4 else "l"
             g.append(f'<text class="{c}" text-anchor="{anchor}">' + "".join(
-                f'<tspan x="{X(d["x"]) + dx:.0f}" y="{Y(d["y"]) + dy + 20 * j:.0f}">{E(t)}</tspan>' for j, t in enumerate(lines)) + "</text>")
+                f'<tspan x="{X(d["x"]) + dx:.1f}" y="{Y(d["y"]) + dy + 20 * j:.0f}"{part(x=X(d["x"]) - L)}>{E(t)}</tspan>' for j, t in enumerate(lines)) + "</text>")
     return "".join(g) + "</svg>"
 
 
 missed = lambda d: "" if d["tests"] == 4 else "Not complex" if not d["complex"] else "World demand fell" if not d["growing"] else "Many rivals"
 
 
+HEADS = ["Exports, $ million a year", "World rank", "Share of world exports", "Countries that specialise", "Complexity", "World imports, 2022 to 2024"]
+
+
 def rows(ds, last=False):
     out = []
-    for d in ds:
-        b = lambda ok, t: f'<td class="n">{t if ok else "<b>" + t + "</b>"}</td>'
-        out.append(f'<tr><th scope="row">{E(d["name"])}<span>HS {d["hs"][:4]}.{d["hs"][4:]}</span></th>' + (f"<td>{missed(d)}</td>" if last else "")
-                   + f'<td class="n">{mio(d["v"])}</td><td class="n">{d["rank"]}</td><td class="n">{d["share"] * 100:.1f}%</td>'
-                   + b(d["few"], str(d["n"])) + b(d["complex"], sg(d["x"], 2)) + b(d["growing"], pct(d["y"])) + "</tr>")
+    for k, d in enumerate(ds):
+        vals = [(True, mio(d["v"])), (True, str(d["rank"])), (True, f'{d["share"] * 100:.1f}%'), (d["few"], str(d["n"])), (d["complex"], sg(d["x"], 2)), (d["growing"], pct(d["y"]))]
+        out.append(f'<tr role="row"{" hidden" if last and k >= FEW else ""}><th role="rowheader" scope="row">{E(d["name"])}<span>HS {d["hs"][:4]}.{d["hs"][4:]}</span></th>' + (f'<td role="cell">{missed(d)}</td>' if last else "")
+                   + "".join(f'<td class="n" role="cell" data-h="{h}">{t if ok else "<b>" + t + "</b>"}</td>' for h, (ok, t) in zip(HEADS, vals)) + "</tr>")
     return "\n".join(out)
 
 
+FEW = 10      # rows of the second table before "Show all"
+
+
 def table(ds, caption, last=False):
-    return (f'<div class="tw ed-tw" tabindex="0" role="region" aria-label="{caption}"><table class="tbl ed-t"><thead><tr><th scope="col">Product</th>' + ('<th scope="col">Test missed</th>' if last else "")
-            + '<th class="n" scope="col">Exports, $ million a year</th><th class="n" scope="col">World rank</th><th class="n" scope="col">Share of world exports</th>'
-              '<th class="n" scope="col">Countries that specialise</th><th class="n" scope="col">Complexity</th><th class="n" scope="col">World imports, 2022 to 2024</th></tr></thead>'
-            + f"<tbody>\n{rows(ds, last)}\n</tbody></table></div>")
+    return (f'<table class="tbl ed-t {"ed-near" if last else "ed-all"}" role="table" aria-label="{caption}"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Product</th>' + ('<th role="columnheader" scope="col">Test missed</th>' if last else "")
+            + "".join(f'<th class="n" role="columnheader" scope="col">{h}</th>' for h in HEADS) + "</tr></thead>"
+            + f'<tbody role="rowgroup">\n{rows(ds, last)}\n</tbody></table>')
 
 
 data = [[d["name"], mio(d["v"]), pct(d["y"]), sg(d["x"], 2), d["n"]] for d in P]
@@ -143,22 +155,22 @@ total = sum(d["v"] for d in edge) / 1e6
 page = f'''<!-- title: Armenia’s Export Edge
 description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica’s calculation from UN Comtrade data, 2022–2024.
 css: tool -->
-<section class="ph">
+<section class="ph ph-tool">
   {{{{art:edge}}}}
   <div class="in">
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{{{root}}}}">Home</a> <span aria-hidden="true">›</span> <a href="{{{{root}}}}tools/">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Armenia&rsquo;s Export Edge</span></nav>
     <h1>Armenia&rsquo;s Export Edge</h1>
-    <p class="intro">A country competes best where it makes what few others can, in products the world wants more of. This indicator finds the goods where Armenia already holds that position, and those one step away from it.</p>
+    <p class="intro">A country competes best where it makes what few others can, in products the world wants more of. This indicator finds the goods where Armenia already holds that position, and those one test away from it.</p>
+    <p class="acts"><a class="zb" href="armenia-export-edge.csv" download="productica-armenia-export-edge.csv">Download (CSV)</a><a class="zb zb-2" href="#method">How we measure it</a></p>
   </div>
 </section>
 
 <section class="sec">
   <div class="in">
-    <div class="sh"><h2>Where Armenia&rsquo;s strong exports sit</h2></div>
+    <div class="sh"><h2>Where Armenia&rsquo;s strong exports sit</h2><p>A product has an edge when it passes four tests: Armenia specialises in it, it is complex, world demand for it is growing, and no more than 20 countries specialise in it.</p></div>
     <div class="xp">
       <div class="xp-l">
-        <p>Each circle is a product Armenia exports more of than its size in world trade would suggest. Its size shows the value of Armenia&rsquo;s exports. Products in the shaded corner are complex and in growing demand; violet circles are also made by 20 countries or fewer.</p>
-        <div>
+        <div class="wide">
           <h3>{word(len(edge)).capitalize()} of {len(P)} products have an edge</h3>
           <ol class="ed-l" id="edl">
 {"".join(f'            <li data-i="{P.index(d)}"><i>{NUM[d["hs"]]}</i><span>{E(d["name"])}</span><b>${mio(d["v"])}m</b></li>' + chr(10) for d in edge)}          </ol>
@@ -166,7 +178,9 @@ css: tool -->
         </div>
       </div>
       <figure class="xp-r ed-fig">
-        <div class="ch" id="edc">{chart("ed-w", 820, 640, 58, 6, 34, 66, 27, WIDE, True)}{chart("ed-m", 360, 560, 51, 4, 34, 62, 20, PHONE, False)}</div>
+        <h3>{len(P)} products by complexity and world demand</h3>
+        <p class="sub">Each circle is a product Armenia specialises in. The larger the circle, the larger the exports. Violet circles pass all four tests.</p>
+        <div class="ch" id="edc">{chart("ed-w", 820, 640, 58, 6, 34, 66, 27, WIDE, True)}{chart("ed-m", 360, 560, 56, 4, 34, 62, 20, PHONE, False)}</div>
         <figcaption class="src">Source: Productica calculation from UN Comtrade, exports and imports of {S["n_countries_pci"]} countries, {len(P)} products. Complexity follows the method of the Atlas of Economic Complexity, at the 4-digit product level; 0 is the world average.</figcaption>
       </figure>
     </div>
@@ -182,13 +196,13 @@ css: tool -->
 
 <section class="sec">
   <div class="in">
-    <div class="sh"><h2>One test away</h2><p>They pass three of the four tests. The value that falls short is in bold.</p></div>
+    <div class="sh"><h2>One test away</h2><p>They pass three of the four tests.<span class="ed-b"> The value that falls short is in bold.</span></p></div>
     {table(near, "Products one test away", True)}
-    <p class="acts"><a class="btn-sq" href="armenia-export-edge.csv" download>Download all products (CSV)</a></p>
+    <p class="acts"><button type="button" class="zb zb-2" id="edm">Show all {len(near)}</button></p>
   </div>
 </section>
 
-<section class="sec paper">
+<section class="sec paper" id="method">
   <div class="in two">
     <div class="sh"><h2>How we measure it</h2></div>
     <div class="two-b">
@@ -200,14 +214,25 @@ css: tool -->
       <dt>Few countries compete</dt><dd>No more than 20 countries specialise in it.</dd>
     </dl>
     <p>Goods that Armenia also imports in amounts of half its exports or more are treated as re-exports and left out, because most of their value is made elsewhere. This removes gold bullion, diamonds, phones, cars and television sets.</p>
-    <p class="note">Source: UN Comtrade, annual trade by product (HS) of all reporting countries, 2022 to 2024, as reported by exporters. Countries with total exports under $1 billion are left out of the complexity calculation.</p>
+    <p>Countries with total exports under $1 billion are left out of the complexity calculation.</p>
+    <dl class="facts ed-facts">
+      <dt>Source</dt><dd>UN Comtrade, annual trade by product (HS) of all reporting countries, {S["years"][0]} to {S["years"][-1]}, as reported by exporters</dd>
+      <dt>How to cite</dt><dd id="edcite">Productica (2026). Armenia&rsquo;s Export Edge, {S["years"][0]}&ndash;{S["years"][-1]}. https://productica.org/tools/edge/</dd>
+    </dl>
+    <p class="acts"><button type="button" class="zb zb-2" id="edc2">Copy the citation</button></p>
     </div>
   </div>
 </section>
 <script>
-(function(){{   // the name and values of the circle under the pointer
+(function(){{   // the chart takes the width it has, with letters of one size; the name and values of the circle under the pointer
   var D={json.dumps(data, ensure_ascii=False, separators=(",", ":"))};
   var box=document.getElementById('edc'),list=document.getElementById('edl'),tip=document.createElement('div'),cur=null;tip.className='tip';box.appendChild(tip);
+  function fit(){{var W=Math.round(box.clientWidth);box.classList.toggle('ed-slim',W<660);
+    [].forEach.call(box.querySelectorAll('svg'),function(s){{if(!s.getClientRects().length)return;
+      var b=s._b||(s._b=s.getAttribute('viewBox').split(' ').map(Number)),w=+s.dataset.w,k=(W-b[2]+w)/w;s.setAttribute('viewBox','0 0 '+W+' '+b[3]);
+      s.querySelectorAll('[data-s]').forEach(function(e){{var o=e._o||(e._o=e.dataset.s.split(' ').map(function(p){{p=p.split(':');return [p[0],+e.getAttribute(p[0]),+p[1]]}}));
+        o.forEach(function(p){{e.setAttribute(p[0],(p[1]+p[2]*(k-1)).toFixed(1))}})}})}})}}
+  var last=0;new ResizeObserver(function(){{var w=box.clientWidth;if(w&&w!==last){{last=w;off();fit()}}}}).observe(box);
   function off(){{tip.style.display='none';box.querySelectorAll('.at').forEach(function(c){{c.classList.remove('at')}});cur=null}}
   function show(i){{
     if(i===cur)return;off();cur=i;var d=D[i],svg=[].filter.call(box.querySelectorAll('svg'),function(s){{return s.getClientRects().length}})[0],c=svg.querySelector('[data-i="'+i+'"]');
@@ -217,10 +242,14 @@ css: tool -->
     if(l+w>b.width)l=x-w-12;if(l<0){{l=Math.max(0,Math.min(b.width-w,x+r.width/2-w/2));y=y>h+12?y-h-12:y+r.height+12}}else y=Math.max(0,Math.min(b.height-h,y+r.height/2-h/2));
     tip.style.left=l+'px';tip.style.top=y+'px'}}
   function at(e){{var best=null,bd=18;box.querySelectorAll('svg').forEach(function(s){{if(!s.getClientRects().length)return;s.querySelectorAll('[data-i]').forEach(function(c){{
-    var r=c.getBoundingClientRect(),q=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)-r.width/2;if(q<bd||(q<=0&&bd<=0&&r.width<best[1])){{bd=q;best=[+c.dataset.i,r.width]}}}})}});best?show(best[0]):off()}}
+    var r=c.getBoundingClientRect(),q=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)-r.width/2;if(q<bd||(q<=0&&bd<=0&&r.width<best[1])){{bd=q;best=[+c.dataset.i,r.width]}}}})}});box.classList.toggle('on',!!best);best?show(best[0]):off()}}
   box.addEventListener('pointermove',at);box.addEventListener('pointerdown',at);box.addEventListener('pointerleave',function(e){{if(e.pointerType==='mouse')off()}});
   document.addEventListener('pointerdown',function(e){{if(!box.contains(e.target)&&!list.contains(e.target))off()}});
   list.addEventListener('pointerover',function(e){{var l=e.target.closest('li');if(l)show(+l.dataset.i)}});list.addEventListener('pointerleave',off);
+  var more=document.getElementById('edm'),rest=[].slice.call(document.querySelectorAll('.ed-near tr[hidden]')),all=more.textContent;
+  more.addEventListener('click',function(){{var open=rest[0].hidden;rest.forEach(function(t){{t.hidden=!open}});more.textContent=open?'Show fewer':all;if(!open)document.querySelector('.ed-near').scrollIntoView({{block:'start'}})}});
+  var cp=document.getElementById('edc2');cp.addEventListener('click',function(){{var x=document.getElementById('edcite'),done=function(){{cp.textContent='Copied';setTimeout(function(){{cp.textContent='Copy the citation'}},2200)}},mark=function(){{var g=getSelection(),q=document.createRange();q.selectNodeContents(x);g.removeAllRanges();g.addRange(q)}};
+    if(navigator.clipboard)navigator.clipboard.writeText(x.textContent).then(done,mark);else mark()}});
 }})();
 </script>
 '''

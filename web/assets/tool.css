@@ -2,15 +2,16 @@
    Loaded after site.css; only what site.css does not have: switches, the explorer, charts, tables of values. */
 
 /* language switch, on the line of the breadcrumb */
-.ph-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:20px}
-.ph-bar .crumb{margin:0}
+.ph-bar{position:relative;margin-bottom:20px}
+.ph-bar .crumb{margin:0;padding-right:140px}
 @media (max-width:620px){.ph-bar .crumb [aria-current],.ph-bar .crumb span:has(+[aria-current]){display:none}}   /* the title says it */
-.lang{display:inline-flex;flex:none;border:1.5px solid #fff;border-radius:var(--r);padding:2px}
+.lang{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;border:1.5px solid #fff;border-radius:var(--r);padding:2px}
 .lang button{min-width:58px;min-height:40px;padding:0 12px;border:0;border-radius:7px;background:none;color:#fff;font:600 16px/1 var(--sans);cursor:pointer;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
 .lang button:hover{color:var(--violet-l)}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.ph .facts{margin:32px 0 0;gap:4px 20px}
-.ph .facts+.acts{margin-top:28px}
+.ph .when{margin:20px 0 0;font-size:17px}
+.ph-tool .acts{margin-top:28px}
+@media (max-width:620px){.ph-tool .more{display:none}}   /* a phone shares by itself, and the citation stands at the end of the page */
 .cite{max-width:640px;margin:20px 0 0;padding:16px 20px;border:1.5px solid #fff;border-radius:var(--r);font-size:17px;line-height:1.5}
 .fail{font-size:var(--lead);max-width:34em}
 .cite{display:flex;align-items:center;justify-content:space-between;gap:14px 24px}
@@ -45,11 +46,12 @@
 .ctry li{display:grid;grid-template-columns:22px minmax(0,1fr) auto 44px;gap:12px;align-items:center;min-height:54px;border-bottom:1px solid var(--rule);font-weight:600}
 .ctry i{height:4px;border-radius:2px}
 .ctry b{font-variant-numeric:tabular-nums}
+.ctry .yr{min-height:40px}.ctry .yr span:first-child{grid-column:1/3}
 .ctry .x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r);background:none;font:400 24px/1 var(--sans);cursor:pointer}
 .ctry .x:hover{background:var(--ink);color:#fff}
 
 /* charts (the places keep their height while the data file is on its way) */
-#line{min-height:440px}#spr{min-height:360px}#chips{min-height:218px}.num b{min-height:1em}
+#line{min-height:440px}#spr{min-height:360px}#chips{min-height:258px}.num b{min-height:1em}
 @media (max-width:640px){#line{min-height:300px}#spr{min-height:260px}}
 .ch{position:relative;touch-action:pan-y}
 .ch svg{display:block;width:100%;height:auto;overflow:visible}
@@ -102,7 +104,6 @@
 
 @media (max-width:1080px){.xp{grid-template-columns:minmax(0,1fr)}.xp-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--g);align-items:start}.xp-l>*+*{margin-top:0}.xp-l>.wide{grid-column:1/-1}}
 @media (max-width:700px){.xp-l{display:block}.xp-l>*+*{margin-top:24px}
-  .ph-bar{align-items:flex-start}
   .br{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}.br .bt{grid-column:1/-1;grid-row:2}
   .seg:not(.seg-v){display:flex}.seg:not(.seg-v) button{flex:1 1 auto;padding:0 10px}
   .pick{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--rl) var(--rl) 0 0}
@@ -128,13 +129,26 @@
 .ed-l li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--rule);font-weight:600;line-height:1.35}
 .ed-l i{width:16px;height:16px;border-radius:50%;background:var(--violet);font-size:0}
 .ed-l b{font-variant-numeric:tabular-nums}
-.ed-t th[scope=row]{font-variant-numeric:normal;border-bottom:1px solid var(--rule);min-width:270px;vertical-align:top}.ed-t th[scope=row] span{display:block;font-weight:400}
-.ed-t thead th.n{white-space:normal;min-width:112px;padding-left:24px}.ed-t td{white-space:nowrap}
+.ed-fig h3{margin:0 0 6px}.ed-fig .sub{margin-bottom:24px;max-width:640px}
+#edc{cursor:default}#edc.on{cursor:pointer}
+.ed-t th[scope=row]{font-variant-numeric:normal;border-bottom:1px solid var(--rule);width:24%;vertical-align:top}.ed-t th[scope=row] span{display:block;font-weight:400}
+.ed-t thead th.n{white-space:normal;padding-left:24px}.ed-t td{white-space:nowrap}
+.ed-near th[scope=row]{width:22%}
 .ed-dl{margin:32px 0;border-top:1px solid var(--rule)}
 .ed-dl dt{font:500 24px/1.25 var(--serif);padding-top:20px}
 .ed-dl dd{margin:8px 0 0;padding-bottom:20px;border-bottom:1px solid var(--rule)}
-@media (max-width:1100px){.ed-t th:first-child{position:sticky;left:0;z-index:1;background:var(--bg);box-shadow:1px 0 0 var(--rule)}.paper .ed-t th:first-child{background:var(--paper)}}
+@media (max-width:1100px){.ed-t{font-size:16px}.ed-t thead th.n,.ed-t .n{padding-left:16px}}
+/* up to 900 px a table of eight columns no longer fits: the five products list their values, the longer list keeps three columns */
+@media (max-width:900px){.ed-t th[scope=row],.ed-near th[scope=row]{width:auto}
+  .ed-all,.ed-all tbody{display:block}.ed-all thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ed-all tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:20px 0;border-top:1px solid var(--rule);font-size:17px}
+  .ed-all tbody tr:last-child{border-bottom:1px solid var(--rule)}
+  .ed-all th[scope=row]{grid-column:1/-1;padding:0 0 10px;border:0;font-size:18px}.ed-all th[scope=row] span{font-size:17px}
+  .ed-all td.n{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding:5px 0;border:0;white-space:normal;text-align:left}
+  .ed-all td.n::before{content:attr(data-h)}
+  .ed-near tr>*:nth-child(n+4),.ed-b{display:none}}
 @media (max-width:700px){.ch svg.ed-w{display:none}.ch svg.ed-m{display:block}
   .ed-ch .l,.ed-ch .e{font-size:16px}
   .ed-l li{grid-template-columns:26px minmax(0,1fr) auto}.ed-l i{display:grid;place-items:center;width:26px;height:26px;color:#fff;font:700 16px/1 var(--sans)}
-  .ed-t th[scope=row],.ed-t thead th:first-child{min-width:148px;max-width:148px;padding-right:10px}.ed-t thead th.n{min-width:128px;padding-left:16px}}
+  .ed-t th[scope=row],.ed-t thead th:first-child{padding-right:10px}.ed-near{table-layout:fixed}.ed-near th[scope=row]{width:auto}.ed-near thead th:nth-child(2){width:33%}.ed-near thead th:nth-child(3){width:23%}
+  .ed-near thead th.n,.ed-near .n{padding-left:0}.ed-near td{white-space:normal;padding-right:10px}.ed-near td.n{white-space:nowrap;padding-right:0}}
