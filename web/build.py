@@ -367,7 +367,7 @@ def art_band(root, name):
     """The picture of a page's title band: one wide scene with the page's object on the right. Phones get the square-cut version.
     All of them come from web/art-src (one landscape, one light, one colour ramp)."""
     a = f"{root}assets/art/{name}"
-    return (f'<picture class="ph-art"><source media="(max-width:860px)" srcset="{a}-tile-1200.webp" width="1200" height="900">'
+    return (f'<picture class="ph-art"><source media="(max-width:620px)" srcset="{a}-tile-1200.webp" width="1200" height="900">'
             f'<img src="{a}-band-1920.webp" srcset="{a}-band-1920.webp 1920w, {a}-band-2880.webp 2880w" sizes="1920px" '
             f'width="2880" height="840" alt="" fetchpriority="high"></picture>')
 
@@ -492,7 +492,7 @@ def footer(root):
     return (
         f'<footer class="ft"><div class="in ft-top">'
         f'<div class="ft-brand">{wordmark("logo-inv").replace("{root}", root or "./")}'
-        f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, fact-based research, data and debate.</p>'
+        f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, <span class="nw">fact-based</span> research, data and debate.</p>'
         f'<a class="zb zb-2 ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
         + lst("Our work", work) + lst("Events and media", media) + lst("Institute", inst) +
         f'<div><p class="ft-h">Contact</p><address class="ft-ad">{mail}<span>Azatutyan Street, 2nd Line</span>'

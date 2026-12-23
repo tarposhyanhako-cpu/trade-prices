@@ -5,7 +5,7 @@ double resolution and scaled down so text stays sharp. One more picture shows th
 landing page. Run every month by .github/workflows/screenshots.yml; it only saves a picture whose content changed.
 
 Run from the repository root:
-  python3 web/screenshots.py [site address, default https://productica.org/] [output folder, default web/assets/tools]
+  python3 web/screenshots.py [site address, default https://productica.org/] [output folder, default web/assets/tools] [names, default all]
 Needs: pip install playwright pillow, and a Chrome or Chromium browser.
 """
 import io, os, sys
@@ -15,15 +15,17 @@ from playwright.sync_api import sync_playwright
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://productica.org/").rstrip("/") + "/"
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "tools")
-SHOTS = {   # picture file: (page in English, height of the window, start the picture at this element instead of the top)
+ONLY = sys.argv[3:]
+SHOTS = {   # picture file: (page in English, height of the window, start the picture at this element instead of the top, so many pixels lower, a phone's width)
     "price-monitor.jpg": ("tools/trade/", 1080, None),   # the landing page: what opens from the Tools page
     "navigator.jpg": ("tools/navigator/", 1080, None),   # the landing page, as above
     "edge.jpg": ("tools/edge/", 1080, None),
     "productivity.jpg": ("productivity/?lang=en", 1080, None),
     "rates.jpg": ("rates/?lang=en", 1080, None),
-    "price-monitor-tool.jpg": ("trade/?lang=en", 1010, ".pm"),   # from the search box to the foot of the map
+    "price-monitor-tool.jpg": ("trade/?lang=en", 1010, ".pm", 20),   # from the search box to the foot of the map
+    "price-monitor-phone.jpg": ("trade/?lang=en", 644, "#answer", -24, 390),   # the price and the map, for readers on a phone
 }
-W = 1440
+WIDE = 1440
 
 
 def same(a, b):
@@ -41,10 +43,13 @@ def main():
     with sync_playwright() as p:
         exe = next((x for x in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser") if os.path.exists(x)), None)
         browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
-        page = browser.new_page(viewport={"width": W, "height": 1080}, device_scale_factor=2, locale="en-GB")
+        page = browser.new_page(viewport={"width": WIDE, "height": 1080}, device_scale_factor=2, locale="en-GB")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        for name, (path, H, start) in SHOTS.items():
+        for name, (path, H, start, *more) in SHOTS.items():
+            if ONLY and name not in ONLY:
+                continue
+            W, k = (more[1], 2) if len(more) > 1 else (WIDE, 1)   # a phone picture keeps its double resolution
             errors.clear()
             try:
                 page.set_viewport_size({"width": W, "height": H})
@@ -53,13 +58,13 @@ def main():
                 page.wait_for_timeout(2500)   # charts and maps finish drawing
                 if start:
                     page.add_style_tag(content="header.hd{display:none!important}")
-                    page.evaluate("s => scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + 20)", start)
+                    page.evaluate("([s, d]) => scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + d)", [start, more[0]])
                     page.wait_for_timeout(500)
                 if errors:
                     raise RuntimeError("page error: " + errors[0][:200])
                 if page.evaluate("document.body.innerText.trim().length") < 200:
                     raise RuntimeError("the page came back almost empty")
-                img = Image.open(io.BytesIO(page.screenshot())).convert("RGB").resize((W, H), Image.LANCZOS)
+                img = Image.open(io.BytesIO(page.screenshot())).convert("RGB").resize((W * k, H * k), Image.LANCZOS)
             except Exception as e:
                 failed.append(f"{name} ({SITE + path}): {e}")
                 continue
