@@ -68,41 +68,52 @@ if trade.count("<head>") != 1:
 trade = trade.replace("<head>", '<head>\n<base href="../">', 1)
 
 
-def with_bar(page, root, home, dark=False, here="tools/"):
-    """Put the site header (logo and menu) at the top of a tool page. The tool keeps its own look:
-    the header sits in a shadow root, so the site's CSS and the tool's CSS do not touch each other.
-    On the tools with a black top block (productivity, rates) the header is black too, as on Bruegel's dataset pages."""
-    if 'id="pq-hd"' in page:
-        return page
+def shadow(root, inner, extra=""):
+    """A piece of the site (header or footer) inside a tool page. It sits in a shadow root, so the site's CSS and the
+    tool's CSS do not touch each other. Its colours and sizes are the first :root block of site.css."""
     css = open(os.path.join(WEB, "assets", "site.css"), encoding="utf-8").read()
     host_vars = re.search(r":root\s*\{[^}]*\}", css).group(0).replace(":root", ":host", 1)
-    extra = (":host{display:block;position:relative;z-index:100;font-family:var(--sans)}"
-             ".dd-link{display:none}")
-    if dark:
-        extra += (".hd{background:#161616;border-bottom:0}.mk-w{fill:#C79BF5}.logo,.wm-n{color:#fff}.wm2 .wm-d{color:#CDCDD1}.mk-r{stroke:#fff}"
-                  ".menu-btn{background:#161616;color:#fff;border-color:#fff}"
-                  "@media (min-width:981px){#nav>ul>li>a,.dd-btn,#nav>ul>li>a[aria-current=page]{color:#fff}#nav>ul>li>a:hover,.dd-btn:hover,.dd-btn.cur,.dd.open .dd-btn{color:#fff}"
-                  "#nav .nav-sup a{color:#fff;border-left-color:#404044}}")
-    hdr = header(root, here).split('<header', 1)[1]
-    fonts = (f'<style>@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
-             f'src:url({root}assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}}'
-             f'@font-face{{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;'
-             f'src:url({root}assets/fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}}'
-             f'@font-face{{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;'
-             f'src:url({root}assets/fonts/inter-latin-wght-normal.woff2) format("woff2")}}'
-             f'@font-face{{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;'
-             f'src:url({root}assets/fonts/newsreader-latin-wght-normal.woff2) format("woff2")}}</style>')
-    bar = (f'{fonts}<div id="pq-hd" lang="en"><template shadowrootmode="open">'
-           f'<link rel="stylesheet" href="{root}assets/site.css"><style>{host_vars}{extra}</style>'
-           f'<div class="js"><header{hdr}</div></template></div>'
-           f'<script src="{root}assets/site.js" defer></script>')
-    if dark:
-        out, n = re.subn(r'<div class="dark">', lambda m: m.group(0) + "\n" + bar, page, count=1)
-    else:
-        out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + bar, page, count=1)
-    if n != 1:
-        fail("a tool page has no place to put the site header in.")
-    return out
+    # The page's own font size does not reach in, and what site.css gives the body is set on the host.
+    base = ":host{display:block;font:400 18px/1.6 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}"
+    return (f'<template shadowrootmode="open"><link rel="stylesheet" href="{root}assets/site.css">'
+            f'<style>{host_vars}{base}{extra}</style><div class="js">{inner}</div></template>')
+
+
+def icons(root):
+    """The browser tab and phone icons, the same on every page."""
+    return (f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n<link rel="icon" href="{root}assets/icon-48.png" sizes="48x48" type="image/png">\n'
+            f'<link rel="apple-touch-icon" href="{root}assets/icon-180.png">\n')
+
+
+def with_bar(page, root, home, here="tools/"):
+    """Put the site header on top of a tool page and the site footer under it.
+    A tool page that uses site.css (productivity, rates, trade) gets them as they are on every other page. A tool with
+    its own CSS (the Navigator) gets them in shadow roots."""
+    if 'rel="icon"' not in page:
+        page = page.replace("</head>", icons(root) + "</head>", 1)
+    if "assets/site.css" in page:
+        if '<header class="hd"' in page:
+            return page
+        out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + f'<div lang="en">{header(root, here)}</div>', page, count=1)
+        if n != 1 or "</body>" not in out:
+            fail("a tool page has no place to put the site header or footer in.")
+        out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/motion.css">\n<script>document.documentElement.classList.add("js")</script>\n'
+                          f'<script src="{root}assets/site.js" defer></script>\n</head>', 1)
+        i = out.rindex("</main>") + len("</main>")
+        return out[:i] + f'\n<div lang="en">{footer(root)}</div>' + out[i:]
+    if 'id="pq-hd"' in page:
+        return page
+    bar = (f'<div id="pq-hd" lang="en">'
+           + shadow(root, header(root, here), ":host{position:relative;z-index:100}.hd{position:relative;background:var(--navy)}.hd-small>.in{height:var(--hh)}")
+           + f'</div><script src="{root}assets/site.js" defer></script>')
+    spot = r'<div class="dark">' if '<div class="dark">' in page else r"<body[^>]*>"
+    out, n = re.subn(spot, lambda m: m.group(0) + "\n" + bar, page, count=1)
+    if n != 1 or "</body>" not in out:
+        fail("a tool page has no place to put the site header or footer in.")
+    out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/fonts.css">\n</head>', 1)
+    foot = f'<div id="pq-ft" lang="en">{shadow(root, footer(root))}</div>\n</body>'
+    i = out.rindex("</body>")
+    return out[:i] + foot + out[i + len("</body>"):]
 
 
 os.makedirs(os.path.join(SITE, "trade"), exist_ok=True)
@@ -339,8 +350,7 @@ def chart_rates(w=400, h=230):
 # ---------- shared parts ----------
 def wordmark(cls=""):
     # The logo: an open ring with a separate blue wedge in the gap (Jigyar's image, 15 Dec 2026). Colours come from the CSS.
-    mark = ('<svg class="mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke-width="5.5"/>'
-            '<path class="mk-w" d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z"/></svg>')
+    mark = MARK
     if DESC:   # name on the first line, what it is on the second
         return (f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm wm2"><span class="wm-n">{E(NAME)}</span>'
                 f'<span class="wm-d">{E(DESC)}</span></span></a>')
@@ -349,22 +359,71 @@ def wordmark(cls=""):
     return f'<a class="logo {cls}" href="{{root}}">{mark}<span class="wm"><span>{E(NAME)}</span></span></a>'
 
 
-def prod_chart(root):
-    # Data page: the chart that draws itself (motion.js). Real series from the productivity dataset.
-    if not PF:
-        return ""
-    ph, nm = PF["ph"], PF["names"]
-    yrs = [y for y in sorted(ph["ARM"]) if y >= 2008 and y in ph["GEO"] and y in ph["POL"]]
-    if len(yrs) < 5:
-        return ""
-    data = {c: [[y, round(ph[c][y], 2)] for y in yrs] for c in ("ARM", "GEO", "POL")}
-    names = {c: nm.get(c, c) for c in data}
-    return (f'<section class="sec pc-sec"><div class="in"><div class="sh"><h2>Output per hour worked, {yrs[0]} to {yrs[-1]}</h2></div>'
-            f'<p class="pc-sub">GDP per hour worked, US$ at PPP. Armenia compared with Georgia and Poland. Move the pointer over the chart to read each year.</p>'
-            f'<figure class="pchart" data-series="{E(json.dumps(data))}" data-names="{E(json.dumps(names))}">'
-            f'<svg role="img" aria-label="Line chart of GDP per hour worked in Armenia, Georgia and Poland, {yrs[0]} to {yrs[-1]}"></svg>'
-            f'<span class="pc-tip" aria-hidden="true"></span>'
-            f'<figcaption>Source: Productica productivity dataset (Armstat for Armenia). <a href="{tool_url(root, next(t for t in CFG["tools"] if t["href"] == "productivity/"))}">Explore the full dataset</a></figcaption></figure></div></section>')
+MARK = ('<svg class="mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke-width="5.5"/>'
+        '<path class="mk-w" d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z"/></svg>')
+
+
+def art_band(root, name):
+    """The picture of a page's title band: one wide scene with the page's object on the right. Phones get the square-cut version.
+    All of them come from web/art-src (one landscape, one light, one colour ramp)."""
+    a = f"{root}assets/art/{name}"
+    return (f'<picture class="ph-art"><source media="(max-width:860px)" srcset="{a}-tile-1200.webp" width="1200" height="900">'
+            f'<img src="{a}-band-1920.webp" srcset="{a}-band-1920.webp 1920w, {a}-band-2880.webp 2880w" sizes="1920px" '
+            f'width="2880" height="840" alt="" fetchpriority="high"></picture>')
+
+
+def art_tile(root, name):
+    a = f"{root}assets/art/{name}-tile"
+    return (f'<span class="pic"><img src="{a}-640.webp" srcset="{a}-640.webp 640w, {a}-1200.webp 1200w" '
+            f'sizes="(max-width:860px) 100vw, 400px" width="1200" height="900" alt="" loading="lazy"></span>')
+
+
+def who_pic(root, name):
+    a = f"{root}assets/art/audience-{name}"
+    return f'<img src="{a}.webp" width="1200" height="956" alt="" loading="lazy">'
+
+
+def board():
+    """Four places, to be named (Jigyar, Dec 2026: no faces or names yet, light cards with the logo mark)."""
+    li = f'<li>{MARK}<div><p class="bd-n">Board member</p><p>To be announced</p></div></li>'
+    return f'<ul class="bd" aria-label="Board members, to be named">{li * 4}</ul>'
+
+
+def open_now(root, head=""):
+    """For pages that have nothing of their own yet: what a visitor can use today. Names and lines come from config.json."""
+    pick = [("productivity/", "data"), ("trade/", "price"), ("tools/navigator/", "tools")]
+    by = {t["href"]: t for t in tools}
+    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, a)}<span class="do-h">{E(by[h]["label"])}</span>'
+                    f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h, a in pick if h in by)
+    title = head or "Open to use today"
+    lead = "<p>Our data and tools are free to use today.</p>" if head else ""
+    return (f'<section class="sec"><div class="in"><div class="sh"><h2>{E(title)}</h2>{lead}</div>'
+            f'<div class="three">{items}</div></div></section>')
+
+
+def closing(root):
+    return (f'<section class="close"><img class="close-art" src="{root}assets/art/close.webp" width="1800" height="560" alt="" loading="lazy">'
+            f'<div class="in"><h2>Our research, data and tools are free to read and use</h2>'
+            f'<p class="acts"><a class="zb" href="{root}data/">Explore the data</a><a class="zb zb-2" href="{root}tools/">Try the tools</a></p></div></section>')
+
+
+def facts(root, href):
+    """Data page: what a dataset covers, where it comes from and its files. All from the checked data."""
+    t = next(t for t in CFG["tools"] if t["href"] == href)
+    rows, files = [], []
+    if href == "productivity/" and PF:
+        rows = [("Covers", f"Armenia and {PF['countries'] - 1} other countries, {PF['first']} to {PF['last']}"),
+                ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
+        files = [("productivity.xlsx", "Excel"), ("productivity.csv", "CSV")]
+    elif href == "rates/" and RT:
+        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}, about one day a week"),
+                ("Sources", "Copies of rate.am in the Internet Archive and the Central Bank of Armenia")]
+        files = [("data/rates.xlsx", "Excel"), ("data/months.csv", "CSV")]
+    files = [(f, lab) for f, lab in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
+    dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download>{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab in files)
+    dd = "".join(f"<dt>{k}</dt><dd>{E(v)}</dd>" for k, v in rows)
+    return (f'<dl class="facts">{dd}</dl>' if dd else "") + (
+        f'<p class="acts"><a class="zb" href="{tool_url(root, t)}">Open the data<span class="vh">: {E(t["label"])}</span></a>{dl}</p>')
 
 
 def hl_js(root, body):
@@ -391,7 +450,9 @@ def tool_updated(t):
 def header(root, here):
     def col(t):
         u = tool_updated(t)
-        return (f'<a class="mm-col" href="{tool_url(root, t)}"><span class="mm-t">{E(t["label"])}</span>'
+        pic = (f'<span class="mm-i"><img src="{root}assets/art/{t["art"]}-tile-640.webp" width="640" height="480" alt="" loading="lazy"></span>'
+               if t.get("art") else "")
+        return (f'<a class="mm-col" href="{tool_url(root, t)}">{pic}<span class="mm-t">{E(t["label"])}</span>'
                 f'<span class="mm-d">{E(t["text"])}</span>{f"<span class=mm-u>{E(u)}</span>" if u else ""}</a>')
     def soon(t):
         # A tool that is announced but not built yet (Jigyar, 19 Dec 2026): it links to its card on the Tools page.
@@ -404,9 +465,8 @@ def header(root, here):
             # Without JavaScript the plain link shows; with it, the button that opens the panel.
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
                        f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
-                       f'<div class="mm" id="tools-menu"><div class="in"><div class="mm-intro"><p class="mm-h">Tools</p>'
-                       f'<p>Interactive data on Armenia\'s economy.</p>'
-                       f'<a class="btn-sq" href="{root}{n["href"]}">All tools</a></div>{"".join(col(t) for t in menu_tools)}{"".join(soon(t) for t in CFG.get("tools_soon", []))}</div></div></li>')
+                       f'<div class="mm" id="tools-menu"><div class="in">{"".join(col(t) for t in menu_tools)}{"".join(soon(t) for t in CFG.get("tools_soon", []))}'
+                       f'<p class="mm-all"><a href="{root}{n["href"]}">All tools</a></p></div></div></li>')
             continue
         nav.append(f'<li><a href="{root}{n["href"]}"{cur}>{E(n["label"])}</a></li>')
     return (
@@ -433,7 +493,7 @@ def footer(root):
         f'<footer class="ft"><div class="in ft-top">'
         f'<div class="ft-brand">{wordmark("logo-inv").replace("{root}", root or "./")}'
         f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, fact-based research, data and debate.</p>'
-        f'<a class="btn-sq ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
+        f'<a class="zb zb-2 ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
         + lst("Our work", work) + lst("Events and media", media) + lst("Institute", inst) +
         f'<div><p class="ft-h">Contact</p><address class="ft-ad">{mail}<span>Azatutyan Street, 2nd Line</span>'
         f'<span>Jrvezh 2227, Kotayk Province</span><span>Armenia</span></address></div>'
@@ -446,8 +506,7 @@ for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied
     tp = os.path.join(SITE, t["href"], "index.html")
     page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
     root = "" if t["href"] == "trade/" else "../" * t["href"].count("/")   # the trade page has <base href="../">
-    open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", dark='<div class="dark">' in page,
-                                                                 here="data/" if t.get("kind") == "dataset" else "tools/"))
+    open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", here="data/" if t.get("kind") == "dataset" else "tools/"))
 if os.path.exists(NAV_TOOL):   # the Navigator tool itself, one level below its landing page
     page = open(NAV_TOOL, encoding="utf-8").read()
     open(NAV_TOOL, "w", encoding="utf-8").write(with_bar(page, "../../../", "../../../"))
@@ -640,12 +699,14 @@ def ld_script(*items):
 def seo_head(here, title, desc, body):
     """Canonical link, link previews (Open Graph) and structured data for an institute page."""
     url = SITE_URL + here
+    if here == "404.html":
+        return '<meta name="robots" content="noindex">\n'
     moved = "This page has moved" in body
     canon = SITE_URL + "tools/edge/" if (moved and here == "data/edge/") else url
     out = [f'<link rel="canonical" href="{canon}">\n']
     out.append(f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
                f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
-               f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE_URL}assets/art/mountain-1200.jpg">\n'
+               f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE_URL}assets/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                '<meta name="twitter:card" content="summary_large_image">\n')
     if here == "":
         out.append(ld_script(org_ld(), {"@type": "WebSite", "@id": SITE_URL + "#site", "name": NAME, "alternateName": FULL,
@@ -664,9 +725,11 @@ for dirpath, _, files in os.walk(PAGES):
             continue
         rel = os.path.relpath(os.path.join(dirpath, f), PAGES).replace(os.sep, "/")
         here = rel[:-len("index.html")] if rel.endswith("index.html") else rel
-        root = "../" * rel.count("/")
+        # GitHub Pages shows 404.html at whatever address was asked for, so its links start from the site root.
+        root = "/" if rel == "404.html" else "../" * rel.count("/")
         raw = open(os.path.join(dirpath, f), encoding="utf-8").read()
-        m = re.match(r"\s*<!--\s*title:\s*(.*?)\s*\n\s*description:\s*(.*?)\s*-->\s*\n", raw, re.S)
+        # optional third line "css: tool": the page also needs assets/tool.css (charts, switches, tables of values)
+        m = re.match(r"\s*<!--\s*title:\s*(.*?)\s*\n\s*description:\s*(.*?)\s*(?:\n\s*css:\s*(\w+)\s*)?-->\s*\n", raw, re.S)
         if not m:
             fail(f"web/pages/{rel}: first lines must be <!-- title: ... / description: ... -->")
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
@@ -686,10 +749,14 @@ for dirpath, _, files in os.walk(PAGES):
                                  f"adjusted for prices. By {ry1} the figure was {rv1:.0f}%.</p>"))
         else:
             body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
-        if "{{prod_chart}}" in body:
-            body = body.replace("{{prod_chart}}", prod_chart(root))
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
+        body = re.sub(r"\{\{art:([a-z0-9]+)\}\}", lambda m: art_band(root, m.group(1)), body)       # picture of the title band
+        body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
+        body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
+        body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
+        body = re.sub(r"\{\{open_now(?::([^}]*))?\}\}", lambda m: open_now(root, m.group(1) or ""), body)
+        body = body.replace("{{board}}", board()).replace("{{closing}}", closing(root) if "{{closing}}" in body else "")
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
         body = (body.replace("{{name}}", E(NAME)).replace("{{full}}", E(FULL)).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
@@ -700,23 +767,25 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="x-site-page" content="institute">\n'
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             f'{seo_head(here, full_title, desc, body)}'
-            f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
+            f'{icons(root)}'
             '<meta name="theme-color" content="#161616">\n'
             # Bing Webmaster Tools ownership check for productica.org (20-21 Dec 2026). Keep it, or Bing drops the site.
             '<meta name="msvalidate.01" content="8C9B84EAB437DB916AF57A5BB335EF08">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).
             "<script>document.documentElement.className='js';try{if(!sessionStorage.getItem('pq-v')){document.documentElement.className='js fv';sessionStorage.setItem('pq-v','1')}}catch(e){}</script>\n"
             f'<link rel="preload" href="{root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<link rel="preload" href="{root}assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{root}assets/fonts/newsreader-display-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
+            + (f'<link rel="stylesheet" href="{root}assets/{m.group(3)}.css">\n' if m.group(3) else "") +
             f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
-            f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
+            f'<script src="{root}assets/site.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(page)
         written.append(rel)
-        pages_meta[here] = (full_title, desc, "This page has moved" in body)
+        if here != "404.html":
+            pages_meta[here] = (full_title, desc, "This page has moved" in body)
 
 # ---------- 3a. search engines and AI assistants ----------
 # Tool pages: language versions, one canonical address per language and link previews.
@@ -730,7 +799,7 @@ def add_head(path, tags):
 def og_tags(url, title, desc):
     return (f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
             f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
-            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE_URL}assets/art/mountain-1200.jpg">\n'
+            f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE_URL}assets/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta name="twitter:card" content="summary_large_image">\n')
 
 
@@ -807,7 +876,8 @@ shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_
 
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js",
-         "sitemap.xml", "robots.txt", "llms.txt", "assets/logo-1024.png", "assets/fonts/source-sans-3-latin-wght-normal.woff2", "assets/fonts/source-serif-4-latin-opsz-normal.woff2"]
+         "sitemap.xml", "robots.txt", "llms.txt", "404.html", "assets/logo-1024.png", "assets/share.jpg", "assets/fonts.css",
+         "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/newsreader-display-latin.woff2"]
         + [n["href"] + "index.html" for n in CFG["nav"]])
 missing = [p for p in need if not os.path.exists(os.path.join(SITE, p))]
 if missing:
@@ -817,7 +887,7 @@ for rel in written:
     if "{{" in s:
         fail(f"{rel}: a {{{{...}}}} placeholder was not filled in.")
 for t in [t for t in tools if not t.get("page")]:
-    if 'id="pq-hd"' not in open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read():
+    if not re.search(r'id="pq-hd"|<header class="hd"', open(os.path.join(SITE, t["href"], "index.html"), encoding="utf-8").read()):
         fail(f'{t["href"]}: the site header is missing.')
 note(f"institute site built ({len(written)} pages; tools in menu: {', '.join(t['label'] for t in tools)}; "
      f"data: trade {'yes' if TR else 'no'}, productivity {'yes' if PF else 'no'}, city {'yes' if CT else 'no'}, rates {'yes' if RT else 'no'}).")

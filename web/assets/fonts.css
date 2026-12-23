@@ -1,0 +1,7 @@
+/* Fonts for the tool pages (the institute pages have the two Latin ones in site.css). All self-hosted: no visitor data goes to Google.
+   Newsreader, Inter, Noto Serif Armenian and Noto Sans Armenian, SIL Open Font License (fonts/OFL-*.txt).
+   The Armenian files load only on pages that show Armenian text. */
+@font-face{font-family:"Newsreader Display";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/newsreader-display-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Armenian";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-serif-armenian-wght.woff2) format("woff2");unicode-range:U+0308,U+0530-058F,U+2010,U+2024,U+25CC,U+FB13-FB17}
+@font-face{font-family:"Noto Sans Armenian";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/noto-sans-armenian-wght.woff2) format("woff2");unicode-range:U+0308,U+0530-058F,U+2010,U+2024,U+25CC,U+FB13-FB17}

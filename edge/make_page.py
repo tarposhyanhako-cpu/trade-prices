@@ -1,99 +1,150 @@
-"""Write the mockup page web/pages/tools/edge/index.html from out/armenia_products.csv."""
-import sys, json, math, html, csv
-import pandas as pd
+"""Write web/pages/tools/edge/index.html (Armenia's Export Edge).
 
-OUT, PAGE, CSVOUT = sys.argv[1], sys.argv[2], sys.argv[3]
+  python3 edge/make_page.py             draw the page again from the published CSV and edge/summary.json
+  python3 edge/make_page.py <out dir>   first take over a new calculation of edge/compute.py, then draw the page
+
+The chart is drawn twice, for a wide screen and for a phone: labels keep one size and never run into each other.
+Labels are placed by hand below (WIDE, PHONE). After new data, look at the page and move the ones that collide.
+"""
+import csv, html, json, math, os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIR = os.path.join(os.path.dirname(HERE), "web", "pages", "tools", "edge")
+PAGE, CSV = os.path.join(DIR, "index.html"), os.path.join(DIR, "armenia-export-edge.csv")
+SUM = os.path.join(HERE, "summary.json")
+COLS = ["hs6", "name", "arm_export", "arm_rank", "arm_share", "rca", "n_rca", "pci", "demand_growth", "arm_import",
+        "strong", "complex", "growing", "few_rivals", "own_product", "material", "edge"]
+if len(sys.argv) > 1:
+    new = list(csv.DictReader(open(os.path.join(sys.argv[1], "armenia_products.csv"), encoding="utf-8")))
+    with open(CSV, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLS, extrasaction="ignore"); w.writeheader(); w.writerows(new)
+    s = json.load(open(os.path.join(sys.argv[1], "summary.json")))
+    json.dump({k: s[k] for k in ("years", "n_countries_pci", "n_balanced_importers")}, open(SUM, "w"), indent=1)
+S = json.load(open(SUM))
 E = html.escape
-df = pd.read_csv(f"{OUT}/armenia_products.csv", dtype={"hs6": str})
-S = json.load(open(f"{OUT}/summary.json"))
 
+# Short names for the goods on the chart (the CSV keeps the official descriptions of the Harmonized System).
 SHORT = {
- "711319": "Gold jewellery", "240411": "Heated tobacco sticks", "711590": "Other articles of precious metal",
- "842191": "Parts of centrifuges", "900140": "Glass spectacle lenses",
- "261390": "Molybdenum ore", "760711": "Aluminium foil", "261310": "Roasted molybdenum ore",
- "030211": "Fresh trout", "060311": "Cut roses", "081010": "Fresh strawberries", "740319": "Refined copper",
- "854149": "Photosensitive semiconductors", "844339": "Printers and copiers", "040640": "Blue cheese",
- "060319": "Other cut flowers", "020410": "Fresh lamb", "850239": "Electric generating sets",
- "080929": "Fresh sweet cherries", "030199": "Live fish", "282570": "Molybdenum oxides",
- "200860": "Preserved cherries", "911120": "Watch cases", "200210": "Preserved tomatoes",
- "940561": "LED signs and name-plates", "853910": "Sealed-beam lamps",
- "260300": "Copper ore", "240220": "Cigarettes", "220820": "Brandy", "720270": "Ferro-molybdenum",
- "261690": "Precious-metal ore", "030314": "Frozen trout", "710229": "Industrial diamonds",
+ "711319": "Gold jewellery", "240411": "Heated tobacco sticks", "711590": "Other articles of precious metal", "842191": "Parts of centrifuges",
+ "900140": "Glass spectacle lenses", "261390": "Molybdenum ore", "760711": "Aluminium foil", "261310": "Roasted molybdenum ore", "030211": "Fresh trout",
+ "060311": "Cut roses", "081010": "Fresh strawberries", "740319": "Refined copper", "854149": "Photosensitive semiconductors",
+ "844339": "Printers and copiers", "040640": "Blue cheese", "060319": "Other cut flowers", "020410": "Fresh lamb", "850239": "Electric generating sets",
+ "080929": "Fresh sweet cherries", "030199": "Live fish", "282570": "Molybdenum oxides", "200860": "Preserved cherries", "911120": "Watch cases",
+ "200210": "Preserved tomatoes", "940561": "LED signs and name-plates", "853910": "Sealed-beam lamps", "260300": "Copper ore", "240220": "Cigarettes",
+ "220820": "Brandy", "720270": "Ferro-molybdenum", "261690": "Precious-metal ore", "030314": "Frozen trout", "710229": "Industrial diamonds",
+ "271600": "Electricity", "710813": "Semi-manufactured gold", "710692": "Semi-manufactured silver", "620240": "Women’s coats of man-made fibres",
+ "070200": "Fresh tomatoes", "620140": "Men’s coats of man-made fibres", "621040": "Men’s garments of coated fabrics", "070960": "Fresh peppers",
+ "260800": "Zinc ore", "220600": "Cider and other fermented drinks", "620343": "Men’s trousers of synthetic fibres", "220421": "Bottled wine",
+ "220110": "Mineral and sparkling water", "200819": "Prepared nuts and seeds", "090121": "Roasted coffee", "720711": "Semi-finished steel",
+ "010410": "Live sheep", "010229": "Live cattle", "220830": "Whisky", "200599": "Preserved vegetables", "611120": "Babies’ clothes of cotton",
+ "940430": "Sleeping bags", "080910": "Fresh apricots", "080610": "Fresh grapes", "200799": "Jams and fruit purees", "740321": "Brass",
+ "200899": "Other preserved fruit", "710221": "Industrial diamonds, unworked", "611610": "Coated knitted gloves", "710310": "Unworked precious stones",
+ "253010": "Perlite and vermiculite", "780199": "Unrefined lead", "620333": "Men’s jackets of synthetic fibres", "070999": "Other fresh vegetables",
+ "080930": "Fresh peaches", "611692": "Cotton gloves", "030442": "Fresh trout fillets", "903210": "Thermostats", "220190": "Other waters, ice and snow",
+ "620332": "Men’s jackets of cotton", "080810": "Fresh apples", "620323": "Men’s ensembles of synthetic fibres", "160432": "Caviar substitutes",
+ "250810": "Bentonite", "081340": "Dried fruit", "030291": "Fish roe and livers", "200190": "Pickled vegetables and fruit",
+ "121190": "Medicinal and aromatic plants", "160420": "Minced and prepared fish", "440290": "Wood charcoal", "630622": "Tents of synthetic fibres",
+ "220840": "Rum", "620930": "Babies’ clothes of synthetic fibres", "080940": "Fresh plums", "640520": "Textile footwear", "740329": "Other copper alloys",
 }
-base = df[df.material & df.own_product & df.strong].copy()
-base["tests"] = base[["complex", "growing", "few_rivals"]].sum(axis=1) + 1
-edge = base[base.tests == 4].sort_values("arm_export", ascending=False)
-near = base[base.tests == 3].sort_values("arm_export", ascending=False)
-own_total = df[df.own_product].arm_export.sum()
-all_total = df.arm_export.sum()
+P = []
+for r in csv.DictReader(open(CSV, encoding="utf-8")):
+    yes = lambda k: r[k] == "True"
+    if not (yes("material") and yes("own_product") and yes("strong")):
+        continue
+    d = {"hs": r["hs6"], "name": SHORT.get(r["hs6"]) or r["name"].split(";")[0], "complex": yes("complex"), "growing": yes("growing"), "few": yes("few_rivals")}
+    d.update(x=float(r["pci"]), y=float(r["demand_growth"]), v=float(r["arm_export"]), rank=int(float(r["arm_rank"])), share=float(r["arm_share"]), n=int(float(r["n_rca"])))
+    d["tests"] = 1 + d["complex"] + d["growing"] + d["few"]
+    P.append(d)
+P.sort(key=lambda d: -d["v"])
+edge, near = [d for d in P if d["tests"] == 4], [d for d in P if d["tests"] == 3]
+NUM = {d["hs"]: i + 1 for i, d in enumerate(edge)}
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+word = lambda n: WORDS[n] if n < len(WORDS) else str(n)
 
-def m(v):
-    v = v / 1e6
-    return f"{v:,.0f}" if v >= 10 else f"{v:.1f}"
-def pct(v, d=0):
-    if abs(v) < 0.01 and v != 0: d = 1
-    return f"{v*100:+.{d}f}%".replace("-", "−")
-def name(r):
-    return SHORT.get(r.hs6) or r["name"].split(";")[0]
+mio = lambda v: f"{v / 1e6:,.1f}"                                                        # $ million, one decimal in every row
+sg = lambda v, d: f"{v:+.{d}f}".replace("-", "−")                                       # +0.14, −0.72
+pct = lambda v: sg(v * 100, 1 if abs(v) < .005 else 0) + "%"
 
-# ---------- chart: complexity (x) against world demand (y), Armenia's own strong exports
-W, H, L, R, T, B = 1000, 560, 64, 24, 24, 56
-x0, x1, y0, y1 = -2.5, 1.5, -0.6, 0.6
-X = lambda v: L + (min(max(v, x0), x1) - x0) / (x1 - x0) * (W - L - R)
-Y = lambda v: T + (y1 - min(max(v, y0), y1)) / (y1 - y0) * (H - T - B)
-mx = base.arm_export.max()
-rad = lambda v: 3 + 26 * math.sqrt(v / mx)
-svg = [f'<svg class="ed-ch" viewBox="0 0 {W} {H}" role="img" aria-labelledby="ch-t ch-d">',
-       '<title id="ch-t">Armenia\'s strong exports by complexity and world demand</title>',
-       f'<desc id="ch-d">{len(base)} products Armenia makes and exports more of than its size suggests. '
-       f'{len(edge)} are complex, in growing world demand and made by few countries.</desc>',
-       f'<rect x="{X(0):.0f}" y="{Y(y1):.0f}" width="{X(x1)-X(0):.0f}" height="{Y(0)-Y(y1):.0f}" fill="#E8EDF4"/>',
-       f'<text class="ed-q" x="{X(x1)-10:.0f}" y="{Y(y1)+22:.0f}" text-anchor="end">Complex and in growing demand</text>']
-for v in [-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6]:
-    svg.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}" class="{"ed-z" if v == 0 else "ed-g"}"/>'
-               f'<text class="ed-ax" x="{L-10}" y="{Y(v)+5:.0f}" text-anchor="end">{pct(v) if v else "0%"}</text>')
-for v in [-2, -1, 0, 1]:
-    svg.append(f'<line x1="{X(v):.0f}" x2="{X(v):.0f}" y1="{T}" y2="{H-B}" class="{"ed-z" if v == 0 else "ed-g"}"/>'
-               f'<text class="ed-ax" x="{X(v):.0f}" y="{H-B+22}" text-anchor="middle">{v:+d}'.replace("+0", "0").replace("-", "−") + '</text>')
-svg.append(f'<text class="ed-at" x="{(L+W-R)/2:.0f}" y="{H-8}" text-anchor="middle">Product complexity (0 = world average; higher = made by fewer, more diversified economies)</text>')
-svg.append(f'<text class="ed-at" transform="translate(16 {(T+H-B)/2:.0f}) rotate(-90)" text-anchor="middle">Change in world imports, 2022 to 2024</text>')
-lab = set(edge.hs6) | {"261390", "760711", "030211", "240220", "220820", "720270", "260300"}
-for _, r in base.sort_values("arm_export", ascending=False).iterrows():
-    e = r.tests == 4
-    cx, cy, rr = X(r.pci), Y(r.demand_growth), rad(r.arm_export)
-    tip = f"{name(r)}: ${m(r.arm_export)}m a year, complexity {r.pci:+.2f}, world imports {pct(r.demand_growth)}"
-    svg.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" class="{"ed-e" if e else "ed-o"}"><title>{E(tip)}</title></circle>')
-for _, r in base[base.hs6.isin(lab)].iterrows():
-    cx, cy, rr = X(r.pci), Y(r.demand_growth), rad(r.arm_export)
-    anchor, dx, dy = ("end", -rr - 6, 5) if r.pci > 0.7 else ("start", rr + 6, 5)
-    pos = {"711319": ("middle", 0, -rr - 8), "240411": ("start", 4, 24), "711590": ("start", 6, -10),
-           "030211": ("middle", 0, -rr - 8), "240220": ("end", -rr - 6, 5), "842191": ("start", rr + 6, 5)}
-    if r.hs6 in pos:
-        anchor, dx, dy = pos[r.hs6]
-    svg.append(f'<text class="ed-l{" b" if r.tests == 4 else ""}" x="{cx+dx:.0f}" y="{cy+dy:.0f}" text-anchor="{anchor}">{E(name(r))}</text>')
-svg.append("</svg>")
+# ---------- the chart: complexity across, world demand upwards; the upper right corner is where an edge can be ----------
+X0, X1, Y0, Y1 = -2.5, 1.6, -.6, .6
+for d in P:
+    assert X0 < d["x"] < X1 and Y0 < d["y"] < Y1, f"{d['name']} is outside the chart: widen X0..Y1"
+MAX = P[0]["v"]
+# hs code: (dx, dy, text-anchor, line 1, line 2), counted from the centre of the circle
+WIDE = {
+ "711319": (-34, 6, "end", "Gold jewellery"), "240411": (-22, 25, "start", "Heated tobacco sticks"), "711590": (2, -40, "start", "Other articles of", "precious metal"),
+ "842191": (11, -14, "start", "Parts of", "centrifuges"), "900140": (88, -12, "end", "Glass spectacle lenses"), "260300": (30, -4, "start", "Copper ore"),
+ "240220": (-28, -8, "end", "Cigarettes"), "220820": (29, 6, "start", "Brandy"), "720270": (-28, 6, "end", "Ferro-molybdenum"), "261390": (0, -24, "middle", "Molybdenum ore"),
+ "261690": (20, 6, "start", "Precious-metal ore"), "760711": (-21, 6, "end", "Aluminium foil"), "271600": (-20, 6, "end", "Electricity"),
+}
+PHONE = {
+ "711319": (0, 6, "middle", "1"), "240411": (10, 9, "start", "2"), "711590": (10, 1, "start", "3"), "842191": (9, 6, "start", "4"), "900140": (6, -7, "start", "5"),
+ "260300": (-24, 51, "start", "Copper ore"), "240220": (0, -25, "middle", "Cigarettes"), "220820": (0, 37, "middle", "Brandy"), "261390": (-14, -21, "middle", "Molybdenum ore"),
+ "760711": (0, 30, "middle", "Aluminium", "foil"), "271600": (-15, 6, "end", "Electricity"),
+}
 
-def missed(r):
-    if r.tests == 4: return ""
-    return ("Not complex" if not r.complex else "World demand fell" if not r.growing else "Many rivals")
 
-def rows(d):
+def chart(cls, W, H, L, R, T, B, rmax, labels, wide):
+    X = lambda v: L + (v - X0) / (X1 - X0) * (W - L - R)
+    Y = lambda v: T + (Y1 - v) / (Y1 - Y0) * (H - T - B)
+    rad = lambda v: max(4, rmax * math.sqrt(v / MAX))
+    g = [f'<svg class="ed-ch {cls}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{cls}-t {cls}-d"><title id="{cls}-t">Armenia’s strong exports by complexity and world demand</title>'
+         f'<desc id="{cls}-d">{len(P)} products. {word(len(edge)).capitalize()} pass all four tests: {E(", ".join(d["name"] for d in edge))}. The two tables below give the values.</desc>',
+         f'<rect class="ed-q" x="{X(0):.0f}" y="{Y(Y1):.0f}" width="{X(X1) - X(0):.0f}" height="{Y(0) - Y(Y1):.0f}"/>']
+    for k in range(-3, 4):
+        v = k * .2
+        g.append(f'<line class="{"ed-z" if k == 0 else "ed-g"}" x1="{L}" x2="{W - R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}"/><text x="{L - 8}" y="{Y(v) + 6:.0f}" text-anchor="end">{sg(v * 100, 0) + "%" if k else "0%"}</text>')
+    g.append(f'<line class="ed-z" x1="{X(0):.0f}" x2="{X(0):.0f}" y1="{T}" y2="{H - B}"/>')
+    for v in (-2, -1, 0, 1):
+        g.append(f'<text x="{X(v):.0f}" y="{H - B + 24}" text-anchor="middle">{sg(v, 0) if v else "0"}</text>')
+    g.append(f'<text class="b" x="0" y="16">Change in world imports, 2022 to 2024</text>')
+    g.append(f'<text class="b" x="{L}" y="{H - 6}">Less complex</text><text class="b" x="{W - R}" y="{H - 6}" text-anchor="end">More complex</text>')
+    if wide:
+        g.append(f'<text class="b" x="{X(0) + 14:.0f}" y="{T + 26}">Complex, in growing demand</text>')
+        # how large a circle is
+        bx, by = X(-2.42) + rmax, Y(-.56)
+        for v in (500e6, 50e6):
+            r = rad(v)
+            g.append(f'<circle class="ed-k" cx="{bx:.0f}" cy="{by - r:.1f}" r="{r:.1f}"/><line class="ed-kl" x1="{bx:.0f}" x2="{bx + rmax + 14:.0f}" y1="{by - 2 * r:.1f}" y2="{by - 2 * r:.1f}"/>'
+                     f'<text x="{bx + rmax + 20:.0f}" y="{by - 2 * r + 6:.1f}">${v / 1e6:.0f} million</text>')
+    for i, d in enumerate(P):
+        g.append(f'<circle class="{"ed-e" if d["tests"] == 4 else "ed-o"}" data-i="{i}" cx="{X(d["x"]):.1f}" cy="{Y(d["y"]):.1f}" r="{rad(d["v"]):.1f}"/>')
+    for d in P:
+        if d["hs"] in labels:
+            dx, dy, anchor, *lines = labels[d["hs"]]
+            c = ("on" if d["hs"] == "711319" and not wide else "e") if d["tests"] == 4 else "l"
+            g.append(f'<text class="{c}" text-anchor="{anchor}">' + "".join(
+                f'<tspan x="{X(d["x"]) + dx:.0f}" y="{Y(d["y"]) + dy + 20 * j:.0f}">{E(t)}</tspan>' for j, t in enumerate(lines)) + "</text>")
+    return "".join(g) + "</svg>"
+
+
+missed = lambda d: "" if d["tests"] == 4 else "Not complex" if not d["complex"] else "World demand fell" if not d["growing"] else "Many rivals"
+
+
+def rows(ds, last=False):
     out = []
-    for _, r in d.iterrows():
-        out.append(f'<tr><td><span class="ed-n">{E(name(r))}</span><span class="ed-hs">HS {r.hs6[:4]}.{r.hs6[4:]}</span></td>'
-                   f'<td class="n">{m(r.arm_export)}</td><td class="n">{int(r.arm_rank)}</td>'
-                   f'<td class="n">{r.arm_share*100:.1f}%</td><td class="n">{int(r.n_rca)}</td>'
-                   f'<td class="n">{r.pci:+.2f}</td><td class="n">{pct(r.demand_growth)}</td>'
-                   + (f'<td>{missed(r)}</td>' if r.tests < 4 else "") + "</tr>")
+    for d in ds:
+        b = lambda ok, t: f'<td class="n">{t if ok else "<b>" + t + "</b>"}</td>'
+        out.append(f'<tr><th scope="row">{E(d["name"])}<span>HS {d["hs"][:4]}.{d["hs"][4:]}</span></th>' + (f"<td>{missed(d)}</td>" if last else "")
+                   + f'<td class="n">{mio(d["v"])}</td><td class="n">{d["rank"]}</td><td class="n">{d["share"] * 100:.1f}%</td>'
+                   + b(d["few"], str(d["n"])) + b(d["complex"], sg(d["x"], 2)) + b(d["growing"], pct(d["y"])) + "</tr>")
     return "\n".join(out)
 
-head = ('<tr><th>Product</th><th class="n">Armenia&rsquo;s exports, $ million a year</th><th class="n">Armenia&rsquo;s world rank</th>'
-        '<th class="n">Share of world exports</th><th class="n">Countries that specialise in it</th>'
-        '<th class="n">Complexity</th><th class="n">World imports, 2022 to 2024</th>')
 
+def table(ds, caption, last=False):
+    return (f'<div class="tw ed-tw" tabindex="0" role="region" aria-label="{caption}"><table class="tbl ed-t"><thead><tr><th scope="col">Product</th>' + ('<th scope="col">Test missed</th>' if last else "")
+            + '<th class="n" scope="col">Exports, $ million a year</th><th class="n" scope="col">World rank</th><th class="n" scope="col">Share of world exports</th>'
+              '<th class="n" scope="col">Countries that specialise</th><th class="n" scope="col">Complexity</th><th class="n" scope="col">World imports, 2022 to 2024</th></tr></thead>'
+            + f"<tbody>\n{rows(ds, last)}\n</tbody></table></div>")
+
+
+data = [[d["name"], mio(d["v"]), pct(d["y"]), sg(d["x"], 2), d["n"]] for d in P]
+total = sum(d["v"] for d in edge) / 1e6
 page = f'''<!-- title: Armenia's Export Edge
-description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica's calculation from UN Comtrade data, 2022-2024. -->
+description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica's calculation from UN Comtrade data, 2022-2024.
+css: tool -->
 <section class="ph">
+  {{{{art:edge}}}}
   <div class="in">
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{{{root}}}}">Home</a> <span aria-hidden="true">›</span> <a href="{{{{root}}}}tools/">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Armenia&rsquo;s Export Edge</span></nav>
     <h1>Armenia&rsquo;s Export Edge</h1>
@@ -104,30 +155,43 @@ description: The products Armenia makes that are complex, in growing world deman
 <section class="sec">
   <div class="in">
     <div class="sh"><h2>Where Armenia&rsquo;s strong exports sit</h2></div>
-    <p class="ed-lede">Each circle is a product Armenia exports more of than its size in world trade would suggest. Its size shows the value of Armenia&rsquo;s exports. Products in the shaded corner are complex and in growing demand; dark circles are also made by 20 countries or fewer.</p>
-    <figure class="ed-fig">{"".join(svg)}
-      <figcaption>Source: Productica calculation from UN Comtrade, exports and imports of {S["n_countries_pci"]} countries, {len(base)} products. Complexity follows the method of the Atlas of Economic Complexity, at the 4-digit product level.</figcaption>
-    </figure>
+    <div class="xp">
+      <div class="xp-l">
+        <p>Each circle is a product Armenia exports more of than its size in world trade would suggest. Its size shows the value of Armenia&rsquo;s exports. Products in the shaded corner are complex and in growing demand; violet circles are also made by 20 countries or fewer.</p>
+        <div>
+          <h3>{word(len(edge)).capitalize()} of {len(P)} products have an edge</h3>
+          <ol class="ed-l" id="edl">
+{"".join(f'            <li data-i="{P.index(d)}"><i>{NUM[d["hs"]]}</i><span>{E(d["name"])}</span><b>${mio(d["v"])}m</b></li>' + chr(10) for d in edge)}          </ol>
+          <p class="src">Armenia&rsquo;s exports in an average year, {S["years"][0]} to {S["years"][-1]}: ${total:,.0f} million together.</p>
+        </div>
+      </div>
+      <figure class="xp-r ed-fig">
+        <div class="ch" id="edc">{chart("ed-w", 820, 640, 58, 6, 34, 66, 27, WIDE, True)}{chart("ed-m", 360, 560, 51, 4, 34, 62, 20, PHONE, False)}</div>
+        <figcaption class="src">Source: Productica calculation from UN Comtrade, exports and imports of {S["n_countries_pci"]} countries, {len(P)} products. Complexity follows the method of the Atlas of Economic Complexity, at the 4-digit product level; 0 is the world average.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="in">
+    <div class="sh"><h2>Products with an edge</h2><p>They pass all four tests.</p></div>
+    {table(edge, "Products with an edge")}
   </div>
 </section>
 
 <section class="sec">
   <div class="in">
-    <div class="sh"><h2>Products with an edge</h2></div>
-    <div class="ed-tw"><table class="tbl ed-t"><thead>{head}</tr></thead><tbody>
-{rows(edge)}
-    </tbody></table></div>
-    <div class="sh"><h2>One test away</h2></div>
-    <div class="ed-tw"><table class="tbl ed-t"><thead>{head}<th>Test missed</th></tr></thead><tbody>
-{rows(near)}
-    </tbody></table></div>
-    <p><a class="btn-sq line" href="armenia-export-edge.csv" download>Download all products (CSV)</a></p>
+    <div class="sh"><h2>One test away</h2><p>They pass three of the four tests. The value that falls short is in bold.</p></div>
+    {table(near, "Products one test away", True)}
+    <p class="acts"><a class="btn-sq" href="armenia-export-edge.csv" download>Download all products (CSV)</a></p>
   </div>
 </section>
 
-<section class="sec">
-  <div class="in ed-m">
+<section class="sec paper">
+  <div class="in two">
     <div class="sh"><h2>How we measure it</h2></div>
+    <div class="two-b">
     <p>We look at every 6-digit product in world trade and keep those Armenia makes itself and sells abroad for at least $1 million a year. A product has an edge when it passes four tests.</p>
     <dl class="ed-dl">
       <dt>Armenia specialises in it</dt><dd>The product&rsquo;s share in Armenia&rsquo;s exports is larger than its share in world exports (revealed comparative advantage of 1 or more).</dd>
@@ -137,11 +201,28 @@ description: The products Armenia makes that are complex, in growing world deman
     </dl>
     <p>Goods that Armenia also imports in amounts of half its exports or more are treated as re-exports and left out, because most of their value is made elsewhere. This removes gold bullion, diamonds, phones, cars and television sets.</p>
     <p class="note">Source: UN Comtrade, annual trade by product (HS) of all reporting countries, 2022 to 2024, as reported by exporters. Countries with total exports under $1 billion are left out of the complexity calculation.</p>
+    </div>
   </div>
 </section>
+<script>
+(function(){{   // the name and values of the circle under the pointer
+  var D={json.dumps(data, ensure_ascii=False, separators=(",", ":"))};
+  var box=document.getElementById('edc'),list=document.getElementById('edl'),tip=document.createElement('div'),cur=null;tip.className='tip';box.appendChild(tip);
+  function off(){{tip.style.display='none';box.querySelectorAll('.at').forEach(function(c){{c.classList.remove('at')}});cur=null}}
+  function show(i){{
+    if(i===cur)return;off();cur=i;var d=D[i],svg=[].filter.call(box.querySelectorAll('svg'),function(s){{return s.getClientRects().length}})[0],c=svg.querySelector('[data-i="'+i+'"]');
+    c.classList.add('at');tip.innerHTML='<b></b>'+[['Armenia’s exports','$'+d[1]+' million a year'],['World imports, 2022 to 2024',d[2]],['Complexity',d[3]],['Countries that specialise',d[4]]].map(function(r){{return '<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}}).join('');
+    tip.firstChild.textContent=d[0];tip.style.display='block';
+    var b=box.getBoundingClientRect(),r=c.getBoundingClientRect(),x=r.left-b.left,y=r.top-b.top,w=tip.offsetWidth,h=tip.offsetHeight,l=x+r.width+12;
+    if(l+w>b.width)l=x-w-12;if(l<0){{l=Math.max(0,Math.min(b.width-w,x+r.width/2-w/2));y=y>h+12?y-h-12:y+r.height+12}}else y=Math.max(0,Math.min(b.height-h,y+r.height/2-h/2));
+    tip.style.left=l+'px';tip.style.top=y+'px'}}
+  function at(e){{var best=null,bd=18;box.querySelectorAll('svg').forEach(function(s){{if(!s.getClientRects().length)return;s.querySelectorAll('[data-i]').forEach(function(c){{
+    var r=c.getBoundingClientRect(),q=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)-r.width/2;if(q<bd||(q<=0&&bd<=0&&r.width<best[1])){{bd=q;best=[+c.dataset.i,r.width]}}}})}});best?show(best[0]):off()}}
+  box.addEventListener('pointermove',at);box.addEventListener('pointerdown',at);box.addEventListener('pointerleave',function(e){{if(e.pointerType==='mouse')off()}});
+  document.addEventListener('pointerdown',function(e){{if(!box.contains(e.target)&&!list.contains(e.target))off()}});
+  list.addEventListener('pointerover',function(e){{var l=e.target.closest('li');if(l)show(+l.dataset.i)}});list.addEventListener('pointerleave',off);
+}})();
+</script>
 '''
 open(PAGE, "w", encoding="utf-8").write(page)
-cols = ["hs6", "name", "arm_export", "arm_rank", "arm_share", "rca", "n_rca", "pci", "demand_growth", "arm_import",
-        "strong", "complex", "growing", "few_rivals", "own_product", "material", "edge"]
-df[cols].to_csv(CSVOUT, index=False, float_format="%.6g")
-print(len(edge), len(near), own_total, all_total)
+print(f"{len(edge)} with an edge, {len(near)} one test away, {len(P)} on the chart")

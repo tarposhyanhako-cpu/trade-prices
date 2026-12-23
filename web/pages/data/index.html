@@ -1,6 +1,7 @@
 <!-- title: Data
 description: Open data on Armenia's productivity and competitiveness from Productica, Institute for Competitiveness and Productivity, free to use. -->
 <section class="ph">
+  {{art:data}}
   <div class="in">
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{root}}">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Data</span></nav>
     <h1>Data</h1>
@@ -8,20 +9,33 @@ description: Open data on Armenia's productivity and competitiveness from Produc
   </div>
 </section>
 
-
 <section class="sec">
   <div class="in">
-    <div class="sh"><h2>Datasets</h2></div>
-    <div class="dcg">
-      <a class="dc" href="{{tool:productivity/}}"><span class="shot"><img src="{{root}}assets/tools/productivity.jpg" alt="" loading="lazy"><span class="shot-go">Open the data</span></span><span class="dc-t">Productivity Monitor, 1990-2025</span><span class="dc-d">How much Armenia produces per hour, per worker and per person, compared with its neighbours, other former Soviet countries, new EU members and advanced economies. It shows where Armenia is catching up and where it still lags.</span></a>
-      <a class="dc" href="{{tool:rates/}}"><span class="shot"><img src="{{root}}assets/tools/rates.jpg" alt="" loading="lazy"><span class="shot-go">Open the data</span></span><span class="dc-t">Dram Strength Monitor, 2009-2026</span><span class="dc-d">What banks and exchange points in Armenia charged to buy and sell foreign currency, month by month, rebuilt from archived copies of rate.am. It shows how much people and firms pay to change money.</span></a>
-    </div>
+    <h2 class="vh">Datasets</h2>
+    <article class="row">
+      <a class="shot" href="{{tool:productivity/}}" tabindex="-1" aria-hidden="true"><img src="{{root}}assets/tools/productivity.jpg" width="1440" height="1080" alt="" loading="lazy"><span class="shot-go">Open the data</span></a>
+      <div class="rx">
+        <h2><a href="{{tool:productivity/}}">Productivity Monitor, 1990-2025</a></h2>
+        <p>How much Armenia produces per hour, per worker and per person, compared with its neighbours, other former Soviet countries, new EU members and advanced economies. It shows where Armenia is catching up and where it still lags.</p>
+        {{facts:productivity/}}
+      </div>
+    </article>
+    <article class="row">
+      <a class="shot" href="{{tool:rates/}}" tabindex="-1" aria-hidden="true"><img src="{{root}}assets/tools/rates.jpg" width="1440" height="1080" alt="" loading="lazy"><span class="shot-go">Open the data</span></a>
+      <div class="rx">
+        <h2><a href="{{tool:rates/}}">Dram Strength Monitor, 2009-2026</a></h2>
+        <p>What banks and exchange points in Armenia charged to buy and sell foreign currency, month by month, rebuilt from archived copies of rate.am. It shows how much people and firms pay to change money.</p>
+        {{facts:rates/}}
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="sec">
-  <div class="in">
+<section class="sec paper">
+  <div class="in two">
     <div class="sh"><h2>Licence</h2></div>
-    <p>Productica&rsquo;s data is published under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. You may copy, share and adapt it for any purpose, including commercial use, as long as you credit Productica and link to the source. The original statistics we build on remain under their publishers&rsquo; own terms.</p>
+    <div class="two-b">
+      <p class="lede">Productica&rsquo;s data is published under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. You may copy, share and adapt it for any purpose, including commercial use, as long as you credit Productica and link to the source. The original statistics we build on remain under their publishers&rsquo; own terms.</p>
+    </div>
   </div>
 </section>

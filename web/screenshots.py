@@ -1,8 +1,8 @@
 """Pictures of the tools for the Tools and Data pages (web/assets/tools/*.jpg), taken from the live site.
 
-Each picture is the top of the tool's page as a visitor sees it on a laptop: a 1200 x 800 window, taken at
-double resolution and scaled down so text stays sharp. Run every month by .github/workflows/screenshots.yml;
-it only saves a picture whose content changed.
+Each picture is the top of the tool's page as a visitor sees it on a laptop: a 1440 x 1080 window, taken at
+double resolution and scaled down so text stays sharp. One more picture shows the Price Monitor at work, for its
+landing page. Run every month by .github/workflows/screenshots.yml; it only saves a picture whose content changed.
 
 Run from the repository root:
   python3 web/screenshots.py [site address, default https://productica.org/] [output folder, default web/assets/tools]
@@ -15,21 +15,23 @@ from playwright.sync_api import sync_playwright
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://productica.org/").rstrip("/") + "/"
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "tools")
-SHOTS = {   # picture file: (page in English, hide the site menu bar (#pq-hd) so the picture shows the tool itself)
-    "price-monitor.jpg": ("tools/trade/", False),   # the landing page: what opens from the Tools page
-    "navigator.jpg": ("tools/navigator/", False),   # the landing page, as above
-    "edge.jpg": ("tools/edge/", False),   # an institute page: its menu bar is part of it
-    "productivity.jpg": ("productivity/?lang=en", True),
-    "rates.jpg": ("rates/?lang=en", True),
+SHOTS = {   # picture file: (page in English, height of the window, start the picture at this element instead of the top)
+    "price-monitor.jpg": ("tools/trade/", 1080, None),   # the landing page: what opens from the Tools page
+    "navigator.jpg": ("tools/navigator/", 1080, None),   # the landing page, as above
+    "edge.jpg": ("tools/edge/", 1080, None),
+    "productivity.jpg": ("productivity/?lang=en", 1080, None),
+    "rates.jpg": ("rates/?lang=en", 1080, None),
+    "price-monitor-tool.jpg": ("trade/?lang=en", 1010, ".pm"),   # from the search box to the foot of the map
 }
-W, H = 1200, 800
+W = 1440
 
 
 def same(a, b):
     """True when two pictures differ only by JPEG noise."""
     if a.size != b.size:
         return False
-    diff = ImageChops.difference(a.convert("L"), b.convert("L")).point(lambda v: 255 if v > 24 else 0)
+    red, green, blue = ImageChops.difference(a, b).split()   # the largest difference of the three, so a new colour counts too
+    diff = ImageChops.lighter(ImageChops.lighter(red, green), blue).point(lambda v: 255 if v > 24 else 0)
     return diff.histogram()[255] < 0.002 * a.size[0] * a.size[1]
 
 
@@ -39,17 +41,20 @@ def main():
     with sync_playwright() as p:
         exe = next((x for x in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser") if os.path.exists(x)), None)
         browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
-        page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=2, locale="en-GB")
+        page = browser.new_page(viewport={"width": W, "height": 1080}, device_scale_factor=2, locale="en-GB")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        for name, (path, bare) in SHOTS.items():
+        for name, (path, H, start) in SHOTS.items():
             errors.clear()
             try:
+                page.set_viewport_size({"width": W, "height": H})
                 page.goto(SITE + path, wait_until="networkidle", timeout=90_000)
-                if bare:
-                    page.add_style_tag(content="#pq-hd,header.hd{display:none!important} body{padding-top:0!important}")
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(2500)   # charts and maps finish drawing
+                if start:
+                    page.add_style_tag(content="header.hd{display:none!important}")
+                    page.evaluate("s => scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + 20)", start)
+                    page.wait_for_timeout(500)
                 if errors:
                     raise RuntimeError("page error: " + errors[0][:200])
                 if page.evaluate("document.body.innerText.trim().length") < 200:
