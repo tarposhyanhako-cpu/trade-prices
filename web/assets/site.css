@@ -142,7 +142,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 .ph-tool{min-height:clamp(380px,28vw,430px)}.ph-tool>.in{padding-bottom:48px}.ph-tool .ph-art img{top:57%;height:min(92%,600px,41vw)}.ph-tool+.sec{padding-top:clamp(48px,4.6vw,64px)}   /* a tool or a dataset: a low band, so that its numbers are on the first screen */
 .ph-art{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .ph-art img{position:absolute;top:50%;left:50%;height:min(100%,600px,41vw);width:auto;max-width:none;transform:translate(-50%,-50%)}
-.ph h1{max-width:min(700px,50vw)}.ph .intro,.ph-lead{max-width:min(620px,47vw)}.ph-nav{max-width:min(820px,62vw)}   /* clear of the object on the right */
+.ph h1{max-width:min(700px,50vw)}.ph .intro,.ph-lead{max-width:min(620px,47vw)}.ph-nav{max-width:min(820px,57vw)}   /* clear of the object on the right */
 .ph .intro{font-size:var(--lead);line-height:1.5;margin:20px 0 0}
 .ph-lead{font:460 clamp(24px,2.1vw,30px)/1.3 var(--serif);margin:16px 0 0;text-wrap:balance}
 .ph .intro+.intro{margin-top:14px}
