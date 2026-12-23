@@ -1481,18 +1481,6 @@ function fileStem(){
   const d=new Date(), p=x=>String(x).padStart(2,'0');
   return `productica-market-shortlist-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
 }
-function fullCsv(){
-  const crit=state.crit, cols=crit.map(c=>c.id), pass=new Set(R.pool);
-  const q=v=>{const s=String(v??''); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-  const out=[['Market shortlist'],[],
-    ['Selection criteria','',...cols.map((id,k)=>(crit[k].dir==='min'?'>= ':'<= ')+lim(crit[k].val))],
-    ['Country','Region','On the shortlist',...cols.map(id=>sname(id)+' ('+vmeta(id).unit+')')]];
-  Array.from({length:N},(_,i)=>i)
-    .sort((a,b)=>(pass.has(b)-pass.has(a))||CO[a][1].localeCompare(CO[b][1])).forEach(i=>{
-    out.push([CO[i][1],CO[i][2]||'',pass.has(i)?'Yes':'No',...cols.map(id=>V(id,i)??'')]);
-  });
-  return out.map(r=>r.map(q).join(',')).join('\n');
-}
 function blobXlsx(){
   const blob=new Blob([buildXlsx()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const url=URL.createObjectURL(blob), a=document.createElement('a');
@@ -1500,19 +1488,10 @@ function blobXlsx(){
   document.body.appendChild(a); a.click();
   setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},1500);
 }
-async function saveWorkbook(){
-  /* hosted artifact: the viewer sandbox blocks blob downloads, so hand the
-     file to the host save surface instead (xlsx is not on its allowlist, csv is) */
-  if(window.claude && typeof window.claude.use==='function'){
-    let dl=null; try{ dl=await window.claude.use('downloads'); }catch(e){}
-    if(dl){ await dl.save({filename:fileStem()+'.csv', data:fullCsv()}); return 'csv'; }
-  }
-  blobXlsx(); return 'xlsx';
-}
-document.addEventListener('click',async e=>{ if(e.target.id!=='dlxlsx')return;
+document.addEventListener('click',e=>{ if(e.target.id!=='dlxlsx')return;
   const b=e.target, o=b.dataset.lab||b.textContent; b.dataset.lab=o;
-  try{ const k=await saveWorkbook(); b.textContent = k==='csv'?'Saved as CSV':'Downloaded'; }
-  catch(err){ b.textContent = (err&&err.code==='declined')?'Cancelled':'Not available here'; console.error(err); }
+  try{ blobXlsx(); b.textContent='Downloaded'; }
+  catch(err){ b.textContent='The file could not be made'; console.error(err); }
   setTimeout(()=>b.textContent=o,2000);
 });
 </script>
