@@ -72,8 +72,8 @@ for d in P:
 MAX = P[0]["v"]
 # hs code: (dx, dy, text-anchor, line 1, line 2), counted from the centre of the circle
 WIDE = {
- "711319": (-34, 6, "end", "Gold jewellery"), "240411": (-22, 25, "start", "Heated tobacco sticks"), "711590": (2, -40, "start", "Other articles of", "precious metal"),
- "842191": (11, -14, "start", "Parts of", "centrifuges"), "900140": (88, -12, "end", "Glass spectacle lenses"), "260300": (30, -4, "start", "Copper ore"),
+ "711319": (-34, 6, "end", "Gold jewellery"), "240411": (-22, 27, "start", "Heated tobacco sticks"), "711590": (2, -46, "start", "Other articles of", "precious metal"),
+ "842191": (12, -29, "start", "Parts of", "centrifuges"), "900140": (88, -12, "end", "Glass spectacle lenses"), "260300": (31, 9, "start", "Copper", "ore"),
  "240220": (-28, -8, "end", "Cigarettes"), "220820": (29, 6, "start", "Brandy"), "720270": (-28, 6, "end", "Ferro-molybdenum"), "261390": (0, -24, "middle", "Molybdenum ore"),
  "261690": (20, 6, "start", "Precious-metal ore"), "760711": (-21, 6, "end", "Aluminium foil"), "271600": (-20, 6, "end", "Electricity"),
 }

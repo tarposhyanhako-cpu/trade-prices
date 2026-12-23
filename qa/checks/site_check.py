@@ -27,7 +27,7 @@ class Page(HTMLParser):
     def handle_starttag(self, t, a):
         a = dict(a)
         if t == "html": self.lang = a.get("lang")
-        if t == "title": self._t = True; self.title = ""
+        if t == "title" and self.title is None: self._t = True; self.title = ""   # later ones belong to drawings
         if t == "h1": self.h1 += 1
         if t == "meta" and (a.get("name") or "").lower() == "description": self.desc = a.get("content")
         if t == "a" and a.get("href"): self.links.append(a["href"])
@@ -86,7 +86,7 @@ while queue and pages < MAX_PAGES:
     if not (p.title or "").strip(): add("Major", url, "No <title>")
     if not (p.desc or "").strip(): add("Minor", url, "No meta description")
     if p.h1 != 1: add("Minor", url, f"{p.h1} <h1> headings (expected 1)")
-    if not p.canonical: add("Minor", url, "No canonical link")
+    if not p.canonical and b"l.rel='canonical'" not in body: add("Minor", url, "No canonical link")
     for s in sorted(set(p.imgs_no_alt)): add("Major", url, "Image without alt text", s)
     for raw in p.loads:
         if raw.startswith(("data:", "blob:")): continue

@@ -50,6 +50,9 @@
   // Turning the screen or resizing the window starts from a closed menu.
   var reset = function () { setNav(false); };
   if (wide.addEventListener) wide.addEventListener('change', reset); else if (wide.addListener) wide.addListener(reset);
+  // The pictures in the Tools menu load once the page itself is done, so the menu never opens with an empty one.
+  var pics = function () { if (wide.matches) [].forEach.call(hd.querySelectorAll('.mm img'), function (i) { i.loading = 'eager'; }); };
+  if (document.readyState === 'complete') pics(); else window.addEventListener('load', pics);
   // Coming back with the browser's Back button: the menu is closed.
   window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
 })();
@@ -58,6 +61,7 @@
 (function () {
   var hd = document.querySelector('.hd');
   if (!hd) return;
+  // At once, without a fade: the bar has the colour of the band, and no line of text ever shows through it.
   function on() { hd.classList.toggle('hd-small', window.scrollY > 24); }
   window.addEventListener('scroll', on, { passive: true }); on();
 })();

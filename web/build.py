@@ -414,13 +414,13 @@ def facts(root, href):
     if href == "productivity/" and PF:
         rows = [("Covers", f"Armenia and {PF['countries'] - 1} other countries, {PF['first']} to {PF['last']}"),
                 ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
-        files = [("productivity.xlsx", "Excel"), ("productivity.csv", "CSV")]
+        files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx"), ("productivity.csv", "CSV", "productica-productivity.csv")]
     elif href == "rates/" and RT:
         rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}, about one day a week"),
                 ("Sources", "Copies of rate.am in the Internet Archive and the Central Bank of Armenia")]
-        files = [("data/rates.xlsx", "Excel"), ("data/months.csv", "CSV")]
-    files = [(f, lab) for f, lab in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
-    dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download>{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab in files)
+        files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx"), ("data/months.csv", "CSV", "productica-dram-rates-monthly.csv")]
+    files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
+    dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
     dd = "".join(f"<dt>{k}</dt><dd>{E(v)}</dd>" for k, v in rows)
     return (f'<dl class="facts">{dd}</dl>' if dd else "") + (
         f'<p class="acts"><a class="zb" href="{tool_url(root, t)}">Open the data<span class="vh">: {E(t["label"])}</span></a>{dl}</p>')
@@ -810,15 +810,29 @@ def data_day(t):
     return str(d["built"])[:10] if d and re.match(r"\d{4}-\d\d-\d\d", str(d["built"])) else ""
 
 
+def page_leads(path):
+    """The page's own opening sentence in Armenian and in English: it is also what search engines show under the title."""
+    s = open(path, encoding="utf-8").read()
+    found = [re.sub(r"<[^>]+>|\\u00ad|&shy;", "", m[1]) for m in re.findall(r"\b(?:lead|stand):\s*([\"'`])(.*?)\1", s)]
+    hy = next((x for x in found if re.search("[\u0561-\u0587]", x)), "")
+    en = next((x for x in found if x and x != hy), "")
+    if not hy or not en:
+        fail(f"{path}: opening sentence (lead or stand) not found in both languages")
+    return hy, en
+
+
 two_lang = [t for t in tools if not t.get("page")]
 for t in two_lang:
     # These pages open in Armenian; ?lang=en shows the same page in English. Tell search engines both exist.
     # One static file serves both, so the canonical link is set in the browser, without filters and other parameters.
     u = SITE_URL + t["href"]
+    hy, en = page_leads(os.path.join(SITE, t["href"], "index.html"))
     tags = (f'<link rel="alternate" hreflang="hy" href="{u}">\n<link rel="alternate" hreflang="en" href="{u}?lang=en">\n'
             f'<link rel="alternate" hreflang="x-default" href="{u}">\n'
-            "<script>(function(){var l=document.createElement('link');l.rel='canonical';"
-            f"l.href='{u}'+(new URLSearchParams(location.search).get('lang')==='en'?'?lang=en':'');document.head.appendChild(l)}})()</script>\n"
+            f'<meta name="description" content="{E(hy)}">\n'
+            "<script>(function(){var l=document.createElement('link'),en=new URLSearchParams(location.search).get('lang')==='en';l.rel='canonical';"
+            f"l.href='{u}'+(en?'?lang=en':'');document.head.appendChild(l);"
+            f"if(en)document.querySelector('meta[name=description]').content={json.dumps(en, ensure_ascii=False)}}})()</script>\n"
             + og_tags(u, f"{t['label']} | {NAME}", t["text"]))
     if t["href"] == "productivity/":
         tags += ld_script(org_ld(), prod_dataset_ld())

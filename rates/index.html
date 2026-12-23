@@ -143,7 +143,7 @@ function head(){
   $('crumb').innerHTML=`<a href="../">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="../data/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
   $('title').textContent=t('dtitle')(a,z);$('stand').textContent=t('stand');
   const ml=t('metaL');$('meta').innerHTML=`<dt>${ml[0]}</dt><dd>${bd}</dd><dt>${ml[1]}</dt><dd>${D?day(D.last):''}</dd>`;
-  $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download>${t('bDl')}</a><a class="zb zb-2" href="data/months.csv" download>${t('bCsv')}</a><button type="button" class="zb zb-2" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2" id="bShare">${t('bShare')}</button>`;
+  $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download="productica-dram-rates.xlsx">${t('bDl')}</a><a class="zb zb-2" href="data/months.csv" download="productica-dram-rates-monthly.csv">${t('bCsv')}</a><button type="button" class="zb zb-2" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2" id="bShare">${t('bShare')}</button>`;
   $('citeBox').textContent=t('cite')(bd,a,z);$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lSer').textContent=t('ser');
   if(!D)return;
   const m=parts(t('method'));

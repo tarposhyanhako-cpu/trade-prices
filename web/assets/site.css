@@ -59,7 +59,7 @@ button,select,input{font:inherit;color:inherit}
 @media (max-width:480px){.acts:not(:has(>:nth-child(3))){display:grid;justify-content:start}}
 
 /* ---------- header: on the graphite band without a line of its own, then a solid bar once the page moves ---------- */
-.hd{position:fixed;inset:0 0 auto;z-index:100;color:#fff;transition:background-color var(--t2) var(--ease)}
+.hd{position:fixed;inset:0 0 auto;z-index:100;color:#fff}
 .hd>.in{display:flex;align-items:center;gap:32px;height:var(--hh);transition:height var(--t2) var(--ease)}
 .hd-small,.hd.nav-open,.hd:has(.dd.open){background:var(--navy)}
 .hd-small{box-shadow:0 1px 0 var(--rule-d)}
@@ -84,8 +84,8 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 #nav .nav-sup a:hover,#nav .nav-sup a[aria-current=page]{background:#fff;color:var(--ink)}
 .menu-btn{display:none;min-height:44px;margin-left:auto;padding:0 18px;border:1.5px solid #fff;border-radius:var(--r);background:none;color:#fff;font:600 17px/1 var(--sans);cursor:pointer}
 /* Tools panel: the bar grows down; each tool shows its own object */
-.mm{position:absolute;left:0;right:0;top:100%;background:var(--navy);box-shadow:0 1px 0 var(--rule-d) inset,0 32px 48px rgba(0,0,0,.28);padding:28px 0 40px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease),visibility 0s var(--t2)}
-.dd.open .mm{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.mm{position:absolute;left:0;right:0;top:100%;background:var(--navy);box-shadow:0 1px 0 var(--rule-d) inset,0 32px 48px rgba(0,0,0,.28);padding:28px 0 40px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path var(--t2) var(--ease),visibility 0s var(--t2)}
+.dd.open .mm{visibility:visible;clip-path:inset(0 0 -90px 0);transition-delay:0s}
 .mm>.in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
 .mm-col{display:flex;flex-direction:column;color:#fff;text-decoration:none;padding-bottom:4px}
 .mm-col:hover{color:#fff}
@@ -111,7 +111,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
   .dd-btn::after{margin-left:auto}
   #nav .nav-sup{border:0;padding-top:24px}
   #nav .nav-sup a{justify-content:center;min-height:52px;font:600 17px/1 var(--sans)}
-  .mm{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 20px;transition:none}
+  .mm{position:static;display:none;visibility:visible;clip-path:none;box-shadow:none;padding:0 0 20px;transition:none}
   .dd.open .mm{display:block}
   .mm>.in{width:auto;grid-template-columns:minmax(0,1fr);gap:18px}
   .mm-i,.mm-d,.mm-u{display:none}
