@@ -10,7 +10,7 @@
 <style>
 /* Price Monitor: what only this page has. Colours, type and controls come from site.css and tool.css. */
 :root{--land:#E1E4ED;--ramp0:#DCC4F8;--ramp1:#45107F}
-.ph-plain h1{font-size:clamp(32px,1.4rem + 1.6vw,46px);max-width:none}
+.ph-plain h1{max-width:none}
 .ph-plain h1+p{margin-top:14px}
 .pm{padding-top:48px}
 .find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px}
@@ -29,6 +29,8 @@
 .list .lh{display:block;padding:14px 18px 10px;font-weight:650;cursor:default}
 .list div.on,.list div[data-hs]:hover{background:var(--bg)}
 .list b{font-variant-numeric:tabular-nums}
+.list strong{display:block;font-weight:650}
+.offn{margin:12px 0 0;font-size:17px;line-height:1.45}.offn:empty{display:none}
 .list em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
 .find .seg{min-height:56px}.find .seg button{min-height:49px;padding:0 22px}
 .zb.sm{min-height:52px;padding:0 20px;gap:12px}
@@ -38,9 +40,9 @@
 .morepanel[hidden]{display:none}
 .morepanel label{display:block;margin-bottom:8px;font-weight:650;font-size:17px}
 .morepanel select{appearance:none;width:100%;min-height:52px;padding:0 44px 0 16px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23161616' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;font-weight:600;font-size:17px;cursor:pointer;text-overflow:ellipsis}
-.answer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 56px;margin:44px 0 32px}
-.price{margin-left:-.045em;font:460 clamp(68px,8vw,120px)/.95 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums;white-space:nowrap}
-.price small{font-size:.3em;letter-spacing:0;margin-left:.3em}
+.answer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin:44px 0 32px}
+.price{margin-left:-.045em;font:460 clamp(68px,8vw,120px)/.95 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.price small{font-size:.3em;letter-spacing:0;margin-left:.3em;white-space:nowrap}
 .plabel{margin-top:14px;font-weight:600}
 .cmpline,.gapn{margin-top:6px;font-size:17px}
 .pf{display:flex;gap:24px 56px;margin:0}
@@ -48,10 +50,9 @@
 .pf b{display:block;font:460 clamp(30px,2.8vw,40px)/1.1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
 .pf span{font-weight:600;font-size:17px}
 .was{display:block;margin-top:4px}
-.was .chg{margin-left:8px}
-.chg{display:inline-flex;align-items:center;gap:6px;font:650 17px/1 var(--sans);letter-spacing:0;white-space:nowrap;vertical-align:middle}
+.chg{display:inline-flex;align-items:baseline;gap:6px;font:650 17px/1 var(--sans);letter-spacing:0;white-space:nowrap}
 .chg svg{width:11px;height:10px;flex:none}
-.price .chg{font-size:22px;margin-left:16px}
+.price .chg{font-size:22px;margin-left:16px;vertical-align:.18em}
 .mapbox{position:relative;height:clamp(380px,62vh,640px);overflow:hidden;border:1px solid var(--rule);border-radius:var(--rl);background:var(--paper)}
 #map{width:100%;height:100%;display:block;cursor:grab}
 #map:active{cursor:grabbing}
@@ -79,7 +80,7 @@
 .legend .ends{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .none-yet{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.86);font:460 26px/1.3 var(--serif)}
 .mtip{position:fixed;z-index:120;min-width:230px;padding:16px 18px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;box-shadow:0 14px 34px rgba(22,22,22,.18);font-size:16px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity var(--t1);font-variant-numeric:tabular-nums}
-.mtip h4{margin:0 0 4px;font:500 21px/1.25 var(--serif)}
+.mtip .tt-h{margin:0 0 4px;font:500 21px/1.25 var(--serif)}
 .mtip .big-t{font:460 32px/1.1 var(--serif);color:var(--violet)}
 .mtip .big-t small{font:600 16px/1 var(--sans);color:var(--ink)}
 .mtip table{width:100%;margin-top:8px;border-collapse:collapse}
@@ -89,6 +90,7 @@
 .ct .th-b[aria-pressed=true]{color:var(--violet-d);box-shadow:0 2px 0 var(--violet)}
 .ct td{vertical-align:middle;padding-top:0;padding-bottom:0;height:54px}
 .ct tr[data-c]{cursor:pointer}.ct tr[data-c]:hover{background:var(--bg)}
+.ct .vch{display:none}
 .ct .nm{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .ct .nm::before{content:"";flex:none;width:8px;height:8px;margin-left:2px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform var(--t2) var(--ease)}
 .ct .open .nm::before{transform:rotate(135deg)}
@@ -108,11 +110,13 @@
 @media (max-width:620px){.wait .qbox{align-items:flex-start;min-height:99px}:lang(hy) .wait .qbox{min-height:123px}.wait .answer,:lang(hy) .wait .answer{min-height:222px}}
 .failed .find,.failed .find2,.failed .morepanel,.failed :is(.mapbox,.mapcap),.failed .pm~.sec:not(.next),.no-map :is(.mapbox,.mapcap){display:none}
 .noanim *{transition:none!important;animation:none!important}
-@media (max-width:860px){.find{grid-template-columns:1fr}.morepanel{grid-template-columns:1fr}.answer{margin:36px 0 28px}.mapbox{height:clamp(320px,50vh,460px)}}
+.trend{margin-top:clamp(56px,6vw,88px)}.trend[hidden]{display:none}
+#trb svg{touch-action:pan-y}
+@media (max-width:860px){.find{grid-template-columns:1fr}.find .seg{justify-self:start}.morepanel{grid-template-columns:1fr}.answer{margin:36px 0 28px}.mapbox{height:clamp(320px,50vh,460px)}}
 @media (min-width:360px){.ct th.n{white-space:nowrap}}
 @media (max-width:359px){.ct{font-size:16px}.ct .n{padding-left:12px}.ct .nm{gap:8px}}
-@media (max-width:620px){.pm>.in{display:flex;flex-direction:column}.pm .find,.pm .answer{order:-1}.pm .answer{margin:28px 0 20px}.pm .find2{margin:0 0 28px}#pchips{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr) minmax(0,9fr)}#pchips button{padding:0 4px;white-space:nowrap}.find .seg button{flex:1;padding:0 8px}.find2 .seg{width:100%}.find2 .seg button{flex:1 1 30%}.pf{gap:20px 32px}.pf div{min-width:0}
-  .ct .n:nth-child(4){display:none}.list div{grid-template-columns:66px minmax(0,1fr)}.list em{grid-column:2}
+@media (max-width:620px){.pm>.in{display:flex;flex-direction:column}.pm .find,.pm .offn,.pm .answer{order:-1}.pm .answer{margin:28px 0 20px}.pm .find2{margin:0 0 28px}#pchips{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr) minmax(0,9fr)}#pchips button{padding:0 4px;white-space:nowrap}.find .seg{justify-self:stretch}.find .seg button{flex:1;padding:0 8px}.find2 .seg{width:100%}.find2 .seg button{flex:1 1 30%}.pf{gap:20px 32px}.pf div{min-width:0}
+  .ct .n:nth-child(n+4){display:none}.ct.long{font-size:16px}.ct.long th.n:nth-child(2){white-space:normal}.ct .vch{display:block;font-weight:600;font-size:16px}.ct th,.ct td{vertical-align:top}.ct tr[data-c] td{height:auto;padding-top:6px;padding-bottom:4px}.ct tr[data-c] td.n{padding-top:16px;padding-bottom:12px}.ct td .vch{margin-top:4px}.ct td .vch .chg{font-size:16px}.ct .n:nth-child(3){padding-left:10px}.ct .nm,.ct .nm::before{align-items:flex-start}.ct .nm{padding:10px 0}.ct .nm::before{margin-top:8px}.price.long .chg{display:flex;margin:14px 0 0 .3em}.ct .nm{gap:9px}.list div{grid-template-columns:66px minmax(0,1fr)}.list em{grid-column:2}
   .legend{left:10px;bottom:10px;padding:8px 12px}.legend .ramp{width:116px}.zoom{right:10px;top:10px}}
 </style>
 </head>
@@ -137,6 +141,7 @@
       </div>
       <div class="seg" role="group" aria-label="Export or import"><button type="button" id="fX" data-t="export"></button><button type="button" id="fM" data-t="import"></button></div>
     </div>
+    <p class="offn" id="offn"></p>
     <div class="find2">
       <div class="seg" id="pchips" role="group"></div>
       <button type="button" class="zb zb-2 sm" id="mbtn" data-t="more_f" aria-expanded="false" aria-controls="mpanel"></button>
@@ -156,6 +161,11 @@
       <div class="none-yet" id="empty"></div>
     </div>
     <p class="mapcap"><span id="cap"></span> <span class="two-f" data-t="twof"></span></p>
+
+    <div class="two trend" id="trend">
+      <div class="sh"><h2 data-t="trh"></h2><p data-t="trp"></p></div>
+      <div class="two-b ch" id="trb"><svg id="tr" role="img" aria-labelledby="trT"><title id="trT"></title></svg><div class="tip" id="trtip"></div></div>
+    </div>
   </div>
 </section>
 
@@ -177,10 +187,11 @@
 
 <script>
 const T={
- hy:{wait:"Տվյալները բեռնվում են",fail:"Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։",brand:"Արտահանման և ներմուծման գներ, Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
+ hy:{wait:"Տվյալները բեռնվում են",none_p:"Ապրանք չի գտնվել։ Փորձեք այլ բառ կամ ԱՏԳ ԱԱ ծածկագիր։",trh:"Գինը ժամանակի ընթացքում",trp:"Յուրաքանչյուր կետը նախորդ 12 ամիսների միջին գինն է։",bot:"Մեկ կիլոգրամի գինը հաշվարկված է շշի հետ միասին։",citel:"Հղում",copy:"Պատճենել հղումը",done:"Պատճենվեց",missl:"Դեռ չհրապարակված",cw:"Գին",cv:"Արժեք",
+  cite:(b,x,u)=>`Productica (${b.slice(0,4)})։ «Արտահանման և ներմուծման գներ, Հայաստան»։ ${x}։ ${u}`,fail:"Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։",brand:"Արտահանման և ներմուծման գներ, Հայաստան",ph:"Ապրանք կամ ԱՏԳ ԱԱ ծածկագիր",export:"Արտահանում",import:"Ներմուծում",
   avg_X:"Միջին արտահանման գին",avg_M:"Միջին ներմուծման գին",perkg:"$/կգ",perunit:u=>`$/${u}`,
   value:"Արժեք, $",qty:"Քաշ, կգ",country:"Երկիր",price:"$/կգ",share:"Բաժին",
-  p3:"3 ամիս",p6:"6 ամիս",p9:"9 ամիս",p12:"12 ամիս",pytd:"Տարեսկզբից",pall:"Բոլորը",endm:"Վերջին ամիսը",cmp:"Համեմատել",cmp0:"Չհամեմատել",cmp1:"1 տարի առաջվա նույն ամիսների հետ",cmp2:"2 տարի առաջվա նույն ամիսների հետ",chgcol:"Փոփոխ.",newm:"նոր",nocmp:"Այդքան վաղ տվյալներ չկան, համեմատել հնարավոր չէ։",gapc:(a,b)=>`ՄԱԿ-ը դեռ չունի ${a}-ի տվյալները։ Արդար համեմատության համար ${b}-ն էլ հանված է։`,only:(m)=>`Այս ժամանակահատվածում առևտուր եղել է միայն՝ ${m}։`,onlyn:(n,k)=>`Առևտուր եղել է ${k} ամսից միայն ${n}-ում։`,outliers:"Առանց ծայրահեղ գների",more_f:"Այլ ընտրանքներ",crumb:["Գլխավոր","Գործիքներ"],dlh:"Ներբեռնել տվյալները",dlb:"Ներբեռնել (Excel)",ct_hint:"Ընտրեք երկիրը՝ տեսնելու առևտրի արժեքն ըստ տարիների կամ ամիսների։",lead:"Միջին գները, որոնք Հայաստանը ստանում է արտահանման և վճարում ներմուծման համար՝ ըստ ապրանքների և գործընկեր երկրների։",cap_X:n=>`Գույնը ցույց է տալիս մեկ կիլոգրամի միջին գինը։ Գծերը տանում են դեպի արտահանման ${n>8?'ութ խոշորագույն ':''}երկրները․ որքան հաստ է գիծը, այնքան մեծ է արժեքը։`,cap_M:n=>`Գույնը ցույց է տալիս մեկ կիլոգրամի միջին գինը։ Գծերը տանում են դեպի ներմուծման ${n>8?'ութ խոշորագույն ':''}երկրները․ որքան հաստ է գիծը, այնքան մեծ է արժեքը։`,twof:"Քարտեզը տեղաշարժեք երկու մատով։",am:"Հայաստան",top_X:"Ամենամեծ արտահանումը",top_M:"Ամենամեծ ներմուծումը",zin:"Մեծացնել",zout:"Փոքրացնել",zfit:"Վերականգնել քարտեզը",mapT:(p,m)=>`Քարտեզ՝ ${p}, ${m}`,
+  p3:"3 ամիս",p6:"6 ամիս",p9:"9 ամիս",p12:"12 ամիս",pytd:"Տարեսկզբից",pall:"Բոլորը",endm:"Վերջին ամիսը",cmp:"Համեմատել",cmp0:"Չհամեմատել",cmp1:"1 տարի առաջվա նույն ամիսների հետ",cmp2:"2 տարի առաջվա նույն ամիսների հետ",chgcol:"Արժեքի փոփոխ.",chgs:"և փոփոխ.",newm:"նոր",nocmp:"Այդքան վաղ տվյալներ չկան, համեմատել հնարավոր չէ։",gapc:(a,b)=>`ՄԱԿ-ը դեռ չունի ${a}-ի տվյալները։ Արդար համեմատության համար ${b}-ն էլ հանված է։`,only:(m)=>`Այս ժամանակահատվածում առևտուր եղել է միայն՝ ${m}։`,onlyn:(n,k)=>`Առևտուր եղել է ${k} ամսից միայն ${n}-ում։`,outliers:"Առանց ծայրահեղ գների",more_f:"Այլ ընտրանքներ",crumb:["Գլխավոր","Գործիքներ"],dlh:"Ներբեռնել տվյալները",dlb:"Ներբեռնել (Excel)",ct_hint:"Ընտրեք երկիրը՝ տեսնելու առևտրի արժեքն ըստ տարիների կամ ամիսների։",lead:"Միջին գները, որոնք Հայաստանը ստանում է արտահանման և վճարում ներմուծման համար՝ ըստ ապրանքների և գործընկեր երկրների։",cap_X:n=>`Գույնը ցույց է տալիս մեկ կիլոգրամի միջին գինը։ Գծերը տանում են դեպի արտահանման ${n>8?'ութ խոշորագույն ':''}երկրները․ որքան հաստ է գիծը, այնքան մեծ է արժեքը։`,cap_M:n=>`Գույնը ցույց է տալիս մեկ կիլոգրամի միջին գինը։ Գծերը տանում են դեպի ներմուծման ${n>8?'ութ խոշորագույն ':''}երկրները․ որքան հաստ է գիծը, այնքան մեծ է արժեքը։`,twof:"Քարտեզը տեղաշարժեք երկու մատով։",am:"Հայաստան",top_X:"Ամենամեծ արտահանումը",top_M:"Ամենամեծ ներմուծումը",zin:"Մեծացնել",zout:"Փոքրացնել",zfit:"Վերականգնել քարտեզը",mapT:(p,m)=>`Քարտեզ՝ ${p}, ${m}`,
   period:"Ժամանակահատված",from:"Սկիզբ",to:"Ավարտ",strict:"Ծայրահեղ գներ",small:"Փոքր առաքումներ",
   k:k=>({3:'Խիստ',5:'Միջին',10:'Մեղմ'})[k]+` (×${k})`,none:"Բոլորը",below:x=>`Առանց < ${x}/ամիս`,
   yearly:"Տարեկան",monthly:"Ամսական",tsval:"Արժեք, $",
@@ -190,10 +201,11 @@ const T={
   vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+"\u00a0մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+"\u00a0մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+"\u00a0հզր":Math.round(x).toLocaleString('hy-AM'),
   kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
   loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
- en:{wait:"Loading the data",fail:"The data did not load. Check your internet connection and reload the page.",brand:"Export and Import Price Monitor",ph:"Product or HS code",export:"Export",import:"Import",
+ en:{wait:"Loading the data",none_p:"No product found. Try another word or an HS code.",trh:"Price over time",trp:"Each point is the average price over the 12 months before it.",bot:"The price per kilogram counts the weight of the bottle.",citel:"How to cite",copy:"Copy the citation",done:"Copied",missl:"Not published yet",cw:"Price",cv:"Value",
+  cite:(b,x,u)=>`Productica (${b.slice(0,4)}). Export and Import Price Monitor: ${x}. ${u}`,fail:"The data did not load. Check your internet connection and reload the page.",brand:"Export and Import Price Monitor",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
   value:"Value, $",qty:"Weight, kg",country:"Country",price:"$/kg",share:"Share",
-  p3:"3 months",p6:"6 months",p9:"9 months",p12:"12 months",pytd:"Since January",pall:"All",endm:"Last month",cmp:"Compare",cmp0:"Do not compare",cmp1:"Same months 1 year earlier",cmp2:"Same months 2 years earlier",chgcol:"Change",newm:"new",nocmp:"No data that far back, so no comparison.",gapc:(a,b)=>`The UN has no data yet for ${a}. For a fair comparison, ${b} is left out too.`,only:(m)=>`In this period there was trade only in ${m}.`,onlyn:(n,k)=>`There was trade in only ${n} of ${k} months.`,outliers:"Without extreme prices",more_f:"More options",crumb:["Home","Tools"],dlh:"Download the data",dlb:"Download (Excel)",ct_hint:"Choose a country to see the value of its trade by year or by month.",lead:"The average prices Armenia receives for its exports and pays for its imports, for every traded product and partner country.",cap_X:n=>`Colour shows the average price per kilogram. Lines lead to the ${n>8?'eight largest ':''}destinations: the thicker the line, the larger the value.`,cap_M:n=>`Colour shows the average price per kilogram. Lines lead to the ${n>8?'eight largest ':''}countries of origin: the thicker the line, the larger the value.`,twof:"Use two fingers to move the map.",am:"Armenia",top_X:"Largest exports",top_M:"Largest imports",zin:"Zoom in",zout:"Zoom out",zfit:"Reset the map",mapT:(p,m)=>`World map: ${m} of ${p} by partner country. The same figures are in the table below.`,
+  p3:"3 months",p6:"6 months",p9:"9 months",p12:"12 months",pytd:"Since January",pall:"All",endm:"Last month",cmp:"Compare",cmp0:"Do not compare",cmp1:"Same months 1 year earlier",cmp2:"Same months 2 years earlier",chgcol:"Change in value",chgs:"and its change",newm:"new",nocmp:"No data that far back, so no comparison.",gapc:(a,b)=>`The UN has no data yet for ${a}. For a fair comparison, ${b} is left out too.`,only:(m)=>`In this period there was trade only in ${m}.`,onlyn:(n,k)=>`There was trade in only ${n} of ${k} months.`,outliers:"Without extreme prices",more_f:"More options",crumb:["Home","Tools"],dlh:"Download the data",dlb:"Download (Excel)",ct_hint:"Choose a country to see its price and value by year or by month.",lead:"The average prices Armenia receives for its exports and pays for its imports, for every traded product and partner country.",cap_X:n=>`Colour shows the average price per kilogram. Lines lead to the ${n>8?'eight largest ':''}destinations: the thicker the line, the larger the value.`,cap_M:n=>`Colour shows the average price per kilogram. Lines lead to the ${n>8?'eight largest ':''}countries of origin: the thicker the line, the larger the value.`,twof:"Use two fingers to move the map.",am:"Armenia",top_X:"Largest exports",top_M:"Largest imports",zin:"Zoom in",zout:"Zoom out",zfit:"Reset the map",mapT:(p,m)=>`World map: ${m} of ${p} by partner country. The same figures are in the table below.`,
   period:"Period",from:"From",to:"To",strict:"Extreme prices",small:"Small shipments",
   k:k=>({3:'Strict',5:'Medium',10:'Loose'})[k]+` (×${k})`,none:"All",below:x=>`Without < ${x}/month`,
   yearly:"Yearly",monthly:"Monthly",tsval:"Value, $",
@@ -208,10 +220,15 @@ if((new URLSearchParams(location.search)).get('shot'))document.documentElement.c
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const YEREVAN=[44.51,40.18];
 let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='hy')return q;try{return localStorage.getItem('tp_lang')||'hy'}catch(e){return 'hy'}})();
-let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null,RC=null,cmpY=0,CMP=null;
+let P=[],META=null,PART=new Map(),WORLD=null,rec=null,flow='X',from=0,to=0,excluded=new Set(),outOn=true,outK=5,minKg=0,showAll=false,sortKey='v',tsMode='Y',R=null,RC=null,cmpY=1,CMP=null,cmpAsked=false;
 const $=id=>document.getElementById(id);
-const t=k=>T[L][k];
+/* electricity has no weight, so it is priced by 1,000 kWh: the words that speak of kilograms change for it */
+const isE=()=>!!rec&&rec.hs==='271600';
+const T_E={en:s=>s.replace('$/kg','$/1,000 kWh').replace('Net weight, kg','Quantity, 1,000 kWh').replace('Weight, kg','Quantity, 1,000 kWh').replace('÷ weight','÷ quantity').replace('price per kilogram','price per 1,000 kWh'),
+  hy:s=>s.replace('$/կգ','$/1000 կՎտժ').replace('Զուտ քաշ, կգ','Քանակ, 1000 կՎտժ').replace('Քաշ, կգ','Քանակ, 1000 կՎտժ').replace('÷ քաշ','÷ քանակ').replace('մեկ կիլոգրամի','1000 կՎտժ-ի')};
+const t=k=>{const v=T[L][k];return isE()?(typeof v==='string'?T_E[L](v):k==='dl'?Object.fromEntries(Object.entries(v).map(([a,b])=>[a,T_E[L](b)])):typeof v==='function'?(...a)=>T_E[L](v(...a)):v):v};
 const fmtP=x=>x==null||!isFinite(x)?'–':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
+const money=(x,u)=>L==='en'?`$${fmtP(x)} per ${u||(isE()?'1,000 kWh':'kg')}`:`${fmtP(x)} ${u?t('perunit')(u):t('perkg')}`, usd=x=>L==='en'?'$'+t('vfmt')(x):t('vfmt')(x)+' $', usdL=x=>x>=1e7?(L==='en'?`$${Math.round(x/1e6).toLocaleString('en-GB')}\u00a0m`:Math.round(x/1e6).toLocaleString('hy-AM')+'\u00a0մլն $'):usd(x);
 const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const MHY=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սեպ','հոկ','նոյ','դեկ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mabs=i=>(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;
@@ -221,6 +238,9 @@ const yearOf=i=>Math.floor(mabs(i)/12);
 const pname=c=>{const p=PART.get(c);return p?(L==='hy'?p.hy:p.en):String(c)};
 const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));  // names come from outside data: show them as text, never as HTML
 const prodName=p=>L==='hy'?(p.hy||`ԱՏԳ ԱԱ ${p.hs}`):p.en;
+/* everyday names for the products people look for (first the name shown in English, then other words to search by); the official text stands beside them */
+const NAMES={"711319":"Jewellery of gold and other precious metals|gold jewellery|jewelry","260300":"Copper ore and concentrate","851713":"Smartphones|mobile phones|iphone|cell phones|սմարթֆոն","240220":"Cigarettes|ծխախոտ","710812":"Gold, unwrought|raw gold|ոսկի","220820":"Brandy|cognac|կոնյակ|բրենդի","261690":"Gold ore and other precious metal ores|gold ore|ոսկու հանքաքար","261390":"Molybdenum ore, not roasted","720270":"Ferro-molybdenum","261310":"Molybdenum ore, roasted","711031":"Rhodium","847130":"Laptops|notebooks|computers|նոութբուք|համակարգիչ","710239":"Diamonds, cut|brilliants|ադամանդ","760711":"Aluminium foil|aluminum","271600":"Electricity|power","902129":"Dental fittings","620240":"Women’s coats and jackets|անորակ|բաճկոն","030211":"Trout, fresh|fish","090121":"Coffee, roasted","240411":"Heated tobacco products|iqos|sticks","711021":"Palladium","710691":"Silver, unwrought|raw silver","260800":"Zinc ore and concentrate","180690":"Chocolate, other than bars and blocks","070960":"Peppers, fresh|bell pepper|chilli|պղպեղ|բիբար","851830":"Headphones|earphones|earbuds","620140":"Men’s coats and jackets|բաճկոն","711011":"Platinum","701090":"Glass bottles and jars|շիշ","070200":"Tomatoes, fresh|լոլիկ","620343":"Men’s trousers, synthetic|pants|տաբատ","220210":"Soft drinks|lemonade|cola|soda|զովացուցիչ","900150":"Spectacle lenses, not of glass|glasses|eyeglasses","060311":"Roses, cut|flowers|վարդ","220110":"Mineral water|water|jermuk|ջուր","300490":"Medicines|drugs|pharmaceuticals|դեղ","870324":"Cars, petrol, over 3 litres|automobiles|մեքենա|ավտոմեքենա","220300":"Beer|գարեջուր","010410":"Sheep, live|lamb|ոչխար","030314":"Trout, frozen|fish","220421":"Wine, bottled|գինի","870323":"Cars, petrol, 1.5 to 3 litres|automobiles|մեքենա|ավտոմեքենա","081010":"Strawberries, fresh|ելակ","711311":"Silver jewellery|jewelry","940430":"Sleeping bags","220830":"Whisky|whiskey|վիսկի","740319":"Refined copper|պղինձ","620342":"Men’s trousers, cotton|jeans|pants|ջինս","060319":"Cut flowers, other than roses|ծաղիկ","200570":"Olives, preserved|ձիթապտուղ","852872":"Television sets|TV|հեռուստացույց","220600":"Cider, mead and other fermented drinks|fruit wine|pomegranate wine","271121":"Natural gas|բնական գազ","271019":"Diesel, fuel oil and lubricants|gas oil|դիզել","271012":"Petrol and other light oils|gasoline|benzine|բենզին","847150":"Processing units for computers|servers","870380":"Electric cars|EV|tesla|էլեկտրամեքենա","240120":"Tobacco, stemmed","100199":"Wheat, other than durum|ցորեն","090111":"Coffee, not roasted|green coffee","020714":"Chicken pieces, frozen|poultry|հավ","851762":"Routers and other network equipment","230990":"Animal feed|կեր","271112":"Propane, liquefied|LPG|պրոպան","271113":"Butane, liquefied|LPG|բութան","870410":"Dump trucks for off-road use","040510":"Butter|կարագ","710231":"Diamonds, uncut|rough","940690":"Prefabricated buildings, not of wood","760120":"Aluminium alloys, unwrought|aluminum","151219":"Sunflower oil, refined|ձեթ|արևածաղկի ձեթ","880240":"Aircraft over 15 tonnes|airplanes|planes","880230":"Aircraft, 2 to 15 tonnes|airplanes|planes","842952":"Excavators","850440":"Power supplies and converters|chargers","271320":"Bitumen|asphalt","020230":"Beef, boneless, frozen|տավար","760421":"Aluminium profiles, hollow|aluminum","848180":"Taps and valves|ծորակ","020329":"Pork, frozen|խոզ","854143":"Solar panels|photovoltaic|արևային վահանակ","170114":"Raw cane sugar|շաքար","401110":"Car tyres, new|tires|անվադող","330300":"Perfume|օծանելիք","190590":"Bread, cakes and biscuits|cookies|pastry|հաց","330499":"Skin care and make-up|cosmetics|cream|կոսմետիկա","721420":"Steel reinforcing bars|rebar|ամրան","441011":"Particle board|chipboard","040210":"Skimmed milk powder|կաթի փոշի","961900":"Nappies and sanitary products|diapers|տակդիր","330590":"Hair care products, other than shampoo","080390":"Bananas|բանան","170490":"Sweets without cocoa|candy|կոնֆետ","950300":"Toys|խաղալիք","870423":"Diesel trucks over 20 tonnes|lorries|բեռնատար","870421":"Diesel trucks up to 5 tonnes|vans|pickup|բեռնատար","870121":"Road tractors for semi-trailers, diesel|trucks","080910":"Apricots, fresh|ծիրան","081310":"Apricots, dried|ծիրանի չիր|չիր","080930":"Peaches and nectarines, fresh|դեղձ","081340":"Dried fruit, other|չիր","200799":"Jams and fruit pastes|jelly|marmalade|մուրաբա|ջեմ","070190":"Potatoes|կարտոֆիլ","200290":"Tomato paste|ketchup|տոմատի մածուկ","080610":"Grapes, fresh|խաղող","080620":"Raisins|dried grapes|չամիչ","220410":"Sparkling wine|champagne|շամպայն","220860":"Vodka|օղի","220870":"Liqueurs|լիկյոր","220890":"Fruit vodkas and other spirits|oghi|oghi vodka|օղի","040690":"Cheese|պանիր","040610":"Fresh cheese and curd|cottage cheese|mozzarella|կաթնաշոռ","040900":"Honey|մեղր","160431":"Caviar|խավիար","160432":"Caviar substitutes|roe|ձկնկիթ","150920":"Olive oil, extra virgin|ձիթապտղի յուղ","100630":"Rice|բրինձ","090230":"Tea, black, in small packs|թեյ","252329":"Cement, grey|portland|ցեմենտ","610910":"Cotton T-shirts|շապիկ","620462":"Women’s trousers, cotton|jeans|ջինս","490199":"Books|գիրք","620520":"Men’s shirts, cotton|վերնաշապիկ","611030":"Sweaters and pullovers, synthetic|jumpers","420221":"Leather handbags|bags|պայուսակ","940360":"Wooden furniture, other|կահույք","940350":"Wooden furniture for bedrooms|beds|կահույք","870340":"Hybrid cars, petrol|automobiles|հիբրիդ|մեքենա","870360":"Plug-in hybrid cars, petrol|automobiles|հիբրիդ|մեքենա","330510":"Shampoo|շամպուն","330610":"Toothpaste|ատամի մածուկ","340111":"Soap|օճառ","170199":"White sugar|շաքարավազ","110100":"Flour|ալյուր","190230":"Pasta|macaroni|spaghetti|մակարոն","070310":"Onions and shallots|սոխ","080810":"Apples|խնձոր","080929":"Cherries, sweet|կեռաս","071320":"Chickpeas|սիսեռ","310520":"Fertilisers with nitrogen, phosphorus and potassium|NPK|fertilizer|պարարտանյութ","870899":"Car parts, other|spare parts|պահեստամաս","950450":"Game consoles|playstation|xbox","901813":"MRI scanners","901812":"Ultrasound scanners","300241":"Vaccines for people|պատվաստանյութ","690721":"Ceramic tiles|սալիկ","711719":"Costume jewellery|jewelry|bijouterie","570242":"Carpets, woven, synthetic|rugs|գորգ","570110":"Carpets, knotted, of wool|rugs|handmade|գորգ","853400":"Printed circuits|circuit boards","852852":"Computer monitors|screens|մոնիտոր"};
+const short=p=>L==='en'&&NAMES[p.hs]?NAMES[p.hs].split('|')[0]:'';
 const maxM=()=>monthIdx(META.latest);
 function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(4))-(+META.first.slice(4))}
 
@@ -232,7 +252,7 @@ const GET={list:fetch('data/products.json',{cache:'no-cache'}).then(ok),parts:fe
 function words(){
   document.documentElement.lang=L==='hy'?'hy':'en';
   $('lhy').setAttribute('aria-pressed',L==='hy');$('len').setAttribute('aria-pressed',L==='en');
-  const cr=t('crumb');$('crumb').innerHTML=`<a href="./">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="tools/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${L==='hy'?'Գներ':'Price Monitor'}</span>`;
+  const cr=t('crumb');$('crumb').innerHTML=`<a href="./">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="tools/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
   ['zin','zout','zfit'].forEach(k=>{$(k).setAttribute('aria-label',t(k));$(k).title=t(k)});
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
   $('q').placeholder=t('ph');$('q').setAttribute('aria-label',t('ph'));document.title=`${t('brand')} | Productica`;
@@ -253,7 +273,7 @@ Promise.all([GET.list,GET.parts]).then(([pj,parts])=>{
   const h=HASH,start=P.find(p=>p.hs===FIRST)||P.find(p=>p.hs==='220820')||P[0];
   if(h[1]==='M'||h[1]==='X')flow=h[1];
   if(h[2]&&/^\d+-\d+$/.test(h[2])){[from,to]=h[2].split('-').map(Number)}else{to=maxM();from=Math.max(0,to-11)}
-  if(/^c[12]$/.test(h[3]||''))cmpY=+h[3][1];
+  cmpY=/^c[12]$/.test(h[3]||'')?+h[3][1]:h[2]?0:1;   // a plain address compares with a year earlier; an address with a period says what it compares
   load(start.hs);
 }).catch(()=>{$('main').classList.add('failed');failed()});
 GET.world.then(w=>{WORLD=topojson.feature(w,w.objects.countries);initMap();if(R)drawMap(true)}).catch(()=>$('main').classList.add('no-map'));
@@ -268,17 +288,17 @@ function setLang(l){
 $('lhy').onclick=()=>setLang('hy');$('len').onclick=()=>setLang('en');
 
 /* ---------- search: the box also shows the full product name ---------- */
-function showName(){$('qbox').textContent=`${rec.hs}: ${prodName(rec)}`;$('q').value='';$('qbox').parentNode.classList.remove('typing')}
+function showName(){$('qbox').textContent=short(rec)?`${short(rec)} (HS ${rec.hs})`:`${rec.hs}: ${prodName(rec)}`;$('offn').textContent=short(rec)?prodName(rec):'';$('q').value='';$('qbox').parentNode.classList.remove('typing')}
 $('qbox').onclick=()=>{if(!P.length)return;$('qbox').parentNode.classList.add('typing');$('q').focus();search('')};
 let hi=0;
 function shut(){$('list').style.display='none';$('q').setAttribute('aria-expanded','false')}
 function search(s){
   s=s.trim().toLowerCase();const top=!s;
-  const words=s.split(/\s+/);
-  const res=P.filter(p=>top||p.hs.startsWith(s.replace(/\s/g,''))||words.every(w=>(p.en+' '+(p.hy||'')).toLowerCase().includes(w)))
-    .sort((a,b)=>((b.v[flow]||0)-(a.v[flow]||0))).slice(0,top?8:60);
+  const words=s.split(/\s+/),first=p=>('|'+(NAMES[p.hs]||'').toLowerCase()).includes('|'+s)?1:0;   // a name that begins with the word comes first
+  const res=P.filter(p=>top||p.hs.startsWith(s.replace(/\s/g,''))||words.every(w=>(p.en+' '+(p.hy||'')+' '+(NAMES[p.hs]||'')).toLowerCase().includes(w)))
+    .sort((a,b)=>(top?0:first(b)-first(a))||((b.v[flow]||0)-(a.v[flow]||0))).slice(0,top?8:60);
   hi=0;
-  $('list').innerHTML=(top?`<div class="lh" role="presentation">${t('top_'+flow)}</div>`:'')+(res.length?res.map((p,i)=>`<div role="option" id="o${i}" aria-selected="${!i}" data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${escH(prodName(p))}</span><em>${p.v[flow]?(L==='en'?'$'+t('vfmt')(p.v[flow]):t('vfmt')(p.v[flow])+' $'):''}</em></div>`).join(''):`<div class="none">${t('nodata')}</div>`);mark(0,true);$('list').scrollTop=0;
+  $('list').innerHTML=(top?`<div class="lh" role="presentation">${t('top_'+flow)}</div>`:'')+(res.length?res.map((p,i)=>`<div role="option" id="o${i}" aria-selected="${!i}" data-hs="${p.hs}" class="${i?'':'on'}"><b>${p.hs}</b><span>${short(p)?`<strong>${escH(short(p))}</strong>`:''}${escH(prodName(p))}</span><em>${p.v[flow]?usdL(p.v[flow]):''}</em></div>`).join(''):`<div class="none">${t('none_p')}</div>`);mark(0,true);$('list').scrollTop=0;
   $('list').style.display='block';$('q').setAttribute('aria-expanded','true');
 }
 function mark(i,still){const it=[...$('list').querySelectorAll('[data-hs]')];if(!it.length){$('q').removeAttribute('aria-activedescendant');return}hi=i;it.forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-selected',k===i)});$('q').setAttribute('aria-activedescendant',it[i].id);if(!still)it[i].scrollIntoView({block:'nearest'})}
@@ -301,9 +321,10 @@ function load(hs){
 /* ---------- calculation ---------- */
 function median(a){if(!a.length)return NaN;a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function clean(rows){
-  if(minKg>0)rows=rows.filter(r=>r[3]>=minKg);
-  if(outOn){const uv=rows.filter(r=>r[3]>0).map(r=>r[2]/r[3]);const med=median(uv);
-    if(isFinite(med))rows=rows.filter(r=>!(r[3]>0)||((r[2]/r[3])<=med*outK&&(r[2]/r[3])>=med/outK))}
+  const k=isE()?4:3;
+  if(minKg>0&&k===3)rows=rows.filter(r=>r[3]>=minKg);
+  if(outOn){const uv=rows.filter(r=>r[k]>0).map(r=>r[2]/r[k]);const med=median(uv);
+    if(isFinite(med))rows=rows.filter(r=>!(r[k]>0)||((r[2]/r[k])<=med*outK&&(r[2]/r[k])>=med/outK))}
   return rows;
 }
 const msKey=i=>{const k=mabs(i);return String(Math.floor(k/12))+String(k%12+1).padStart(2,'0')};
@@ -311,9 +332,9 @@ const missing=i=>!META.months.includes(msKey(i));
 function compute(a=from,b=to,drop=null){
   const F=rec.f[flow];if(!F)return null;
   const rows=clean(F.r.filter(r=>r[0]>=a&&r[0]<=b&&!(drop&&drop.has(r[0]))));
-  const parts=new Map();
+  const parts=new Map(),k=isE()?4:3;
   for(const r of rows){let a=parts.get(r[1]);if(!a){a={c:r[1],v:0,vw:0,kg:0,vq:0,q:0,ms:new Set()};parts.set(r[1],a)}
-    a.v+=r[2];if(r[3]>0){a.vw+=r[2];a.kg+=r[3]}if(r[4]>0){a.vq+=r[2];a.q+=r[4]}a.ms.add(r[0])}
+    a.v+=r[2];if(r[k]>0){a.vw+=r[2];a.kg+=r[k]}if(r[4]>0&&k===3){a.vq+=r[2];a.q+=r[4]}a.ms.add(r[0])}
   const tot={v:0,vw:0,kg:0,vq:0,q:0};
   for(const a of parts.values()){a.pkg=a.kg>0?a.vw/a.kg:null;a.pq=a.q>0?a.vq/a.q:null;
     if(excluded.has(a.c))continue;tot.v+=a.v;tot.vw+=a.vw;tot.kg+=a.kg;tot.vq+=a.vq;tot.q+=a.q}
@@ -329,10 +350,13 @@ function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12)
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;['X','M'].forEach(k=>{const e=$('f'+k),on=flow===k;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
-  const b=META.built.split('-');
-  $('foot').innerHTML=`<p>${t('method')}</p><dl class="facts"><dt>${t('srcl')}</dt><dd>${t('src')}</dd><dt>${t('updated')}</dt><dd>${day(b)}</dd></dl><p class="acts"><button type="button" class="zb" id="dlx">${t('dlb')}</button><button type="button" class="zb zb-2" id="dlc">CSV</button></p>`;
+  const b=META.built.split('-'),gone=[...Array(to-from+1).keys()].map(k=>from+k).filter(missing).map(mname).join(', ');
+  $('foot').innerHTML=`<p>${t('method')}</p><dl class="facts"><dt>${t('srcl')}</dt><dd>${t('src')}</dd><dt>${t('updated')}</dt><dd>${day(b)}</dd>${gone?`<dt>${t('missl')}</dt><dd>${gone}</dd>`:''}<dt>${t('citel')}</dt><dd id="citeT"></dd></dl><p class="acts"><button type="button" class="zb" id="dlx">${t('dlb')}</button><button type="button" class="zb zb-2" id="dlc">CSV</button><button type="button" class="zb zb-2" id="dcite">${t('copy')}</button></p>`;
   $('dlx').onclick=()=>download('xlsx');$('dlc').onclick=()=>download('csv');
   history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}${cmpY?'/c'+cmpY:''}`);
+  $('citeT').textContent=t('cite')(META.built,`${short(rec)||prodName(rec)} (${L==='hy'?'ԱՏԳ ԱԱ':'HS'} ${rec.hs}), ${t(flow==='X'?'export':'import').toLowerCase()}, ${mname(from)} – ${mname(to)}`,`https://productica.org/trade/?lang=${L}${location.hash}`);
+  $('dcite').onclick=()=>{const x=$('citeT').textContent,ok=()=>{$('dcite').textContent=t('done');setTimeout(()=>{$('dcite').textContent=t('copy')},1600)};
+    navigator.clipboard?navigator.clipboard.writeText(x).then(ok,()=>pick()):pick();function pick(){const g=document.createRange(),q=getSelection();g.selectNodeContents($('citeT'));q.removeAllRanges();q.addRange(g)}};
   syncFilters();
   // comparison with the same months one or two years earlier; a month missing in either year is left out of both
   const off=12*cmpY,miss=[],dropA=new Set(),dropB=new Set(),dropN=[];
@@ -350,16 +374,18 @@ function render(fit){
   const onlyTxt=tm.length&&tm.length<avail?(tm.length<=4?t('only')(tm.map(mname).join(', ')):t('onlyn')(tm.length,avail)):'';
   const gapTxt=miss.length?(cmpY&&dropN.length?t('gapc')(miss.join(', '),dropN.filter(x=>!miss.includes(x)).join(', ')):t('gap')(miss.join(', '))):'';
   const C=RC?RC.tot:null;
-  const fact=(v,lab,cv)=>`<div><b>${t('vfmt')(v)}</b><span>${lab}</span>${C?`<span class="was">${pyr()}${L==='hy'?'՝':':'} ${t('vfmt')(cv)} ${chg(v,cv)}</span>`:''}</div>`;
+  const $en=L==='en',fact=(v,lab,cv,m)=>`<div><b>${m&&$en?'$':''}${t('vfmt')(v)}</b><span>${lab}</span>${C?`<span class="was">${pyr()}${$en?':':'՝'} ${m&&$en?'$':''}${t('vfmt')(cv)}&ensp;${chg(v,cv)}</span>`:''}</div>`;
+  // spirits are counted in litres of pure alcohol and drinks are weighed in the bottle, so a price per litre is left out for the first and explained for the second
+  const lit=/^22(03|04|05|06)/.test(rec.hs),second=tot.pq&&!/^220[78]/.test(rec.hs)?`<div class="cmpline"><b>${money(tot.pq,uname)}</b>${lit?($en?'. ':'։ ')+t('bot'):''}</div>`:'';
   $('answer').innerHTML=`<div>
-      <div class="price">${fmtP(tot.pkg)}<small>${t('perkg')}</small>${C?chg(tot.pkg,C.pkg):''}</div>
-      <div class="plabel">${t('avg_'+flow)}, <span class="nw">${mname(from)} – ${mname(to)}</span>${tot.pq?`: ${fmtP(tot.pq)} ${t('perunit')(uname)}`:''}</div>
-      ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${fmtP(C.pkg)} ${t('perkg')}</b></div>`:''}
-      ${noC?`<div class="gapn">${t('nocmp')}</div>`:''}</div>
-      <div class="pf">${fact(tot.v,t('value'),C&&C.v)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
+      <div class="price${isE()?' long':''}">${tot.pkg==null?'–':$en?`$${fmtP(tot.pkg)}<small>per ${isE()?'1,000 kWh':'kg'}</small>`:`${fmtP(tot.pkg)}<small>${t('perkg')}</small>`}${C?chg(tot.pkg,C.pkg):''}</div>
+      <div class="plabel">${t('avg_'+flow)}, <span class="nw">${mname(from)} – ${mname(to)}</span></div>
+      ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${money(C.pkg)}</b></div>`:''}${second}
+      ${noC&&cmpAsked?`<div class="gapn">${t('nocmp')}</div>`:''}</div>
+      <div class="pf">${fact(tot.v,$en?'Value':t('value'),C&&C.v,1)}${fact(tot.kg,t('qty'),C&&C.kg)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);$('mapT').textContent=t('mapT')(prodName(rec),t('avg_'+flow));
   if(svg)drawMap(fit);
-  drawTable();
+  drawTrend();drawTable();
 }
 
 /* ---------- filters ---------- */
@@ -370,7 +396,7 @@ function curLen(){if(PL!=null&&periodFor(PL,to)[0]===from)return PL;const span=t
 function periodFor(len,end){return len==='all'?[0,end]:len==='ytd'?[janOf(end),end]:[Math.max(0,end-len+1),end]}
 function initFilters(){
   $('endm').onchange=e=>{const[a,b]=periodFor(curLen(),+e.target.value);setPeriod(a,b)};
-  $('cmp').onchange=e=>{cmpY=+e.target.value;render()};
+  $('cmp').onchange=e=>{cmpY=+e.target.value;cmpAsked=true;render()};
   $('minkg').onchange=e=>{minKg=+e.target.value;render()};
   $('pchips').onclick=e=>{const b=e.target.closest('button');if(!b||!rec)return;const d=b.dataset.n,len=isNaN(+d)?d:+d;PL=len;const[x,y]=periodFor(len,to);setPeriod(x,y)};
   $('mbtn').onclick=()=>{const p=$('mpanel');p.hidden=!p.hidden;$('mbtn').setAttribute('aria-expanded',!p.hidden)};
@@ -388,25 +414,26 @@ function syncFilters(){
 }
 
 /* ---------- country table ---------- */
-let openC=null;
+let openC=null,tsWhat='p';
 function drawTable(){
   const tot=R.tot.v||1,CP=RC?new Map(RC.parts.map(p=>[p.c,p])):null,nc=CP?5:4;
   // in comparison mode, countries that bought a year earlier but not now stay in the table (value 0, −100%)
   const lost=CP?RC.parts.filter(p=>p.v>0&&!R.parts.some(a=>a.c===p.c)).map(p=>({c:p.c,v:0,pkg:null,lost:true})):[];
-  const big=a=>Math.max(a.v,CP&&CP.has(a.c)?CP.get(a.c).v:0);
-  const rows=[...R.parts,...lost].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(big(b)-big(a)));
+  const rows=[...R.parts,...lost].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(b.v-a.v));
   if(openC!=null&&!rows.some(a=>a.c===openC))openC=null;
   let show=showAll?rows:rows.slice(0,8);
   if(openC!=null&&!show.some(a=>a.c===openC))show=[...show,rows.find(a=>a.c===openC)];
   const sortB=(k,x)=>`<button type="button" class="th-b" data-s="${k}" aria-pressed="${sortKey===k}">${x}</button>`;
-  $('ct').innerHTML=`<thead><tr><th scope="col">${t('country')}</th><th scope="col" class="n">${sortB('p',t('price'))}</th><th scope="col" class="n">${sortB('v',t('value'))}</th><th scope="col" class="n">${t('share')}</th>${CP?`<th scope="col" class="n">${t('chgcol')}</th>`:''}</tr></thead><tbody>`+
-    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><button type="button" class="nm" aria-expanded="${a.c===openC}">${escH(pname(a.c))}</button></td><td class="n"><b>${a.lost?'–':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
-      (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det-h"><b>${t('tsval')}</b><div class="seg" role="group"><button type="button" data-m="Y" class="${tsMode==='Y'?'on':''}" aria-pressed="${tsMode==='Y'}">${t('yearly')}</button><button type="button" data-m="M" class="${tsMode==='M'?'on':''}" aria-pressed="${tsMode==='M'}">${t('monthly')}</button></div></div><svg id="dsv" role="img" aria-label="${escH(pname(a.c))}: ${t('tsval')}"></svg><p class="src" id="dsn"></p></td></tr>`:'')).join('')+'</tbody>';
+  $('ct').classList.toggle('long',isE());
+  $('ct').innerHTML=`<thead><tr><th scope="col">${t('country')}</th><th scope="col" class="n">${sortB('p',t('price'))}</th><th scope="col" class="n">${sortB('v',t('value'))}${CP?`<span class="vch">${t('chgs')}</span>`:''}</th><th scope="col" class="n">${t('share')}</th>${CP?`<th scope="col" class="n">${t('chgcol')}</th>`:''}</tr></thead><tbody>`+
+    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><button type="button" class="nm" aria-expanded="${a.c===openC}">${escH(pname(a.c))}</button></td><td class="n"><b>${a.lost?'–':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}${CP?`<span class="vch">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</span>`:''}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
+      (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det-h"><div class="seg" role="group"><button type="button" data-w="p" class="${tsWhat==='p'?'on':''}" aria-pressed="${tsWhat==='p'}">${t('cw')}, ${t('perkg')}</button><button type="button" data-w="v" class="${tsWhat==='v'?'on':''}" aria-pressed="${tsWhat==='v'}">${t('value')}</button></div><div class="seg" role="group"><button type="button" data-m="Y" class="${tsMode==='Y'?'on':''}" aria-pressed="${tsMode==='Y'}">${t('yearly')}</button><button type="button" data-m="M" class="${tsMode==='M'?'on':''}" aria-pressed="${tsMode==='M'}">${t('monthly')}</button></div></div><svg id="dsv" role="img" aria-label="${escH(pname(a.c))}: ${tsWhat==='p'?t('perkg'):t('tsval')}"></svg><p class="src" id="dsn"></p></td></tr>`:'')).join('')+'</tbody>';
   $('ct').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sortKey=b.dataset.s;drawTable();$('ct').querySelector(`[data-s="${sortKey}"]`).focus({preventScroll:true})});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=e=>{const kb=!!e.target.closest('.nm'),c=tr.dataset.c;openCountry(+c,false);if(kb){const n=$('ct').querySelector(`tr[data-c="${c}"] .nm`);if(n)n.focus({preventScroll:true})}});
   const det=$('ct').querySelector('.det');
   if(det){
     det.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tsMode=b.dataset.m;drawTable();$('ct').querySelector(`[data-m="${tsMode}"]`).focus({preventScroll:true})});
+    det.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{tsWhat=b.dataset.w;drawTable();$('ct').querySelector(`[data-w="${tsWhat}"]`).focus({preventScroll:true})});
     drawDetail(openC)}
   $('more').style.display=rows.length>8?'':'none';$('more').textContent=showAll?t('showless'):t('showall')(rows.length);
 }
@@ -414,6 +441,34 @@ function openCountry(c,scroll){
   hideTip();
   openC=openC===c&&!scroll?null:c;drawTable();
   if(scroll&&openC!=null){const tr=$('ct').querySelector(`tr[data-c="${c}"]`);if(tr)tr.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+/* the average price of the product over the 12 months before each month: one line, its first and last value written on it */
+function drawTrend(){
+  const F=rec.f[flow],end=maxM(),box=$('trb');if(!F)return;
+  const K_=isE()?4:3;
+  const by=new Map();F.r.forEach(r=>{if(!by.has(r[0]))by.set(r[0],[]);by.get(r[0]).push(r)});
+  const pts=[];for(let i=11;i<=end;i++){let rows=[];for(let k=i-11;k<=i;k++)rows=rows.concat(by.get(k)||[]);rows=clean(rows);
+    let v=0,kg=0;rows.forEach(r=>{if(r[K_]>0&&!excluded.has(r[1])){v+=r[2];kg+=r[K_]}});pts.push({i,p:kg>0?v/kg:null})}
+  const has=pts.filter(d=>d.p!=null);$('trend').hidden=has.length<6;if(has.length<6)return;
+  const w=box.clientWidth||800,h=w<560?260:330,m={l:w<560?46:58,r:8,t:26,b:36},el=d3.select('#tr').attr('viewBox',`0 0 ${w} ${h}`);el.selectAll('g,path,circle,text,line,rect').remove();
+  $('trT').textContent=`${t('trh')}: ${prodName(rec)}`;
+  const x=d3.scaleLinear().domain([has[0].i,end]).range([m.l,w-m.r]),y=d3.scaleLinear().domain([0,d3.max(has,d=>d.p)*1.08]).nice(5).range([h-m.b,m.t]);
+  const tk=y.ticks(5);
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tk).tickFormat(v=>v.toLocaleString(t('loc'),{maximumFractionDigits:tk[1]<1?2:tk[1]%1?1:0})).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-10));
+  const ys=[];for(let i=has[0].i;i<=end;i++)if(mabs(i)%12===0)ys.push(i);
+  const step=Math.max(1,Math.ceil(ys.length/((w-m.l)/72)));
+  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).selectAll('text').data(ys.filter((d,k)=>(ys.length-1-k)%step===0)).join('text').attr('x',d=>x(d)).attr('y',24).attr('text-anchor','middle').text(yearOf);
+  el.append('text').attr('x',0).attr('y',12).style('font-weight',600).text(t('perkg'));
+  el.append('path').attr('d',d3.line().defined(d=>d.p!=null).x(d=>x(d.i)).y(d=>y(d.p))(pts)).attr('fill','none').attr('stroke','var(--violet)').attr('stroke-width',3).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+  const last=has.at(-1),mark=(d,a)=>{const near=has.filter(q=>Math.abs(x(q.i)-x(d.i))<64).map(q=>y(q.p)),hi=y(d.p)-Math.min(...near)+12,lo=Math.max(...near)-y(d.p)+25;el.append('circle').attr('cx',x(d.i)).attr('cy',y(d.p)).attr('r',5).attr('fill','var(--violet)').attr('stroke','#fff').attr('stroke-width',2);
+    el.append('text').attr('class','nm').attr('x',x(d.i)+(a==='end'?0:-2)).attr('y',y(d.p)+(lo<hi&&y(d.p)+lo<h-m.b-6?Math.min(lo,34):-Math.min(hi,22))).attr('text-anchor',a).text(L==='en'?'$'+fmtP(d.p):fmtP(d.p)+' $')};
+  mark(has[0],'start');mark(last,'end');
+  const cur=el.append('line').attr('y1',m.t).attr('y2',h-m.b).attr('stroke','var(--ink)').attr('stroke-width',1).style('display','none'),dot=el.append('circle').attr('r',5).attr('fill','var(--ink)').style('display','none');
+  const off=()=>{cur.style('display','none');dot.style('display','none');$('trtip').style.display='none'};
+  const at=e=>{const b=box.getBoundingClientRect(),i=Math.round(x.invert((e.clientX-b.left)*w/b.width)),d=has.find(q=>q.i===Math.max(has[0].i,Math.min(end,i)));if(!d)return off();
+    cur.attr('x1',x(d.i)).attr('x2',x(d.i)).style('display',null);dot.attr('cx',x(d.i)).attr('cy',y(d.p)).style('display',null);
+    const T=$('trtip');T.innerHTML=`<b>${money(d.p)}</b>${mname(d.i-11)} – ${mname(d.i)}`;T.style.display='block';T.style.top='0px';const tw=T.offsetWidth,px=x(d.i)*b.width/w;T.style.left=(px+16+tw>b.width?px-16-tw:px+16)+'px'};
+  el.append('rect').attr('x',m.l).attr('y',0).attr('width',w-m.l).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',at).on('pointerleave',off);
 }
 /* value of one country over time: yearly (last 5 years) or monthly (last 36 months) */
 function drawDetail(c){
@@ -423,27 +478,28 @@ function drawDetail(c){
   const start=tsMode==='M'?Math.max(0,Math.min(from,end-35)):Math.max(0,Math.min((yearOf(from)-yearOf(0))*12-(mabs(0)%12),(yearOf(end)-4)*12-mabs(0)));
   // same cleaning as the table: outliers judged on the chosen period, so the bars of the chosen period add up to the table
   const keep=new Set(clean(F.r.filter(r=>r[0]>=from&&r[0]<=to)));
-  const rows=F.r.filter(r=>r[0]>=start&&r[0]<=end&&r[1]===c&&(r[0]<from||r[0]>to||keep.has(r))&&(minKg<=0||r[3]>=minKg));
+  const rows=F.r.filter(r=>r[0]>=start&&r[0]<=end&&r[1]===c&&(r[0]<from||r[0]>to||keep.has(r))&&(minKg<=0||isE()||r[3]>=minKg)),k=isE()?4:3;
   let bins;
-  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,lab:mname(start+k),a:start+k,b:start+k,v:0,kg:0}));
-    rows.forEach(r=>{const b=bins[r[0]-start];b.v+=r[2];b.kg+=r[3]})}
+  if(tsMode==='M'){bins=[...Array(end-start+1).keys()].map(k=>({key:start+k,lab:mname(start+k),a:start+k,b:start+k,v:0,vw:0,kg:0}));
+    rows.forEach(r=>{const b=bins[r[0]-start];b.v+=r[2];if(r[k]>0){b.vw+=r[2];b.kg+=r[k]}})}
   else{const ys=[];for(let y=yearOf(start);y<=yearOf(end);y++)ys.push(y);
-    bins=ys.map(y=>{const a=Math.max(0,y*12-mabs(0)),b=Math.min(end,y*12+11-mabs(0));return {key:y,a,b,lab:b-a<11?`${y}*`:String(y),v:0,kg:0}});
-    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];b.kg+=r[3]}})}
+    bins=ys.map(y=>{const a=Math.max(0,y*12-mabs(0)),b=Math.min(end,y*12+11-mabs(0));return {key:y,a,b,lab:b-a<11?`${y}*`:String(y),v:0,vw:0,kg:0}});
+    rows.forEach(r=>{const b=bins[yearOf(r[0])-bins[0].key];if(b){b.v+=r[2];if(r[k]>0){b.vw+=r[2];b.kg+=r[k]}}})}
+  bins.forEach(b=>{b.p=b.kg>0?b.vw/b.kg:0;b.y=tsWhat==='p'?b.p:b.v});
   bins.forEach(b=>b.sel=(b.a>=from&&b.b<=to)||(b.a<=from&&b.b>=to));
   const el=d3.select('#dsv'),w=el.node().getBoundingClientRect().width||900,h=260,m={l:80,r:0,t:10,b:34};
   el.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
   const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>12?.2:.35);
-  const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.v)||1]).nice().range([h-m.b,m.t]);
-  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
+  const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.y)||1]).nice().range([h-m.b,m.t]);
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>tsWhat==='p'?v.toLocaleString(t('loc'),{maximumFractionDigits:2}):t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
   const every=Math.max(1,Math.ceil((tsMode==='M'?130:50)/x.step()));   // labels never touch: the last one ends at the right edge
   el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>(bins.length-1-i)%every===0&&(tsMode==='Y'||x(b.key)+x.bandwidth()/2-m.l>42)).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em')
     .each(function(k){if(tsMode==='M'&&k===bins.at(-1).key)d3.select(this).attr('text-anchor','end').attr('x',x.bandwidth()/2)});
   const part=tsMode==='Y'?bins.filter(b=>b.lab.endsWith('*')):[];
   $('dsn').textContent=part.length?'* '+part.map(b=>`${mname(b.a)} – ${mname(b.b)}`).join(', '):'';$('dsn').hidden=!part.length;
   el.append('g').selectAll('rect').data(bins).join('rect').attr('class',b=>'bar'+(b.sel?' sel':'')).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
-    .attr('y',b=>y(b.v)).attr('height',b=>y(0)-y(b.v)).attr('rx',2)
-    .on('mousemove',(e,b)=>{$('tip').innerHTML=`<h4>${b.lab}</h4><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.v/b.kg:null)}</td></tr></table>`;placeTip(e)})
+    .attr('y',b=>y(b.y)).attr('height',b=>y(0)-y(b.y)).attr('rx',2)
+    .on('mousemove',(e,b)=>{$('tip').innerHTML=`<p class="tt-h">${b.lab}</p><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.p:null)}</td></tr></table>`;placeTip(e)})
     .on('mouseleave',hideTip);
 }
 
@@ -451,9 +507,9 @@ function drawDetail(c){
 function ym(i){const k=mabs(i);return `${Math.floor(k/12)}-${String(k%12+1).padStart(2,'0')}`}
 function download(kind){
   if(!rec||!R)return;
-  const D=t('dl'),F=rec.f[flow],unit=F.u||'';
+  const D=t('dl'),F=rec.f[flow],unit=F.u||'',k=isE()?4:3;
   const rows=clean(F.r.filter(r=>r[0]>=from&&r[0]<=to)).sort((a,b)=>a[0]-b[0]||b[2]-a[2])
-    .map(r=>[ym(r[0]),pname(r[1]),Math.round(r[2]),r[3],r[3]>0?+(r[2]/r[3]).toFixed(4):'',r[4]||'',r[4]?unit:'']);
+    .map(r=>[ym(r[0]),pname(r[1]),Math.round(r[2]),r[k],r[k]>0?+(r[2]/r[k]).toFixed(4):'',r[4]||'',r[4]?unit:'']);
   const head=[D.month,D.country,D.value,D.kg,D.price,D.qty,D.unit];
   const name=`${rec.hs}_${flow==='X'?'export':'import'}_${ym(from)}_${ym(to)}`;
   if(kind==='csv'){
@@ -550,8 +606,8 @@ function fitView(anim){
 function showTip(e,a){
   const off=excluded.has(a.c);
   const unit=R.unit&&T[L].units[R.unit]?T[L].units[R.unit]:R.unit;
-  $('tip').innerHTML=`<h4>${escH(pname(a.c))}</h4>${a.pkg?`<div class="big-t">${fmtP(a.pkg)} <small>${t('perkg')}</small></div>`:`<div>${t('noprice')}</div>`}
-   <table>${a.pq?`<tr><td>${t('perunit')(unit)}</td><td>${fmtP(a.pq)}</td></tr>`:''}<tr><td>${t('value')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(a.kg)}</td></tr>
+  $('tip').innerHTML=`<p class="tt-h">${escH(pname(a.c))}</p>${a.pkg?`<div class="big-t">${fmtP(a.pkg)} <small>${t('perkg')}</small></div>`:`<div>${t('noprice')}</div>`}
+   <table>${a.pq&&!/^220[78]/.test(rec.hs)?`<tr><td>${t('perunit')(unit)}</td><td>${fmtP(a.pq)}</td></tr>`:''}<tr><td>${t('value')}</td><td>${t('vfmt')(a.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(a.kg)}</td></tr>
    ${off?`<tr><td colspan="2">${t('excl')}</td></tr>`:`<tr><td>${t('share')}</td><td>${pct(a.v/(R.tot.v||1))}</td></tr>`}</table>`;
   placeTip(e);
 }
