@@ -1,7 +1,7 @@
 /* Motion and visuals (Dec 2026). One easing and three durations for the whole site (Hallmark craft §5, Unslop pass 9).
    Each page has at most one entrance and one hover signal. Nothing fades in on scroll, nothing loops.
    Visitors who turn motion off see the finished page at once (bottom of this file). */
-:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:.12s;--t2:.22s;--t3:.42s;--wedge:#3346F5}
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:.12s;--t2:.22s;--t3:.42s;--wedge:#8A2BE2}
 
 /* Buttons and menus answer the hand: hover changes colour, a press drops 1px. */
 .btn-sq{transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease),box-shadow var(--t2) var(--ease),transform var(--t1) var(--ease)}
@@ -29,7 +29,7 @@
 /* Home, What we do: photos in Productica's blue; the full colour comes back under the hand (instead of the zoom). */
 .wc-a{isolation:isolate}
 .wwd3 .wc-a img{z-index:-1;filter:grayscale(1) contrast(1.08);transition:filter var(--t3) var(--ease)}
-.wc-a::before{content:"";position:absolute;inset:0;z-index:0;background:#6F82FF;mix-blend-mode:multiply;transition:opacity var(--t3) var(--ease)}
+.wc-a::before{content:"";position:absolute;inset:0;z-index:0;background:#C599F5;mix-blend-mode:multiply;transition:opacity var(--t3) var(--ease)}
 .wc-a:hover img,.wc-a:focus-visible img{transform:none;filter:none}
 .wc-a:hover::before,.wc-a:focus-visible::before{opacity:0}
 .ab-do .wc-shot::before{display:none}
@@ -41,7 +41,7 @@
 .shot img{border:0!important;width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;object-position:top left;transform:none!important;transition:none!important}
 .shot::after{content:"";position:absolute;inset:0;background:var(--navy);opacity:0;transition:opacity var(--t2) var(--ease)}
 .shot-go{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-40%);opacity:0;background:#fff;color:var(--navy);font:600 19px/1 var(--sans);padding:16px 26px;border-radius:12px;white-space:nowrap;transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}
-:is(.dc,.tool1):is(:hover,:focus-visible) .shot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 14px 30px rgba(0,5,61,.14);transform:translateY(-4px)}
+:is(.dc,.tool1):is(:hover,:focus-visible) .shot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 14px 30px rgba(20,20,20,.14);transform:translateY(-4px)}
 :is(.dc,.tool1):is(:hover,:focus-visible) .shot::after{opacity:.62}
 :is(.dc,.tool1):is(:hover,:focus-visible) .shot-go{opacity:1;transform:translate(-50%,-50%)}
 div.tool1 .shot-go{display:none}

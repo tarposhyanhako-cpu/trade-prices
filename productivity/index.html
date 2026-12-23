@@ -6,14 +6,14 @@
 <title>Արտադրողականություն՝ Հայաստանը և 26 երկիր, 1990-2025</title>
 <link rel="stylesheet" href="../assets/noto.css">
 <style>
-:root{--ink:#111111;--red:#C8102E;--line:#D9D9D9;--pale:#F4F4F4;--blue:#1F5FAD}
+:root{--ink:#161616;--red:#8A2BE2;--line:#D5D9E6;--pale:#E6E9F3;--blue:#8A2BE2}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html,body{margin:0;background:#F4F6FC;color:var(--ink);font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,select{font:inherit;color:inherit}
 a{color:var(--ink)}
 .head,.title,.chartttl{font-family:"Noto Sans","Noto Sans Armenian",Arial,sans-serif;font-weight:600}
 /* dark top band */
-.dark{background:#000;color:#fff}
+.dark{background:#161616;color:#fff}
 .dark a{color:#fff}
 .bar{max-width:1140px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #333}
 .brand{font-size:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -123,7 +123,7 @@ sup{font-size:16px;line-height:0}
 </main>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <script>
-const COL=['#1F5FAD','#111111','#E39B00','#3E9C8F'],HOME='ARM',ILO_M=['gdp_ph','gdp_pw','avh','k_ph','tfp_rel'],HOURS_M=['gdp_ph','avh','k_ph','tfp_rel'];
+const COL=['#161616','#8B8B93','#C79BF5','#D98A00'],HOME='ARM',ILO_M=['gdp_ph','gdp_pw','avh','k_ph','tfp_rel'],HOURS_M=['gdp_ph','avh','k_ph','tfp_rel'];
 const gen=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ի':w.endsWith('ություն')?w.slice(0,-4)+'յան':w.endsWith('ա')?w+'յի':w+'ի';
 const abl=w=>/^[Ա-Ֆ]+$/.test(w)?w+'-ից':w.endsWith('ա')?w+'յից':w+'ից';
 const T={
@@ -164,7 +164,7 @@ dec:',',grp:' ',full:'։',
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
- tRank:(m,n,y)=>`${m}՝ ըստ երկրների, ${y}`,sRank:'Հայաստանը՝ կարմիր, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
+ tRank:(m,n,y)=>`${m}՝ ըստ երկրների, ${y}`,sRank:'Հայաստանը՝ մանուշակագույն, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
  tGa:'Աճի աղբյուրները',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%), բաժանված երեք մասի։ Մասերի գումարը հավասար է ՀՆԱ-ի աճին։',
  ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ աշխատաժամի հաշվով',t:'ՀԳԱ',g:'ՀՆԱ'},
  gaNote:'2019-2025 ժամանակահատվածը ներառում է 2024-2025 թթ․ գնահատականները։ Ուկրաինայի համար 2021-ից հետո տվյալներ չկան։ Մոլդովայի համար ցույց չենք տալիս՝ ԱՄԿ-ի զբաղվածությունը և ՀՆԱ-ն ընդգրկում են տարբեր տարածք։',
@@ -209,7 +209,7 @@ dec:'.',grp:',',full:'.',
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  late:x=>`Data start in ${x.map(([y,n])=>`${y} for ${n}`).join(' and ')}.`,
- tRank:(m,n,y)=>`${m} by country, ${y}`,sRank:'Armenia in red, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
+ tRank:(m,n,y)=>`${m} by country, ${y}`,sRank:'Armenia in violet, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
  tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. The parts add up to GDP growth.',
  ga:{h:'Hours worked',k:'Capital per hour worked',t:'TFP',g:'GDP'},
  gaNote:'The period 2019-2025 includes the 2024-2025 estimates. Ukraine has no data after 2021. Moldova is not shown, because ILO employment and GDP cover different territory.',
@@ -227,7 +227,7 @@ const fmt=(v,d)=>{if(v==null||!isFinite(v))return '-';const s=Math.abs(v).toFixe
 const dig=()=>({gdp_ph:1,tfp_rel:0,k_ph:0}[M]??0);
 const val=(i,y,m=M)=>{const s=D.series[m][i];if(!s)return null;const v=s[D.years.indexOf(y)];return v==null?null:v};
 const last=(i,m=M)=>{for(let k=D.years.length-1;k>=0;k--){const v=val(i,D.years[k],m);if(v!=null)return [D.years[k],v]}return [null,null]};
-const colOf=i=>i===HOME?'#C8102E':COL[SEL.indexOf(i)]||'#AEAEB2';
+const colOf=i=>i===HOME?'#8A2BE2':COL[SEL.indexOf(i)]||'#AEAEB2';
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=v=>`${t('unit')[M]==='$'?'$':''}${fmt(v,dig())}`;
 function readHash(){const h=location.hash.slice(1);if(!h)return;const [m,c]=h.split('/');
@@ -291,7 +291,7 @@ function rank(){
   $('rank').innerHTML=r.map(([i,v])=>`<div class="br" data-r="${i}"><div class="bn">${nm(i)}</div><div class="bt"><i style="width:${100*v/mx}%;background:${i===HOME||SEL.includes(i)?colOf(i):'#B5B5B5'}"></i></div><div class="bv">${money(v)}</div></div>`).join('');
 }
 function ga(){
-  $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');$('estGa').textContent=t('gaNote');const k=t('ga'),cl={h:'#B5B5B5',k:'#E39B00',t:'#C8102E'};
+  $('tGa').textContent=t('tGa');$('sGa').textContent=t('sGa');$('estGa').textContent=t('gaNote');const k=t('ga'),cl={h:'#B5B5B5',k:'#161616',t:'#8A2BE2'};
   $('gaKey').innerHTML=['h','k','t'].map(x=>`<span><i style="background:${cl[x]}"></i>${k[x]}</span>`).join('');
   const ids=[HOME,...SEL].filter(i=>D.ga[i]);let mx=0.1;ids.forEach(i=>D.ga[i].forEach(r=>{mx=Math.max(mx,Math.max(0,r.h)+Math.max(0,r.k)+Math.max(0,r.t),-(Math.min(0,r.h)+Math.min(0,r.k)+Math.min(0,r.t)))}));
   const sc=48/mx;

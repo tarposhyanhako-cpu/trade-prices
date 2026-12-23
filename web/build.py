@@ -79,10 +79,10 @@ def with_bar(page, root, home, dark=False, here="tools/"):
     extra = (":host{display:block;position:relative;z-index:100;font-family:var(--sans)}"
              ".dd-link{display:none}")
     if dark:
-        extra += (".hd{background:#000;border-bottom:0}.logo,.wm-n{color:#fff}.wm2 .wm-d{color:#C7CCD3}.mk-r{stroke:#fff}"
-                  ".menu-btn{background:#000;color:#fff;border-color:#fff}"
+        extra += (".hd{background:#161616;border-bottom:0}.mk-w{fill:#C79BF5}.logo,.wm-n{color:#fff}.wm2 .wm-d{color:#CDCDD1}.mk-r{stroke:#fff}"
+                  ".menu-btn{background:#161616;color:#fff;border-color:#fff}"
                   "@media (min-width:981px){#nav>ul>li>a,.dd-btn,#nav>ul>li>a[aria-current=page]{color:#fff}#nav>ul>li>a:hover,.dd-btn:hover,.dd-btn.cur,.dd.open .dd-btn{color:#fff}"
-                  "#nav .nav-sup a{color:#fff;border-left-color:#3A3F47}}")
+                  "#nav .nav-sup a{color:#fff;border-left-color:#404044}}")
     hdr = header(root, here).split('<header', 1)[1]
     fonts = (f'<style>@font-face{{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;'
              f'src:url({root}assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2")}}'
@@ -212,7 +212,7 @@ CT = load_city() if "city/" in has else None
 RT = load_rates() if "rates/" in has else None
 
 # ---------- charts (flat SVG) ----------
-INK, MUTE, RULE, RED, BLUE, GREY = "#1D2733", "#5B6573", "#D6DADF", "#B1252E", "#1F4E8C", "#9AA3AF"
+INK, MUTE, RULE, RED, BLUE, GREY = "#161616", "#161616", "#D5D9E6", "#8A2BE2", "#161616", "#A4A4A8"
 
 
 def nice_top(v, step):
@@ -259,7 +259,7 @@ def chart_prod_thumb():
     yrs = [y for y in range(2000, PF["last"] + 1) if y in ph["ARM"]]
     if len(yrs) < 5:
         return ""
-    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", "#6B7A8F", 1.4)]
+    cs = [("ARM", RED, 2.4), ("POL", BLUE, 1.6), ("TUR", GREY, 1.4), ("GEO", "#7D7D81", 1.4)]
     top = nice_top(max(ph[c].get(y, 0) for c, _, _ in cs for y in yrs), 20)
     return line_chart([(nm.get(c, c), col, sw, [ph[c].get(y) for y in yrs]) for c, col, sw in cs],
                       400, 230, top, 20, lambda g: f"${g}", [(0, yrs[0]), (len(yrs) - 1, yrs[-1])])
@@ -310,7 +310,7 @@ def chart_city(w=400, h=230):
     out = [f'<svg viewBox="0 0 {w} {h}" class="ch" aria-hidden="true">']
     for i, (v, c) in enumerate(pick):
         yy = 4 + i * bh
-        col = RED if c == home else "#B8C2CF"
+        col = RED if c == home else "#C3C3C7"
         bw = (w - 190) * v / top
         out.append(f'<text x="0" y="{yy + bh * .62:.1f}" class="t-lab" fill="{INK if c == home else MUTE}"{" font-weight=\"700\"" if c == home else ""}>{E(cities[c])}</text>'
                    f'<rect x="92" y="{yy + bh * .18:.1f}" width="{bw:.1f}" height="{bh * .64:.1f}" fill="{col}"/>'
@@ -701,7 +701,7 @@ for dirpath, _, files in os.walk(PAGES):
             f'<title>{E(full_title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             f'{seo_head(here, full_title, desc, body)}'
             f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">\n'
-            '<meta name="theme-color" content="#14294A">\n'
+            '<meta name="theme-color" content="#161616">\n'
             # Bing Webmaster Tools ownership check for productica.org (20-21 Dec 2026). Keep it, or Bing drops the site.
             '<meta name="msvalidate.01" content="8C9B84EAB437DB916AF57A5BB335EF08">\n'
             # 'fv' marks the first page of a visit: the logo sets itself once (motion.css).

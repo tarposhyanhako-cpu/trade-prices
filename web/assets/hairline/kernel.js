@@ -652,8 +652,8 @@ var HL = (() => {
   }
 
   // packages/hairline/src/core/styles.ts
-  var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
-  var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
+  var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#A8A8AC", mid: "#C6C6CA", lo: "#e0e0e4" };
+  var DARK = { plate: "#08090a", hi: "#D8D8DC", edge: "#606064", mid: "#414145", lo: "#29292d" };
   var KEYS = ["plate", "hi", "edge", "mid", "lo"];
   var vars = (p) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
   var EASE = "cubic-bezier(0.5,0,0.1,1)";
