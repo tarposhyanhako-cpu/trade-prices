@@ -57,14 +57,14 @@
 <div id="text"></div>
 </main>
 <script>
-const SC={bank_cash:'#8A2BE2',bank_noncash:'#B57BF0',point_cash:'#C97F00'},BUY='#7C7C86',CB='#161616';
+const SC={bank_cash:'#8A2BE2',bank_noncash:'#C08CF3',point_cash:'#161616'},BAND='#C79BF5',CB='#161616';
 const MH=['հունվար','փետրվար','մարտ','ապրիլ','մայիս','հունիս','հուլիս','օգոստոս','սեպտեմբեր','հոկտեմբեր','նոյեմբեր','դեկտեմբեր'];
 const ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const T={
 hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյալներ'],
  dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}–${b}`,
  stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ ամիսների, 2009 թվականից։',
- metaL:(a,b)=>`Թարմացվել է ${a}։ Վերջին օրը, որի համար տվյալներ կան՝ ${b}։`,
+ metaL:(a,b)=>`Վերջին օրը, որի համար տվյալներ կան՝ ${b}։ Թարմացվել է ${a}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}–${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
  about:'Որտեղից են վերցված փոխարժեքները',intro:(n,c)=>`<p>rate.am կայքը ամեն օր ցույց է տալիս, թե ինչ գնով են բանկերն ու փոխանակման կետերը գնում և վաճառում արտարժույթը։ Կայքը նախորդ օրերի փոխարժեքները չի պահում։ Ինտերնետ արխիվը 2009 թվականից պահպանել է կայքի էջերի պատճենները։ Մենք կարդացել ենք ${c} պատճեն և ստացել ենք ${n} օրվա փոխարժեքներ։</p>
@@ -72,10 +72,10 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  tEx:'Առքի և վաճառքի փոխարժեքներ',cur:'Արժույթ',ser:'Ում մոտ',
  cn:{USD:'ԱՄՆ դոլար',EUR:'Եվրո',RUB:'Ռուսական ռուբլի',GEL:'Վրացական լարի',GBP:'Բրիտանական ֆունտ'},
  sn:{bank_cash:'Բանկեր, կանխիկ',bank_noncash:'Բանկեր, անկանխիկ',point_cash:'Փոխանակման կետեր, կանխիկ'},
- buy:'Առք',sell:'Վաճառք',cba:'ԿԲ պաշտոնական փոխարժեք',gap:'Տարբե&shy;րություն',
+ buy:'Առք',sell:'Վաճառք',bs:'Առքից մինչև վաճառք',cba:'ԿԲ պաշտոնական փոխարժեք',gap:'Տարբե&shy;րություն',
  bigL:(m,d)=>`${m}՝ ${d} օրվա միջին`,
  who:{bank_cash:'բանկերը',bank_noncash:'բանկերը',point_cash:'փոխանակման կետերը'},one:{USD:'մեկ ԱՄՆ դոլարը',EUR:'մեկ եվրոն',RUB:'մեկ ռուսական ռուբլին',GEL:'մեկ վրացական լարին',GBP:'մեկ բրիտանական ֆունտը'},
- say:(w,c,v,q,m)=>`${w[0]} ${w[1]} ${c} վաճառել են ${v} դրամով${q==null?'':q[0]===0?`՝ նույնքանով, որքան ${m}`:`՝ ${q[1]}%\u2011ով ${q[0]<0?'էժան':'թանկ'}, քան ${m}`}։ Որքան ցածր է փոխարժեքը, այնքան ուժեղ է դրամը։`,
+ say:(w,c,v,q,m)=>`${w[0]} ${w[1]} ${c} վաճառել են ${v} դրամով${q==null?'':q[0]===0?`՝ նույնքանով, որքան ${m}`:`՝ ${q[1]}%-ով ${q[0]<0?'էժան':'թանկ'}, քան ${m}`}։ Որքան ցածր է փոխարժեքը, այնքան ուժեղ է դրամը։`,
  tLine:(c,s)=>`${c}, ${s.toLowerCase()}, ամսական միջին`,sLine:'Դրամ՝ արժույթի 1 միավորի դիմաց։',
  days:'օր՝ պատճենով',orgs:'կազմակերպություն',noData:'Այս ամսվա պատճեն չկա',
  nLine:'Գիծը ընդհատվում է այն ամիսներում, որոնց համար տվյալներ չկան։',
@@ -91,13 +91,13 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  <li>Բանկեր, կանխիկ՝ 2011-ից։ Բանկեր, անկանխիկ՝ 2009-ից։ Փոխանակման կետեր, կանխիկ՝ 2011-ից (2024-ից rate.am-ը այս փոխարժեքն անվանում է «ֆիզիկական անձանց համար»)։ 2009–2014 թթ. այն պատճենները, որոնցում նշված չէ՝ կանխիկ է, թե անկանխիկ, չենք ներառել։ Քարտային և իրավաբանական անձանց փոխարժեքները նույնպես չենք ներառել։</li>
  <li>Ամեն շաբաթ նոր պատճենները ավելանում են ինքնաշխատ, իսկ հրապարակումից առաջ ստուգվում են։</li></ul>
  <h2>Աղբյուրներ</h2>
- <ul class="wl"><li>rate.am, բանկերի և փոխանակման կետերի փոխարժեքների էջեր՝ Ինտերնետ արխիվի պատճենները (web.archive.org)։</li><li>ՀՀ կենտրոնական բանկ, արտարժույթների պաշտոնական փոխարժեքներ (api.cba.am)։</li></ul>
+ <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, բանկերի և փոխանակման կետերի փոխարժեքների էջեր՝ <a href="https://web.archive.org/">Ինտերնետ արխիվի</a> պատճենները։</li><li>ՀՀ կենտրոնական բանկ, <a href="https://api.cba.am/exchangerates.asmx">արտարժույթների պաշտոնական փոխարժեքներ</a>։</li></ul>
  <h2>Ինչպես հղում անել</h2>`,
  dec:',',grp:' ',mon:(y,m)=>`${MH[m-1]} ${y}`},
 en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  dtitle:(a,b)=>`Dram Strength Monitor, ${a}–${b}`,
  stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, month by month since 2009.',
- metaL:(a,b)=>`Updated on ${a}. The latest day with data is ${b}.`,
+ metaL:(a,b)=>`The latest day with data is ${b}. Updated on ${a}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}–${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
  about:'Where the rates come from',intro:(n,c)=>`<p>Every day rate.am shows the rates at which banks and exchange points buy and sell foreign currency. The site does not keep past rates. The Internet Archive has saved copies of its pages since 2009. We read ${c} of these copies and got the rates of ${n} days.</p>
@@ -105,7 +105,7 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  tEx:'Buy and sell rates',cur:'Currency',ser:'Where',
  cn:{USD:'US dollar',EUR:'Euro',RUB:'Russian rouble',GEL:'Georgian lari',GBP:'British pound'},
  sn:{bank_cash:'Banks, cash',bank_noncash:'Banks, non-cash',point_cash:'Exchange points, cash'},
- buy:'Buy',sell:'Sell',cba:'Central Bank official rate',gap:'Gap',
+ buy:'Buy',sell:'Sell',bs:'From buy to sell rate',cba:'Central Bank official rate',gap:'Gap',
  bigL:(m,d)=>`${m}, average of ${d} days`,
  who:{bank_cash:'banks',bank_noncash:'banks',point_cash:'exchange points'},one:{USD:'one US dollar',EUR:'one euro',RUB:'one Russian rouble',GEL:'one Georgian lari',GBP:'one British pound'},
  say:(w,c,v,q,m,one)=>`${one?'On':'In'} ${w[0]} ${w[1]} sold ${c} for ${v} drams${q==null?'':q[0]===0?`, the same as in ${m}`:`, ${q[1]}% ${q[0]<0?'less':'more'} than in ${m}`}. A lower rate means a stronger dram.`,
@@ -124,7 +124,7 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  <li>Banks, cash: from 2011. Banks, non-cash: from 2009. Exchange points, cash: from 2011 (from 2024 rate.am calls this the rate for individuals). Copies from 2009–2014 that do not say whether the rates are cash or non-cash are left out, as are card rates and exchange point rates for companies.</li>
  <li>New copies are added automatically every week and checked before they are published.</li></ul>
  <h2>Sources</h2>
- <ul class="wl"><li>rate.am, bank and exchange point rate pages, copies saved by the Internet Archive (web.archive.org).</li><li>Central Bank of Armenia, official exchange rates (api.cba.am).</li></ul>
+ <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, bank and exchange point rate pages, copies saved by the <a href="https://web.archive.org/">Internet Archive</a>.</li><li>Central Bank of Armenia, <a href="https://api.cba.am/exchangerates.asmx">official exchange rates</a>.</li></ul>
  <h2>How to cite</h2>`,
  dec:'.',grp:',',mon:(y,m)=>`${ME[m-1]} ${y}`}};
 let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,C='USD',S='bank_cash',ALL=false,CITE='';
@@ -133,7 +133,7 @@ const fmt=(v,d=2)=>{if(v==null||!isFinite(v))return '–';const s=Math.abs(v).to
 const mon=s=>t('mon')(+s.slice(0,4),+s.slice(5,7));
 const day=s=>L==='en'?`${+s.slice(8,10)}\u00a0${ME[+s.slice(5,7)-1]}\u00a0${s.slice(0,4)}`:`${s.slice(8,10)}.${s.slice(5,7)}.${s.slice(0,4)}`;
 // a month or a day inside a sentence (Armenian puts the case ending on the month)
-const when=s=>L==='en'?(s.length>7?day(s):mon(s)):`${s.slice(0,4)}\u00a0թ․ ${MH[+s.slice(5,7)-1]}${s.length>7?`ի ${+s.slice(8,10)}\u2011ին`:'ին'}`;
+const when=s=>L==='en'?(s.length>7?day(s):mon(s)):`${s.slice(0,4)}\u00a0թ․ ${MH[+s.slice(5,7)-1]}${s.length>7?`ի ${+s.slice(8,10)}-ին`:'ին'}`;
 const xm=s=>+s.slice(0,4)+(+s.slice(5,7)-1)/12;
 const ser=(s,c)=>D.m[`${s}|${c}`]||[];
 function readHash(){const [c,s]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;if(D.series.includes(s))S=s}
@@ -196,17 +196,17 @@ function lineChart(){
   const hasC=r.some(x=>x[5]!=null);let lo=1e9,hi=0;r.forEach(x=>[x[1],x[2],x[5]].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));
   const pad=(hi-lo)*0.06||1;const x0=Math.floor(xm(r[0][0])),x1=Math.ceil(xm(r.at(-1)[0])+1/12);
   const {p,X,Y,g:g0}=frame(W,H,lo-pad,hi+pad,x0,x1,v=>fmt(v,v<20?1:0));let g=g0;const gap=2.5/12;
-  const col=SC[S];
-  g+=`<path d="${path(r.map(x=>[xm(x[0]),x[2]]),X,Y,gap)}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
-  g+=`<path d="${path(r.map(x=>[xm(x[0]),x[1]]),X,Y,gap)}" fill="none" stroke="${BUY}" stroke-width="3" stroke-linejoin="round"/>`;
-  if(hasC)g+=`<path d="${path(r.map(x=>[xm(x[0]),x[5]]),X,Y,gap)}" fill="none" stroke="${CB}" stroke-width="2" stroke-dasharray="6 5"/>`;
-  r.forEach(x=>{const k=xm(x[0]),pr=r.find(y=>xm(y[0])<k&&k-xm(y[0])<=gap&&y!==x),nx=r.find(y=>xm(y[0])>k&&xm(y[0])-k<=gap);if(!pr&&!nx)g+=`<circle cx="${X(k)}" cy="${Y(x[2])}" r="3" fill="${col}"/><circle cx="${X(k)}" cy="${Y(x[1])}" r="3" fill="${BUY}"/>`});
+  // one band from the buy to the sell rate, and the official rate as a line on it: three lines a few drams apart cannot be told from each other
+  const run=[];r.forEach(x=>{const k=xm(x[0]),q=run.at(-1);q&&k-q.at(-1)[0]<=gap?q.push([k,x[1],x[2]]):run.push([[k,x[1],x[2]]])});
+  run.forEach(q=>{g+=q.length>1?`<path d="M${q.map(z=>`${X(z[0]).toFixed(1)},${Y(z[2]).toFixed(1)}`).join('L')}L${q.slice().reverse().map(z=>`${X(z[0]).toFixed(1)},${Y(z[1]).toFixed(1)}`).join('L')}Z" fill="${BAND}" stroke="${BAND}" stroke-width="3" stroke-linejoin="round"/>`
+    :`<path d="M${X(q[0][0]).toFixed(1)},${Y(q[0][2]).toFixed(1)}V${Y(q[0][1]).toFixed(1)}" stroke="${BAND}" stroke-width="6" stroke-linecap="round"/>`});
+  if(hasC)g+=`<path d="${path(r.map(x=>[xm(x[0]),x[5]]),X,Y,gap)}" fill="none" stroke="${CB}" stroke-width="1.75" stroke-linejoin="round"/>`;
   $('tLine').textContent=t('tLine')(t('cn')[C],t('sn')[S]);$('sLine').textContent=t('sLine');
-  $('kLine').innerHTML=`<span><i style="color:${BUY}"></i>${t('buy')}</span><span><i style="color:${col}"></i>${t('sell')}</span>`+(hasC?`<span><i class="dash" style="color:${CB}"></i>${t('cba')}</span>`:'');
+  $('kLine').innerHTML=`<span><i class="band" style="color:${BAND}"></i>${t('bs')}</span>`+(hasC?`<span><i style="color:${CB}"></i>${t('cba')}</span>`:'');
   $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('tLine')(t('cn')[C],t('sn')[S])}">${g}</svg>`;
   $('nLine').textContent=t('nLine')+(D.cba?'':' '+t('noCba'));
   const byX=new Map(r.map(x=>[xm(x[0]),x]));
-  hover($('line'),W,H,p,X,[...byX.keys()],k=>{const x=byX.get(k);if(!x)return [];const o=[[BUY,t('buy'),fmt(x[1])],[col,t('sell'),fmt(x[2])]];if(x[5]!=null)o.push([CB,t('cba'),fmt(x[5])]);o.push(['transparent',t('days'),x[3]]);o.push(['transparent',t('orgs'),x[4]]);return o},k=>mon(byX.get(k)[0]));
+  hover($('line'),W,H,p,X,[...byX.keys()],k=>{const x=byX.get(k);if(!x)return [];const o=[[BAND,t('buy'),fmt(x[1])],[BAND,t('sell'),fmt(x[2])]];if(x[5]!=null)o.push([CB,t('cba'),fmt(x[5])]);o.push(['transparent',t('days'),x[3]]);o.push(['transparent',t('orgs'),x[4]]);return o},k=>mon(byX.get(k)[0]));
 }
 function yearly(s){const by={};ser(s,C).forEach(x=>{const y=+x[0].slice(0,4);(by[y]=by[y]||[]).push(100*(x[2]-x[1])/((x[2]+x[1])/2))});
   return Object.entries(by).filter(([y,v])=>v.length>=3).map(([y,v])=>[+y,v.reduce((a,b)=>a+b,0)/v.length])}

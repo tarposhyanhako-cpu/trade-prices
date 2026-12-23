@@ -133,11 +133,10 @@
 .filter-title{font:500 24px/1.22 var(--serif)}
 .filter-desc{margin-top:6px;font-size:17px;line-height:1.45}
 .filter-desc b{font-weight:600}
-.range-row{display:grid;grid-template-columns:148px minmax(0,1fr);gap:20px 28px;align-items:start;margin-top:22px}
+.range-row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:20px 28px;align-items:start;margin-top:22px}
 .threshold{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:var(--r);font-size:16px;line-height:1.35}
 .threshold:focus-within{outline:3px solid var(--violet);outline-offset:2px}
-.threshold input{width:100%;padding:0;border:0;outline:0;background:none;font:460 32px/1.2 var(--serif);appearance:textfield;-moz-appearance:textfield}
-.threshold input::-webkit-inner-spin-button{appearance:none}
+.threshold input{width:100%;padding:0;border:0;outline:0;background:none;font:460 32px/1.2 var(--serif)}
 .th-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:10px;font-size:16px}
 .th-top b{font-weight:600;text-wrap:balance}
 .hist{position:relative;display:flex;align-items:flex-end;gap:2px;height:44px;margin:0 10px}
@@ -252,6 +251,7 @@
 .data-table th{position:sticky;top:0;z-index:2;padding:14px;border-top:1px solid var(--rule);border-bottom:2px solid var(--ink);background:var(--paper);font-weight:650;text-align:left;vertical-align:bottom;min-width:120px}
 .data-table th:first-child,.data-table td:first-child{padding-left:24px}
 .data-table th.srt{min-width:140px;font-size:16px;line-height:1.3;text-wrap:balance;cursor:pointer}.data-table th.srt:hover{color:var(--violet)}
+.data-table thead th{font-variant-numeric:normal}
 .data-table .thr2{display:block;margin-top:4px;font-weight:400}
 .data-table td{padding:14px;border-bottom:1px solid var(--rule)}
 .data-table tbody tr:last-child td{border-bottom:0}
@@ -310,6 +310,7 @@
   .side .step{min-height:46px;padding-top:12px;font-size:18px}
   .side .step span:not(.num){position:absolute;left:0;bottom:0;display:none}.side .step.active span:not(.num){display:block}
   .side .step small{display:none}
+  .side .step[data-step="1"].active span:not(.num)::before{content:"Step 1 of 4: "}  .side .step[data-step="2"].active span:not(.num)::before{content:"Step 2 of 4: "}  .side .step[data-step="3"].active span:not(.num)::before{content:"Step 3 of 4: "}  .side .step[data-step="4"].active span:not(.num)::before{content:"Step 4 of 4: "}
   .nv-h{grid-template-columns:1fr;margin-bottom:28px}.nv-h>.r{justify-self:start}
   .qprog{flex-wrap:wrap;gap:8px 12px}.qprog .btn{padding:8px 14px}.qprog .bar{flex:1 1 60px}.qprog.ready .bar{display:none}.qprog.ready{justify-content:space-between}.qprog .lab:nth-of-type(n+3){display:none}
   .qgroup{padding:0 20px}
@@ -337,6 +338,17 @@
   .data-table .rg{display:none}   /* the region is in the country record */
   .data-table th:first-child,.data-table .country{position:sticky;left:0;z-index:1;padding-left:16px;background:var(--paper);box-shadow:1px 0 0 var(--rule);white-space:normal;min-width:164px}.data-table .cb{min-height:0}.data-table th:first-child{z-index:3}
   .detail-head{flex-direction:column-reverse}
+  /* the shortlist: one block per country with all its figures, nothing to scroll sideways */
+  .table-scroll:has(.byc){max-height:none;overflow:visible}
+  .byc,.byc tbody,.byc tr{display:block}
+  .byc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .byc tbody tr{padding:18px 20px 16px;border-top:1px solid var(--rule)}
+  .byc tbody td{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:7px 0;border:0;line-height:1.35}
+  .byc tbody .l{font-variant-numeric:normal;font-weight:400;color:var(--ink);text-align:left}.byc tbody td b{font-weight:600;white-space:nowrap}.byc tbody td.bad b{font-weight:700}
+  .byc tbody .country{position:static;display:block;min-width:0;padding:0 0 6px;box-shadow:none;font-size:20px}
+  .psort{display:grid;gap:8px;margin:0;padding:4px 20px 20px}.psort label{font-weight:600}
+  .psort select{appearance:none;width:100%;min-height:52px;padding:0 44px 0 16px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23161616' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;font-weight:600;font-size:17px;cursor:pointer;text-overflow:ellipsis}
+  .pmore{margin:0;padding:4px 20px 20px}.pmore .btn{width:100%}
   .ns-what{grid-template-columns:1fr;margin:28px 0}
 }
 @media (prefers-reduced-motion:reduce){.qneed.shake{animation:none}}
@@ -518,7 +530,8 @@ function qrank(id,val){ const s=sorted(id); if(!s.length)return 0;
   let lo=0,hi=s.length; while(lo<hi){const m=(lo+hi)>>1; if(s[m]<val)lo=m+1; else hi=m;} return lo/s.length; }
 /* numbers as they are shown: a true minus sign, no space before %, an index with its range in brackets */
 const fmt=(id,v)=>v==null?null:fmtRaw(id,v).replace(/^-/,'\u2212');
-const withUnit=(v,u)=>!u?v:u[0]==='%'?v+u:/^index /.test(u)?v+' ('+u+')':v+' '+(u==='millions'?'million':u==='thousands'?'thousand':u);
+const unit1=u=>u==='millions'?'million':u==='thousands'?'thousand':u||'';   // 10 million, not 10 millions
+const withUnit=(v,u)=>!u?v:u[0]==='%'?v+u:/^index /.test(u)?v+' ('+u+')':v+' '+unit1(u);
 /* every figure of one variable has the same number of decimals, set by the size of its middle value */
 const DEC={};
 function decs(id){ if(DEC[id]==null){ const s=sorted(id), m=s.map(Math.abs).sort((a,b)=>a-b)[s.length>>1];
@@ -531,6 +544,7 @@ function fmtRaw(id,v){ const a=Math.abs(v), d=decs(id);
 /* the ends of a scale, and a limit as it was typed: no zeros added */
 const ends=(id,v)=>v==null?null:v.toLocaleString('en-US',{maximumFractionDigits:Math.max(decs(id),v&&Math.abs(v)<.1?3:0)}).replace(/^-/,'\u2212');
 const lim=v=>v.toLocaleString('en-US',{maximumFractionDigits:6}).replace(/^-/,'\u2212');
+const typed=x=>parseFloat(x.replace(/[,\s\u00a0]/g,'').replace('\u2212','-'));   // what someone types into a limit: 11,000 or 11000, −0.45 or -0.45
 function niceStep(id){ const s=sorted(id), r=s[s.length-1]-s[0];
   if(r>=100000)return 1000; if(r>=10000)return 100; if(r>=1000)return 10;
   if(r>=100)return 1; if(r>=10)return .5; if(r>=1)return .05; return .01; }
@@ -1191,7 +1205,7 @@ function renderFilters(){
         </div>
       <div class="range-row">
         <div class="threshold"><span class="dl">${c.dir==='min'?'At least':'At most'}</span>
-          <input type="number" step="any" value="${c.val}" data-val="${k}"><span class="un">${keep(esc(m.unit))}</span></div>
+          <input type="text" inputmode="decimal" autocomplete="off" value="${lim(c.val)}" data-val="${k}" aria-label="${c.dir==='min'?'At least':'At most'}, ${esc(sname(c.id))}"><span class="un">${keep(esc(unit1(m.unit)))}</span></div>
         <div>
           <div class="th-top">
             <span>Countries by value${sc.log?' (log scale)':''}</span>
@@ -1272,7 +1286,7 @@ function renderFunnelChart(){
   </svg>`;
   const flags = (R.pool.length && R.pool.length<=60 && typeof flagScatter==='function') ? flagScatter(R.pool) : '';
   box.innerHTML=`<h3>Funnel for shortlisting</h3>`+
-    `<div class="fsub">Each criterion is applied in turn to every country. Red figures are the countries that miss the limit at that step. A country without a published figure drops out as well.</div>`+
+    `<div class="fsub">Each criterion is applied in turn to every country. Red figures are the countries that miss the limit at that step. A country without a published figure drops out as well. The funnel is not drawn to scale.</div>`+
     svg+
     '<ol class="fn-list">'+st.map(x=>`<li><b>\u2212${x.cut}</b><span><strong>${nameH(x.c.id)}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(lim(x.c.val),vmeta(x.c.id).unit))}${x.nd?`<br>${x.nd} more without a figure`:''}</span></li>`).join('')+'</ol>'+
     flags;
@@ -1569,15 +1583,18 @@ function renderResults(){
   const th=id=>{const m=vmeta(id),c=state.crit.find(z=>z.id===id),on=sortId===id;
     return `<th class="srt" data-sort="${id}" title="${esc(sname(id))}" style="text-align:right">${nameH(id)}${on?(sdir<0?' \u25bc':' \u25b2'):''}
       <span class="thr2">${c?`${c.dir==='min'?'at least':'at most'} ${keep(esc(withUnit(lim(c.val),m.unit)))}`:keep(esc(m.unit))}</span></th>`;};
-  W.innerHTML=`<table class="data-table"><thead><tr><th>Country</th>
+  const phone=state.view==='crit'&&matchMedia('(max-width:620px)').matches,cut=phone&&!state.allRows&&rows.length>8?6:rows.length;
+  W.innerHTML=(phone&&rows.length>1?`<p class="psort"><label for="pSort">Order by</label><select id="pSort">${cols.map(id=>`<option value="${id}"${id===sortId?' selected':''}>${esc(sname(id))}</option>`).join('')}</select></p>`:'')+`<table class="data-table${state.view==='crit'?' byc':''}"><thead><tr><th>Country</th>
     ${cols.map(th).join('')}</tr></thead><tbody>`+
-    rows.map(r=>{const i=r.i;
+    rows.slice(0,cut).map(r=>{const i=r.i;
       const cells=cols.map(id=>{const v=V(id,i),c=state.crit.find(z=>z.id===id);
-        if(v==null)return '<td class="na" style="text-align:right">no data</td>';
+        const u=unit1(vmeta(id).unit),sh=/^(%|million$|thousand$|billion$|years?$|days?$|hours?$)/.test(u);
+        const h=phone?`<span class="l">${nameH(id)}${sh||!u||/^index/.test(u)?'':' ('+keep(esc(u))+')'}</span>`:'';
+        if(v==null)return `<td class="na" style="text-align:right">${h}no data</td>`;
         const bad=c&&!passes(v,c);
-        return `<td class="${bad?'bad':''}" style="text-align:right${(state.view==='all'&&critSet.has(id))?';background:var(--sand2)':''}">${fmt(id,v)}</td>`;}).join('');
+        return `<td class="${bad?'bad':''}" style="text-align:right${(state.view==='all'&&critSet.has(id))?';background:var(--sand2)':''}">${h}${phone?`<b>${fmt(id,v)}${sh?(u[0]==='%'?'%':' '+u):''}</b>`:fmt(id,v)}</td>`;}).join('');
       return `<tr><td class="country"><span class="cn"><span>${CO[i][4]}</span><button type="button" class="cb" data-country="${i}">${esc(CO[i][1])}</button></span><span class="rg">${esc(regionOf(i))}</span></td>${cells}</tr>`;
-    }).join('')+'</tbody></table>';
+    }).join('')+'</tbody></table>'+(cut<rows.length?`<p class="pmore"><button type="button" class="btn" id="pMore">Show all ${rows.length}</button></p>`:'');
 }
 const regionOf=i=>(CO[i][2]||'').trim().replace('Middle East, North Africa, Afghanistan & Pakistan','Middle East & North Africa');
 const NVARS=VARS.filter(v=>!META_VARS[v.id]).length;   /* the count of variables is not one of them */
@@ -1659,8 +1676,9 @@ document.addEventListener('click',e=>{
   const add=t.closest('[data-add]'); if(add){addVar(add.dataset.add);return;}
   const foc=t.closest('[data-focus]'); if(foc){$('#variableSearch').focus();$('#variableSearch').scrollIntoView({block:'center'});return;}
   const sh=t.closest('[data-shelf]'); if(sh){DECK.shelf=DECK.shelf===sh.dataset.shelf?null:sh.dataset.shelf;$('#variableSearch').value='';searchVariables();return;}
-  const tb=t.closest('#segList button'); if(tb){state.tab=tb.dataset.tab;state.sortBy=null;renderResults();return;}
+  const tb=t.closest('#segList button'); if(tb){state.tab=tb.dataset.tab;state.sortBy=null;state.allRows=false;renderResults();return;}
   const vb=t.closest('#segView button'); if(vb){state.view=vb.dataset.view;state.sortBy=null;renderResults();return;}
+  if(t.id==='pMore'){const y=scrollY;state.allRows=true;renderResults();scrollTo(0,y);return;}
   const so=t.closest('[data-sort]'); if(so){if(state.sortBy===so.dataset.sort)state.sortDir*=-1;
     else{state.sortBy=so.dataset.sort;state.sortDir=-1;} renderResults();return;}
   if(t.closest('#cShowAll')){CFOCUS=null;HOVERLOCK=true;paintClusters();return;}
@@ -1705,16 +1723,23 @@ document.addEventListener('input',e=>{
   if(t.dataset.q!=null){A[t.dataset.q]=t.value;return;}
   if(t.id==='variableSearch'){searchVariables();return;}
   if(t.id==='countrySearch'){state.q=t.value;renderResults();return;}
-  if(t.dataset.val!=null){const k=+t.dataset.val,v=parseFloat(t.value);if(!isNaN(v)){state.crit[k].val=v;live();}return;}
-  if(t.dataset.slide!=null){const k=+t.dataset.slide,c=state.crit[k],sc=SC[k];
-    c.val=sig(fromPos(sc,+t.value/1000));
-    const card=t.closest('.filter-card');
-    card.querySelector('[data-val]').value=c.val;
-    card.querySelector('.mk').style.left=`calc(${toPos(sc,c.val)*100}% - 1px)`;
-    card.querySelectorAll('.hist i').forEach((b,bi)=>{const mid=fromPos(sc,(bi+.5)/42);
-      b.classList.toggle('in',c.dir==='min'?mid>=c.val:mid<=c.val);});
-    live();}
+  if(t.dataset.val!=null){const k=+t.dataset.val,v=typed(t.value);if(!isNaN(v)){state.crit[k].val=v;
+    t.closest('.filter-card').querySelector('[data-slide]').value=Math.round(Math.min(1,Math.max(0,toPos(SC[k],v)))*1000);paintLimit(t,k);}return;}
+  if(t.dataset.slide!=null){const k=+t.dataset.slide;state.crit[k].val=sig(fromPos(SC[k],+t.value/1000));
+    t.closest('.filter-card').querySelector('[data-val]').value=lim(state.crit[k].val);paintLimit(t,k);}
 });
+/* a typed limit takes the page's way of writing numbers once the reader leaves the field */
+matchMedia('(max-width:620px)').addEventListener('change',()=>{if(R&&$('#page4').classList.contains('active'))renderResults();});
+document.addEventListener('change',e=>{if(e.target.id==='pSort'){state.sortBy=e.target.value;state.sortDir=-1;renderResults();$('#pSort').focus({preventScroll:true});}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.val!=null)t.value=lim(state.crit[+t.dataset.val].val);});
+/* the mark on the slider and the coloured bars follow the limit, typed or dragged */
+function paintLimit(t,k){
+  const c=state.crit[k],sc=SC[k],card=t.closest('.filter-card');
+  card.querySelector('.mk').style.left=`calc(${Math.min(1,Math.max(0,toPos(sc,c.val)))*100}% - 1px)`;
+  card.querySelectorAll('.hist i').forEach((b,bi)=>{const mid=fromPos(sc,(bi+.5)/42);
+    b.classList.toggle('in',c.dir==='min'?mid>=c.val:mid<=c.val);});
+  live();
+}
 function live(){
   R=screen(state.crit);
   R.steps.forEach((s,j)=>{

@@ -1,7 +1,8 @@
 """Pictures of the tools for the Tools and Data pages (web/assets/tools/), taken from the live site.
 
 Each picture is the top of the tool's page as a visitor sees it on a laptop: a 1440 x 1080 window, taken at
-double resolution and scaled down to 1920 px, with a copy of 1080 px for phones. Two more pictures show the Price
+double resolution and scaled down to 1920 px. Phones get a picture of their own, taken in a window of 1100 x 825 and
+saved at 1080 px, in which the words are a third larger. Two more pictures show the Price
 Monitor at work, for its landing page: a part of the page with an even margin around it, in full double resolution. Run every month by .github/workflows/screenshots.yml; it only saves a picture whose content changed.
 
 Run from the repository root:
@@ -78,8 +79,10 @@ def main():
                 print(f"{name}: unchanged")
                 continue
             img.save(dst, quality=84, method=6)
-            if not part:   # the size a phone loads
-                img.resize((1080, 810), Image.LANCZOS).save(dst.replace(".webp", "-1080.webp"), quality=84, method=6)
+            if not part:   # the one a phone loads
+                page.set_viewport_size({"width": 1100, "height": 825})
+                page.wait_for_timeout(1500)
+                Image.open(io.BytesIO(page.screenshot())).convert("RGB").resize((1080, 810), Image.LANCZOS).save(dst.replace(".webp", "-1080.webp"), quality=84, method=6)
             changed.append(name)
             print(f"{name}: new picture saved")
         browser.close()

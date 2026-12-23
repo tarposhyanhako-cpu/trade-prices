@@ -410,10 +410,10 @@ def strip(root, hrefs):
 
 
 def open_now(root, arg=""):
-    """For pages that have nothing of their own yet: what a visitor can use today. {{open_now:Heading|href,href,href}}"""
-    head, _, hrefs = arg.partition("|")
+    """For pages that have nothing of their own yet: what a visitor can use today. {{open_now:Heading|href,href,href}}, with |paper for a white ground."""
+    head, hrefs, ground = (arg.split("|") + ["", ""])[:3]
     items = strip(root, hrefs.split(",") if hrefs else ["productivity/", "trade/", "tools/navigator/"])
-    return (f'<section class="sec"><div class="in"><div class="sh"><h2>{E(head or "Open to use today")}</h2></div>'
+    return (f'<section class="sec{" paper" if ground else ""}"><div class="in"><div class="sh"><h2>{E(head or "Open to use today")}</h2></div>'
             f'{items}</div></section>')
 
 

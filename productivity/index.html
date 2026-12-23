@@ -77,7 +77,7 @@ hy:{brand:'Արտադրողականություն',
  <li>ՀԳԱ = ՀՆԱ / (կապիտալ<sup>0,3</sup> × աշխատաժամեր<sup>0,7</sup>)։ 0,3-ը կապիտալի բաժինն է եկամտում և նույնն է բոլոր երկրների համար։</li>
  <li>Մյուս 26 երկրների համար 2024 և 2025 թվականները ԱՄԿ-ի գնահատականներ են։ Հայաստանի թվերը Արմստատի հրապարակած տվյալներն են։</li></ul>
  <h2>Աղբյուրներ</h2>
- <ul class="wl"><li>ՀՀ վիճակագրական կոմիտե (Արմստատ), ArmStatBank՝ <span class="nw">EF-NA-08A</span>, <span class="nw">EF-NA-93A</span>, <span class="nw">EF-NA-08AE03</span>, <span class="nw">EF-NA-93AE03</span>, <span class="nw">PS-eu-13-2024</span>, <span class="nw">PS-eu-17-2024</span> աղյուսակներ (ներբեռնված՝ 30.11.2026)։</li><li>Համաշխարհային բանկ, World Development Indicators (CC BY 4.0)։</li><li>ԱՄԿ, ILOSTAT, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)՝ միայն Excel ֆայլում։</li><li>ՀՀ էկոնոմիկայի նախարարություն, 2025 թ․ գործունեության հաշվետվություն։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
+ <ul class="wl"><li>ՀՀ վիճակագրական կոմիտե (Արմստատ), <a href="https://statbank.armstat.am/">ArmStatBank</a>՝ <span class="nw">EF-NA-08A</span>, <span class="nw">EF-NA-93A</span>, <span class="nw">EF-NA-08AE03</span>, <span class="nw">EF-NA-93AE03</span>, <span class="nw">PS-eu-13-2024</span>, <span class="nw">PS-eu-17-2024</span> աղյուսակներ (ներբեռնված՝ 30.11.2026)։</li><li>Համաշխարհային բանկ, <a href="https://datatopics.worldbank.org/world-development-indicators/">World Development Indicators</a> (CC BY 4.0)։</li><li>ԱՄԿ, <a href="https://ilostat.ilo.org/">ILOSTAT</a>, ILO modelled estimates, 2025 թ․ նոյեմբեր (CC BY 4.0)։</li><li><a href="https://www.rug.nl/ggdc/productivity/pwt/pwt-releases/pwt110">Penn World Table 11.0</a>. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0)։</li><li><a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023">Maddison Project Database 2023</a>. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0)՝ միայն Excel ֆայլում։</li><li>ՀՀ էկոնոմիկայի նախարարություն, 2025 թ․ գործունեության հաշվետվություն։</li><li>ԱՄՀ, Armenia Selected Issues 23/417 (2023) և 2025 Article IV, 25/323։ Համաշխարհային բանկ, Armenia Systematic Country Diagnostic (2018, 2023)։</li></ul>
  <h2>Ինչպես հղում անել</h2>`,
 dec:',',grp:' ',full:'։',
  title:'Որքա՞ն է արտադրում Հայաստանը',
@@ -91,7 +91,7 @@ dec:',',grp:' ',full:'։',
  usd:'ԱՄՆ դոլար՝ շուկայական փոխարժեքով, տվյալ տարվա գներով',
  est:'Ընդհատ գիծը՝ 2024 և 2025 թվականները, ԱՄԿ-ի գնահատականներ են։',
  and:' և ',late:x=>`Տվյալները սկսվում են ${x.map(([y,n])=>`${y}-ից՝ ${n}`).join(', ')}։`,
- tRank:(m,n,y)=>`${m}՝ ըստ երկրների, ${y}`,sRank:'Հայաստանը՝ մանուշակագույն, համեմատվող երկրները՝ գունավոր։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
+ tRank:(m,n,y)=>`${m}՝ ըստ երկրների, ${y}`,sRank:x=>x?`Հայաստանը՝ մանուշակագույն, ${x}՝ վերևի գրաֆիկի գույներով։`:'Հայաստանը՝ մանուշակագույն։',miss:x=>`Այս տարվա տվյալներ չկան՝ ${x}։`,
  tGa:'Աճի աղբյուրները',sGa:'ՀՆԱ-ի միջին տարեկան աճը (%), բաժանված երեք մասի։ Մասերի գումարը հավասար է ՀՆԱ-ի աճին։',
  ga:{h:'Աշխատաժամեր',k:'Կապիտալ մեկ աշխատաժամի հաշվով',t:'ՀԳԱ',g:'ՀՆԱ'},
  gaNote:'2019–2025 ժամանակահատվածը ներառում է 2024–2025 թթ․ գնահատականները։ Ուկրաինայի համար 2021-ից հետո տվյալներ չկան։ Մոլդովայի համար ցույց չենք տալիս՝ ԱՄԿ-ի զբաղվածությունը և ՀՆԱ-ն ընդգրկում են տարբեր տարածք։',
@@ -121,7 +121,7 @@ en:{brand:'Productivity Monitor',
  <li>TFP = GDP / (capital<sup>0.3</sup> × hours<sup>0.7</sup>). The number 0.3 is the share of capital in income and is the same for every country.</li>
  <li>For the other 26 countries, 2024 and 2025 are ILO estimates. Armenia’s figures are Armstat’s published data.</li></ul>
  <h2>Sources</h2>
- <ul class="wl"><li>Statistical Committee of the Republic of Armenia (Armstat), ArmStatBank tables <span class="nw">EF-NA-08A</span>, <span class="nw">EF-NA-93A</span>, <span class="nw">EF-NA-08AE03</span>, <span class="nw">EF-NA-93AE03</span>, <span class="nw">PS-eu-13-2024</span>, <span class="nw">PS-eu-17-2024</span> (downloaded 30 November 2026).</li><li>World Bank, World Development Indicators (CC BY 4.0).</li><li>ILO, ILOSTAT, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li>Penn World Table 11.0. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li>Maddison Project Database 2023. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0), in the Excel file only.</li><li>Ministry of Economy of Armenia, activity report 2025.</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
+ <ul class="wl"><li>Statistical Committee of the Republic of Armenia (Armstat), <a href="https://statbank.armstat.am/">ArmStatBank</a> tables <span class="nw">EF-NA-08A</span>, <span class="nw">EF-NA-93A</span>, <span class="nw">EF-NA-08AE03</span>, <span class="nw">EF-NA-93AE03</span>, <span class="nw">PS-eu-13-2024</span>, <span class="nw">PS-eu-17-2024</span> (downloaded 30 November 2026).</li><li>World Bank, <a href="https://datatopics.worldbank.org/world-development-indicators/">World Development Indicators</a> (CC BY 4.0).</li><li>ILO, <a href="https://ilostat.ilo.org/">ILOSTAT</a>, ILO modelled estimates, November 2025 (CC BY 4.0).</li><li><a href="https://www.rug.nl/ggdc/productivity/pwt/pwt-releases/pwt110">Penn World Table 11.0</a>. Feenstra, Inklaar and Timmer (2015), American Economic Review 105(10) (CC BY 4.0).</li><li><a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023">Maddison Project Database 2023</a>. Bolt and van Zanden (2024), Journal of Economic Surveys (CC BY 4.0), in the Excel file only.</li><li>Ministry of Economy of Armenia, activity report 2025.</li><li>IMF, Armenia Selected Issues 23/417 (2023) and 2025 Article IV, 25/323. World Bank, Armenia Systematic Country Diagnostic (2018, 2023).</li></ul>
  <h2>How to cite</h2>`,
 dec:'.',grp:',',full:'.',
  title:'How much does Armenia produce?',
@@ -135,7 +135,7 @@ dec:'.',grp:',',full:'.',
  usd:'US dollars at market exchange rates, in prices of each year',
  est:'The dashed line for 2024 and 2025 uses ILO estimates.',
  and:' and ',late:x=>`Data start in ${and(x.map(([y,n])=>`${y} for ${n}`))}.`,
- tRank:(m,n,y)=>`${m} by country, ${y}`,sRank:'Armenia in violet, compared countries in colour.',miss:x=>`No data for this year: ${x}.`,
+ tRank:(m,n,y)=>`${m} by country, ${y}`,sRank:x=>x?`Armenia in violet, ${x} in the colours of the chart above.`:'Armenia in violet.',miss:x=>`No data for this year: ${x}.`,
  tGa:'Where growth came from',sGa:'Average GDP growth a year (%), split into three parts. The parts add up to GDP growth.',
  ga:{h:'Hours worked',k:'Capital per hour worked',t:'TFP',g:'GDP'},
  gaNote:'The period 2019–2025 includes the 2024–2025 estimates. Ukraine has no data after 2021. Moldova is not shown, because ILO employment and GDP cover different territory.',
@@ -234,7 +234,7 @@ function rank(){
   const yrs=D.years.filter(y=>val(HOME,y)!=null);const y=yrs.at(-1);
   const r=D.countries.map(c=>[c.iso3,val(c.iso3,y)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);const mx=r.length?r[0][1]:1;
   const miss=D.countries.filter(c=>val(c.iso3,y)==null).map(c=>nm(c.iso3));
-  $('tRank').textContent=t('tRank')(t('m')[M],r.length,y);$('sRank').textContent=t('sRank')+(miss.length?' '+t('miss')(miss.join(', ')):'');
+  $('tRank').textContent=t('tRank')(t('m')[M],r.length,y);$('sRank').textContent=t('sRank')(and(SEL.map(nm),t('and')))+(miss.length?' '+t('miss')(miss.join(', ')):'');
   $('rank').innerHTML=r.map(([i,v])=>{const on=i===HOME||SEL.includes(i);return `<button type="button" class="br" data-r="${i}"${i===HOME?' disabled':` aria-pressed="${on}" title="${esc(t('onOff')(nm(i)))}"`}><span${i===HOME?' class="hm"':''}>${nm(i)}</span><span class="bt"><i style="width:${(100*v/mx).toFixed(2)}%${on?`;background:${colOf(i)}`:''}"></i></span><b${i===HOME?' class="hm"':''}>${money(v)}</b></button>`}).join('');
 }
 function ga(){

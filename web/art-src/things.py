@@ -125,7 +125,7 @@ def book(M,w,h,d,mc,mp,seed,emb=False):
     plate([(0,-d/2-c/2),(c*1.4,-d/2-c/2),(c*1.4,d/2+c/2),(0,d/2+c/2)],h,.5,seed=seed+2,m=mc,M=M@T(0,h/2,0)@rx(90)@Matrix.Identity(4))
     q=int(d/.055)
     for i in range(q): plate([(c,.07),(w-.09-(i%3)*.012,.07),(w-.09-(i%3)*.012,h-.07),(c,h-.07)],.03,3,seed=seed+9+i,m=mp,M=M@T(0,0,-d/2+c*.8+(d-c*1.6)*(i+.5)/q))
-    if emb: mark(M@T(w*.52,h*.60,d/2+c*.5+.05),ML,ML,k=.0265,depth=.12,s=.5,seed=seed+30)
+    if emb: mark(M@T(w*.52,h*.60,d/2+c*.5+.012),ML,ML,k=.0265,depth=.035,s=.5,seed=seed+30,wdepth=.05)   # stamped flat: thick letters throw light on the cover
 def t_report():
     book(T(-1.15,-.1,0)@rz(-22)@rx(90),2.8,3.8,.62,MV,ML,3,True)
     book(T(-3.35,1.55,0)@rz(-16)@rx(90),2.3,3.0,.46,MX,ML,60)
@@ -139,7 +139,9 @@ def t_data():
         lathe([(R*1.02,-.1),(R*1.04,h*.36),(R,h*.72),(R*.92,h-.42),(R*.34,h-.02),(0,h+.03)],n,T(x,(i%2)*.35-.1*i,0)@ry(lean)@rz(r.random()*60),ML if last else (MV if i%3 else MX),seed=20+i,jit=.045)
 def chair(M,m,seed,k=1.0):
     A=M@S(k); plate([(-.5,-.48),(.5,-.48),(.46,.46),(-.46,.46)],.13,.5,seed=seed,m=m,M=A@T(0,0,.98))
-    plate([(-.46,0),(.46,0),(.5,.78),(.34,.98),(-.34,.98),(-.5,.78)],.11,.45,seed=seed+1,m=m,M=A@T(0,.47,1.12)@rx(80))
+    B=A@T(0,.45,1.05)@rx(80)   # the back stands on two posts that rise from the seat
+    for i,x in enumerate((-.33,.33)): plate([(x-.05,-.10),(x+.05,-.10),(x+.05,.60),(x-.05,.60)],.09,.35,seed=seed+20+i,m=m,M=B)
+    plate([(-.47,.26),(.47,.26),(.5,.86),(.34,1.06),(-.34,1.06),(-.5,.86)],.12,.45,seed=seed+1,m=m,M=B)
     for i,(x,y) in enumerate(((-.40,-.38),(.40,-.38),(.36,.38),(-.36,.38))):
         lathe([(.045,0),(.075,.95)],5,A@T(x*1.16,y*1.16,0)@Matrix.Shear('XY',4,(-x*.17,-y*.17)),m,seed=seed+3+i)
 def t_events():

@@ -73,8 +73,8 @@ for d in P:
 MAX = P[0]["v"]
 # hs code: (dx, dy, text-anchor, line 1, line 2), counted from the centre of the circle
 WIDE = {
- "711319": (-34, 6, "end", "Gold jewellery"), "240411": (-22, 27, "start", "Heated tobacco sticks"), "711590": (2, -46, "start", "Other articles of", "precious metal"),
- "842191": (2, -32, "start", "Parts of", "centrifuges"), "900140": (88, -12, "end", "Glass spectacle lenses"), "260300": (31, 9, "start", "Copper", "ore"),
+ "711319": (0, 6, "middle", "1"), "240411": (11, 7, "start", "2"), "711590": (9, 6, "start", "3"), "842191": (9, 6, "start", "4"), "900140": (7, -8, "start", "5"),
+ "260300": (31, 9, "start", "Copper", "ore"),
  "240220": (-28, -8, "end", "Cigarettes"), "220820": (29, 6, "start", "Brandy"), "720270": (-28, 6, "end", "Ferro-molybdenum"), "261390": (0, -24, "middle", "Molybdenum ore"),
  "261690": (20, 6, "start", "Precious-metal ore"), "760711": (19, 0, "start", "Aluminium", "foil"), "271600": (-20, 6, "end", "Electricity"),
 }
@@ -120,7 +120,7 @@ def chart(cls, W, H, L, R, T, B, rmax, labels, wide):
             if not wide and d["hs"] in LEADS:
                 x, y = X(d["x"]), Y(d["y"])
                 g.append(f'<line class="ed-kl" x1="{x:.1f}" x2="{x:.1f}" y1="{y + rad(d["v"]) + 2:.0f}" y2="{y + dy - 15:.0f}"{part(x1=x - L, x2=x - L)}/>')
-            c = ("on" if d["hs"] == "711319" and not wide else "e") if d["tests"] == 4 else "l"
+            c = ("on" if d["hs"] == "711319" else "e") if d["tests"] == 4 else "l"
             g.append(f'<text class="{c}" text-anchor="{anchor}">' + "".join(
                 f'<tspan x="{X(d["x"]) + dx:.1f}" y="{Y(d["y"]) + dy + 20 * j:.0f}"{part(x=X(d["x"]) - L)}>{E(t)}</tspan>' for j, t in enumerate(lines)) + "</text>")
     return "".join(g) + "</svg>"
@@ -161,13 +161,13 @@ css: tool -->
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{{{root}}}}">Home</a> <span aria-hidden="true">›</span> <a href="{{{{root}}}}tools/">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Armenia&rsquo;s Export Edge</span></nav>
     <h1>Armenia&rsquo;s Export Edge</h1>
     <p class="intro">A country competes best where it makes what few others can, in products the world wants more of. This indicator finds the goods where Armenia already holds that position, and those one test away from it.</p>
-    <p class="acts"><a class="zb" href="armenia-export-edge.csv" download="productica-armenia-export-edge.csv">Download (CSV)</a><a class="zb zb-2" href="#method">How we measure it</a></p>
+    <p class="acts"><a class="zb" href="#products">See the {word(len(edge))} products</a><a class="zb zb-2" href="armenia-export-edge.csv" download="productica-armenia-export-edge.csv">Download (CSV)</a></p>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="products">
   <div class="in">
-    <div class="sh"><h2>Where Armenia&rsquo;s strong exports sit</h2><p>A product has an edge when it passes four tests: Armenia specialises in it, it is complex, world demand for it is growing, and no more than 20 countries specialise in it.</p></div>
+    <div class="sh"><h2>Where Armenia&rsquo;s strong exports sit</h2><p>A product has an edge when it passes four tests: Armenia specialises in it, it is complex, world demand for it is growing, and no more than 20 countries specialise in it. <a class="nw" href="#method">How we measure it</a></p></div>
     <div class="xp">
       <div class="xp-l">
         <div class="wide">
@@ -179,9 +179,9 @@ css: tool -->
       </div>
       <figure class="xp-r ed-fig">
         <h3>{len(P)} products by complexity and world demand</h3>
-        <p class="sub">Each circle is a product Armenia specialises in. The larger the circle, the larger the exports. Violet circles pass all four tests.</p>
+        <p class="sub">Each circle is a product Armenia specialises in. The larger the circle, the larger the exports. Violet circles pass all four tests; their numbers are those in the list.</p>
         <div class="ch" id="edc">{chart("ed-w", 820, 640, 58, 6, 34, 66, 27, WIDE, True)}{chart("ed-m", 360, 560, 56, 4, 34, 62, 20, PHONE, False)}</div>
-        <figcaption class="src">Source: Productica calculation from UN Comtrade, exports and imports of {S["n_countries_pci"]} countries, {len(P)} products. Complexity follows the method of the Atlas of Economic Complexity, at the 4-digit product level; 0 is the world average.</figcaption>
+        <figcaption class="src">Source: Productica calculation from <a href="https://comtrade.un.org/en">UN Comtrade</a>, exports and imports of {S["n_countries_pci"]} countries, {len(P)} products. Complexity follows the method of the <a href="https://atlas.hks.harvard.edu/">Atlas of Economic Complexity</a>, at the 4-digit product level; 0 is the world average.</figcaption>
       </figure>
     </div>
   </div>
@@ -216,7 +216,7 @@ css: tool -->
     <p>Goods that Armenia also imports in amounts of half its exports or more are treated as <span class="nw">re-exports</span> and left out, because most of their value is made elsewhere. This removes gold bullion, diamonds, phones, cars and television sets.</p>
     <p>Countries with total exports under $1 billion are left out of the complexity calculation.</p>
     <dl class="facts ed-facts">
-      <dt>Source</dt><dd>UN Comtrade, annual trade by product (HS) of all reporting countries, {S["years"][0]} to {S["years"][-1]}, as reported by exporters</dd>
+      <dt>Source</dt><dd><a href="https://comtrade.un.org/en">UN Comtrade</a>, annual trade by product (HS) of all reporting countries, {S["years"][0]} to {S["years"][-1]}, as reported by exporters</dd>
       <dt>How to cite</dt><dd id="edcite">Productica (2026). Armenia&rsquo;s Export Edge, {S["years"][0]}&ndash;{S["years"][-1]}. https://productica.org/tools/edge/</dd>
     </dl>
     <p class="acts"><button type="button" class="zb zb-2" id="edc2">Copy the citation</button></p>
