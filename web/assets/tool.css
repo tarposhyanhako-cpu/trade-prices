@@ -32,7 +32,7 @@
 .lab{display:block;font-weight:650;font-size:17px;margin:0 0 10px}
 
 /* the explorer: choices and values in the left third, the chart in the right two thirds */
-.xp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px var(--g);align-items:start}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3));gap:40px var(--g);align-items:start}
 .xp-l>*+*{margin-top:24px}
 .xp h3{margin:0 0 6px}
 .sub{margin:0 0 20px;font-size:17px;line-height:1.5}
@@ -85,7 +85,7 @@
 .pick{width:min(560px,100% - 32px);max-height:min(760px,100dvh - 64px);padding:0;border:0;border-radius:var(--rl);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(22,22,22,.35);overflow:hidden}
 .pick[open]{display:flex;flex-direction:column}
 .pick::backdrop{background:rgba(22,22,22,.6)}
-.pick-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 16px 16px 28px;border-bottom:1px solid var(--rule)}
+.pick-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid var(--rule)}
 .pick-h h3{margin:0}
 .pick-b{overflow:auto;padding:0 28px 24px;overscroll-behavior:contain}
 .pick-g{margin:22px 0 4px;font-weight:650}

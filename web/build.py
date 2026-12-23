@@ -380,7 +380,7 @@ def art_tile(root, name):
 
 def who_pic(root, name):
     a = f"{root}assets/art/audience-{name}"
-    return f'<img src="{a}.webp" width="1200" height="956" alt="" loading="lazy">'
+    return f'<img src="{a}.webp" width="1200" height="1200" alt="" loading="lazy">'
 
 
 def board():
@@ -389,42 +389,56 @@ def board():
     return f'<ul class="bd" aria-label="Board members, to be named">{li * 4}</ul>'
 
 
-def open_now(root, head=""):
-    """For pages that have nothing of their own yet: what a visitor can use today. Names and lines come from config.json."""
-    pick = [("productivity/", "data"), ("trade/", "price"), ("tools/navigator/", "tools")]
+# The object that stands for each tool and dataset, on cards and in strips (files: assets/art/NAME-tile-*.webp).
+TILE = {"productivity/": "output", "trade/": "price", "tools/navigator/": "tools", "tools/edge/": "edge", "rates/": "dram"}
+
+
+def strip(root, hrefs):
+    """Three tools or datasets side by side: a small picture, the name and one line, all from config.json."""
     by = {t["href"]: t for t in tools}
-    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, a)}<span class="do-h">{E(by[h]["label"])}</span>'
-                    f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h, a in pick if h in by)
-    title = head or "Open to use today"
-    lead = "<p>Our data and tools are free to use today.</p>" if head else ""
-    return (f'<section class="sec"><div class="in"><div class="sh"><h2>{E(title)}</h2>{lead}</div>'
-            f'<div class="three">{items}</div></div></section>')
+    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, TILE[h])}<span class="do-h">{E(by[h]["label"])}</span>'
+                    f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h in hrefs if h in by)
+    return f'<div class="three mini">{items}</div>' if items else ""
 
 
-# At the end of a tool or a dataset: the three others that its reader needs next. (href, picture)
+def open_now(root, arg=""):
+    """For pages that have nothing of their own yet: what a visitor can use today. {{open_now:Heading|href,href,href}}"""
+    head, _, hrefs = arg.partition("|")
+    items = strip(root, hrefs.split(",") if hrefs else ["productivity/", "trade/", "tools/navigator/"])
+    return (f'<section class="sec"><div class="in"><div class="sh"><h2>{E(head or "Open to use today")}</h2></div>'
+            f'{items}</div></section>')
+
+
+def gap(name):
+    """A fact only Jigyar can give. It shows in a preview (PREVIEW=1 python3 web/build.py) and never on the public site."""
+    if os.environ.get("PREVIEW") != "1":
+        return ""
+    text = {"funding": "who founded Productica and in which year, and who has paid for its work so far."}[name]
+    return f'<p class="gap"><strong>Gap to fill in:</strong> {E(text)} Only this preview shows this note.</p>'
+
+
+# At the end of a tool or a dataset: the three others that its reader needs next.
 SEE_ALSO = {
-    "trade/": [("tools/navigator/", "tools"), ("tools/edge/", "edge"), ("rates/", "dram")],
-    "tools/edge/": [("trade/", "price"), ("tools/navigator/", "tools"), ("productivity/", "data")],
-    "productivity/": [("tools/edge/", "edge"), ("trade/", "price"), ("rates/", "dram")],
-    "rates/": [("trade/", "price"), ("productivity/", "data"), ("tools/navigator/", "tools")],
+    "trade/": ["tools/navigator/", "tools/edge/", "rates/"],
+    "tools/edge/": ["trade/", "tools/navigator/", "productivity/"],
+    "productivity/": ["tools/edge/", "trade/", "rates/"],
+    "rates/": ["trade/", "productivity/", "tools/navigator/"],
 }
 
 
 def see_also(root, href, paper=True):
     """In English only, as the names and lines in config.json: an Armenian page leaves it out (.next in site.css)."""
-    by = {t["href"]: t for t in tools}
-    items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, a)}<span class="do-h">{E(by[h]["label"])}</span>'
-                    f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h, a in SEE_ALSO.get(href, []) if h in by)
+    items = strip(root, SEE_ALSO.get(href, []))
     if not items:
         return ""
     return (f'<section class="sec next{" paper" if paper else ""}" lang="en"><div class="in"><div class="sh"><h2>See also</h2></div>'
-            f'<div class="three">{items}</div></div></section>\n')
+            f'{items}</div></section>\n')
 
 
 def closing(root):
     return (f'<section class="close"><img class="close-art" src="{root}assets/art/close.webp" width="1800" height="560" alt="" loading="lazy">'
             f'<div class="in"><h2>Our research, data and tools are free to read and use</h2>'
-            f'<p class="acts"><a class="zb" href="{root}data/">Explore the data</a><a class="zb zb-2" href="{root}tools/">Try the tools</a></p></div></section>')
+            f'<p class="acts"><a class="zb" href="{root}data/">Explore the data</a><a class="zb zb-2" href="{root}tools/">See the tools</a></p></div></section>')
 
 
 def facts(root, href):
@@ -778,6 +792,7 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
         body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
         body = re.sub(r"\{\{open_now(?::([^}]*))?\}\}", lambda m: open_now(root, m.group(1) or ""), body)
+        body = re.sub(r"\{\{gap:([a-z]+)\}\}", lambda m: gap(m.group(1)), body)
         body = body.replace("{{board}}", board()).replace("{{closing}}", closing(root) if "{{closing}}" in body else "")
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))

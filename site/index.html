@@ -198,9 +198,9 @@ const T={
   ct_X:"Նշանակման երկրներ",ct_M:"Ծագման երկրներ",
   showall:n=>`Բոլորը (${n})`,showless:"Քիչ",nodata:"Տվյալներ չկան",gap:m=>`ՄԱԿ-ը դեռ չունի այս ամիսների տվյալները՝ ${m}։ Դրանք հաշվարկում չկան։`,noprice:"Քաշ չկա",excl:"Բացառված է",
   method:"Մեթոդ՝ գին = արժեք ÷ քաշ։ Յուրաքանչյուր ապրանքի համար բացառվում են այն ամսական գրառումները, որոնց գինը միջնարժեքից 5 անգամ բարձր կամ ցածր է։",updated:"Թարմացվել է",dl:{month:"Ամիս",country:"Երկիր",value:"Արժեք, ԱՄՆ դոլար",kg:"Զուտ քաշ, կգ",price:"Գին, $/կգ",qty:"Քանակ",unit:"Միավոր",code:"ԱՏԳ ԱԱ ծածկագիր",product:"Ապրանք",flow:"Ուղղություն",period:"Ժամանակահատված",avg:"Միջին գին, $/կգ",total:"Ընդամենը",summary:"Ամփոփում",data:"Ամսական տվյալներ",src:"Աղբյուր՝ ՄԱԿ Comtrade, Հայաստանի հաշվետվություն։ Գին = արժեք ÷ քաշ։ Բացառված են միջնարժեքից 5 անգամ բարձր կամ ցածր գներով ամսական գրառումները։"},srcl:"Աղբյուր",src:"ՄԱԿ Comtrade, ՀՀ ՊԵԿ",
-  vfmt:x=>x>=1e9?(x/1e9).toLocaleString('hy-AM',{maximumFractionDigits:2})+"\u00a0մլրդ":x>=1e6?(x/1e6).toLocaleString('hy-AM',{maximumFractionDigits:1})+"\u00a0մլն":x>=1e3?(x/1e3).toLocaleString('hy-AM',{maximumFractionDigits:0})+"\u00a0հզր":Math.round(x).toLocaleString('hy-AM'),
+  vfmt:x=>x>=1e9?nf(x/1e9,{maximumFractionDigits:2})+"\u00a0մլրդ":x>=1e6?nf(x/1e6,{maximumFractionDigits:1})+"\u00a0մլն":x>=1e3?nf(x/1e3,{maximumFractionDigits:0})+"\u00a0հզր":nf(Math.round(x)),
   kgfmt:x=>x>=1000?x/1000+" տ":x+" կգ",
-  loc:"hy-AM",units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
+  units:{l:"լ",u:"հատ","2u":"զույգ",m:"մ",m2:"մ²",m3:"մ³","m²":"մ²","m³":"մ³",carat:"կարատ",kWh:"կՎտժ","1000u":"1000 հատ","12u":"դյուժին",g:"գ"}},
  en:{wait:"Loading the data",none_p:"No product found. Try another word or an HS code.",trh:"Price over time",trp:"Each point is the average price over the 12 months before it.",bot:"The price per kilogram counts the weight of the bottle.",citel:"How to cite",copy:"Copy the citation",done:"Copied",missl:"Not published yet",cw:"Price",cv:"Value",
   cite:(b,x,u)=>`Productica (${b.slice(0,4)}). Export and Import Price Monitor: ${x}. ${u}`,fail:"The data did not load. Check your internet connection and reload the page.",brand:"Export and Import Price Monitor",ph:"Product or HS code",export:"Export",import:"Import",
   avg_X:"Average export price",avg_M:"Average import price",perkg:"$/kg",perunit:u=>`$/${u}`,
@@ -214,7 +214,7 @@ const T={
   method:"Method: price = value ÷ weight. For each product, monthly records with a price more than 5 times above or below the median are left out.",updated:"Updated",dl:{month:"Month",country:"Country",value:"Value, USD",kg:"Net weight, kg",price:"Price, $/kg",qty:"Quantity",unit:"Unit",code:"HS code",product:"Product",flow:"Flow",period:"Period",avg:"Average price, $/kg",total:"Total",summary:"Summary",data:"Monthly data",src:"Source: UN Comtrade, reported by Armenia. Price = value ÷ weight. Monthly records with a price more than 5 times above or below the median are left out."},srcl:"Source",src:"UN Comtrade, State Revenue Committee of Armenia",
   vfmt:x=>x>=1e9?(x/1e9).toFixed(2)+"\u00a0bn":x>=1e6?(x/1e6).toFixed(1)+"\u00a0m":x>=1e3?(x/1e3).toFixed(0)+"\u00a0k":String(Math.round(x)),
   kgfmt:x=>x>=1000?x/1000+" t":x+" kg",
-  loc:"en-GB",units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
+  units:{l:"litre",u:"unit","2u":"pair",m:"metre",m2:"m²",m3:"m³","m²":"m²","m³":"m³",carat:"carat",kWh:"kWh","1000u":"1,000 units","12u":"dozen",g:"gram"}}
 };
 if((new URLSearchParams(location.search)).get('shot'))document.documentElement.classList.add('noanim');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -227,9 +227,11 @@ const isE=()=>!!rec&&rec.hs==='271600';
 const T_E={en:s=>s.replace('$/kg','$/1,000 kWh').replace('Net weight, kg','Quantity, 1,000 kWh').replace('Weight, kg','Quantity, 1,000 kWh').replace('÷ weight','÷ quantity').replace('price per kilogram','price per 1,000 kWh'),
   hy:s=>s.replace('$/կգ','$/1000 կՎտժ').replace('Զուտ քաշ, կգ','Քանակ, 1000 կՎտժ').replace('Քաշ, կգ','Քանակ, 1000 կՎտժ').replace('÷ քաշ','÷ քանակ').replace('մեկ կիլոգրամի','1000 կՎտժ-ի')};
 const t=k=>{const v=T[L][k];return isE()?(typeof v==='string'?T_E[L](v):k==='dl'?Object.fromEntries(Object.entries(v).map(([a,b])=>[a,T_E[L](b)])):typeof v==='function'?(...a)=>T_E[L](v(...a)):v):v};
-const fmtP=x=>x==null||!isFinite(x)?'–':x.toLocaleString(t('loc'),{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
-const money=(x,u)=>L==='en'?`$${fmtP(x)} per ${u||(isE()?'1,000 kWh':'kg')}`:`${fmtP(x)} ${u?t('perunit')(u):t('perkg')}`, usd=x=>L==='en'?'$'+t('vfmt')(x):t('vfmt')(x)+' $', usdL=x=>x>=1e7?(L==='en'?`$${Math.round(x/1e6).toLocaleString('en-GB')}\u00a0m`:Math.round(x/1e6).toLocaleString('hy-AM')+'\u00a0մլն $'):usd(x);
-const pct=x=>(100*x).toLocaleString(t('loc'),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+// numbers as each language writes them: 1,234.5 in English, 1 234,5 in Armenian (browsers do not all know the Armenian format)
+const nf=(x,o)=>{const s=x.toLocaleString('en-GB',o);return L==='en'?s:s.replace(/[.,]/g,c=>c===','?'\u00a0':',')};
+const fmtP=x=>x==null||!isFinite(x)?'–':nf(x,{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
+const money=(x,u)=>L==='en'?`$${fmtP(x)} per ${u||(isE()?'1,000 kWh':'kg')}`:`${fmtP(x)} ${u?t('perunit')(u):t('perkg')}`, usd=x=>L==='en'?'$'+t('vfmt')(x):t('vfmt')(x)+' $', usdL=x=>x>=1e7?(L==='en'?`$${nf(Math.round(x/1e6))}\u00a0m`:nf(Math.round(x/1e6))+'\u00a0մլն $'):usd(x);
+const pct=x=>nf(100*x,{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const MHY=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սեպ','հոկ','նոյ','դեկ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mabs=i=>(+META.first.slice(0,4))*12+(+META.first.slice(4))-1+i;
 const mname=i=>{const k=mabs(i);return (L==='hy'?MHY:MEN)[k%12]+' '+Math.floor(k/12)};
@@ -454,7 +456,7 @@ function drawTrend(){
   $('trT').textContent=`${t('trh')}: ${prodName(rec)}`;
   const x=d3.scaleLinear().domain([has[0].i,end]).range([m.l,w-m.r]),y=d3.scaleLinear().domain([0,d3.max(has,d=>d.p)*1.08]).nice(5).range([h-m.b,m.t]);
   const tk=y.ticks(5);
-  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tk).tickFormat(v=>v.toLocaleString(t('loc'),{maximumFractionDigits:tk[1]<1?2:tk[1]%1?1:0})).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-10));
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tk).tickFormat(v=>nf(v,{maximumFractionDigits:tk[1]<1?2:tk[1]%1?1:0})).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-10));
   const ys=[];for(let i=has[0].i;i<=end;i++)if(mabs(i)%12===0)ys.push(i);
   const step=Math.max(1,Math.ceil(ys.length/((w-m.l)/72)));
   el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).selectAll('text').data(ys.filter((d,k)=>(ys.length-1-k)%step===0)).join('text').attr('x',d=>x(d)).attr('y',24).attr('text-anchor','middle').text(yearOf);
@@ -491,7 +493,7 @@ function drawDetail(c){
   el.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
   const x=d3.scaleBand().domain(bins.map(b=>b.key)).range([m.l,w-m.r]).padding(bins.length>12?.2:.35);
   const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.y)||1]).nice().range([h-m.b,m.t]);
-  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>tsWhat==='p'?v.toLocaleString(t('loc'),{maximumFractionDigits:2}):t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
+  el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>tsWhat==='p'?nf(v,{maximumFractionDigits:2}):t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
   const every=Math.max(1,Math.ceil((tsMode==='M'?130:50)/x.step()));   // labels never touch: the last one ends at the right edge
   el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>(bins.length-1-i)%every===0&&(tsMode==='Y'||x(b.key)+x.bandwidth()/2-m.l>42)).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em')
     .each(function(k){if(tsMode==='M'&&k===bins.at(-1).key)d3.select(this).attr('text-anchor','end').attr('x',x.bandwidth()/2)});
