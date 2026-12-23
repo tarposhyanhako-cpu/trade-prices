@@ -1,4 +1,4 @@
-"""Write web/pages/tools/edge/index.html (Armenia's Export Edge).
+"""Write web/pages/tools/edge/index.html (Armenia’s Export Edge).
 
   python3 edge/make_page.py             draw the page again from the published CSV and edge/summary.json
   python3 edge/make_page.py <out dir>   first take over a new calculation of edge/compute.py, then draw the page
@@ -140,8 +140,8 @@ def table(ds, caption, last=False):
 
 data = [[d["name"], mio(d["v"]), pct(d["y"]), sg(d["x"], 2), d["n"]] for d in P]
 total = sum(d["v"] for d in edge) / 1e6
-page = f'''<!-- title: Armenia's Export Edge
-description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica's calculation from UN Comtrade data, 2022-2024.
+page = f'''<!-- title: Armenia’s Export Edge
+description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica’s calculation from UN Comtrade data, 2022–2024.
 css: tool -->
 <section class="ph">
   {{{{art:edge}}}}

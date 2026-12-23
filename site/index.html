@@ -416,7 +416,7 @@ function drawDetail(c){
   const y=d3.scaleLinear().domain([0,d3.max(bins,b=>b.v)||1]).nice().range([h-m.b,m.t]);
   el.append('g').attr('class','ax').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>t('vfmt')(v)).tickSize(-(w-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').attr('x',-8));
   const every=Math.max(1,Math.ceil((tsMode==='M'?130:50)/x.step()));   // labels never touch: the last one ends at the right edge
-  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>(bins.length-1-i)%every===0).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em')
+  el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>(bins.length-1-i)%every===0&&(tsMode==='Y'||x(b.key)+x.bandwidth()/2-m.l>42)).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em')
     .each(function(k){if(tsMode==='M'&&k===bins.at(-1).key)d3.select(this).attr('text-anchor','end').attr('x',x.bandwidth()/2)});
   const part=tsMode==='Y'?bins.filter(b=>b.lab.endsWith('*')):[];
   $('dsn').textContent=part.length?'* '+part.map(b=>`${mname(b.a)} – ${mname(b.b)}`).join(', '):'';$('dsn').hidden=!part.length;

@@ -9,9 +9,11 @@
 @keyframes pq-draw{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
 @keyframes pq-turn{from{transform:rotate(-150deg);opacity:0}30%{opacity:1}to{transform:none}}
 
-/* Home: first light. A graphite shade lies over the mountain and leaves to the right. Only transform moves. */
-.fv .hero-art::after{content:"";position:absolute;inset:0 -60% 0 0;background:linear-gradient(90deg,rgba(22,22,22,0),#161616 38%);animation:pq-light 2.2s .15s cubic-bezier(.45,.05,.3,1) both;pointer-events:none}
-@keyframes pq-light{from{transform:translateX(-38%)}to{transform:translateX(100%)}}
+/* Home: first light. A black shade lies over the mountain and leaves to the right; only its transform moves.
+   "lighten" keeps the ground at exactly the graphite of the band, so the shade itself is never seen. */
+.fv .hero-art{mix-blend-mode:lighten}
+.fv .hero-art::after{content:"";position:absolute;inset:0 -80% 0 0;background:linear-gradient(90deg,rgba(0,0,0,0),#000 36%);animation:pq-light 1.9s .1s cubic-bezier(.45,.05,.3,1) both;pointer-events:none}
+@keyframes pq-light{from{transform:translateX(-22%)}to{transform:translateX(100%)}}
 
 /* Buttons answer the hand: hover changes colour, a press drops 1px. */
 .zb,.btn-sq{transition:background-color var(--t2) var(--ease),border-color var(--t2) var(--ease),color var(--t2) var(--ease),transform var(--t1) var(--ease)}
@@ -20,6 +22,7 @@
 /* Motion off (the visitor's setting). */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .fv .hero-art{mix-blend-mode:normal}
   .fv .hero-art::after{display:none}
   .shot:is(:hover,:focus-visible),a:is(:hover,:focus-visible)>.shot,.do:is(:hover,:focus-visible) .pic img{transform:none}
 }
