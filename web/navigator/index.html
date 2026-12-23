@@ -39,7 +39,7 @@
 /* the heading of each step */
 .nv-h{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px var(--g);align-items:end;margin-bottom:40px}
 .nv-h h2{font-size:var(--h2)}
-.nv-h p{max-width:640px;margin:14px 0 0;font-size:var(--lead);line-height:1.5}
+.nv-h p{max-width:760px;text-wrap:pretty;margin:14px 0 0;font-size:var(--lead);line-height:1.5}
 .nv-h>.r{justify-self:end}
 .progress-pill{font:460 26px/1.2 var(--serif)}
 .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;margin-top:40px}
@@ -133,7 +133,7 @@
 .threshold input{width:100%;padding:0;border:0;outline:0;background:none;font:460 32px/1.2 var(--serif);appearance:textfield;-moz-appearance:textfield}
 .threshold input::-webkit-inner-spin-button{appearance:none}
 .th-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:10px;font-size:16px}
-.th-top b{font-weight:600}
+.th-top b{font-weight:600;text-wrap:balance}
 .hist{position:relative;display:flex;align-items:flex-end;gap:2px;height:44px;margin:0 10px}
 .hist i{flex:1;min-height:2px;border-radius:1px 1px 0 0;background:#CFD2DE;transform-origin:bottom}
 .hist i.in{background:var(--violet)}
@@ -160,6 +160,11 @@
 .fr .bw{display:flex;height:6px;margin-top:8px;border-radius:3px;background:var(--bg);overflow:hidden}
 .fr .bw i.k{background:var(--violet)}.fr .bw i.x{background:#B9BAC4}
 .fr .bw i.m{background:repeating-linear-gradient(135deg,#B9BAC4 0 2px,transparent 2px 5px)}
+.frk{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 32px 6px;font-size:16px;line-height:1.4}
+.frk span{display:inline-flex;align-items:center;gap:8px}
+.frk i{width:22px;height:6px;border-radius:3px}
+.frk .k{background:var(--violet)}.frk .x{background:#B9BAC4}
+.frk .m{background:repeating-linear-gradient(135deg,#B9BAC4 0 2px,transparent 2px 5px)}
 .warns{padding:18px 32px 24px;border-top:1px solid var(--rule);font-size:17px;line-height:1.5}
 .wn{display:flex;gap:12px}
 .wn .i{display:none}
@@ -234,21 +239,20 @@
 .stat-card .sv{display:flex;align-items:flex-end;height:46px;margin-bottom:12px;font:460 48px/.95 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
 .stat-card>div:first-child .sv{color:var(--violet)}
 .stat-card .sl{font-weight:600}
-.pips{gap:6px}
-.pips i{width:22px;height:22px;border-radius:5px;background:var(--rule)}
-.pips i.on{background:var(--violet)}
 .table-toolbar{display:flex;flex-wrap:wrap;gap:14px 16px;padding:20px 24px}
 .table-toolbar .input{flex:1 1 220px;min-height:50px}
 .table-card{min-width:0;overflow:hidden}
 .table-scroll{max-height:640px;overflow:auto;overscroll-behavior-x:contain}
 .data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
-.data-table th{position:sticky;top:0;z-index:2;padding:14px 16px;border-top:1px solid var(--rule);border-bottom:2px solid var(--ink);background:var(--paper);font-weight:650;text-align:left;vertical-align:bottom;min-width:120px}
+.data-table th{position:sticky;top:0;z-index:2;padding:14px;border-top:1px solid var(--rule);border-bottom:2px solid var(--ink);background:var(--paper);font-weight:650;text-align:left;vertical-align:bottom;min-width:120px}
 .data-table th.rank,.data-table td.rank{min-width:0;padding-left:24px;padding-right:4px}
-.data-table th.srt{cursor:pointer}.data-table th.srt:hover{color:var(--violet)}
+.data-table th.srt{min-width:140px;font-size:16px;line-height:1.3;text-wrap:balance;cursor:pointer}.data-table th.srt:hover{color:var(--violet)}
 .data-table .thr2{display:block;margin-top:4px;font-weight:400}
-.data-table td{padding:14px 16px;border-bottom:1px solid var(--rule)}
+.data-table td{padding:14px;border-bottom:1px solid var(--rule)}
 .data-table tbody tr:last-child td{border-bottom:0}
-.data-table td.meta{min-width:180px;font-size:17px}
+.data-table .cn{display:flex;align-items:baseline;gap:9px}
+.data-table .rg{display:block;margin:-6px 0 0 30px;font-weight:400;font-size:16px}
+.nw{white-space:nowrap}
 .data-table .country{font-weight:650;white-space:nowrap;cursor:pointer}
 .data-table .cb{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .data-table .cb:hover{color:var(--violet)}
@@ -263,8 +267,10 @@
 .dsec h4{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:0 0 16px;font:500 24px/1.2 var(--serif)}
 .dcount{font:400 17px/1.4 var(--sans)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.vgrid.crit{grid-template-columns:repeat(auto-fit,minmax(max(260px,30%),1fr))}
 .vk{padding:18px 20px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);font-size:16px;line-height:1.4}
-.vt{min-height:2.8em;font-weight:600}
+.vt{font-weight:600}
+@supports (grid-template-rows:subgrid){.vk{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}}   /* the figures of a row share one line */
 .vb{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:10px}
 .vb b{font:460 30px/1.1 var(--serif);font-variant-numeric:lining-nums}
 .vr{margin-top:8px}
@@ -337,16 +343,16 @@
   .range-row{grid-template-columns:1fr;gap:18px}.range-row .direction{grid-column:1}
   .threshold{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:10px}.threshold input{font-size:28px}
   .range-labels span:nth-child(2){text-align:center}
-  .bigbox{padding:22px}.railh,.fr,.warns{padding-left:22px;padding-right:22px}
+  .bigbox{padding:22px}.railh,.fr,.frk,.warns{padding-left:22px;padding-right:22px}
   .actions,.actions .a-right{flex-direction:column;align-items:stretch;gap:12px;width:100%}
   .actions .btn{width:100%}
   .fscat{gap:10px 8px;padding:0 0 20px}.rflag.big{width:44px;height:44px;font-size:32px}
   .cwrap{margin:16px -8px 8px}.ctip{width:290px;padding:16px}
-  .stat-card>div{padding:0 18px}.stat-card .sv{font-size:38px}.pips i{width:16px;height:16px}
+  .stat-card>div{padding:0 18px}.stat-card .sv{font-size:38px}
   .table-toolbar{padding:16px}.table-toolbar .seg{width:100%}
-  .data-table td,.data-table th{padding:12px}.data-table th.srt{min-width:176px}
-  .data-table td.meta,.data-table th:nth-child(3){display:none}   /* the region is in the country record */
-  .data-table .rank{display:none}.data-table th:nth-child(2),.data-table .country{position:sticky;left:0;z-index:1;padding-left:16px;background:var(--paper);box-shadow:1px 0 0 var(--rule);white-space:normal;min-width:164px}.data-table .cb{display:inline;min-height:0}.data-table th:nth-child(2){z-index:3}
+  .data-table td,.data-table th{padding:12px}.data-table th.srt{min-width:148px}
+  .data-table .rg{display:none}   /* the region is in the country record */
+  .data-table .rank{display:none}.data-table th:nth-child(2),.data-table .country{position:sticky;left:0;z-index:1;padding-left:16px;background:var(--paper);box-shadow:1px 0 0 var(--rule);white-space:normal;min-width:164px}.data-table .cb{min-height:0}.data-table th:nth-child(2){z-index:3}
   .detail-head{flex-direction:column-reverse}
   .ns-body,.ns-cta{padding:28px 22px}.ns-what{grid-template-columns:1fr}
   .anbox{grid-template-columns:1fr;gap:20px;padding:24px}.anring{width:120px;height:120px}
@@ -384,7 +390,7 @@
   <section class="page" id="page2">
     <div class="nv-h"><div><h2>Review the six suggested criteria</h2>
       <p>Chosen from your answers. Keep them, remove them, or replace them with another variable.</p></div>
-      <div class="progress-pill r"><span id="selectedCount">6</span> of 6 selected</div></div>
+      <div class="progress-pill r"><span id="selectedCount">6 criteria</span> selected</div></div>
     <div class="stalebar hidden" id="staleBar"></div>
     <div class="criteria-grid" id="criteriaGrid"></div>
     <div class="actions"><button class="btn" type="button" data-go="1">Back to the questions</button>
@@ -429,7 +435,7 @@
         <div><div class="sv" id="topCount">0</div><div class="sl">Markets meet every criterion</div></div>
         <div><div class="sv" id="mNear">0</div><div class="sl">Are one criterion away</div></div>
         <div><div class="sv" id="mPop">0</div><div class="sl">People covered</div><div id="mPopNote"></div><i id="mPopBar" hidden></i></div>
-        <div><div class="sv pips" id="mPips"></div><div class="sl">Criteria applied</div></div>
+        <div><div class="sv" id="mCrit">0</div><div class="sl">Criteria applied</div></div>
       </div>
       <div class="table-card card">
         <div class="table-toolbar">
@@ -460,7 +466,7 @@
         rich enough and connected enough to deserve your time. It cannot tell you how long approval
         takes in your sector, which licence you need, who already holds one, or whether a rule
         arriving next year closes the door. In a regulated industry those answers move the shortlist
-        more than any of the six criteria you just set.</p>
+        more than any of the criteria you just set.</p>
         <div class="ns-what">
           <div><b>Sector rules and timelines</b><span>What approval actually takes, and how long, market by market.</span></div>
           <div><b>Who is already there</b><span>Incumbents, distributors, and the partner you would need.</span></div>
@@ -469,7 +475,7 @@
         </div>
       </div>
       <div class="ns-cta">
-        <div class="ns-title">Questions about your shortlist?</div>
+        <div class="ns-title">Talk to us about your shortlist</div>
         <p>Productica works on Armenia&rsquo;s productivity and trade. Tell us what you found and what you are trying to sell.</p>
         <a class="btn primary" href="mailto:info@productica.org?subject=Go-to-Market%20Navigator">Write to Productica</a>
       </div>
@@ -499,6 +505,39 @@ VARS.forEach(v=>{
   if(v.label) v.label=v.label.replace(/\s+\u2014\s+/g,', ').replace(/\u2014/g,'-');
   if(v.unit)  v.unit =v.unit.replace(/\s+\u2014\s+/g,', ').replace(/\u2014/g,'-');
 });
+/* The price names lost their punctuation when they were collected. It is put back here, once, at load. */
+const NAMES={'Clothing: Jeans levi s 501 or similar':'Clothing: Jeans (Levi\u2019s 501 or similar)',
+ 'Clothing: Men s leather business shoes':'Clothing: Men\u2019s leather business shoes',
+ 'Clothing: Nike running shoes mid range':'Clothing: Nike running shoes (mid-range)',
+ 'Groceries: Beef round or equivalent back leg red meat (1 kg)':'Groceries: Beef round or equivalent back-leg red meat (1 kg)',
+ 'Groceries: Bottle of wine mid range':'Groceries: Bottle of wine (mid-range)',
+ 'Groceries: Bottled water 1.5 liter':'Groceries: Bottled water (1.5 litres)',
+ 'Groceries: Cigarettes pack of 20 marlboro':'Groceries: Cigarettes (pack of 20, Marlboro)',
+ 'Groceries: Domestic beer 0.5 liter bottle':'Groceries: Domestic beer (0.5-litre bottle)',
+ 'Groceries: Fresh white bread 500 g loaf':'Groceries: Fresh white bread (500 g loaf)',
+ 'Groceries: Imported beer 0.33 liter bottle':'Groceries: Imported beer (0.33-litre bottle)',
+ 'Groceries: Lettuce 1 head':'Groceries: Lettuce (1 head)',
+ 'Groceries: Milk regular 1 liter':'Groceries: Milk (regular, 1 litre)',
+ 'Rent: 1 bedroom apartment in city centre':'Rent: One-bedroom apartment in the city centre',
+ 'Rent: 1 bedroom apartment outside of city centre':'Rent: One-bedroom apartment outside the city centre',
+ 'Rent: 3 bedroom apartment in city centre':'Rent: Three-bedroom apartment in the city centre',
+ 'Rent: 3 bedroom apartment outside of city centre':'Rent: Three-bedroom apartment outside the city centre',
+ 'Eating out: Bottled water 0.33 liter':'Eating out: Bottled water (0.33 litres)',
+ 'Eating out: Cappuccino regular size':'Eating out: Cappuccino (regular size)',
+ 'Eating out: Domestic draft beer 0.5 liter':'Eating out: Domestic draught beer (0.5 litres)',
+ 'Eating out: Imported beer 0.33 liter bottle':'Eating out: Imported beer (0.33-litre bottle)',
+ 'Eating out: Soft drink coca cola or pepsi 0.33 liter bottle':'Eating out: Soft drink (Coca-Cola or Pepsi, 0.33-litre bottle)',
+ 'Salaries & financing: Mortgage interest rate, 20-year fixed (%)':'Mortgage interest rate, 20-year fixed',
+ 'Salaries & financing: Average monthly net salary (after tax)':'Average monthly net salary, after tax',
+ 'Leisure: Cinema ticket international release':'Leisure: Cinema ticket (international release)',
+ 'Leisure: Tennis court rental 1 hour weekend':'Leisure: Tennis court rental (1 hour, weekend)',
+ 'Transport: Gasoline 1 liter':'Transport: Petrol (1 litre)',
+ 'Transport: Monthly public transport pass regular price':'Transport: Monthly public transport pass (regular price)',
+ 'Transport: One way ticket local transport':'Transport: One-way ticket (local transport)',
+ 'Transport: Taxi 1 hour waiting standard tariff':'Transport: Taxi, one hour of waiting (standard tariff)',
+ 'Transport: Taxi 1 km standard tariff':'Transport: Taxi, per kilometre (standard tariff)',
+ 'Transport: Taxi start standard tariff':'Transport: Taxi, starting price (standard tariff)'};
+VARS.forEach(v=>{ if(NAMES[v.label]) v.label=NAMES[v.label]; });
 if(VI['data_coverage_count']!=null) VARS[VI['data_coverage_count']].unit='of '+VARS.length+' variables';
 const vmeta=id=>VARS[VI[id]];
 const $=s=>document.querySelector(s);
@@ -517,8 +556,7 @@ const withUnit=(v,u)=>!u?v:u[0]==='%'?v+u:/^index /.test(u)?v+' ('+u+')':v+' '+u
 function fmtRaw(id,v){ const a=Math.abs(v);
   if(Number.isInteger(v)&&a<1e6) return v.toLocaleString('en-US');
   if(a>=1e6)return (v/1e6).toFixed(2)+'M';
-  if(a>=10000)return Math.round(v).toLocaleString('en-US');
-  if(a>=1000)return v.toFixed(0);
+  if(a>=1000)return Math.round(v).toLocaleString('en-US');
   if(a>=10)return v.toFixed(1);
   if(a>=1)return v.toFixed(2);
   return v.toFixed(3); }
@@ -619,7 +657,7 @@ let SUGGEST_POOL=[];
 const QD=[
 {id:'buyer',n:1,topic:'Buyer',t:'one',
  q:'Who buys from you?',
- hint:'One answer. This routes the rest of the questionnaire.',
+ hint:'One answer. It decides which questions follow.',
  o:['Businesses','Consumers','Public institutions','Mixed'],d:'Businesses'},
 
 {id:'orgtypes',n:2,topic:'Organisation type',t:'multi',cap:3,
@@ -636,7 +674,7 @@ const QD=[
 
 {id:'industries',n:3,topic:'Industry',t:'multi',cap:3,
  q:'Which industries are the best fit?',
- hint:'Pick up to three. Each one maps to a single employment-structure variable.',
+ hint:'Pick up to three. Each one is compared across countries with one published figure.',
  o:['Trade, transport & logistics','Business & professional services','Technology & software',
     'Manufacturing','Construction','Mining, energy & utilities','Agriculture','Health','Education',
     'Not industry-specific'],
@@ -679,7 +717,7 @@ const QD=[
 
 {id:'product',n:8,topic:'The offer',t:'text',ta:1,
  q:'What do you sell, and what problem does it solve for the customer?',
- hint:'Two or three lines. No criterion is chosen from this answer alone; it is context.',
+ hint:'Two or three lines, for your own notes. This answer does not change the criteria.',
  d:'An AI recruiting assistant. It screens applicants and matches them to open roles, so a hiring team fills a vacancy in days instead of weeks.'},
 
 {id:'costs',n:9,topic:'Local prices',t:'multi',cap:3,
@@ -698,7 +736,7 @@ const QD=[
 
 {id:'ai',n:11,topic:'AI adoption',t:'one',
  q:'How does AI adoption in the market affect you?',
- hint:'The second answer screens the same variable in the opposite direction.',
+ hint:'The second answer looks for countries that are less prepared for AI.',
  o:['We need a mature AI market','Low adoption is our opening','Makes no difference'],
  d:'We need a mature AI market',
  showIf:a=>a.connect!=='No',
@@ -955,6 +993,18 @@ const SNAME={
  data_coverage_count:'Variables published for this country',
 };
 const sname=id=>SNAME[id]||vmeta(id).label;
+/* the source written out: the data file uses the short names of each dataset */
+const SRC={'World Bank WDI/WGI':'World Bank','World Bank Global Findex':'World Bank, Global Findex',
+ 'GEM APS (2002-2022 pooled)':'Global Entrepreneurship Monitor, 2002\u20132022',
+ 'UN WPP 2024':'UN World Population Prospects 2024','UN WPP 2024 (derived)':'UN World Population Prospects 2024',
+ 'UN DESA Int\'l Migrant Stock 2024':'UN International Migrant Stock 2024','UNSD National Accounts (AMA)':'UN National Accounts',
+ 'ILOSTAT':'International Labour Organization','IMF AI Preparedness Index':'International Monetary Fund',
+ 'WEF Global Gender Gap 2025':'World Economic Forum, 2025','UNCTAD TRAINS / GTAP11 AVE':'UNCTAD and GTAP',
+ 'OECD Taxing Wages':'OECD, Taxing Wages'};
+/* a range such as 15-64 never breaks over two lines */
+const keep=h=>h.replace(/\(?\d+\u2013\d+\)?,?|international \$/g,'<span class="nw">$&</span>');
+const nameH=id=>keep(esc(sname(id)));
+const srcName=id=>SRC[vmeta(id).source]||vmeta(id).source;
 
 /* ---------------- step 1 ---------------- */
 const QBLOCK={buyer:'Who buys',orgtypes:'Who buys',industries:'Who buys',
@@ -981,7 +1031,7 @@ function qGateUI(){
     note.className='qneed'+(QREADY.ok?' ok':'');
     note.innerHTML=QREADY.ok
       ? 'Ready to choose your criteria.'
-      : `<b>${left}</b> more answer${left>1?'s':''} needed. We choose your criteria once ${QREADY.need} of ${QREADY.asked} are done.`;
+      : `<b>${left}</b> more answer${left>1?'s':''} needed before the tool can suggest your criteria.`;
   }
 }
 function renderQ(){
@@ -1026,7 +1076,7 @@ function renderQ(){
     } else f=`<textarea class="textarea" data-q="${q.id}" rows="3">${esc(A[q.id]||'')}</textarea>`;
     const cap=q.cap?`<span class="cap${A[q.id].length>=q.cap?' full':''}">${A[q.id].length} of ${q.cap}</span>`:'';
     h+=`<div class="qc${answered?' done':''}">
-      <div class="gut"><span class="num">${q.n}</span><span class="topic">${esc(q.topic)}</span></div>
+      <div class="gut"><span class="num">${shown.indexOf(q)+1}</span><span class="topic">${esc(q.topic)}</span></div>
       <div><h3>${esc(val(q.q))}${cap}</h3>
       ${hint?`<p class="hint">${esc(hint)}</p>`:''}
       ${f}</div></div>`;
@@ -1037,17 +1087,19 @@ function renderQ(){
 }
 
 function renderCriteria(){
-  $('#selectedCount').textContent=state.crit.length;
+  const nCrit=state.crit.length;
+  $('#selectedCount').textContent=nCrit+(nCrit===1?' criterion':' criteria');
+  document.querySelectorAll('#page2 .actions [data-go="3"]').forEach(b=>b.disabled=!nCrit);
   /* dealt one at a time, strongest match first - the meter is how hard your
      answers pushed towards this variable, not a score of any country */
-  const pips=sc=>{const n=sc>=80?5:sc>=70?4:sc>=58?3:sc>=44?2:sc>0?1:0;
+  const pips=sc=>{ if(!sc) return '<div><span class="cm-l">Added by you</span></div>'; const n=sc>=80?5:sc>=70?4:sc>=58?3:sc>=44?2:sc>0?1:0;
     return '<div><span class="cm-l">Match with your answers: '+n+' of 5</span><div class="cmeter" aria-hidden="true">'+
       [0,1,2,3,4].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</div></div>';};
   $('#criteriaGrid').innerHTML=state.crit.map((c,k)=>
     `<div class="criterion card">
       <div class="topline"><div>
-        <h3>${esc(sname(c.id))}</h3>
-        <div class="dsname">${esc(vmeta(c.id).source)}</div></div>
+        <h3>${nameH(c.id)}</h3>
+        <div class="dsname">${esc(srcName(c.id))}</div></div>
         <button type="button" class="remove" data-del="${k}" aria-label="Remove ${esc(sname(c.id))}">&times;</button></div>
       ${pips(c.sc||0)}</div>`
   ).join('')+`<button type="button" class="add-card" data-focus="1">Add another variable</button>`;
@@ -1064,7 +1116,7 @@ function renderCriteria(){
       .filter(c=>!chosen[c.id]&&c.sc>0&&!META_VARS[c.id]).slice(0,8);
     nb.classList.toggle('hidden',!rest.length);
     if(rest.length) nb.innerHTML=`<h3>Your answers also pointed here</h3>
-      <div class="meta">These matched what you told us but lost the last places. One criterion per question is filled first, so a second choice inside the same question waits its turn.</div>
+      <div class="meta">These also fit your answers but did not make the six. Each question gives one criterion first, and only then a second.</div>
       <div class="deckgrid short">`+rest.map((c,k)=>vcard(vmeta(c.id),k)).join('')+`</div>`;
   }
 }
@@ -1102,10 +1154,10 @@ function vcard(v,k,why){
   const cov=Math.round(v.cov/217*100);
   return '<button type="button" class="vcard'+(used?' used':'')+'" '+
     (used?' disabled':' data-add="'+esc(v.id)+'"')+'>'+
-    '<span class="vtop"><span class="vname">'+esc(sname(v.id))+'</span>'+
-    '<span class="vadd">'+(used?'in use':'+')+'</span></span>'+
+    '<span class="vtop"><span class="vname">'+nameH(v.id)+'</span>'+
+    '<span class="vadd">'+(used?'In use':'+')+'</span></span>'+
     spark(v.id)+
-    '<span class="vmeta">'+esc(v.unit)+'<br>'+esc(v.source)+'</span>'+
+    '<span class="vmeta">'+esc(v.unit)+'<br>'+esc(srcName(v.id))+'</span>'+
     '<span class="vcov"><i style="width:'+cov+'%"></i></span>'+
     '<span class="vcovl">Published for '+v.cov+' of 217'+(why?', '+esc(why):'')+'</span>'+
     '</button>';
@@ -1128,7 +1180,7 @@ function searchVariables(){
     DECK.shelf=null; renderShelves();
     const res=search(q).filter(r=>!META_VARS[r.v.id]);
     list=res.map((r,k)=>vcard(r.v,k,'matched '+r.hits.slice(0,3).join(', ')));
-    head=res.length?res.length+' variable'+(res.length>1?'s':'')+' match "'+esc(q)+'"':'';
+    head=res.length?res.length+' variable'+(res.length>1?'s':'')+' match \u201c'+esc(q)+'\u201d':'';
     if(!res.length) box.innerHTML='<div class="deckempty">Nothing matches that. Try a topic above.</div>';
   }else if(DECK.shelf){
     const sh=SHELVES.filter(s=>s[0]===DECK.shelf)[0];
@@ -1144,15 +1196,18 @@ function searchVariables(){
 }
 function addVar(id){
   const m=vmeta(id);
-  state.crit.push({id,dir:m.dir,why:'Added manually from the master table.',
+  const hit=SUGGEST_POOL.filter(x=>x.id===id)[0];
+  state.crit.push({id,dir:m.dir,why:'Added by hand.',sc:hit?hit.sc:0,
     val:roundThr(id,quant(id,m.dir==='min'?.55:.45),m.dir,true)});
   state.edited=true; $('#variableSearch').value=''; searchVariables(); run();
 }
 
 /* ---------------- step 3 ---------------- */
+/* a country leaves the list for one of two reasons, and both are said: it misses the limit, or nobody publishes the figure */
+const cutText=s=>`removes ${s.cut} of ${s.before}`+(s.nd?`, ${s.nd} more have no figure`:'');
 function renderFilters(){
   const f=$('#filters');
-  if(!state.crit.length){f.innerHTML='<div class="card empty">No criteria selected. Go back to step 2.</div>';return;}
+  if(!state.crit.length){f.innerHTML='<div class="card empty">No criteria are selected. Go back to step 2 and choose at least one.</div>';return;}
   f.innerHTML=state.crit.map((c,k)=>{
     const m=vmeta(c.id),sd=sorted(c.id),sc=scaleOf(c.id,c.val);SC[k]=sc;
     const B=42,cnt=new Array(B).fill(0);
@@ -1162,16 +1217,16 @@ function renderFilters(){
       return `<i class="${(c.dir==='min'?mid>=c.val:mid<=c.val)?'in':''}" style="height:${Math.max(2,Math.round(n/mx*42))}px"></i>`;}).join('');
     const st=R&&R.steps[k];
     return `<div class="filter-card card" data-k="${k}">
-      <div class="filter-head"><div><div class="filter-title">${esc(sname(c.id))}</div>
-        <div class="filter-desc"><b>Keeping ${c.dir==='min'?'higher':'lower'} values.</b> Source: ${esc(m.source)}</div></div>
+      <div class="filter-head"><div><div class="filter-title">${nameH(c.id)}</div>
+        <div class="filter-desc"><b>Keeping ${c.dir==='min'?'higher':'lower'} values.</b> Source: ${esc(srcName(c.id))}</div></div>
         </div>
       <div class="range-row">
         <div class="threshold"><span class="dl">${c.dir==='min'?'At least':'At most'}</span>
-          <input type="number" step="any" value="${c.val}" data-val="${k}"><span class="un">${esc(m.unit)}</span></div>
+          <input type="number" step="any" value="${c.val}" data-val="${k}"><span class="un">${keep(esc(m.unit))}</span></div>
         <div>
           <div class="th-top">
             <span>Countries by value</span>
-            <b data-cut="${k}">${st?`removes ${st.cut} of ${st.before}`:''}</b></div>
+            <b data-cut="${k}">${st?cutText(st):''}</b></div>
           <div class="hist">${bars}<span class="mk" style="left:calc(${toPos(sc,c.val)*100}% - 1px)"></span></div>
           <input class="range" type="range" min="0" max="1000" step="1" value="${Math.round(toPos(sc,c.val)*1000)}" data-slide="${k}" aria-label="Threshold for ${esc(m.label)}">
           <div class="range-labels"><span>${fmt(c.id,sc.lo)}${sc.log?' (log scale)':''}</span><span>${m.cov} of 217 have this figure</span><span>${fmt(c.id,sc.hi)}</span></div>
@@ -1187,20 +1242,21 @@ function renderFunnel(){
   $('#bigU').textContent=R.pool.length===1?'market':'markets';
   $('#funnel').innerHTML=R.steps.length?R.steps.map(s=>{
     const k=s.after/N*100,x=s.cut/N*100,m=s.nd/N*100;
-    return `<div class="fr"><div class="t"><span class="nm">${esc(sname(s.c.id))}</span>
+    return `<div class="fr"><div class="t"><span class="nm">${nameH(s.c.id)}</span>
       <span class="c">${s.after}</span><span class="d">${s.cut?'\u2212'+s.cut:''}</span></div>
       <div class="bw"><i class="k" style="width:${k}%"></i><i class="x" style="width:${x}%"></i><i class="m" style="width:${m}%"></i></div></div>`;
-  }).join(''):'<div class="fr"><span class="meta">No criteria applied.</span></div>';
+  }).join('')+'<div class="frk"><span><i class="k"></i>still in</span><span><i class="x"></i>removed</span><span><i class="m"></i>no published figure</span></div>'
+  :'<div class="fr"><span class="meta">No criteria applied.</span></div>';
 }
 function renderWarns(){
   const n=R.pool.length,out=[];
-  if(state.crit.length&&n===0) out.push(['a','!','<b>Nothing clears.</b> Loosen the line that cuts most.']);
+  if(state.crit.length&&n===0) out.push(['a','!','<b>No country is left.</b> Loosen the criterion that removes most.']);
   const pairs=[];
   for(let a=0;a<state.crit.length;a++)for(let b=a+1;b<state.crit.length;b++){
     const r=dupCorr(state.crit[a],state.crit[b]);
     if(r!=null&&r>=.70)pairs.push([state.crit[a],state.crit[b],r]);}
-  if(pairs.length)out.push(['a','~',`<b>${pairs.length} overlapping pair${pairs.length>1?'s':''}.</b> `+
-    pairs.map(p=>`${esc(sname(p[0].id))} / ${esc(sname(p[1].id))} (r ${p[2].toFixed(2)})`).join('; ')+'. One test applied twice.']);
+  if(pairs.length)out.push(['a','~',`<b>${pairs.length>1?pairs.length+' pairs of criteria overlap.':'Two criteria overlap.'}</b> `+
+    pairs.map(p=>`${esc(sname(p[0].id))} and ${esc(sname(p[1].id))}`).join('; ')+' measure nearly the same thing. One of them is enough.']);
   $('#warns').style.display=out.length?'':'none';
   $('#warns').innerHTML=out.map(o=>`<div class="wn ${o[0]}"><span class="i">${o[1]}</span><div>${o[2]}</div></div>`).join('');
 }
@@ -1244,11 +1300,12 @@ function renderFunnelChart(){
     <text class="fn-cap out" x="${CX}" y="${yEnd+64}">${R.pool.length} market${R.pool.length===1?'':'s'}</text>
     <text class="fn-capsub" x="${CX}" y="${yEnd+88}">meet every criterion</text>
   </svg>`;
+  const noFig=st.reduce((t,x)=>t+x.nd,0);
   const flags = (R.pool.length && R.pool.length<=60 && typeof flagScatter==='function') ? flagScatter(R.pool) : '';
   box.innerHTML=`<h3>Funnel for shortlisting</h3>`+
-    `<div class="fsub">Each criterion applied in turn to the master table. Red figures are the countries removed at that step.</div>`+
+    `<div class="fsub">Each criterion is applied in turn to every country. Red figures are the countries removed at that step.${noFig?` Another ${noFig} ${noFig===1?'country has':'countries have'} no published figure for one of the criteria and also ${noFig===1?'drops':'drop'} out.`:''}</div>`+
     svg+
-    '<ol class="fn-list">'+st.map(x=>`<li><b>\u2212${x.cut}</b><span><strong>${esc(sname(x.c.id))}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(fmt(x.c.id,x.c.val),vmeta(x.c.id).unit))}</span></li>`).join('')+'</ol>'+
+    '<ol class="fn-list">'+st.map(x=>`<li><b>\u2212${x.cut}</b><span><strong>${nameH(x.c.id)}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(fmt(x.c.id,x.c.val),vmeta(x.c.id).unit))}</span></li>`).join('')+'</ol>'+
     flags;
 }
 /* ================= minimal XLSX writer (store-only zip) ================= */
@@ -1305,8 +1362,8 @@ function buildXlsx(){
     return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
   };
   const L=[];
-  L.push(`<row r="2" ht="21" customHeight="1">${cell(2,2,'MARKET SHORTLIST',1)}</row>`);
-  const desc=`The sheet opens filtered to the ${R.pool.length} markets that clear every criterion. All ${N} countries and territories are present underneath: clear the filter on "On the shortlist" to see them, and the criteria applied are shown in row 9. All figures are raw published values; nothing is normalised, scored or weighted, and missing values are never estimated.`;
+  L.push(`<row r="2" ht="21" customHeight="1">${cell(2,2,'Market shortlist from the Go-to-Market Navigator, Productica',1)}</row>`);
+  const desc=`The sheet opens filtered to the ${R.pool.length} markets that meet every criterion. All ${N} countries and territories are present underneath: clear the filter on "On the shortlist" to see them, and the criteria applied are shown in row 9. All figures are published values: nothing is scored or weighted, and missing values are never estimated.`;
   L.push(`<row r="3" ht="26" customHeight="1">${cell(3,2,desc,2)}</row>`);
   L.push(`<row r="4" ht="26" customHeight="1"/>`);
   let r9=cell(9,2,'Selection criteria',3);
@@ -1316,10 +1373,10 @@ function buildXlsx(){
   L.push(`<row r="9">${r9}</row>`);
   let r10=cell(10,2,'Country',5)+cell(10,3,'Region',5)+cell(10,4,'On the shortlist',5);
   cols.forEach((id,k)=>{ r10+=cell(10,5+k,sname(id)+' ('+vmeta(id).unit+')',5); });
-  L.push(`<row r="10" ht="30" customHeight="1">${r10}</row>`);
+  L.push(`<row r="10" ht="64" customHeight="1">${r10}</row>`);
   rows.forEach((i,k)=>{
     const hi=passSet.has(i), R_=11+k;
-    let row=cell(R_,2,CO[i][1],hi?XFH.txt:XF.txt)+cell(R_,3,CO[i][2]||'',hi?XFH.txt:XF.txt)
+    let row=cell(R_,2,CO[i][1],hi?XFH.txt:XF.txt)+cell(R_,3,regionOf(i),hi?XFH.txt:XF.txt)
            +cell(R_,4,hi?'Yes':'No',hi?XFH.txt:XF.txt);
     cols.forEach((id,c)=>{
       const v=V(id,i), kind=nfKind(id);
@@ -1330,10 +1387,10 @@ function buildXlsx(){
   });
   const lastRow=10+rows.length;
   const widths=`<cols><col min="1" max="1" width="4.43" customWidth="1"/>`+
-    `<col min="2" max="2" width="24" customWidth="1"/>`+
-    `<col min="3" max="3" width="22" customWidth="1"/>`+
+    `<col min="2" max="2" width="28" customWidth="1"/>`+
+    `<col min="3" max="3" width="30" customWidth="1"/>`+
     `<col min="4" max="4" width="15" customWidth="1"/>`+
-    `<col min="5" max="${1+nCol}" width="18" customWidth="1"/></cols>`;
+    `<col min="5" max="${1+nCol}" width="24" customWidth="1"/></cols>`;
   const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
 <sheetViews><sheetView showGridLines="0" tabSelected="1" workbookViewId="0"><pane ySplit="10" topLeftCell="A11" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
@@ -1361,13 +1418,13 @@ ${nf(167,'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)')}
 <fills count="4">
 <fill><patternFill patternType="none"/></fill>
 <fill><patternFill patternType="gray125"/></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFEFE4FC"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF4F6FC"/><bgColor indexed="64"/></patternFill></fill>
 </fills>
 <borders count="3">
 <border><left/><right/><top/><bottom/><diagonal/></border>
-<border><left/><right/><top/><bottom style="medium"><color rgb="FF8EA9DB"/></bottom><diagonal/></border>
-<border><left/><right/><top/><bottom style="thin"><color rgb="FF9AA7B8"/></bottom><diagonal/></border>
+<border><left/><right/><top/><bottom style="medium"><color rgb="FF8A2BE2"/></bottom><diagonal/></border>
+<border><left/><right/><top/><bottom style="thin"><color rgb="FF161616"/></bottom><diagonal/></border>
 </borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
 <cellXfs count="16">
@@ -1403,7 +1460,7 @@ ${nf(167,'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)')}
 </Relationships>`;
   const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-<sheets><sheet name="MARKET SHORTLIST" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+<sheets><sheet name="Market shortlist" sheetId="1" r:id="rId1"/></sheets></workbook>`;
   const wbr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
@@ -1421,12 +1478,12 @@ ${nf(167,'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)')}
 }
 function fileStem(){
   const d=new Date(), p=x=>String(x).padStart(2,'0');
-  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_MARKET_SHORTLIST`;
+  return `productica-market-shortlist-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
 }
 function fullCsv(){
   const crit=state.crit, cols=crit.map(c=>c.id), pass=new Set(R.pool);
   const q=v=>{const s=String(v??''); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-  const out=[['MARKET SHORTLIST'],[],
+  const out=[['Market shortlist'],[],
     ['Selection criteria','',...cols.map((id,k)=>(crit[k].dir==='min'?'>= ':'<= ')+fmt(id,crit[k].val))],
     ['Country','Region','On the shortlist',...cols.map(id=>sname(id)+' ('+vmeta(id).unit+')')]];
   Array.from({length:N},(_,i)=>i)
@@ -1460,7 +1517,8 @@ document.addEventListener('click',async e=>{ if(e.target.id!=='dlxlsx')return;
 </script>
 <script>
 /* ================= search ================= */
-const LEX={hire:'hiring employment workforce labour recruit jobs staff talent',hiring:'employment workforce labour recruit jobs staff talent employers',
+const LEX={wage:'salary income pay labour cost',wages:'salary income pay labour cost',petrol:'fuel gasoline transport',
+ hire:'hiring employment workforce labour recruit jobs staff talent',hiring:'employment workforce labour recruit jobs staff talent employers',
  recruit:'hiring employment workforce talent jobs',employer:'employers companies business firms hiring employment',
  company:'companies employers business firms corporate',companies:'employers business firms corporate employment',
  business:'companies employers entrepreneurship firms corporate',pay:'income salary wages afford affordability purchasing budget',
@@ -1523,8 +1581,7 @@ function renderResults(){
   $('#c-pass').textContent=R.pool.length;$('#c-near').textContent=R.near.length;$('#c-nd').textContent=R.nd.length;
   $('#resultCount').textContent=R.pool.length;$('#topCount').textContent=R.pool.length;
   $('#mNear').textContent=R.near.length;
-  $('#mPips').innerHTML=Array.from({length:Math.max(6,state.crit.length)},(_,i)=>
-    `<i class="${i<state.crit.length?'on':''}"></i>`).join('');
+  $('#mCrit').textContent=state.crit.length;
   const pop=R.pool.reduce((s,i)=>s+(V('population_millions',i)||0),0);
   let world=0; for(let i=0;i<N;i++) world+=V('population_millions',i)||0;
   $('#mPop').textContent=(pop>=1000?(pop/1000).toFixed(2)+' bn':Math.round(pop)+' m');
@@ -1539,39 +1596,39 @@ function renderResults(){
   if(!(state.tab==='near'&&!state.sortBy)) rows.sort((a,b)=>{const x=V(sortId,a.i),y=V(sortId,b.i);
     if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*sdir;});
   const th=id=>{const m=vmeta(id),c=state.crit.find(z=>z.id===id),on=sortId===id;
-    const sn=sname(id), lab=sn;
-    return `<th class="srt" data-sort="${id}" title="${esc(sname(id))}" style="text-align:right">${esc(lab)}${on?(sdir<0?' \u25bc':' \u25b2'):''}
-      <span class="thr2">${c?`${c.dir==='min'?'\u2265':'\u2264'} ${fmt(id,c.val)}`:esc(m.unit)}</span></th>`;};
-  W.innerHTML=`<table class="data-table"><thead><tr><th class="rank">#</th><th>Country</th><th>Region</th>
+    return `<th class="srt" data-sort="${id}" title="${esc(sname(id))}" style="text-align:right">${nameH(id)}${on?(sdir<0?' \u25bc':' \u25b2'):''}
+      <span class="thr2">${c?`${c.dir==='min'?'\u2265':'\u2264'} ${fmt(id,c.val)}`:keep(esc(m.unit))}</span></th>`;};
+  W.innerHTML=`<table class="data-table"><thead><tr><th class="rank">#</th><th>Country</th>
     ${cols.map(th).join('')}</tr></thead><tbody>`+
     rows.map((r,k)=>{const i=r.i;
       const cells=cols.map(id=>{const v=V(id,i),c=state.crit.find(z=>z.id===id);
         if(v==null)return '<td class="na" style="text-align:right">no data</td>';
         const bad=c&&!passes(v,c);
         return `<td class="${bad?'bad':''}" style="text-align:right${(state.view==='all'&&critSet.has(id))?';background:var(--sand2)':''}">${fmt(id,v)}</td>`;}).join('');
-      return `<tr><td class="rank">${k+1}</td><td class="country">${CO[i][4]} <button type="button" class="cb" data-country="${i}">${esc(CO[i][1])}</button></td>
-        <td class="meta">${esc((CO[i][2]||'').replace('Middle East, North Africa, Afghanistan & Pakistan','Middle East & North Africa'))}</td>${cells}</tr>`;
+      return `<tr><td class="rank">${k+1}</td><td class="country"><span class="cn"><span>${CO[i][4]}</span><button type="button" class="cb" data-country="${i}">${esc(CO[i][1])}</button></span><span class="rg">${esc(regionOf(i))}</span></td>${cells}</tr>`;
     }).join('')+'</tbody></table>';
 }
+const regionOf=i=>(CO[i][2]||'').trim().replace('Middle East, North Africa, Afghanistan & Pakistan','Middle East & North Africa');
+const NVARS=VARS.filter(v=>!META_VARS[v.id]).length;   /* the count of variables is not one of them */
 function openDetail(i){
   $('#detailTitle').innerHTML=CO[i][4]+' '+esc(CO[i][1]);
   const cov=V('data_coverage_count',i)||0;
-  $('#detailSub').textContent=[CO[i][2],CO[i][3],CO[i][0]].filter(Boolean).join(', ')
-    +'. '+cov+' of '+VARS.length+' variables published.';
+  $('#detailSub').textContent=[regionOf(i),(CO[i][3]||'').toLowerCase()].filter(Boolean).join(', ')
+    +'. '+cov+' of '+NVARS+' variables published.';
   const critSet={}; state.crit.forEach(c=>critSet[c.id]=1);
 
   /* the six criteria come first and read like a verdict, not like a data dump */
-  let h='<div class="dsec"><h4>How it did on your six criteria</h4><div class="vgrid crit">'+
+  let h='<div class="dsec"><h4>How it did on your criteria</h4><div class="vgrid crit">'+
     state.crit.map(c=>{const v=V(c.id,i), ok=v!=null&&passes(v,c);
       return '<div class="vk '+(v==null?'nd':ok?'pass':'fail')+'">'+
-        '<div class="vt">'+esc(sname(c.id))+'</div>'+
+        '<div class="vt">'+nameH(c.id)+'</div>'+
         '<div class="vb"><b>'+(v==null?'no figure':esc(fmt(c.id,v)))+'</b>'+
         '<span class="vs">'+(v==null?'cannot be tested':ok?'meets it':'misses it')+'</span></div>'+
         '<div class="vr">Needs '+(c.dir==='min'?'\u2265':'\u2264')+' '+esc(withUnit(fmt(c.id,c.val),vmeta(c.id).unit))+'</div>'+
         '</div>';}).join('')+'</div></div>';
 
   /* everything else, folded away by group so the page is readable */
-  const g={}; VARS.forEach(v=>{ if(V(v.id,i)!=null && !critSet[v.id]) (g[v.group]=g[v.group]||[]).push(v); });
+  const g={}; VARS.forEach(v=>{ if(V(v.id,i)!=null && !critSet[v.id] && !META_VARS[v.id]) (g[v.group]=g[v.group]||[]).push(v); });
   const keys=Object.keys(g).sort();
   h+='<div class="dsec"><h4>Everything else we know about it<span class="dcount">'+
      keys.reduce((s,k)=>s+g[k].length,0)+' more variables</span></h4>';
@@ -1579,7 +1636,7 @@ function openDetail(i){
     h+='<details class="dgroup"'+(n===0?' open':'')+'><summary>'+esc(key)+
        '<span>'+g[key].length+'</span></summary><div class="vgrid">'+
       g[key].map(v=>{const y=YR(v.id,i);
-        return '<div class="vk"><div class="vt">'+esc(sname(v.id))+'</div>'+
+        return '<div class="vk"><div class="vt">'+nameH(v.id)+'</div>'+
           '<div class="vb"><b>'+esc(fmt(v.id,V(v.id,i)))+'</b><span class="vu">'+esc(v.unit)+'</span></div>'+
           (y?'<div class="vr">'+y+'</div>':'')+'</div>';}).join('')+'</div></details>';
   });
@@ -1694,7 +1751,7 @@ function live(){
   R=screen(state.crit);
   R.steps.forEach((s,j)=>{
     const p=document.querySelector('[data-pass="'+j+'"]'); if(p)p.textContent=R.perCrit[j];
-    const cu=document.querySelector('[data-cut="'+j+'"]'); if(cu)cu.textContent=`removes ${s.cut} of ${s.before}`;});
+    const cu=document.querySelector('[data-cut="'+j+'"]'); if(cu)cu.textContent=cutText(s);});
   renderFunnel();renderWarns();renderResults();
 }
 /* ---- keep the six criteria in step with the answers ----
@@ -2772,24 +2829,24 @@ BOOTING=false;
 const SEQ={
   criteria:{
     title:'Analysing',
-    note:'Matching what you told us against every variable the master table publishes.',
+    note:'Your answers are compared with every published figure in the tool.',
     steps:[
       ['Reading your answers',1100],
-      ['Matching them to '+VARS.length+' published variables',1500],
-      ['Dropping variables that say the same thing',1400],
+      ['Matching them to '+NVARS+' published variables',1500],
+      ['Dropping variables that measure the same thing',1400],
       ['Ranking what is left',1200],
       ['Choosing the six',900]
     ]
   },
   shortlist:{
     title:'Screening',
-    note:'Applying your thresholds to raw published values, one criterion at a time.',
+    note:'Your thresholds are applied to the published figures, one criterion at a time.',
     steps:[
-      ['Loading 217 country records',1100],
+      ['Reading the figures of 217 countries',1100],
       ['Applying your thresholds in turn',1700],
       ['Finding markets one criterion away',1300],
       ['Setting aside markets with no published figure',1200],
-      ['Grouping the survivors',1000]
+      ['Grouping the markets that are left',1000]
     ]
   }
 };
@@ -3050,9 +3107,8 @@ function renderClusters(){
   shortPts.forEach((p,j)=>CMAP.group[p.i]=km.asg[j]);
   box.classList.remove('hidden');
   box.innerHTML='<h3>How the shortlist splits</h3>'+
-    '<div class="fsub">The markets that passed, grouped by how alike they are across your six criteria. '+
-    'Grey dots are the other markets the table can place on all six. Position shows similarity, nothing else: '+
-    'this groups, it does not rank, and no market here is ahead of another.</div>'+
+    '<div class="fsub">The markets that passed, grouped by how alike they are on your criteria. '+
+    'Grey dots are other countries. Markets that sit close together are alike; no place on the map is better than another.</div>'+
     '<div class="cwrap"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Shortlist grouped by similarity">'+g+'</svg>'+
     '<div class="ctip hidden" id="cTip"></div></div>'+
     '<div class="cgrid">'+cards.join('')+'</div>'+
@@ -3070,7 +3126,7 @@ function cTipFor(i){
     const ok = v!=null && c && passes(v,c);
     if(!ok) fails++;
     return '<div class="ctr'+(ok?' ok':' no')+'"><i></i>'+
-      '<span>'+esc(sname(id))+'</span>'+
+      '<span>'+nameH(id)+'</span>'+
       '<b>'+(v==null?'no figure':esc(fmt(id,v)))+'</b></div>';
   }).join('');
   const badge = passed
