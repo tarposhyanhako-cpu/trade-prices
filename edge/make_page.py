@@ -129,7 +129,7 @@ def chart(cls, W, H, L, R, T, B, rmax, labels, wide):
 missed = lambda d: "" if d["tests"] == 4 else "Not complex" if not d["complex"] else "World demand fell" if not d["growing"] else "Many rivals"
 
 
-HEADS = ["Exports, $ million a year", "World rank", "Share of world exports", "Countries that specialise", "Complexity", "World imports, 2022 to 2024"]
+HEADS = ["Exports, $\u00a0million a\u00a0year", "World rank", "Share of world\u00a0exports", "Countries\u00a0that specialise", "Complexity", "World imports, 2022\u00a0to\u00a02024"]
 
 
 def rows(ds, last=False):
@@ -213,7 +213,7 @@ css: tool -->
       <dt>World demand is growing</dt><dd>World imports of the product were higher in 2024 than in 2022, measured over the {S["n_balanced_importers"]} countries that reported both years. For products whose code started in 2022, such as heated tobacco sticks, only the countries that reported that product in both years are counted, so that countries starting to use the new code do not look like new demand.</dd>
       <dt>Few countries compete</dt><dd>No more than 20 countries specialise in it.</dd>
     </dl>
-    <p>Goods that Armenia also imports in amounts of half its exports or more are treated as re-exports and left out, because most of their value is made elsewhere. This removes gold bullion, diamonds, phones, cars and television sets.</p>
+    <p>Goods that Armenia also imports in amounts of half its exports or more are treated as <span class="nw">re-exports</span> and left out, because most of their value is made elsewhere. This removes gold bullion, diamonds, phones, cars and television sets.</p>
     <p>Countries with total exports under $1 billion are left out of the complexity calculation.</p>
     <dl class="facts ed-facts">
       <dt>Source</dt><dd>UN Comtrade, annual trade by product (HS) of all reporting countries, {S["years"][0]} to {S["years"][-1]}, as reported by exporters</dd>
@@ -223,6 +223,8 @@ css: tool -->
     </div>
   </div>
 </section>
+{{{{see_also:tools/edge/}}}}
+
 <script>
 (function(){{   // the chart takes the width it has, with letters of one size; the name and values of the circle under the pointer
   var D={json.dumps(data, ensure_ascii=False, separators=(",", ":"))};

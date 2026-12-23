@@ -490,7 +490,9 @@ def header(root, here):
                 f'<span class="mm-d">{E(t["text"])}</span><span class="mm-u">{E(t["note"])}</span></a>')
     nav = []
     for n in CFG["nav"]:
-        cur = ' aria-current="page"' if here == n["href"] else ""
+        # the page itself, or the section it belongs to
+        cur = (' aria-current="page"' if here == n["href"] else
+               ' aria-current="true"' if n["href"] and here.startswith(n["href"]) or (here, n["href"]) == ("careers/", "about/") else "")
         if n.get("menu") == "tools" and len(menu_tools) > 1:
             # Without JavaScript the plain link shows; with it, the button that opens the panel.
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'

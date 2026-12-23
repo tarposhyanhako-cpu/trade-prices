@@ -60,7 +60,7 @@ hy:{brand:'Արտադրողականություն',
  dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025',
  stand:'Որքան է արտադրվում մեկ աշխատաժամում Հայաստանում և 26 այլ երկրներում։ Excel ֆայլում կան նաև ՀՆԱ-ն մեկ շնչի և մեկ զբաղվածի հաշվով, կապիտալը, աշխատաժամերը և համախառն գործոնային արտադրողականությունը։',
  metaL:(a,b)=>`Հրապարակվել է ${a}, թարմացվել է ${b}։`,
- bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',
+ bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:b=>`Productica (${b.slice(-4)})։ «Արտադրողականությունը Հայաստանում և 26 երկրում, 1990–2025», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/productivity/`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
  <h3>Բազան ներառում է հետևյալ տվյալները</h3>
@@ -105,7 +105,7 @@ en:{brand:'Productivity Monitor',
  dtitle:'Productivity in Armenia and 26 countries, 1990–2025',
  stand:'What one hour of work produces in Armenia and in 26 other countries. The Excel file adds output per person and per worker, capital, hours and total factor productivity.',
  metaL:(a,b)=>`Published on ${a}, updated on ${b}.`,
- bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',
+ bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:b=>`Productica (${b.slice(-4)}). Productivity Monitor, 1990–2025. Dataset, updated ${b}. https://productica.org/productivity/?lang=en`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3>The database includes the following data</h3>
@@ -177,7 +177,7 @@ function head(){
   $('btns').innerHTML=`<a class="zb" href="productivity.xlsx" download="productica-productivity.xlsx">${t('bDl')}</a><a class="zb zb-2" href="productivity.csv" download="productica-productivity.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
   cite(t('cite')(bd));$('bCopy').textContent=t('copy');$('pickX').textContent=t('close');$('tEx').textContent=shy(t('tEx'));
   const [,why,rest]=t('intro').match(/^<p>([^]*?[.։]) ([^]*)$/),m=parts(t('method'));   // the first sentence stands large
-  $('text').innerHTML=sect(t('about'),`<p class="big">${why}</p><p>${rest}`)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p>${t('cite')(bd)}</p>`:x,k%2===0)).join('');
+  $('text').innerHTML=sect(t('about'),`<p class="big">${why}</p><p>${rest}`)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:x,k%2===0)).join('');
   $('tLine').innerHTML=t('tLine')(esc(t('m')[M]));
 }
 function draw(){
@@ -251,8 +251,9 @@ function picker(){
 }
 // The text goes to the clipboard; where a browser refuses, it is marked on the page, ready to copy.
 const copy=x=>navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject();
-const mark=()=>{const r=document.createRange(),s=getSelection();r.selectNodeContents($('citeT'));s.removeAllRanges();s.addRange(r)};
-const cite=x=>{$('citeT').innerHTML=x.replace(/\d{4}–\d{4}/g,'<span class="nw">$&</span>')};
+const mark=id=>{const r=document.createRange(),s=getSelection();r.selectNodeContents($(typeof id==='string'?id:'citeT'));s.removeAllRanges();s.addRange(r)};
+const keep=x=>x.replace(/\d{4}–\d{4}/g,'<span class="nw">$&</span>');   // a range of years stays on one line
+const cite=x=>{$('citeT').innerHTML=keep(x)};
 const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},2200)};
 document.addEventListener('click',e=>{
   if(e.target===$('pick')){$('pick').close();return}   // a press outside the panel closes it
@@ -263,6 +264,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='pickX')$('pick').close();
   else if(b.id==='bCite'){const c=$('citeBox');cite(t('cite')(day(D.built)));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
   else if(b.id==='bCopy')copy($('citeT').textContent).then(()=>flash(b,t('done'),t('copy'))).catch(mark);
+  else if(b.id==='bCopy2')copy($('cite2').textContent).then(()=>flash(b,t('done'),t('copyc'))).catch(()=>mark('cite2'));
   else if(b.id==='bShare'){const u=location.href;copy(u).then(()=>flash(b,t('copied'),t('bShare'))).catch(()=>{$('citeT').textContent=u;$('citeBox').hidden=false;mark()})}
   else if(b.dataset.c&&SEL.length<4&&!SEL.includes(b.dataset.c)){SEL.push(b.dataset.c);$('pick').close();draw()}
   else if(b.dataset.r){const i=b.dataset.r;if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else if(SEL.length<4)SEL.push(i);else return;draw();const n=document.querySelector(`[data-r="${i}"]`);if(n)n.focus({preventScroll:true})}
