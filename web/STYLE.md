@@ -81,8 +81,19 @@ top, charts in colour, no menus and no buttons: the `@media print` block at the 
 
 ## Motion
 
-Two things move by themselves, once, on the first page of a visit: the logo sets itself, and on Home the light crosses
-Mount Ararat. Everything else answers the visitor. Nothing fades in on scroll. Visitors who switch motion off get none.
+One idea carries all of it: the site is a stack of sheets. It lives in `web/assets/motion.css` and `motion.js`, with no
+library.
+
+- Sections: the dark band stays put while the next sheet slides over it, and the footer is uncovered from below.
+- Pages: the next page slides over the last. A clicked picture grows into the band of the page it opens. Going back wipes
+  the other way. A browser without page transitions just opens the page.
+- Depth: pictures move a little slower than the page. Keep it small enough that nobody names it.
+- Pictures and screenshots are uncovered the first time they are reached, as if from under a cloth.
+- Pointer: a light follows it on the landscape, cards lean slightly, and buttons fill from the side it came in.
+
+Nothing fades in on scroll, nothing loops, and text is always readable without waiting. The logo sets itself and light
+crosses Mount Ararat once, on the first page of a visit. Tool pages get only the page change and the buttons. Visitors who
+switch motion off get none, and without JavaScript or on paper every page is complete.
 
 ## Words
 

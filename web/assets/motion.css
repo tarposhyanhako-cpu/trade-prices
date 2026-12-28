@@ -1,6 +1,9 @@
 /* Motion. One easing and three durations for the whole site (--ease, --t1, --t2, --t3 in site.css).
-   Two things happen by themselves, once, on the first page of a visit: the logo sets itself, and on Home the light
-   crosses Mount Ararat from the left. Nothing fades in on scroll and nothing repeats.
+   One idea: the site is a stack of sheets. The next sheet slides over the last one, both when you scroll and when you
+   open another page, and pictures are uncovered like something under a cloth. Nothing fades in on scroll and nothing
+   repeats. On the first page of a visit the logo sets itself and on Home the light crosses Mount Ararat.
+   Classes: .flow (motion allowed, set in the head), .flow-on (set by motion.js on every page but the tools),
+   .w (waits below the first screen), .go (has been reached).
    Visitors who turn motion off see every page finished at once (bottom of this file). */
 
 /* The logo: the ring draws and the wedge turns into its place. */
@@ -18,6 +21,144 @@
 /* Buttons answer the hand: hover changes colour, a press drops 1px. */
 .zb,.btn-sq{transition:background-color var(--t2) var(--ease),border-color var(--t2) var(--ease),color var(--t2) var(--ease),transform var(--t1) var(--ease)}
 :is(.zb,.btn-sq):active{transform:translateY(1px)}
+
+/* ---------- 1. sections: each one is a sheet that slides over the one before ---------- */
+.flow main>:is(.hero,.ph)+.sec{position:relative;z-index:1;margin-top:-28px;border-radius:28px 28px 0 0}
+.flow main>:is(.hero,.ph)+.sec:not(.paper){background:var(--bg)}
+.flow-on main{position:relative;z-index:1;background:var(--bg)}
+.flow-on main>:is(.hero,.ph){position:sticky;top:var(--st,0px);z-index:0}
+.flow-on main>.gone{opacity:0}   /* covered: it must not show at the sides of a later sheet. Not hidden, so that the keyboard still finds it */
+.flow-on main>:is(.sec,.close){position:relative;z-index:1}
+.flow-on main>.sec:not(.paper){background:var(--bg)}
+/* white: comes in as a narrower sheet and opens to the full width */
+.flow-on main>.sec.paper{--s:calc(1 - var(--q,1))}
+.flow-on main>:not(.hero,.ph)+.sec.paper{clip-path:inset(0 calc(var(--s)*5vw) 0 round calc(var(--s)*48px) calc(var(--s)*48px) 0 0)}
+/* the violet block: its upper edge is a slope, like the wedge of the logo, and levels out */
+.flow-on main>.close{--s:calc(1 - var(--q,1));clip-path:polygon(0 calc(var(--s)*min(17vw,240px)),100% 0,100% 100%,0 100%)}
+.flow-on .close-art{translate:0 calc(var(--s)*26%);scale:1.12;transform-origin:100% 100%}
+/* the footer lies under the page and is uncovered at the end */
+.flow-ft body>.ft{position:sticky;bottom:0;z-index:0}
+
+/* ---------- 2. depth: the landscape sinks slowly while the words leave faster; pictures travel inside their frames ---------- */
+.flow-on .hero-art{translate:calc(var(--cx,0)*-16px) calc(var(--p,0)*150px + var(--cy,0)*-6px);scale:1.03;transform-origin:50% 100%}
+.flow-on .hero-tx{translate:0 calc(var(--p,0)*-70px)}
+@media (min-width:1081px){
+  .flow .ph-art img{translate:calc(var(--cx,0)*-22px) calc(var(--p,0)*110px + var(--cy,0)*-12px)}
+  .flow-on .ph>.in{translate:0 calc(var(--p,0)*-36px)}
+}
+@media (max-width:860px){.flow-on .hero-art{translate:0 calc(var(--p,0)*70px)}}
+.flow-on .do .pic img{scale:1.14;translate:0 calc(var(--y,0)*-6%)}
+.flow-on .mini .do .pic img{scale:1.05;translate:0 calc(var(--y,0)*-2%)}
+
+/* ---------- 3. what enters when it is reached ---------- */
+/* titles rise from behind their own base line */
+.w:is(h2){clip-path:inset(0 0 100% 0)}
+.go:is(h2){animation:pq-rise .8s var(--ease)}
+@keyframes pq-rise{from{clip-path:inset(-.1em -.2em 100% -.2em);transform:translateY(100%)}to{clip-path:inset(-.1em -.2em -.25em -.2em);transform:none}}
+.flow main>:is(.hero,.ph) h1{animation:pq-rise .9s .05s var(--ease) backwards}
+/* pictures: the cover is drawn up while the scene settles back */
+.w.pic{clip-path:inset(100% 0 0 0 round var(--rl))}
+.go.pic{animation:pq-open .95s calc(var(--i,0)*.11s) cubic-bezier(.6,.05,.15,1) backwards}
+.go.pic img{animation:pq-settle 1.3s calc(var(--i,0)*.11s) var(--ease) backwards}
+@keyframes pq-open{from{clip-path:inset(100% 0 0 0 round var(--rl))}to{clip-path:inset(0 0 0 0 round var(--rl))}}
+@keyframes pq-settle{from{scale:1.5}}
+/* screenshots of the tools: they lie back and stand up as they come to the middle */
+.flow-on .row{perspective:1500px}
+.flow-on .row>.shot{--s:calc(1 - var(--q,1));rotate:x calc(var(--s)*28deg);scale:calc(1 - var(--s)*.12);transform-origin:50% 100%}
+/* the big sentences take their ink word by word */
+.inked{background:linear-gradient(90deg,var(--ink) calc(var(--q,1)*106% - 6%),#8B7FA3 calc(var(--q,1)*106%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+/* lines are drawn, wedges turn into place, the marks of the Board set themselves */
+.flow-on :is(.row,.mv,.two,.cols3>div,.ways>div):is(.w,.go){--lc:var(--rule);--lh:1px;background:linear-gradient(var(--lc),var(--lc)) 0 0/100% var(--lh) no-repeat border-box;border-top-color:transparent;transition:background-size 1.1s calc(var(--ld,0)*var(--i,0)*.14s) var(--ease)}
+.flow-on.flow :is(.cols3>div,.ways>div):is(.w,.go){--lc:var(--ink);--lh:2px;--ld:1}
+.flow-on .cols3>div:is(.w,.go) h3{border-top-color:transparent}
+.flow-on.flow :is(.row,.mv,.two,.cols3>div,.ways>div).w{background-size:0 var(--lh)}
+.wl>li.w::before{transform:rotate(-140deg) scale(0)}
+.wl>li.go::before{animation:pq-wedge .7s calc(var(--i,0)*.08s) var(--ease) backwards}
+@keyframes pq-wedge{from{transform:rotate(-140deg) scale(0)}}
+.bd li.w svg{visibility:hidden}
+.bd li.go .mk-r{stroke-dasharray:140;animation:pq-draw .9s calc(var(--i,0)*.12s) var(--ease) backwards}
+.bd li.go .mk-w{transform-origin:30.74px 29.58px;animation:pq-turn .9s calc(.25s + var(--i,0)*.12s) var(--ease) backwards}
+
+/* ---------- 4. the pointer ---------- */
+/* a light on the landscape: a brighter copy, visible only around the pointer. "lighten" leaves the graphite ground as it is */
+.torch{mix-blend-mode:lighten!important;pointer-events:none;opacity:0;transition:opacity .5s var(--ease);-webkit-mask-image:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),#000 10%,transparent);mask-image:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),#000 10%,transparent)}
+.torch img{filter:saturate(.8) contrast(1.15) brightness(1.4)}
+.torch::after{display:none!important}
+.torch.on{opacity:1}
+@media (max-width:1080px){.torch{display:none}}
+a.do{perspective:900px}
+a.do .pic{transform:rotateX(calc(var(--rx,0)*-9deg)) rotateY(calc(var(--ry,0)*11deg));transition:transform .28s var(--ease)}
+.flow .shot-go{transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease),left .22s var(--ease),top .22s var(--ease)}
+/* buttons fill from where the pointer comes in */
+@media (hover:hover) and (pointer:fine){
+  .flow .zb{--fill:var(--violet-d);position:relative;isolation:isolate;overflow:hidden}
+  .flow .zb::before{content:"";position:absolute;z-index:-1;left:var(--bx,50%);top:var(--by,50%);width:220%;aspect-ratio:1;border-radius:50%;background:var(--fill);transform:translate(-50%,-50%) scale(0);transition:transform .5s var(--ease)}
+  .flow .zb:hover::before{transform:translate(-50%,-50%) scale(1)}
+  .flow .zb:hover{background:var(--violet)}
+  .flow .zb-2{--fill:var(--ink)}
+  .flow .zb-2:hover{background:transparent}
+  .flow :is(.hero,.ph,.ft,.close) .zb-2{--fill:#fff}
+  .flow :is(.hero,.ph,.ft,.close) .zb-2:hover{background:transparent}
+  .flow .close .zb:not(.zb-2){--fill:var(--ink)}
+  .flow .close .zb:not(.zb-2):hover{background:#fff}
+}
+
+/* ---------- 5. small reactions ---------- */
+.flow :is(.zb,.btn-sq):active{transform:scale(.97)}
+.flow{scroll-behavior:smooth}
+.who{position:relative}
+.who-w{display:none}
+@media (min-width:1081px){
+  .flow-who .who-w{display:block;position:absolute;left:0;top:0;width:18px;height:22px;background:var(--violet);clip-path:path("M1,21 L2.1,1 A20,20 0 0 1 16.6,8.6 Z");transition:translate .5s var(--ease)}
+  .flow-who .who-l [aria-selected=true]::before{display:none}
+}
+.turn .pic{animation:pq-open .6s var(--ease)}
+.turn .pic img{animation:pq-settle .9s var(--ease)}
+.turn .wl>li::before{animation:pq-wedge .5s calc(var(--n,0)*.05s) var(--ease) backwards}
+.turn .wl>li:nth-child(2){--n:1}.turn .wl>li:nth-child(3){--n:2}.turn .wl>li:nth-child(4){--n:3}.turn .wl>li:nth-child(5){--n:4}
+
+/* ---------- 6. from page to page. Browsers without this (Firefox) open the page as always ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  body>.hd{view-transition-name:pq-hd}
+  ::view-transition{background:#161616}
+  ::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.5,.05,.1,1)}
+  ::view-transition-image-pair(root){isolation:auto}
+  ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:.6s cubic-bezier(.5,.05,.1,1) both}
+  /* the new page is a sheet that comes up over the old one */
+  ::view-transition-old(root){animation-name:pq-under}
+  ::view-transition-new(root){animation-name:pq-over}
+  @keyframes pq-under{to{transform:translateY(-9vh);filter:brightness(.55)}}
+  @keyframes pq-over{from{clip-path:inset(100% 3vw 0 round 28px 28px 0 0)}to{clip-path:inset(0 0 0 round 0)}}
+  /* going back: the sheet is taken off again */
+  .vt-back::view-transition-old(root){animation:none}
+  .vt-back::view-transition-new(root){animation-name:pq-off}
+  @keyframes pq-off{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+  /* a card was clicked: its picture grows into the title band of the page it opens */
+  .vt-pic::view-transition-old(root),.vt-shot::view-transition-old(root){animation:none}
+  ::view-transition-group(pq-hd){z-index:3}
+  ::view-transition-old(pq-hd){animation-duration:.2s}
+  .vt-pic::view-transition-new(root){animation-name:pq-come}
+  @keyframes pq-gone{to{opacity:0}}
+  @keyframes pq-come{from{opacity:0}}
+  ::view-transition-old(pq-pic),::view-transition-new(pq-pic){height:100%;width:100%;object-fit:cover}
+  ::view-transition-new(pq-pic):only-child{animation:pq-come .5s .3s both}
+  .vt .ph-art{clip-path:inset(0 0 28px)}   /* not over the sheet below it */
+  @media (min-width:1081px){.vt .ph-art{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 62%);mask-image:linear-gradient(90deg,transparent 46%,#000 62%)}}   /* keeps the title clear while the picture lands */
+  /* a screenshot was clicked: it opens to the whole window and becomes the tool */
+  .vt-shot::view-transition-new(root){animation:pq-come .01s .42s both}
+  .vt-shot::view-transition-group(pq-hd),.vt-shot::view-transition-group(pq-pic){z-index:0}
+  .vt-shot::view-transition-group(pq-shot){animation:pq-full .65s cubic-bezier(.5,.05,.1,1) both;overflow:hidden;z-index:2}
+  .vt-shot::view-transition-old(pq-shot){width:100%;height:auto;animation:pq-gone .25s .4s both}
+  @keyframes pq-full{to{transform:none;width:100vw;height:100vh}}
+}
+
+/* On paper everything lies flat. */
+@media print{
+  .flow-on main>*,.flow-on .do .pic,.flow-on .shot,.flow-on img,.flow-on h1,.flow-on h2{clip-path:none!important;position:static!important;translate:none!important;scale:none!important;rotate:none!important;animation:none!important}
+  .flow main>:is(.hero,.ph)+.sec{margin-top:0;border-radius:0}
+  .inked{background:none;color:inherit}.torch,.who-w{display:none!important}
+}
 
 /* Motion off (the visitor's setting). */
 @media (prefers-reduced-motion:reduce){

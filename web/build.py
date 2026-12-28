@@ -68,6 +68,17 @@ if trade.count("<head>") != 1:
 trade = trade.replace("<head>", '<head>\n<base href="../">', 1)
 
 
+# Motion (motion.css, motion.js): 'flow' = the visitor has not switched motion off. The rest is the arriving half of a page change:
+# it runs before the first paint, so it stands in the head. .vt-back: Back was pressed. .vt-pic / .vt-shot: a card's picture came along.
+FLOW_JS = ("<script>(function(){var h=document.documentElement,c=h.classList;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;c.add('flow');"
+           "addEventListener('pagereveal',function(e){var t=e.viewTransition,n=window.navigation,a=n&&n.activation;if(!t)return;c.remove('fv');c.add('vt');"
+           "var back=a&&a.navigationType==='traverse'&&a.from&&a.entry.index<a.from.index,p=back?null:document.querySelector('.ph-art');"
+           "if(back)c.add('vt-back');if(p)p.style.viewTransitionName='pq-pic';"
+           "t.ready.then(function(){document.getAnimations().forEach(function(m){var s=m.effect&&m.effect.pseudoElement||'';"
+           "if(s==='::view-transition-old(pq-pic)')c.add('vt-pic');if(s==='::view-transition-old(pq-shot)')c.add('vt-shot')})}).catch(function(){});"
+           "t.finished.then(function(){c.remove('vt','vt-back','vt-pic','vt-shot');if(p)p.style.viewTransitionName=''})})})()</script>\n")
+
+
 def shadow(root, inner, extra=""):
     """A piece of the site (header or footer) inside a tool page. It sits in a shadow root, so the site's CSS and the
     tool's CSS do not touch each other. Its colours and sizes are the first :root block of site.css."""
@@ -102,8 +113,8 @@ def with_bar(page, root, home, here="tools/", after=""):
             early += ('<script>if(!/[?&]lang=en/.test(location.search))["noto-sans-armenian-wght","noto-serif-armenian-wght"].forEach(function(f){var l=document.createElement("link");'
                       f'l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="{root}assets/fonts/"+f+".woff2";document.head.appendChild(l)}})</script>\n')
         out = out.replace('<link rel="stylesheet"', early + '<link rel="stylesheet"', 1)
-        out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/motion.css">\n<script>document.documentElement.classList.add("js")</script>\n'
-                          f'<script src="{root}assets/site.js" defer></script>\n</head>', 1)
+        out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/motion.css">\n<script>document.documentElement.classList.add("js")</script>\n{FLOW_JS}'
+                          f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n</head>', 1)
         i = out.rindex("</main>")
         return out[:i] + after + "</main>" + f'\n<div lang="en">{footer(root)}</div>' + out[i + len("</main>"):]
     if 'id="pq-hd"' in page:
@@ -836,13 +847,13 @@ for dirpath, _, files in os.walk(PAGES):
             '<meta name="msvalidate.01" content="8C9B84EAB437DB916AF57A5BB335EF08">\n'
             # 'fv' marks the first page of a visit, reached from outside this site: the logo sets itself once (motion.css).
             # Read from the referrer, so nothing is stored in the visitor's browser.
-            "<script>document.documentElement.className=document.referrer.indexOf(location.origin+'/')===0?'js':'js fv'</script>\n"
+            "<script>document.documentElement.className=document.referrer.indexOf(location.origin+'/')===0?'js':'js fv'</script>\n" + FLOW_JS +
             f'<link rel="preload" href="{root}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="{root}assets/fonts/newsreader-display-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             + (f'<link rel="stylesheet" href="{root}assets/{m.group(3)}.css">\n' if m.group(3) else "") +
             f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
-            f'<script src="{root}assets/site.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
+            f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -953,7 +964,7 @@ open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write("\n".join(line
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
 
 # ---------- 4. checks ----------
-need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js",
+need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js", "assets/motion.js",
          "sitemap.xml", "robots.txt", "llms.txt", "404.html", "assets/logo-1024.png", "assets/share.jpg", "assets/fonts.css",
          "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/newsreader-display-latin.woff2"]
         + [n["href"] + "index.html" for n in CFG["nav"]])
