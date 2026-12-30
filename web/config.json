@@ -2,6 +2,8 @@
   "name": "Productica",
   "descriptor": "Institute for Competitiveness and Productivity",
   "short": "Productica",
+  "url": "https://productica.org/",
+  "url_note": "The public address of the site. Canonical links, the sitemap, robots.txt, llms.txt and structured data are built from it.",
   "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
   "email": "info@productica.org",
   "data_license": "https://creativecommons.org/licenses/by/4.0/",
@@ -40,38 +42,46 @@
     {
       "label": "Export and Import Price Monitor",
       "href": "trade/",
+      "landing": "tools/trade/",
       "icon": "trade",
-      "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade."
+      "text": "Average prices Armenia pays and receives for every traded product, by partner country, from UN Comtrade.",
+      "art": "price"
     },
     {
       "label": "Go-to-Market Navigator",
       "href": "tools/navigator/",
       "icon": "navigator",
-      "text": "Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out."
+      "page": true,
+      "text": "Find new markets for your exports: the countries worth a closer look, with the published numbers that put each one in or out.",
+      "art": "tools"
     },
     {
-      "label": "Armenia's Export Edge",
+      "label": "Armenia’s Export Edge",
       "href": "tools/edge/",
       "icon": "edge",
       "page": true,
-      "text": "The goods Armenia makes that are complex, in growing world demand and made by few countries, and those one step away."
+      "text": "The goods Armenia makes that are complex, in growing world demand and made by few countries, and those one test away.",
+      "art": "edge"
     },
     {
       "label": "Productivity Monitor",
       "href": "productivity/",
       "icon": "productivity",
       "text": "Output per hour, per worker and per person in Armenia and 26 comparison countries.",
-      "kind": "dataset"
+      "kind": "dataset",
+      "art": "output"
     },
     {
       "label": "Dram Strength Monitor",
       "href": "rates/",
       "icon": "rates",
       "text": "Buy and sell rates of the dram at banks and exchange points since 2009, rebuilt from copies of rate.am saved by the Internet Archive.",
-      "kind": "dataset"
+      "kind": "dataset",
+      "art": "dram"
     }
   ],
   "tools_soon": [],
   "email_note": "Shown on the About, Imprint and Privacy pages through {{email}}.",
-  "tools_note": "kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header."
+  "tools_note": "landing = the page that opens before the tool (web/pages/<landing>); menus and tool links go there, and its button opens the tool. kind \"dataset\" = listed under Data, not in the Tools menu, Tools page or footer Tools list; the page still gets the site header.",
+  "art_note": "art = the object that stands for the tool or dataset (web/assets/art/<art>-tile-640.webp), shown in the Tools menu and where the tool is listed."
 }

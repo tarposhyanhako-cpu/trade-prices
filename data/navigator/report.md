@@ -43,7 +43,7 @@ Each variable is checked before its new values are used: no negative or impossib
 - ✅ youth_share_pct: 216 countries, newest year 2023 (most countries 2023), 215 countries changed
 - ✅ gdp_current_busd: 207 countries, newest year 2024 (most countries 2024), 77 countries changed, 1 held for review
 - ⏸ Numbeo (55 variables, newest year 2026): kept, kept until automatic download from Numbeo is confirmed as covered by its permission.
-- ⏸ GEM APS (2002-2022 pooled) (4 variables, newest year 2022): kept, GEM publishes national data three years after collection, as SPSS files.
+- ⏸ GEM APS (2002-2022 pooled) (1 variables, newest year 2022): kept, GEM publishes national data three years after collection, as SPSS files.
 - ⏸ WEF Global Gender Gap 2025 (2 variables, newest year 2025): kept, WEF publishes the index only as a PDF report, once a year.
 - ⏸ Penn World Table 10.01 (1 variables, newest year 2019): kept, a fixed release.
 - ⏸ UN DESA Int'l Migrant Stock 2024 (1 variables, newest year 2024): kept, a fixed release, every few years; un.org refuses downloads from data centres.

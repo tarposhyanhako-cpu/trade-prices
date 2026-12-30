@@ -1,0 +1,167 @@
+/* Data pages and tools (Productivity Monitor, Dram Strength Monitor, Price Monitor).
+   Loaded after site.css; only what site.css does not have: switches, the explorer, charts, tables of values. */
+
+/* language switch, on the line of the breadcrumb */
+.ph-bar{position:relative;margin-bottom:20px}
+.ph-bar .crumb{margin:0;padding-right:140px}
+@media (max-width:620px){.ph-bar .crumb [aria-current],.ph-bar .crumb span:has(+[aria-current]){display:none}}   /* the title says it */
+.lang{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;border:1.5px solid #fff;border-radius:var(--r);padding:2px}
+.lang button{min-width:58px;min-height:40px;padding:0 12px;border:0;border-radius:7px;background:none;color:#fff;font:600 16px/1 var(--sans);cursor:pointer;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
+.lang button:hover{color:var(--violet-l)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ph .when{margin:20px 0 0;font-size:17px;min-height:1.6em}
+@media (max-width:620px){.ph .when{min-height:3.2em}}
+.load>.ph~*{visibility:hidden}.load>.ph+.sec{min-height:100vh}   /* until the data file is in */
+.load>.ph+.sec::before{content:attr(data-wait);display:block;width:min(100% - 2*var(--gut),var(--w));margin:0 auto;visibility:visible;animation:late 0s .4s both}
+@keyframes late{from{opacity:0}to{opacity:1}}
+.ph-tool .acts{margin-top:28px}
+@media (max-width:620px){.ph-tool .more{display:none}}   /* a phone shares by itself, and the citation stands at the end of the page */
+.cite{max-width:640px;margin:20px 0 0;padding:16px 20px;border:1.5px solid #fff;border-radius:var(--r);font-size:17px;line-height:1.5}
+.fail{font-size:var(--lead);max-width:34em}
+.cite{display:flex;align-items:center;justify-content:space-between;gap:14px 24px}
+.cite[hidden]{display:none}
+.cite p{margin:0}
+.cite button{flex:none;min-height:44px;padding:0 18px;border:1.5px solid #fff;border-radius:var(--r);background:none;color:#fff;font:600 17px/1 var(--sans);cursor:pointer;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
+.cite button:hover{background:#fff;color:var(--ink)}
+@media (max-width:620px){.cite{flex-direction:column;align-items:flex-start}}
+
+/* one choice out of a few */
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;max-width:100%;padding:2px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper)}
+.seg button{min-height:45px;padding:0 16px;border:0;border-radius:7px;background:none;color:var(--ink);font:600 17px/1.2 var(--sans);cursor:pointer;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
+.seg button:hover{color:var(--violet)}
+.seg button.on{background:var(--violet);color:#fff}
+.seg button:disabled{opacity:1;color:var(--ink);text-decoration:line-through;cursor:not-allowed;background:none}
+@media (min-width:1081px) and (max-width:1240px){.xp-l .seg:not(.seg-v) button{padding:0 10px}}
+.seg-v{flex-direction:column;display:flex}
+.seg-v button{text-align:left}
+.lab{display:block;font-weight:650;font-size:17px;margin:0 0 10px}
+
+/* the explorer: choices and values in the left third, the chart in the right two thirds */
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3));gap:40px var(--g);align-items:start}
+.xp-l>*+*{margin-top:24px}
+.xp h3{margin:0 0 6px}
+.sub{margin:0 0 20px;font-size:17px;line-height:1.5}
+.num{margin:0}
+.num b{display:block;margin-left:-.04em;font:460 clamp(60px,6.2vw,92px)/1 var(--serif);letter-spacing:-.025em;font-variant-numeric:lining-nums}
+.num small{font-size:.86em;letter-spacing:0;margin-left:.1em}
+.num span{display:block;margin-top:10px;font-weight:600;font-size:17px;line-height:1.45}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--g);padding-top:10px}
+.nums .num b{font-size:clamp(38px,3.2vw,48px);white-space:nowrap}
+.ctry{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.ctry li{display:grid;grid-template-columns:22px minmax(0,1fr) auto 44px;gap:12px;align-items:center;min-height:54px;border-bottom:1px solid var(--rule);font-weight:600}
+.ctry i{height:4px;border-radius:2px}
+.ctry b{font-variant-numeric:tabular-nums}
+.ctry .yr{min-height:40px}.ctry .yr span:first-child{grid-column:1/3}
+.ctry .x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r);background:none;font:400 24px/1 var(--sans);cursor:pointer}
+.ctry .x:hover{background:var(--ink);color:#fff}
+
+/* charts (the places keep their height while the data file is on its way) */
+#line{min-height:440px}#spr{min-height:360px}#chips{min-height:258px}.num b{min-height:1em}
+@media (max-width:640px){#line{min-height:300px}#spr{min-height:260px}}
+.ch{position:relative;touch-action:pan-y}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch text,.ax text{fill:var(--ink);font:500 16px/1 var(--sans);font-variant-numeric:tabular-nums}
+.ch .nm{font-weight:650;font-size:17px;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.paper .ch .nm{stroke:var(--paper)}
+.ax line{stroke:var(--rule)}
+.ax .z{stroke:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:17px;font-weight:600;margin:0 0 14px}
+.key span{display:inline-flex;align-items:center;gap:10px}
+.key i{width:26px;height:4px;border-radius:2px;background:currentColor}
+.key i.band{height:14px;border-radius:3px}
+.key i.dash{height:0;border-radius:0;border-top:3px dashed;background:none}
+.ch+.src{margin-top:18px}
+.tip{position:absolute;z-index:5;display:none;min-width:190px;padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 10px 28px rgba(22,22,22,.14);font-size:16px;line-height:1.5;pointer-events:none;font-variant-numeric:tabular-nums}
+.tip>b{display:block;font:500 20px/1.3 var(--serif);margin-bottom:4px}
+.tip div{display:flex;align-items:center;justify-content:space-between;gap:20px;white-space:nowrap}
+.tip div span:first-child{display:inline-flex;align-items:center;gap:10px}
+.tip i{width:14px;height:4px;border-radius:2px;flex:none}
+
+/* one bar per country; a press adds the country to the chart above or takes it off */
+.br{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 68px;gap:16px;align-items:center;width:100%;min-height:42px;padding:4px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;font:600 17px/1.3 var(--sans);cursor:pointer}
+.br:first-child{border-top:1px solid var(--rule)}
+.br i{display:block;height:14px;min-width:2px;border-radius:0 3px 3px 0;background:#B9BAC4;transition:background-color var(--t2) var(--ease)}
+.br b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.br:hover{color:var(--violet)}
+.br:hover i:not([style*=background]){background:#8B8B93}
+.br[disabled]{cursor:default}.br[disabled]:hover{color:inherit}
+.br .hm{color:var(--violet)}
+
+/* choosing a country */
+.pick{width:min(560px,100% - 32px);max-height:min(760px,100dvh - 64px);padding:0;border:0;border-radius:var(--rl);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(22,22,22,.35);overflow:hidden}
+.pick[open]{display:flex;flex-direction:column}
+.pick::backdrop{background:rgba(22,22,22,.6)}
+.pick-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid var(--rule)}
+.pick-h h3{margin:0}
+.pick-b{overflow:auto;padding:0 28px 24px;overscroll-behavior:contain}
+.pick-g{margin:22px 0 4px;font-weight:650}
+.pick-b button{display:block;width:100%;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;font-size:18px;cursor:pointer}
+.pick-b button:hover{color:var(--violet)}
+.x-c{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:var(--r);background:none;font:600 16px/1 var(--sans);cursor:pointer}
+.x-c:hover{background:var(--ink);color:#fff}
+
+/* tables of values */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl .n{text-align:right;white-space:nowrap;padding-right:0;padding-left:20px}
+.tbl th.n{white-space:normal}
+.tbl .best{font-weight:650;color:var(--violet-d)}
+.tbl+.acts,.tw+.acts{margin-top:24px}
+.sup-ok sup{font-size:.72em;line-height:0}
+
+@media (max-width:1080px){.xp{grid-template-columns:minmax(0,1fr)}.xp-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--g);align-items:start}.xp-l>*+*{margin-top:0}.xp-l>.wide{grid-column:1/-1}}
+@media (max-width:700px){.xp-l{display:block}.xp-l>*+*{margin-top:24px}
+  .br{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0}.br .bt{grid-column:1/-1;grid-row:2}
+  .seg:not(.seg-v){display:flex}.seg:not(.seg-v) button{flex:1 1 auto;padding:0 10px}
+  .pick{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--rl) var(--rl) 0 0}
+  .tbl .n{padding-left:12px}}
+@media (max-width:480px){.tw .tbl{font-size:16px}.tw .tbl th,.tw .tbl td{padding-right:6px}.tw .tbl .n{padding-left:12px;padding-right:0}:lang(hy) .tw .tbl .n{padding-left:6px}
+  :lang(hy) .ph h1{font-size:min(33px,7.6vw)}:lang(hy) h2{font-size:29px}}
+.nums+.src{margin-top:14px;font-weight:600}
+.note.cba{margin-top:24px}
+
+/* ---------- Armenia's Export Edge ---------- */
+.ed-fig{margin:0}
+.ed-ch .ed-q{fill:#E9DDFA}
+.ed-g{stroke:var(--rule)}.ed-z{stroke:var(--ink);stroke-width:1.25}
+.ed-ch .b{font-weight:600}
+.ed-ch .l,.ed-ch .e{font-size:17px;font-variant-numeric:normal;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ed-ch .e{font-weight:650;stroke:#E9DDFA;fill:var(--violet-d)}
+.ed-ch .on{font-weight:700;font-size:17px;fill:#fff}
+.ed-o{fill:#B9BAC4;stroke:var(--bg);stroke-width:1.5;fill-opacity:.9}.ed-e{fill:var(--violet);stroke:#fff;stroke-width:1.5}
+.ed-ch .at{stroke:var(--ink);stroke-width:2.5}
+.ed-k{fill:none;stroke:var(--ink)}.ed-kl{stroke:var(--ink);stroke-dasharray:2 3}
+.ch svg.ed-m{display:none}
+.ed-l{list-style:none;margin:18px 0 14px;padding:0;border-top:1px solid var(--rule)}
+.ed-l li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--rule);font-weight:600;line-height:1.35}
+.ed-l i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;font:700 16px/1 var(--sans)}
+.ed-l b{font-variant-numeric:tabular-nums}
+.ed-fig h3{margin:0 0 6px}.ed-fig .sub{margin-bottom:24px;max-width:640px}
+#edc{cursor:default}#edc.on{cursor:pointer}
+.ed-t th[scope=row]{font-variant-numeric:normal;border-bottom:1px solid var(--rule);width:24%;vertical-align:top}.ed-t th[scope=row] span{display:block;font-weight:400}
+.ed-t thead th.n{white-space:normal;padding-left:24px}.ed-t td{white-space:nowrap}
+.ed-near th[scope=row]{width:22%}
+.ed-dl{margin:32px 0;border-top:1px solid var(--rule)}
+.ed-dl dt{font:500 24px/1.25 var(--serif);padding-top:20px}
+.ed-dl dd{text-wrap:pretty;margin:8px 0 0;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+@media (max-width:1100px){.ed-t{font-size:16px}.ed-t thead th.n,.ed-t .n{padding-left:16px}}
+/* up to 900 px a table of eight columns no longer fits: the five products list their values, the longer list keeps three columns */
+@media (max-width:900px){.ed-t th[scope=row],.ed-near th[scope=row]{width:auto}
+  .ed-all,.ed-all tbody{display:block}.ed-all thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ed-all tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:20px 0;border-top:1px solid var(--rule);font-size:17px}
+  .ed-all tbody tr:last-child{border-bottom:1px solid var(--rule)}
+  .ed-all th[scope=row]{grid-column:1/-1;padding:0 0 10px;border:0;font-size:18px}.ed-all th[scope=row] span{font-size:17px}
+  .ed-all td.n{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding:5px 0;border:0;white-space:normal;text-align:left}
+  .ed-all td.n::before{content:attr(data-h)}
+  .ed-near tr>*:nth-child(n+4),.ed-b{display:none}}
+@media (min-width:621px) and (max-width:900px){.ed-all tr{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.ed-all td.n{grid-column:auto}}
+@media (max-width:700px){.ch svg.ed-w{display:none}.ch svg.ed-m{display:block}
+  .ed-ch .l,.ed-ch .e{font-size:16px}
+  .ed-t th[scope=row],.ed-t thead th:first-child{padding-right:10px}.ed-near{table-layout:fixed}.ed-near th[scope=row]{width:auto}.ed-near thead th:nth-child(2){width:33%}.ed-near thead th:nth-child(3){width:23%}
+  .ed-near thead th.n,.ed-near .n{padding-left:0}.ed-near td{white-space:normal;padding-right:10px}.ed-near td.n{white-space:nowrap;padding-right:0}}
+
+/* on paper: the wide charts, and no controls that only work on screen */
+@media print{
+  .ch svg.ed-w{display:block}.ch svg.ed-m{display:none}
+  .xp-l .btn,.lang,.pick,.zoom,#chips button{display:none!important}
+  .ed-near tr[hidden]{display:table-row!important}
+}

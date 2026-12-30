@@ -33,6 +33,7 @@ All agents read **`qa/house-rules.md`**, the one place where Jigyar's rules are 
 python3 qa/checks/house_rules.py                      # all findings in the source
 python3 qa/checks/house_rules.py --base origin/main   # marks what this branch adds
 python3 qa/checks/site_check.py https://productica.org
+python3 qa/checks/search_check.py https://productica.org   # sitemap, AI summary, language labels, dataset record: what needs an update (every two weeks)
 npx -y pa11y-ci@5 --config qa/pa11y.json
 npx -y @lhci/cli@0.15 autorun --config=qa/lighthouserc.json
 ```

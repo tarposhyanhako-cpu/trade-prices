@@ -20,7 +20,7 @@ Packages: `httr2`, `jsonlite`, `data.table`, `openxlsx`, `R.utils`.
 - `update.yml`: every Monday runs `fetch.R`, `build.R` and `check.R`, and publishes `site/` on GitHub Pages only if the checks pass.
 - `compare.yml`: every night runs `fetch_compare.R` until the comparison data is complete, then `build.R` and `check.R`, and publishes only if the checks pass.
 - `navigator_data.yml`: on 1 January, April, July and October runs `navigator/refresh.py` (downloads the Go-to-Market Navigator's variables again from the World Bank, IMF, ILO, OECD, Eurostat, UN, Tax Foundation and the Anthropic Economic Index, and checks each one) and `navigator/payload.py write` (puts the checked data into `web/navigator/index.html`). The data lives in `data/navigator/` (`values.csv`, `variables.csv`, `countries.csv`; `report.md` says what the last run did). A variable that fails a check keeps its old values. Numbeo, GEM, WEF, Penn World Table 10.01, UN DESA migrant stock and UNCTAD non-tariff measures have no download route and stay as they are. Opens an issue labelled `navigator-data` if anything fails.
-- `screenshots.yml`: on the 2nd of every month runs `web/screenshots.py`, which photographs the tools on the live site for `web/assets/tools/*.jpg` (the pictures on the Tools and Data pages) and saves only those that changed. Opens an issue labelled `screenshots` if a page fails.
+- `screenshots.yml`: on the 2nd of every month runs `web/screenshots.py`, which photographs the tools on the live site for `web/assets/tools/*.webp` (the pictures on the Tools and Data pages) and saves only those that changed. Opens an issue labelled `screenshots` if a page fails.
 - Both save to `main` and then start `update.yml`, which publishes the site.
 - If a check fails, the live page stays as it was, Armenia's new monthly data is not saved (it is downloaded again next week), and a GitHub issue labelled `quality-check` is opened. GitHub emails the owner. The issue closes itself when a later run passes.
 
@@ -89,7 +89,9 @@ The published site is the think tank's website, with the three tools under a **T
 |---|---|---|
 | `/` | Home page | `web/pages/index.html` |
 | `/tools/`, `/data/`, `/research/`, `/outlook/`, `/about/`, `/support/` | Other website pages | `web/pages/<name>/index.html` |
-| `/trade/` | Export and import prices | `site/index.html` (unchanged source file) |
+| `/tools/trade/`, `/tools/navigator/` | Landing pages of the Export and Import Price Monitor and the Go-to-Market Navigator (the Tools menu and Tools page open these first) | `web/pages/tools/<name>/index.html` |
+| `/tools/navigator/start/` | Go-to-Market Navigator, the tool itself | `web/navigator/index.html` |
+| `/trade/` | Export and Import Price Monitor, the tool itself | `site/index.html` (unchanged source file) |
 | `/productivity/` | Productivity | `productivity/index.html` |
 
 - **Name:** Productica, Institute for Competitiveness and Productivity (short name: Productica). The name, email and menu are in `web/config.json`; change them there only.

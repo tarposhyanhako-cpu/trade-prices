@@ -1,58 +1,76 @@
 <!-- title: {{name}}
-description: Productica, Institute for Competitiveness and Productivity, is an independent think tank on Armenia's competitiveness and productivity. -->
+description: Productica, Institute for Competitiveness and Productivity, is an independent think tank on Armenia’s competitiveness and productivity. -->
 <script>
 // Old links to the trade prices tool (it used to be the home page) carry a product code in the hash: send them on.
 if (/^#\d/.test(location.hash)) location.replace('trade/' + location.search + location.hash);
 </script>
-<section class="zh hero-ph">
-  <div class="in zh-g">
-    <div class="zh-tx">
+<section class="hero">
+  <picture class="hero-art"><source media="(max-width:860px)" srcset="{{root}}assets/art/ararat-phone.webp" width="1200" height="860"><img src="{{root}}assets/art/ararat-2000.webp" srcset="{{root}}assets/art/ararat-1400.webp 1400w, {{root}}assets/art/ararat-2000.webp 2000w, {{root}}assets/art/ararat-3200.webp 3200w" sizes="min(100vw,1900px)" width="3200" height="1200" alt="Mount Ararat, with Little Ararat on its left" fetchpriority="high"></picture>
+  <div class="in">
+    <div class="hero-tx">
       <h1>Research on Armenia&rsquo;s competitiveness and productivity</h1>
-      <p>{{name}} is an independent think tank. Our mission is to help Armenia raise its productivity and compete in world markets, through open, fact-based research and debate.</p>
-    </div>
-    <figure class="zh-ph"><img src="{{root}}assets/art/mountain-1200.jpg" srcset="{{root}}assets/art/mountain-1200.jpg 1200w, {{root}}assets/art/mountain-2400.jpg 2400w" sizes="(max-width:980px) 100vw, 50vw" alt=""></figure>
-  </div>
-</section>
-
-<section class="zs">
-  <div class="in">
-    <div class="zs-h"><h2>What we do</h2></div>
-    <div class="zc3">
-      <a class="zc" href="{{root}}reports/"><span class="zc-i"><img src="{{root}}assets/art/research-720.jpg" srcset="{{root}}assets/art/research-720.jpg 720w, {{root}}assets/art/research-1200.jpg 1200w" sizes="(max-width:980px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Research</span><span class="zc-d">Evidence that informs policy and business. We study what raises productivity in Armenia and what holds it back, so that government and firms can base their choices on evidence. The first reports are coming soon.</span></a>
-      <a class="zc" href="{{root}}data/"><span class="zc-i"><img src="{{root}}assets/art/data-720.jpg" srcset="{{root}}assets/art/data-720.jpg 720w, {{root}}assets/art/data-1200.jpg 1200w" sizes="(max-width:980px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Data</span><span class="zc-d">Good policy starts with reliable numbers. We fill gaps in Armenia&rsquo;s economic data, starting with a long history of productivity, and make it free for anyone to use and check.</span></a>
-      <a class="zc" href="{{root}}events/"><span class="zc-i"><img src="{{root}}assets/art/events-720.jpg" srcset="{{root}}assets/art/events-720.jpg 720w, {{root}}assets/art/events-1200.jpg 1200w" sizes="(max-width:980px) 100vw, 33vw" alt="" loading="lazy"></span><span class="zc-h">Events</span><span class="zc-d">A place to debate Armenia&rsquo;s economic choices. We will bring policymakers, firms and researchers together to discuss how Armenia can compete and grow. Dates will be announced on the Events page.</span></a>
+      <p>{{name}} is an independent think tank. Our mission is to help Armenia raise its productivity and compete in world markets, through open, <span class="nw">fact-based</span> research and debate.</p>
+      <p class="acts"><a class="zb" href="{{root}}data/">Explore the data</a><a class="zb zb-2" href="{{root}}about/">About {{short}}</a></p>
     </div>
   </div>
 </section>
 
-<section class="zs zs-pale">
+<section class="sec">
   <div class="in">
-    <div class="zs-h">
-      <h2>Why it matters</h2>
-      <p>Productivity decides how fast wages can rise, how well firms can sell abroad and what a country can afford for its people. Armenia&rsquo;s long-term prosperity depends on it.</p>
-      <p>Armenia&rsquo;s economy has changed a great deal over the past three decades, but it is still hard to find clear answers to simple questions. How productive is Armenia? Where does it stand next to its neighbours? What would help its firms compete? These are the questions we work on.</p>
-    </div>
-    <div class="zt">
-      <h2 class="zt-hd">Who our work serves</h2>
-      <div class="zt-l" role="tablist" aria-label="Who our work serves"><button type="button" role="tab" id="tb-gov" aria-controls="tp-gov" aria-selected="true">Government</button><button type="button" role="tab" id="tb-biz" aria-controls="tp-biz" aria-selected="false" tabindex="-1">Companies</button><button type="button" role="tab" id="tb-res" aria-controls="tp-res" aria-selected="false" tabindex="-1">Researchers</button><button type="button" role="tab" id="tb-don" aria-controls="tp-don" aria-selected="false" tabindex="-1">Partners and donors</button><button type="button" role="tab" id="tb-med" aria-controls="tp-med" aria-selected="false" tabindex="-1">Media</button></div>
-      <div class="zt-p" role="tabpanel" id="tp-gov" aria-labelledby="tb-gov" tabindex="0"><div class="zt-tx"><h3>Government</h3><ul class="zt-b"><li><strong>Benchmark:</strong> See where Armenia stands against its peers and how fast the gap is closing.</li><li><strong>Diagnose:</strong> Understand what holds Armenian firms back in world markets.</li><li><strong>Prioritise:</strong> Focus reform on the changes that would do most for growth and exports.</li><li><strong>Test:</strong> Debate proposals with business and researchers before they become policy.</li><li><strong>Track:</strong> Follow progress with open evidence that is updated as new data arrives.</li></ul><a class="zb" href="{{root}}reports/">Read our reports</a></div><div class="zt-st zt-art"><img class="zt-bg" src="{{root}}assets/art/audience-gov.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-biz" aria-labelledby="tb-biz" tabindex="0" hidden><div class="zt-tx"><h3>Companies</h3><ul class="zt-b"><li><strong>Target:</strong> Find the markets where Armenian products have the best chance.</li><li><strong>Price:</strong> Know what your products sell for in world markets.</li><li><strong>Source:</strong> Compare what others pay for the same inputs before you negotiate.</li><li><strong>Plan:</strong> See how prices and the dram have moved, so you can plan with fewer surprises.</li><li><strong>Grow:</strong> Learn where your industry can create more value.</li></ul><a class="zb" href="{{tool:trade/}}">Open the Price Monitor</a></div><div class="zt-st zt-art"><img class="zt-bg" src="{{root}}assets/art/audience-biz.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-res" aria-labelledby="tb-res" tabindex="0" hidden><div class="zt-tx"><h3>Researchers</h3><ul class="zt-b"><li><strong>Access:</strong> Use our data and research freely in your own work.</li><li><strong>Connect:</strong> See productivity, trade and prices in one place.</li><li><strong>Explore:</strong> Pursue the questions that official statistics leave open.</li><li><strong>Verify:</strong> Check every source and method, so your work stands on solid ground.</li><li><strong>Engage:</strong> Put your findings in front of the people who set policy and run firms.</li></ul><a class="zb" href="{{root}}data/">Explore our data</a></div><div class="zt-st zt-art"><img class="zt-bg" src="{{root}}assets/art/audience-res.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-don" aria-labelledby="tb-don" tabindex="0" hidden><div class="zt-tx"><h3>Partners and donors</h3><ul class="zt-b"><li><strong>Support:</strong> Back independent research on Armenia&rsquo;s competitiveness.</li><li><strong>Partner:</strong> Build joint research and events that help Armenia compete.</li><li><strong>Join:</strong> Become a member for $3 a month once membership opens.</li><li><strong>Connect:</strong> Meet policymakers, business leaders and researchers at our events.</li><li><strong>Track:</strong> See what your support produces, since everything we publish is open to all.</li></ul><a class="zb" href="{{root}}support/">Support {{short}}</a></div><div class="zt-st zt-art"><img class="zt-bg" src="{{root}}assets/art/audience-don.jpg" alt="" loading="lazy"></div></div><div class="zt-p" role="tabpanel" id="tp-med" aria-labelledby="tb-med" tabindex="0" hidden><div class="zt-tx"><h3>Media</h3><ul class="zt-b"><li><strong>Understand:</strong> Get complex economic questions explained in plain language.</li><li><strong>Contextualise:</strong> See whether a change is new or part of a longer trend.</li><li><strong>Cite:</strong> Use figures that are sourced and checked.</li><li><strong>Quote:</strong> Ask us for comment at <a href="mailto:{{email}}">{{email}}</a>.</li><li><strong>Cover:</strong> Attend our events once dates are announced.</li></ul><a class="zb" href="{{root}}about/#contact">Contact us</a></div><div class="zt-st zt-art"><img class="zt-bg" src="{{root}}assets/art/audience-med.jpg" alt="" loading="lazy"></div></div>
+    <div class="sh"><h2>What we do</h2></div>
+    <div class="three">
+      <a class="do" href="{{root}}reports/">{{tile:report}}<span class="do-h">Research</span><span class="do-d">Evidence that informs policy and business. We study what raises productivity in Armenia and what holds it back, so that government and firms can base their choices on evidence. The first reports are coming soon.</span></a>
+      <a class="do" href="{{root}}data/">{{tile:data}}<span class="do-h">Data</span><span class="do-d">Good policy starts with reliable numbers. We fill gaps in Armenia&rsquo;s economic data, starting with a long history of productivity, and make it free for anyone to use and check.</span></a>
+      <a class="do" href="{{root}}events/">{{tile:events}}<span class="do-h">Events</span><span class="do-d">A place to debate Armenia&rsquo;s economic choices. We will bring policymakers, firms and researchers together to discuss how Armenia can compete and grow. Dates will be announced on the Events page.</span></a>
     </div>
   </div>
 </section>
 
-<section class="zs">
-  <div class="in">
-    <div class="zs-h">
-      <h2>Board</h2>
-      <p>{{short}} is overseen by a Board of four members. Their names will be published here.</p>
+<section class="sec paper">
+  <div class="in two">
+    <div class="sh"><h2>Why it matters</h2></div>
+    <div class="two-b">
+      <p class="big">Productivity decides how fast wages can rise, how well firms can sell abroad and what a country can afford for its people. Armenia&rsquo;s <span class="nw">long-term</span> prosperity depends on it.</p>
+      <p class="lede">Armenia&rsquo;s economy has changed a great deal over the past three decades, but it is still hard to find clear answers to simple questions. How productive is Armenia? Where does it stand next to its neighbours? What would help its firms compete? These are the questions we work on.</p>
     </div>
-    <ul class="zbd" aria-label="Board members, to be named"><li><svg class="bd-mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke-width="5.5"/><path class="mk-w" d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z"/></svg><div><p class="bd-n">Board member</p><p class="bd-r">To be announced</p></div></li><li><svg class="bd-mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke-width="5.5"/><path class="mk-w" d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z"/></svg><div><p class="bd-n">Board member</p><p class="bd-r">To be announced</p></div></li><li><svg class="bd-mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke-width="5.5"/><path class="mk-w" d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z"/></svg><div><p class="bd-n">Board member</p><p class="bd-r">To be announced</p></div></li><li><svg class="bd-mk" viewBox="0 0 60 60" aria-hidden="true"><path class="mk-r" d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke-width="5.5"/><path class="mk-w" d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z"/></svg><div><p class="bd-n">Board member</p><p class="bd-r">To be announced</p></div></li></ul>
   </div>
 </section>
 
-<section class="zcta">
+<section class="sec">
   <div class="in">
-    <h2>Our research, data and tools are free to read and use</h2>
-    <p class="zcta-b"><a class="zb" href="{{root}}data/">Explore the data</a><a class="zb zb-2" href="{{root}}about/">About {{short}}</a></p>
+    <div class="sh"><h2 id="who">Who our work serves</h2></div>
+    <div class="who">
+      <div class="who-l" role="tablist" aria-labelledby="who" aria-orientation="vertical">
+        <button type="button" role="tab" id="tb-gov" aria-controls="tp-gov" aria-selected="true">Government</button>
+        <button type="button" role="tab" id="tb-biz" aria-controls="tp-biz" aria-selected="false" tabindex="-1">Companies</button>
+        <button type="button" role="tab" id="tb-res" aria-controls="tp-res" aria-selected="false" tabindex="-1">Researchers</button>
+        <button type="button" role="tab" id="tb-don" aria-controls="tp-don" aria-selected="false" tabindex="-1">Partners and donors</button>
+        <button type="button" role="tab" id="tb-med" aria-controls="tp-med" aria-selected="false" tabindex="-1">Media</button>
+      </div>
+      <div class="who-ps">
+        <div class="who-p" role="tabpanel" id="tp-gov" aria-labelledby="tb-gov" tabindex="0">
+          <div class="who-tx"><ul class="wl"><li><strong>Benchmark:</strong> See where Armenia stands against its peers and how fast the gap is closing.</li><li><strong>Diagnose:</strong> Understand what holds Armenian firms back in world markets.</li><li><strong>Prioritise:</strong> Focus reform on the changes that would do most for growth and exports.</li><li><strong>Test:</strong> Debate proposals with business and researchers before they become policy.</li><li><strong>Track:</strong> Follow progress with open evidence that is updated as new data arrives.</li></ul><a class="zb zb-2" href="{{tool:productivity/}}">Open the Productivity Monitor</a></div>
+          <span class="pic">{{who:gov}}</span>
+        </div>
+        <div class="who-p" role="tabpanel" id="tp-biz" aria-labelledby="tb-biz" tabindex="0" hidden>
+          <div class="who-tx"><ul class="wl"><li><strong>Target:</strong> Find the markets where Armenian products have the best chance.</li><li><strong>Price:</strong> Know what your products sell for in world markets.</li><li><strong>Source:</strong> Compare what others pay for the same inputs before you negotiate.</li><li><strong>Plan:</strong> See how prices and the dram have moved, so you can plan with fewer surprises.</li><li><strong>Grow:</strong> Learn where your industry can create more value.</li></ul><a class="zb zb-2" href="{{tool:trade/}}">Open the Price Monitor</a></div>
+          <span class="pic">{{who:biz}}</span>
+        </div>
+        <div class="who-p" role="tabpanel" id="tp-res" aria-labelledby="tb-res" tabindex="0" hidden>
+          <div class="who-tx"><ul class="wl"><li><strong>Access:</strong> Use our data and research freely in your own work.</li><li><strong>Connect:</strong> See productivity, trade and prices in one place.</li><li><strong>Explore:</strong> Pursue the questions that official statistics leave open.</li><li><strong>Verify:</strong> Check every source and method, so your work stands on solid ground.</li><li><strong>Engage:</strong> Put your findings in front of the people who set policy and run firms.</li></ul><a class="zb zb-2" href="{{root}}data/">Explore the data</a></div>
+          <span class="pic">{{who:res}}</span>
+        </div>
+        <div class="who-p" role="tabpanel" id="tp-don" aria-labelledby="tb-don" tabindex="0" hidden>
+          <div class="who-tx"><ul class="wl"><li><strong>Support:</strong> Back independent research on Armenia&rsquo;s competitiveness.</li><li><strong>Partner:</strong> Build joint research and events that help Armenia compete.</li><li><strong>Join:</strong> Become a member for $3 a month once membership opens.</li><li><strong>Connect:</strong> Meet policymakers, business leaders and researchers at our events.</li><li><strong>Track:</strong> See what your support produces, since everything we publish is open to all.</li></ul><a class="zb zb-2" href="{{root}}support/">Support {{short}}</a></div>
+          <span class="pic">{{who:don}}</span>
+        </div>
+        <div class="who-p" role="tabpanel" id="tp-med" aria-labelledby="tb-med" tabindex="0" hidden>
+          <div class="who-tx"><ul class="wl"><li><strong>Understand:</strong> Get complex economic questions explained in plain language.</li><li><strong>Contextualise:</strong> See whether a change is new or part of a longer trend.</li><li><strong>Cite:</strong> Use figures that are sourced and checked.</li><li><strong>Quote:</strong> Ask us for comment at <a href="mailto:{{email}}">{{email}}</a>.</li><li><strong>Cover:</strong> Attend our events once dates are announced.</li></ul><a class="zb zb-2" href="mailto:{{email}}?subject=Media">Write to us</a></div>
+          <span class="pic">{{who:med}}</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+{{closing}}
