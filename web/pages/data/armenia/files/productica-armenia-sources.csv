@@ -1,0 +1,57 @@
+﻿source,publication,read there,link,read on
+S01,"IMF, World Economic Outlook, October 2026",GDP growth; GDP in US dollars; GDP per person; Population; 5 more,https://www.imf.org/external/datamapper/profile/ARM,23 December 2026
+S02,Armstat,GDP growth; GDP in drams,https://www.armstat.am/en/?nid=12&id=01001,23 December 2026
+S03,Armstat,GDP growth; Household spending; State spending on services; Investment; 2 more,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1512%20Quarterly%20data__15122%20Expenditure%20of%20GDP%20(by%20main%20consumption%20elements)/EF-NA-08QE04.px/,23 December 2026
+S04,Armstat,Growth on the quarter before; GDP level,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1512%20Quarterly%20data__15123%20Calculation%20of%20quarterly%20data%20of%20GDP%20with%20seasonal%20adjustment/EF-NA-08QPES05.px/,23 December 2026
+S05,Armstat,GDP in drams,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1512%20Quarterly%20data__15122%20Expenditure%20of%20GDP%20(by%20main%20consumption%20elements)/EF-NA-08QE01.px/,23 December 2026
+S06,Armstat,Household spending; State spending on services; Investment; Exports of goods and services; 1 more,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1511%20Annual%20data__15112%20Expenditure%20of%20GDP%20(by%20main%20consumption%20elements)/EF-NA-08AE03.px/,23 December 2026
+S07,Armstat,"Trade and repair, value added; Manufacturing, value added; Finance and insurance, value added; Real estate, value added; 17 more",https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1512%20Quarterly%20data__15121%20Production%20of%20GDP/EF-NA-08QP04.px/,23 December 2026
+S08,Armstat,"Farming, value added",https://statbank.armstat.am/pxweb/en/ArmStatBank/,23 December 2026
+S09,Armstat,Economic activity,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts/EF-NA-01.px/,23 December 2026
+S10,Armstat,Industrial output,https://www.armstat.am/en/?nid=12&id=02001,23 December 2026
+S11,Armstat,Industrial output,"https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__3%20Industry,%20Construction,%20trade%20and%20services__32%20Industry__321%20Industry,%20RA__3212%20Monthly%20indicators/IC-ind-m-02.px/",23 December 2026
+S12,Armstat,Construction,https://www.armstat.am/en/?nid=12&id=04001,23 December 2026
+S13,Armstat,Retail trade,https://www.armstat.am/en/?nid=12&id=06001,23 December 2026
+S14,Armstat,Services,https://www.armstat.am/en/?nid=12&id=06002,23 December 2026
+S15,Armstat,Farm output,https://www.armstat.am/en/?nid=12&id=03001,23 December 2026
+S16,"Central Bank of Armenia, chart file of the Monetary Policy Report, December 2026",Tourists; Inflation without food and energy; Growth of loans to firms; Growth of consumer loans; 4 more,https://www.cba.am/file_manager/Monetary%20policy%20en/Graphs/MPR_charts_2026_Q4_ENG.xlsx,23 December 2026
+S17,Armstat,Unemployment rate; People in work,https://www.armstat.am/file/doc/99572748.xlsx,23 December 2026
+S18,Armstat,Unemployment rate; People in work,https://www.armstat.am/file/doc/99572743.xlsx,23 December 2026
+S19,Armstat,Average monthly wage; Wage growth; Wage growth after inflation,https://www.armstat.am/en/?nid=12&id=08001,23 December 2026
+S20,Armstat,Average monthly wage; Wage growth; Wage growth after inflation,https://www.armstat.am/en/?nid=12&id=08002,23 December 2026
+S21,Armstat,Average monthly wage; Wage growth,https://www.armstat.am/file/doc/99574123.xlsx,23 December 2026
+S22,"Productica, Productivity Monitor",Output per hour of work,https://productica.org/productivity/?lang=en,23 December 2026
+S23,"IMF, Fiscal Monitor, October 2026",State revenue; State spending,https://www.imf.org/external/datamapper/profile/ARM,23 December 2026
+S24,Armstat,Central government debt owed abroad; Central government debt owed at home,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__14%20Government%20Finances/EF-gf-3.px/,23 December 2026
+S25,Armstat,"Inflation; Inflation, end of period",https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__12%20Consumer%20Prices__1.2.1%20Monthly%20indicators/EF-cpi-mi3.px/,23 December 2026
+S26,Armstat,Food prices,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__12%20Consumer%20Prices__1.2.1%20Monthly%20indicators/EF-cpi-mi6.px/,23 December 2026
+S27,Central Bank of Armenia,Core inflation,https://www.cba.am/en/statistics/price-statistics/27,23 December 2026
+S28,Armstat,Producer prices in industry,https://www.armstat.am/en/?nid=12&id=07003,23 December 2026
+S29,Central Bank of Armenia,Policy rate,https://www.cba.am/en/statistics/interest-rates-of-the-cba-operations-in-financial-markets/219,23 December 2026
+S30,Central Bank of Armenia,Bank loans,https://www.cba.am/file_manager/Statistics_reports/mfs/12_Lending_rates_eng.xlsx,23 December 2026
+S31,Central Bank of Armenia,Bank deposits,https://www.cba.am/file_manager/Statistics_reports/mfs/11_Deposit_rates_eng.xlsx,23 December 2026
+S32,Central Bank of Armenia,Unpaid bank loans; Capital of the banks; Profit of the banks,https://www.cba.am/file_manager/Statistics_reports/finorg/FSI_indexes_en.xlsx,23 December 2026
+S33,Central Bank of Armenia,One-year government bills,https://www.cba.am/file_manager/Statistics_reports/mfs/13_Gov_securities_yield_eng.xlsx,23 December 2026
+S34,Central Bank of Armenia,Ten-year government bonds,https://old.cba.am/IMRM/YC/YC_ENG.xlsx,23 December 2026
+S35,Central Bank of Armenia,Ten-year government bonds,https://old.cba.am/IMRM/YC/Yield%20Curves.xls,23 December 2026
+S36,Central Bank of Armenia,Broad money; Growth of broad money,https://www.cba.am/en/statistics/monetary-aggregates/50,23 December 2026
+S37,Central Bank of Armenia,"Drams per US dollar; Drams per US dollar, end of period; Drams per euro",https://www.cba.am/file_manager/Statistics_reports/ExtSector/8_Exchange_rates_eng.xls,23 December 2026
+S38,Central Bank of Armenia,Reserves of the Central Bank,https://www.cba.am/en/statistics/International-reserves/245,23 December 2026
+S39,Central Bank of Armenia,Exports of goods; Imports of goods; Goods trade balance,https://www.cba.am/en/statistics/Export%20and%20import%20of%20goods/43,23 December 2026
+S40,Central Bank of Armenia,Current account in dollars,https://www.cba.am/en/statistics/current-and-capital-accounts/273,23 December 2026
+S41,Central Bank of Armenia,Money sent through banks,https://www.cba.am/file_manager/Statistics_reports/ExtSector/5_Money_transfers_of_individuals_total-eng_0.xls,23 December 2026
+S42,Central Bank of Armenia,"Remittances, all ways",https://www.cba.am/en/statistics/inflow-of-personal-remittances-by-balance-of-payments/39,23 December 2026
+S43,Central Bank of Armenia,Investment from abroad,https://www.cba.am/en/statistics/financial-account/275,23 December 2026
+S44,Central Bank of Armenia,External debt,https://www.cba.am/en/statistics/gross-external-debt-positions/35,23 December 2026
+S45,Armstat,Government debt owed abroad,https://www.armstat.am/en/?nid=12&id=17007,23 December 2026
+S46,Armstat,"Trade and repair, share of GDP; Manufacturing, share of GDP; Finance and insurance, share of GDP; Real estate, share of GDP; 17 more",https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1511%20Annual%20data__15111%20Production%20of%20GDP/EF-NA-08AP02.px/,23 December 2026
+S47,Armstat,"Trade and repair, share of GDP; Manufacturing, share of GDP; Finance and insurance, share of GDP; Real estate, share of GDP; 17 more",https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__1%20Econnomy%20and%20finance__15%20National%20Accounts__151%20SNA%202008__1512%20Quarterly%20data__15121%20Production%20of%20GDP/EF-NA-08QP02.px/,23 December 2026
+S48,Armstat,Exports by country: Russia; Exports by country: United Arab Emirates; Exports by country: China; Exports by country: Hong Kong; 24 more,https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__5%20Foreign%20trade/FT-5-2025.px/,23 December 2026
+S49,Armstat,"Exports by product: Gold and precious stones; Exports by product: Ores; Exports by product: Phones, electrical goods; Exports by product: Tobacco; 20 more",https://statbank.armstat.am/pxweb/en/ArmStatBank/ArmStatBank__5%20Foreign%20trade/FT-1-2025.px/,23 December 2026
+S50,"IMF, World Economic Outlook, October 2026","GDP growth, Georgia; GDP growth, Azerbaijan; GDP growth, Iran; GDP growth, Turkey",https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026
+S51,"IMF, World Economic Outlook, October 2026","GDP per person, Georgia; GDP per person, Azerbaijan; GDP per person, Iran; GDP per person, Turkey",https://www.imf.org/external/datamapper/NGDPDPC@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026
+S52,"IMF, World Economic Outlook, October 2026","Inflation, Georgia; Inflation, Azerbaijan; Inflation, Iran; Inflation, Turkey",https://www.imf.org/external/datamapper/PCPIPCH@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026
+S53,"IMF, World Economic Outlook, October 2026","Unemployment rate, Georgia; Unemployment rate, Azerbaijan; Unemployment rate, Iran; Unemployment rate, Turkey",https://www.imf.org/external/datamapper/LUR@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026
+S54,"IMF, World Economic Outlook, October 2026","Public debt, Georgia; Public debt, Azerbaijan; Public debt, Iran; Public debt, Turkey",https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026
+S55,"IMF, World Economic Outlook, October 2026","Current account, Georgia; Current account, Azerbaijan; Current account, Iran; Current account, Turkey",https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026
+S56,"IMF, World Economic Outlook, October 2026","Population, Georgia; Population, Azerbaijan; Population, Iran; Population, Turkey",https://www.imf.org/external/datamapper/LP@WEO/ARM/GEO/AZE/IRN/TUR,23 December 2026

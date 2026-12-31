@@ -1,0 +1,60 @@
+# Statistical Committee of Armenia, ArmStatBank, read on 23 December 2026. Million US dollars (published in thousands).
+# Format: id|label in the source|first|last|nCOUNT|sSUM|values
+@ FT-5-2025 Foreign Trade of the Republic of Armenia by countries, years and indicators
+# FT-5-2025 Foreign Trade of the Republic of Armenia by countries. Exports
+xc_cis|CIS countries|2013|2025|n13|s18291.7|400.2,357.1,286.4,412.9,595.1,719.4,807.3,744.4,930,2605.4,3790.2,3440.7,3202.6
+xc_eu|EU countries|2013|2025|n13|s7575.7|493.3,464.6,411.6,477.1,628.8,675.8,578.7,429.1,656.1,772.7,709.5,611.6,666.8
+xc_russia|Russian Federation|2013|2025|n13|s16849.8|334.1,308.3,244.9,374.5,557.3,666.1,741.4,680.3,840.7,2462.8,3540.2,3182.8,2916.4
+xc_uae|United Arab Emirates|2013|2025|n13|s10565.8|9.4,12.1,9.1,63.8,102.2,73.8,57.3,95.9,74.4,534.1,2224.3,5254.9,2054.5
+xc_china|China|2013|2025|n13|s4297.4|106.1,171,165.4,96.5,118.5,107.2,193.7,289.8,393.2,369.5,425.4,1097.5,763.6
+xc_hongkong|Hong Kong|2013|2025|n13|s3077.7|0.7,1.2,5.2,57.6,0.9,5.8,4.3,5.4,9.9,25.6,668.4,1756.5,536.2
+xc_switzerland|Switzerland|2013|2025|n13|s2629.1|24.6,14,39,74.6,261.4,337.5,457.9,454,359.5,254.5,83.3,112,156.8
+xc_netherlands|Netherlands|2013|2025|n13|s1627.7|66.4,74.4,47.3,50.8,88.6,132.4,153.9,97.8,191.2,214.9,234.1,134,141.9
+xc_belarus|Belarus|2013|2025|n13|s551.4|8.6,9,6.8,13.4,7.1,11.9,17.8,21.3,28.3,77,97.3,114.1,138.8
+xc_belgium|Belgium|2013|2025|n13|s940.3|131.1,62.4,42.4,41.6,45.8,49.2,44.5,36.6,51.9,85.7,94.6,120.3,134.2
+xc_georgia|Georgia|2013|2025|n13|s1465|85.2,84.4,125.3,146.9,152.9,68.7,69.3,57.5,68.3,162.4,139.7,171.2,133.2
+xc_germany|Germany|2013|2025|n13|s1365.9|85.6,158.6,140.3,138.9,133.1,136.1,69.6,56.5,77.6,106,87.6,63.6,112.4
+xc_iran|Iran, Islamic Republic of|2013|2025|n13|s1150.8|95,85,81.7,75.3,84.1,94.2,83.9,84.6,65.5,110.4,94.5,107.9,88.7
+xc_india|India|2013|2025|n13|s465.7|0.2,0.2,0.4,1.8,3.3,0.6,3.5,73.4,126.7,99.4,34.6,36.4,85.2
+# FT-5-2025 Foreign Trade of the Republic of Armenia by countries. Imports by country of origin
+mc_cis|CIS countries|2013|2025|n13|s35046.1|1299.9,1363.1,1096.9,1120.7,1347.8,1492.7,1699.5,1686.5,2014.3,2888.5,4616.5,9471.9,4947.8
+mc_eu|EU countries|2013|2025|n13|s15511.1|1109.9,1079.1,753.7,711.6,869.1,1116.1,1077.7,856.8,931.5,1509.9,1936,1723.4,1836.3
+mc_russia|Russian Federation|2013|2025|n13|s32206.4|1025.2,1122.9,942.4,983.8,1173.2,1259.7,1483.9,1477.4,1785.4,2637.1,4383.8,9240,4691.6
+mc_china|China|2013|2025|n13|s11627.6|400.2,433.1,327.2,367.6,477.7,663.6,751.4,674.2,867.6,1383.7,1677,1726.3,1878
+mc_vietnam|Viet Nam|2013|2025|n13|s3196.8|14.5,19.9,14.7,22.9,34.8,46.4,58.3,33.4,36.7,175.8,815.4,881.2,1042.8
+mc_iran|Iran, Islamic Republic of|2013|2025|n13|s4798.8|198.5,206.5,198.4,164,174.7,269.3,325.3,317.2,438,599.8,597.9,629.2,680
+mc_italy|Italy|2013|2025|n13|s2955.9|164.2,179.6,148.5,128.8,158,182.5,205.1,191.1,224.3,279.3,353.7,354.3,386.5
+mc_turkey|Turkey|2013|2025|n13|s3096.6|210.7,232.3,137,163.6,222.9,252.6,268.1,231.5,73,263.4,337.1,335.9,368.5
+mc_germany|Germany|2013|2025|n13|s4045.1|280.2,283.3,202.1,186.4,201.2,296.9,383.7,240.8,212.3,424.1,549.9,422.5,361.7
+mc_usa|United States|2013|2025|n13|s2913.4|137.4,132,107.6,82.9,133.4,178.4,280.3,84.7,125.6,383.5,620.9,351.6,295.1
+mc_india|India|2013|2025|n13|s1750.7|67.4,63.5,52.4,71.9,46.6,77.8,128.3,85.3,89.4,259.2,349.8,233.5,225.6
+mc_france|France|2013|2025|n13|s1328.6|64,79.8,65.1,53,73.5,110.2,84.2,82.6,83.8,112.7,167.5,148.8,203.4
+mc_egypt|Egypt|2013|2025|n13|s445|5.2,6.7,8,8.4,4.8,6,5.8,4.1,14.1,24.7,26.8,183.8,146.6
+mc_georgia|Georgia|2013|2025|n13|s1316.5|65.8,71.9,66.8,98.3,88,70.8,79.7,73,122,144.2,127.4,162.4,146.2
+@ FT-1-2025 Exports and Imports of the Republic of Armenia by indicators, foreign trade and years
+# FT-1-2025 Exports and Imports of the Republic of Armenia by two-digit groups of goods. Exports
+xp_gold|Natural or cultured pearls, precious or semiprecious stones, precious metals|2013|2025|n13|s17751.9|188.1,230.3,194,336.9,291,307.4,414.8,369.2,326.3,989.4,3219.7,8050.1,2834.7
+xp_ores|Ores, slag and ash|2013|2025|n13|s8606|303.5,291.2,366,400.5,598.7,557.1,665.1,733.4,923.2,922.3,801.7,923.3,1120
+xp_electric|Electrical machinery, equipment, parts there of sound recorders and reproducers|2013|2025|n13|s3849.8|10.9,11.9,5.4,12,19.2,21.3,16.9,18.2,25,526.9,990.7,1092,1099.4
+xp_tobacco|Tobacco and manufactured tobacco substitutes|2013|2025|n13|s3705.6|69.1,116.6,171.1,209.6,237.8,267.6,290.5,256.5,249.8,344.5,382.8,437.9,671.8
+xp_drinks|Alcoholic and non-alcoholic and vinegar|2013|2025|n13|s3591.1|213,189.2,125.2,176,241.9,229.7,292.9,240.6,291.8,364.6,380.4,411.1,434.7
+xp_clothes|Textile clothes and clothing accessories|2013|2025|n13|s1609.5|33.3,47,61.4,76.7,95.9,157.5,124.2,93.6,129.1,137.4,228.1,220.6,204.7
+xp_machines|Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof|2013|2025|n13|s1159.1|10.2,11.9,10.1,9,22.2,22.4,27.6,24.2,31.8,191.9,359.8,236.1,201.9
+xp_optical|Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments|2013|2025|n13|s720.4|6.9,6.9,7.8,9.1,15.1,19.3,55.8,26.8,26.3,108.6,128.9,139.8,169.1
+xp_iron|Ferrous metals|2013|2025|n13|s1939|105.2,110.1,55.6,62.3,84.7,126.5,149.7,105,201.1,264.8,297.6,217.4,159
+xp_fruit|Edible fruit and nuts; peel|2013|2025|n13|s796.9|28.3,18.5,14.6,30.1,28.3,49.6,55,74.9,96.5,107.7,84.1,96.7,112.6
+xp_aluminium|Aluminium and articles thereof|2013|2025|n13|s1329.4|85.5,93.3,86.4,84.9,101.9,96.1,99.6,104.7,133.8,146.1,104.5,95,97.6
+xp_vegetables|Edible vegetables and certain roots and tubers|2013|2025|n13|s571|14.1,10,13.3,28.7,19.5,30.1,39,46.8,72.7,73.6,52.6,83.6,87
+# FT-1-2025 Exports and Imports of the Republic of Armenia by two-digit groups of goods. Imports
+mp_gold|Natural or cultured pearls, precious or semiprecious stones, precious metals|2013|2025|n13|s15513.7|295.3,302.9,118.1,161.5,233.4,288.3,295.8,143.7,248.5,691.6,2731.3,7373.6,2629.7
+mp_electric|Electrical machinery, equipment, parts there of sound recorders and reproducers|2013|2025|n13|s8031.4|171.7,200.9,146,219.2,256.3,367.3,372.6,342.2,383.9,873.2,1418.9,1599,1680.2
+mp_fuel|Fuels, petroleum products bituminous substances; mineral waxes|2013|2025|n13|s11037.3|857.9,842.7,624.9,568.6,626.7,677.9,765.5,719.3,908.3,1164.8,1072.2,1074.6,1133.9
+mp_machines|Nuclear reactors, boilers, machinery and mechanical appliances; parts thereof|2013|2025|n13|s7703.1|409.5,397.4,267.9,249.5,372.2,567.5,491.6,524,515.3,855.1,1061.3,1056.1,935.7
+mp_cars|Vehicle other than railway and parts thereof|2013|2025|n13|s7237|336.6,345.9,188.1,159.2,244.2,344.4,747.7,175.2,264.6,931.6,1716,864.4,919.1
+mp_tobacco|Tobacco and manufactured tobacco substitutes|2013|2025|n13|s1567.9|107,82.1,82.3,101.3,74.2,130.4,149.5,127.1,89.2,88.7,107.1,140.6,288.4
+mp_optical|Optical, photographic, cinematographic, measuring, checking, precision, medical or surgical instruments|2013|2025|n13|s1762.6|67.8,63.4,76.5,58.2,72.7,103.9,110.5,107.8,115.2,184,249.6,271.7,281.3
+mp_plastic|Plastics and articles thereof|2013|2025|n13|s2135.9|123.6,129,97.8,91.1,112.3,142.6,148.3,134.5,162,235.6,248.2,242.1,268.8
+mp_medicines|Pharmaceutical products|2013|2025|n13|s2288.8|127.8,118.5,111.2,115.9,184.7,158.6,209.6,161.2,186.7,215.3,224.3,238.5,236.5
+mp_iron|Ferrous metals|2013|2025|n13|s1731.3|108,103.8,66.8,58.7,81.1,107.5,100.9,108.9,123.3,206.3,217.9,232.9,215.2
+mp_ironware|Articles of ferrous metals|2013|2025|n13|s1481.3|72.7,96.6,71.4,63.3,82.8,93.5,92.4,106.4,101.5,173.7,158.9,177,191.1
+mp_furniture|Furniture; bedding, mattresses mattress supports, cushions and similar stuffed furnishings|2013|2025|n13|s1195.4|61.1,74.8,42,41,82.1,109.9,77,69,79.6,96.9,125.1,152.8,184.1

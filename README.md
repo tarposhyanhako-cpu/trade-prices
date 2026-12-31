@@ -89,6 +89,7 @@ The published site is the think tank's website, with the three tools under a **T
 |---|---|---|
 | `/` | Home page | `web/pages/index.html` |
 | `/tools/`, `/data/`, `/research/`, `/outlook/`, `/about/`, `/support/` | Other website pages | `web/pages/<name>/index.html` |
+| `/data/armenia/`, `/data/armenia/data/` | Armenia's economy: published figures of Armstat, the Central Bank and the IMF on one page, and its downloads | Written by `python3 web/armenia/make.py` from `web/armenia/source/`; no automatic update. `armenia_live` in `web/config.json` switches it on and off |
 | `/tools/trade/`, `/tools/navigator/` | Landing pages of the Export and Import Price Monitor and the Go-to-Market Navigator (the Tools menu and Tools page open these first) | `web/pages/tools/<name>/index.html` |
 | `/tools/navigator/start/` | Go-to-Market Navigator, the tool itself | `web/navigator/index.html` |
 | `/trade/` | Export and Import Price Monitor, the tool itself | `site/index.html` (unchanged source file) |

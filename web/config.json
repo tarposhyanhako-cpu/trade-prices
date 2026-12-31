@@ -7,6 +7,8 @@
   "name_note": "Change the name here only: every page takes it from this file. name = short name, descriptor = the line under it in the logo, short = used in 'Support ...'.",
   "email": "info@productica.org",
   "data_license": "https://creativecommons.org/licenses/by/4.0/",
+  "armenia_live": true,
+  "armenia_live_note": "true puts Armenia's Economy (data/armenia/) and its card on the public site. false takes both off the site.",
   "nav": [
     {
       "label": "Tools",

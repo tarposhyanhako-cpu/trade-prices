@@ -9,7 +9,7 @@ Run from the repository root:
   python3 web/screenshots.py [site address, default https://productica.org/] [output folder, default web/assets/tools] [names, default all]
 Needs: pip install playwright pillow, and a Chrome or Chromium browser.
 """
-import io, os, sys
+import io, json, os, sys
 
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
@@ -23,9 +23,15 @@ SHOTS = {   # picture file: (page in English, width and height of the window[, f
     "edge.webp": ("tools/edge/", 1440, 1080),
     "productivity.webp": ("productivity/?lang=en", 1440, 1080),
     "rates.webp": ("rates/?lang=en", 1440, 1080),
+    "armenia.webp": ("data/armenia/", 1440, 1080),   # only when the page is public, or when asked for by name
     "price-monitor-tool.webp": ("trade/?lang=en", 1440, 860, ".pm .in", "#map", 24),   # from the search box to the foot of the map
     "price-monitor-phone.webp": ("trade/?lang=en", 390, 844, ".pm .in", "#answer", 20),   # the search box and the price, for readers on a phone
 }
+
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8") as f:
+    if json.load(f).get("armenia_live") is not True and "armenia.webp" not in ONLY:
+        del SHOTS["armenia.webp"]
 
 
 def same(a, b):
