@@ -715,8 +715,8 @@ pages_meta = {}   # here -> (title, description, moved): for the sitemap and llm
 
 
 def org_ld():
-    """Organization: only facts that are on the site already (name, address from the footer, logo)."""
-    return {"@type": "Organization", "@id": SITE_URL + "#org", "name": NAME, "alternateName": FULL, "url": SITE_URL,
+    """Organization: only facts that are on the site already (name, founding date from About, address from the footer, logo)."""
+    return {"@type": "Organization", "@id": SITE_URL + "#org", "name": NAME, "alternateName": FULL, "foundingDate": "2025-12", "url": SITE_URL,
             "logo": SITE_URL + "assets/logo-1024.png",
             "address": {"@type": "PostalAddress", "streetAddress": "Azatutyan Street, 2nd Line", "addressLocality": "Jrvezh",
                         "postalCode": "2227", "addressRegion": "Kotayk Province", "addressCountry": "AM"}}
