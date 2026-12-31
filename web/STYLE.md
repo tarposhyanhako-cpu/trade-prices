@@ -52,6 +52,7 @@ stacks. Nothing else may set columns of its own.
 | `.three.mini` | The same as a low strip: small picture, name, one line. `{{open_now:Heading\|href,href,href}}` on pages that have nothing of their own yet, "See also" at the end of a tool |
 | `.ways` | Two ways to act side by side (Support) |
 | `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
+| `.row.row-s` | A report, one column each: small picture of its first page, its words, the line drawing |
 | `.wl` | A list. The bullet is the wedge of the logo |
 | `.zb` / `.zb.zb-2` | First button (violet) / second button (outline). At most one violet button in a group |
 | `.close` | The one violet block, at the end of Home |
