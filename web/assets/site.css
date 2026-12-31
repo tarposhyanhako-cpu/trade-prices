@@ -276,6 +276,11 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .row h2 a{color:inherit;text-decoration:underline;text-decoration-color:var(--violet-l);text-decoration-thickness:2px;text-underline-offset:.16em;transition:text-decoration-color var(--t2) var(--ease)}
 .row h2 a:hover{color:inherit;text-decoration-color:var(--violet)}
 .row .rx>p:not(.acts){margin:16px 0 0}
+/* a report: small picture of its first page, its words, and the line drawing of the page, one column each */
+.row-s{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row-s .fig{border:0;border-radius:0;background:none}.row-s .fig-stage{margin:-9% 0 -3%}
+@media (max-width:1080px){.row-s{grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3))}.row-s .rx{grid-area:1/2/3/3}}
+@media (max-width:860px){.row-s{grid-template-columns:minmax(0,1fr)}.row-s .rx{grid-area:auto}.row-s>.shot{width:100%;max-width:400px}.row-s .fig{width:100%;max-width:300px;margin:0 auto}}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:17px;line-height:1.5}
 .facts dt{font-weight:650}.facts dd{margin:0}
 @media (max-width:860px){.row{grid-template-columns:minmax(0,1fr);padding:44px 0;gap:24px}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}
