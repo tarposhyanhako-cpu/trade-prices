@@ -24,6 +24,10 @@
     });
     $(':scope>.close', main).forEach(function (s) { job(s, '--q', function (r, vh) { return clamp((vh - r.top) / Math.min(r.height, vh * .6)); }); });
     $('.do .pic').forEach(function (s) { job(s, '--y', function (r, vh) { return Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2))); }); });
+    $('.row>.shot').forEach(function (s) {
+      var row = s.parentNode;   // measured on the row, which itself does not move
+      job(s, '--q', function (r, vh) { r = row.getBoundingClientRect(); return clamp((vh - r.top) / (vh * .62)); });
+    });
     $('.big,.mv-t').forEach(function (p) {
       var s = document.createElement('span'); s.className = 'inked';
       while (p.firstChild) s.appendChild(p.firstChild);
@@ -65,7 +69,7 @@
         io.unobserve(e.target); e.target.classList.remove('w'); e.target.classList.add('go');
       });
     }, { rootMargin: '0px 0px -12% 0px' });
-    $('.sh h2,.close h2,.do .pic,.who-p:not([hidden]) .pic,.wl>li,.bd li,.mv+.mv,.two+.two,.cols3>div,.ways>div', main).forEach(function (el) {
+    $('.sh h2,.close h2,.do .pic,.who-p:not([hidden]) .pic,.wl>li,.bd li,.row+.row,.mv+.mv,.two+.two,.cols3>div,.ways>div', main).forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight * .9) return;   // already on the first screen: leave it
       el.style.setProperty('--i', Math.min([].indexOf.call((el.matches('.pic') ? el.closest('.do,.who-p') : el).parentNode.children, el.matches('.pic') ? el.closest('.do,.who-p') : el), 5));
       el.classList.add('w'); io.observe(el);
@@ -153,7 +157,7 @@
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !link || !e.activation || e.activation.navigationType === 'traverse') return;
     if (e.activation.entry.url.split(/[?#]/)[0] !== link.href.split(/[?#]/)[0]) return;
-    var pic = link.querySelector('.pic img,.mm-i img'), row = link.closest('.unit,.doc'), sh = row && row.querySelector('.shot');
+    var pic = link.querySelector('.pic img,.mm-i img'), row = link.closest('.row'), sh = row && row.querySelector('.shot');
     if (!pic && sh && sh.href === link.href) pic = sh;
     if (!pic) return;
     var r = pic.getBoundingClientRect();

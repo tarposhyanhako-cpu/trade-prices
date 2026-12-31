@@ -28,6 +28,7 @@ SHOTS = {   # picture file: (page in English, width and height of the window[, f
     "price-monitor-phone.webp": ("trade/?lang=en", 390, 844, ".pm .in", "#answer", 20),   # the search box and the price, for readers on a phone
 }
 
+BODY = ("productivity.webp", "rates.webp", "armenia.webp")   # the datasets: without the header and the title band
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8") as f:
     if json.load(f).get("armenia_live") is not True and "armenia.webp" not in ONLY:
@@ -56,11 +57,15 @@ def main():
             if ONLY and name not in ONLY:
                 continue
             errors.clear()
+            body_only = name in BODY
             try:
                 page.set_viewport_size({"width": W, "height": H})
                 page.goto(SITE + path, wait_until="networkidle", timeout=90_000)
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(2500)   # charts and maps finish drawing
+                if body_only:   # the header and the dark band are the same on every page, so the picture starts below them
+                    page.add_style_tag(content="header.hd,main .ph{display:none!important}main{padding-top:20px!important}")
+                    page.wait_for_timeout(1000)
                 clip = None
                 if part:   # one part of the page, with the same margin on all sides
                     page.add_style_tag(content="header.hd{display:none!important}")

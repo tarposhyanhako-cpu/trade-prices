@@ -35,8 +35,8 @@ Two radii: `--r` 10px for things you press, `--rl` 16px for pictures and panels.
 (`--w` 1240px), one space between sections (`--sec`). The menu becomes a button at 1080px.
 
 **One grid: three equal columns with a gap of `--g` (32px) on every page.** A heading takes one column and its matter two
-(`.two`, `.xp`, `.who`), a list of reports turns that round (`.docs`: list two, line drawing one), and three things take one each
-(`.three`, `.units`, `.mv`, `.cols3`). So the left edge of a text always meets a text or a picture above it. Below 860px everything
+(`.two`, `.xp`, `.who`), a dataset turns that round (`.row`: picture two, text one), and three things take one each
+(`.three`, `.mv`, `.cols3`). So the left edge of a text always meets a text or a picture above it. Below 860px everything
 stacks. Nothing else may set columns of its own.
 
 ## Parts
@@ -51,8 +51,9 @@ stacks. Nothing else may set columns of its own.
 | `.three` + `.do` | Three things side by side, each with a picture |
 | `.three.mini` | The same as a low strip: small picture, name, one line. `{{open_now:Heading\|href,href,href}}` on pages that have nothing of their own yet, "See also" at the end of a tool |
 | `.ways` | Two ways to act side by side (Support) |
-| `.units` + `.unit` | Datasets or tools, three on a line (two on a tablet, one on a phone): small picture in a `.shot`, name, one sentence, files as small links. Any number of them |
-| `.docs` + `.doc` | Reports, one on a line: small cover, name, one sentence, date, files. The line drawing of the page stands beside the list |
+| `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
+| `.row.row-s` | A report: picture of its first page in one column, its words in two |
+| `.mv.mv-h` | Opens a list (Data, Reports): the title left, the line drawing of the page in the last column, the items below. Items come and go, this part stays |
 | `.wl` | A list. The bullet is the wedge of the logo |
 | `.zb` / `.zb.zb-2` | First button (violet) / second button (outline). At most one violet button in a group |
 | `.close` | The one violet block, at the end of Home |
@@ -62,7 +63,7 @@ Every email link is a plain `mailto:` link in the page. `site.js` turns a click 
 address, Gmail, Outlook, mail program), because a mailto link alone does nothing for people who read their mail on a web page.
 No class or id may contain the word "ad", "banner" or "sponsor": ad blockers hide it.
 
-A title band has one action, the next thing a visitor can do. On Tools, Data and Reports the band says what the page is for and does not name or count what is listed below, because that changes.
+A title band has one action, the next thing a visitor can do. On Tools the band lists the products instead (`.ph-nav`). On Data and Reports it says what the page is for and does not name or count what is listed below.
 On a laptop the heading in the left column stays in view while its matter scrolls. A linked name is underlined.
 
 Every tool ends the same way: where the numbers come from, how to cite them (with a Copy button that says "Copied" for two
@@ -73,7 +74,7 @@ reload the page. On phones the header is solid graphite, tables show their most 
 
 One landscape, many things: every band is the same night scene of faceted hills with one object. How they are made:
 `web/art-src/README.md`. A new page gets a new object, rendered with the same light and camera, never a photo.
-A dataset is shown by a small chart of its own numbers, drawn at every build (`{{mini:NAME}}`, `mini()` in `web/build.py`), a tool by its object (`{{tile:NAME}}`), a report by its cover. No screenshots: they cannot be read when small. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
+A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. Pictures of datasets and reports start below the header and the dark band. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
 On white rows use a line drawing instead (`<figure class="fig" data-hl="NAME">`, from `web/assets/hairline/`).
 
 Phones get pictures of their own where a scaled-down one would be unreadable: `ararat-phone.webp`, `price-monitor-phone.webp`,
