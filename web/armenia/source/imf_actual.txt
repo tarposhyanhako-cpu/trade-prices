@@ -1,0 +1,17 @@
+# The last year that is a published figure in the IMF's World Economic Outlook of October 2026. The years after it are the IMF's own estimates and forecasts.
+# Field LATEST_ACTUAL_ANNUAL_DATA of https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARM+GEO+AZE+IRN+TUR.NGDP_RPCH+NGDPDPC+PCPIPCH+LUR+GGXWDG_NGDP+BCA_NGDPD+LP.A?detail=full
+# Read on 23 December 2026. Iran: fiscal years, FY2025/26 stands for 2025.
+# Format: series|armenia|georgia|azerbaijan|iran|turkey
+gdp_g|2025|2025|2024|2025|2025
+gdp_pc|2025|2025|2024|2025|2025
+cpi|2025|2025|2025|2025|2025
+unemp|2024|2025|2025|2025|2025
+debt|2025|2025|2025|2024|2025
+ca|2025|2025|2024|2025|2025
+pop|2024|2025|2025|2023|2025
+# Armenia only (series|armenia), same field, read on 31 December 2026: NGDPD, PCPIEPCH, GGXCNL_NGDP, GGR_NGDP, GGX_NGDP
+gdp_usd|2025
+cpi_e|2025
+bal|2025
+rev|2025
+spend|2025

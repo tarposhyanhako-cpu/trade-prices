@@ -17,8 +17,9 @@ Navigator) load `web/assets/tool.css` as well.
 | Lines | `#D5D9E6` / `#3D3D40` | Hairlines on light / on graphite |
 
 Charts: Armenia is violet. Other countries, in this order: `#161616`, `#7C7C86`, `#B57BF0`, `#C97F00`. Bars that are not
-Armenia are `#B9BAC4`. On a page where every line is Armenia (the economy page), graphite is what is published and violet
-is what is expected. Maps go from light violet `#DCC4F8` (low) to `#45107F` (high); countries without data are
+Armenia are `#B9BAC4`. On a page where every line is Armenia (the economy page), violet is the row that was
+chosen and graphite the one it is compared with. With its four neighbours beside it, Armenia is violet, Georgia graphite,
+Azerbaijan `#B87300`, Iran `#0B8A83` and Turkey dashed graphite, each with its name at the end of its line. Maps go from light violet `#DCC4F8` (low) to `#45107F` (high); countries without data are
 `#E1E4ED`. Text is never grey and never smaller than 16px (the line under the logo is
 15px). No gradients, shadows or glows as decoration.
 

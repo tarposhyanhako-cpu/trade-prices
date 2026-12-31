@@ -153,6 +153,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 .ph-nav{margin-top:36px}
 .ph-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
 .ph-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (min-width:1101px) and (max-width:1270px){.ph-nav.of4{max-width:calc(55.6vw - 20px)}}   /* four links: the last one goes to a second line before it touches the object */
 .ph-plain{min-height:0}.ph-plain>.in{padding-bottom:56px}
 @media (max-width:860px){
   .hero{min-height:0}

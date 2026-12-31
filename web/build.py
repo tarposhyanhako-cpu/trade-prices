@@ -745,6 +745,22 @@ def prod_dataset_ld():
     return d
 
 
+def armenia_ld(here, title, desc):
+    """Armenia's Economy: the path to the page and to its data page, and for both a Dataset record with the two files."""
+    name = title.split(" | ")[0].split(":")[0]
+    steps = [("Data", "data/"), ("Armenia\u2019s economy", "data/armenia/")] + ([] if here == "data/armenia/" else [(name, here)])
+    out = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE_URL + h} for i, (n, h) in enumerate(steps, 1)]}]
+    if here in ("data/armenia/", "data/armenia/data/"):
+        f = SITE_URL + "data/armenia/files/productica-armenia-economy"
+        out.append({"@type": "Dataset", "name": "Armenia\u2019s economy: official figures", "description": desc, "url": SITE_URL + "data/armenia/",
+                    "creator": {"@id": SITE_URL + "#org"}, "publisher": {"@id": SITE_URL + "#org"}, "isAccessibleForFree": True, "spatialCoverage": "Armenia",
+                    "keywords": ["Armenia", "GDP growth", "inflation", "exchange rate", "public debt", "unemployment", "foreign trade"],
+                    "isBasedOn": ["Armstat", "Central Bank of Armenia", "IMF, World Economic Outlook", "World Bank, World Development Indicators"],
+                    "distribution": [{"@type": "DataDownload", "encodingFormat": e, "contentUrl": f + x} for x, e in
+                                     ((".csv", "text/csv"), (".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))]})
+    return out
+
+
 def ld_script(*items):
     items = [i for i in items if i]
     if not items:
@@ -762,7 +778,8 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
 
 def share_tags(url):
     here = url[len(SITE_URL):].split("?")[0]
-    pic = f"assets/share/{SHARE[here]}.jpg" if here in SHARE else "assets/share.jpg"
+    name = "armenia" if here.startswith("data/armenia/") else SHARE.get(here)      # the pages of Armenia's Economy have one picture
+    pic = f"assets/share/{name}.jpg" if name else "assets/share.jpg"
     if not os.path.exists(os.path.join(WEB, pic)):
         fail(f"{here or 'home page'}: the link picture web/{pic} is missing. Run web/art-src/share.py.")
     return (f'<meta property="og:image" content="{SITE_URL}{pic}">\n<meta property="og:image:width" content="1200">\n'
@@ -786,10 +803,19 @@ def seo_head(here, title, desc, body):
                                         "url": SITE_URL, "inLanguage": "en", "publisher": {"@id": SITE_URL + "#org"}}))
     elif here == "data/":
         out.append(ld_script(org_ld(), prod_dataset_ld()))
+    elif here.startswith("data/armenia/"):
+        out.append(ld_script(org_ld(), *armenia_ld(here, title, desc)))
     elif here == "about/":
         out.append(ld_script(org_ld(), {"@type": "AboutPage", "url": url, "about": {"@id": SITE_URL + "#org"}}))
     return "".join(out)
+# Armenia's Economy (one page, data/armenia/, and its data page, written by web/armenia/make.py). It stays out of the public site
+# until "armenia_live" in web/config.json is true. PREVIEW=1 builds it anyway, for a private preview.
+ARM_ON = CFG.get("armenia_live") is True or os.environ.get("PREVIEW") == "1"
+if not ARM_ON:
+    note('Armenia\'s Economy left out: "armenia_live" in web/config.json is not true.')
 for dirpath, _, files in os.walk(PAGES):
+    if not ARM_ON and (os.path.relpath(dirpath, PAGES).replace(os.sep, "/") + "/").startswith("data/armenia/"):
+        continue
     for f in files:
         if not f.endswith(".html"):   # files beside a page (for example a CSV download) are copied as they are
             rel_f = os.path.relpath(os.path.join(dirpath, f), PAGES)
@@ -824,6 +850,7 @@ for dirpath, _, files in os.walk(PAGES):
             body = body.replace("{{prod_others}}", "other").replace("{{prod_first}}", "1990").replace("{{about_prod}}", "")
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
+        body = re.sub(r"\{\{#armenia\}\}(.*?)\{\{/armenia\}\}", (lambda m: m.group(1)) if ARM_ON else "", body, flags=re.S)
         body = re.sub(r"\{\{art:([a-z0-9]+)\}\}", lambda m: art_band(root, m.group(1)), body)       # picture of the title band
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
@@ -957,13 +984,18 @@ if data_t:
 if CFG.get("data_license"):
     lines += [f"Data licence: {CFG['data_license']}", ""]
 lines += ["## About", ""]
-for h in ("about/", "data/", "reports/", "tools/"):
+for h in ("about/", "data/", "data/armenia/", "reports/", "tools/"):
     if h in pages_meta:
         lines.append(f"- [{_md(pages_meta[h][0]).split(' | ')[0]}]({SITE_URL}{h}): {_md(pages_meta[h][1])}")
 open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 # ---------- 3. assets ----------
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
+if not ARM_ON:
+    shutil.rmtree(os.path.join(SITE, "assets", "armenia"), ignore_errors=True)
+    for f in ("tools/armenia.webp", "tools/armenia-1080.webp", "share/armenia.jpg"):
+        if os.path.exists(os.path.join(SITE, "assets", f)):
+            os.remove(os.path.join(SITE, "assets", f))
 
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js", "assets/motion.js",

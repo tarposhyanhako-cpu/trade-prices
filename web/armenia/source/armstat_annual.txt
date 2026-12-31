@@ -1,0 +1,47 @@
+# ArmStatBank, Statistical Committee of Armenia. Read 23 Dec 2026 through the bank's own API.
+# One line per series: id|label at the source|first|last|n|sum|values. n and sum were computed at the source page and are checked when the file is read.
+@ IC-tr-3-2025 Physical volume indices of trade turnover (previous year = 100, comparable prices)
+trade_turnover|Trade turnover of the Republic of Armenia, in % to previous year|2007|2025|n19|s2011.7|109.3,107.9,93.4,105.6,103.3,103.7,101.1,101.7,91.7,101.1,114.2,108.8,109.9,87.8,107.7,117.8,126.4,117.1,103.2
+retail|Retail trade turnover of the Republic of Armenia, in % to previous year|2007|2025|n19|s1938.8|110,104.4,100.1,100.3,102,102.4,100.8,99.6,87.2,97.4,105.5,101.4,107.8,84.5,104.4,102.8,113.8,110.5,103.9
+@ IC-sr-02-2025 Volume of services in % to previous year, at comparable prices
+serv|Volume of services of the Republic of Armenia in % to previous year|2009|2025|n17|s1855.7|101.1,105.9,106.3,110.8,104,108.8,100.7,106.9,114.6,119,115.8,86.4,108.2,128.4,113.6,112.8,112.4
+@ PS-eu-1-2024 Unemployment rate, total, %
+unemp_armstat|Unemployment Rate, Total|2008|2024|n17|s288.2|16.4,18.7,19,18.4,17.3,16.2,17.6,18.5,18,17.8,19,18.3,18.2,15.5,13.5,12.4,13.4
+@ PS-eu-15-2025 Employment rate, total, %
+emp_rate|Employment Rate-Total|2008|2025|n18|s906|49.8,48.1,49.6,51.4,51.9,53.2,52,50.9,50,50.1,47.7,48.9,47.8,48.9,50.9,52.8,51.2,50.8
+@ PS-eu-13-2024 Employed persons, total, thousand
+employed|Employed Persons-Total|2008|2024|n17|s19008.7|1183.1,1152.8,1185.2,1175.1,1172.8,1163.8,1133.5,1072.6,1006.2,1011.7,1048.5,1077.4,1052.4,1088.3,1134.8,1174.4,1176.1
+@ PS-eu-11-2025 Labour force, total, thousand
+labour_force|Labour force-total|2008|2025|n18|s24248.1|1414.6,1418.8,1463.3,1440.9,1418.3,1388.4,1375.7,1316.4,1226.3,1230.7,1293.8,1318.1,1286.7,1287.3,1311.3,1341.2,1357.3,1359
+@ PS-eu-19-2025 Average monthly nominal wages. Columns at the source: 2008-2012, 2012*, 2013**, 2014-2017, 2017***, 2018***, 2019-2025 (changes of coverage)
+wage_amd_raw|Average Monthly Nominal Wages, AMD|2008|2025|n20|s3488101.5|87406,96019,102652,108092,113163,140739,146524,158580,171615,174445,177817,166004,172727,182672.5,189716,204048,235576,269994,287172,303140
+wage_g_raw|Average monthly nominal wages to the previous year, %|2008|2025|n19|s2036.7|117.8,109.9,106.9,105.3,104.7,104.7,104.1,108.2,108.2,101.6,101.9,,104,105.8,103.9,107.6,115.5,114.6,106.4,105.6
+wage_real_raw|Real wage index, %|2008|2025|n19|s1962.4|108,106.2,98.8,97.8,102,102,98.4,105.1,104.4,103.1,100.9,,101.5,104.3,102.6,100.3,106.3,112.4,106.1,102.2
+@ FT-1-2025 Exports and imports of goods, total, thousand US dollars
+x_kusd|exports / Total|2008|2025|n18|s60095581.5|1057161.4,710157.5,1041056.6,1334338.8,1380199.2,1478748.6,1547286.8,1485331.9,1791723.7,2237697.6,2412790.2,2647210.9,2536974.1,3015987.2,5419064.5,8552015.1,13136420.6,8311416.8
+m_kusd|imports / Total|2008|2025|n18|s111388317.4|4426129.3,3321133.9,3748953.5,4145332,4261232.7,4385865.9,4424424.5,3239238.7,3273469.3,4097065.7,4975217.2,5528690.6,4564032.3,5362209,8775859.2,12762667.1,17065146.4,13031650.1
+@ EF-gf-3 Main indicators of government finance (million drams; debt in % of GDP)
+cons_rev_amd|CONSOLIDATED BUDGET OF RA- Total revenues, mln drams|2008|2025|n18|s26838449.4|802939,711696.2,804297.1,906071.5,975096.5,1101729.1,1178188.5,1201708,1205765.4,1276784,1384463.4,1614924.6,1608728.1,1743866.4,2132864.4,2455139.5,2696815.4,3037372.3
+cons_exp_amd|CONSOLIDATED BUDGET OF RA- Total expenditures, mln drams|2008|2025|n18|s30288968.8|829538.6,947585.3,975864.2,1013499.9,1036944.4,1170576,1268755.6,1443970.6,1485250.9,1541610,1480756.9,1667290.2,1924899.9,2061941.3,2322360.9,2638353.4,3049743.2,3430027.5
+cons_bal_amd|CONSOLIDATED BUDGET OF RA- Deficit (-)/ surplus (+), mln drams|2008|2025|n18|s-3450519.5|-26599.6,-235889.1,-171567.1,-107428.4,-61847.9,-68846.9,-90567.1,-242262.7,-279485.5,-264826,-96293.5,-52365.6,-316171.8,-318074.9,-189496.5,-183213.9,-352927.8,-392655.2
+debt_ext_gdp|CENTRAL GOVERNMENT DEBT- External debt to GDP, % (drams)|2008|2025|n18|s652.8|13.6,35.7,34.7,36.4,35.4,34.7,37.2,41.4,45.9,47.8,44.5,42.4,51.2,45.7,29.8,27.7,25,23.7
+debt_dom_gdp|CENTRAL GOVERNMENT DEBT- Domestic debt to GDP, % (drams)|2008|2025|n18|s215|2.8,4.9,5.3,5.8,6,6.1,6.5,7.3,10.9,11.1,11.1,11.3,16.1,17.7,19.4,22.8,24.7,25.2
+@ EF-NA-08AE03 GDP volume indices by main expenditure components (previous year = 100)
+gdp_g|B.1*g Domestic product (gross, market prices)|2013|2025|n13|s1363.1|103.3,103.6,103.2,100.2,107.5,105.2,107.6,92.8,105.8,112.6,108.3,105.9,107.1
+cons|Household final consumption expenditure|2013|2025|n13|s1344.6|101.7,101.6,92.4,97.9,113.7,104.9,111.4,86.1,102.4,107.3,105.7,110.1,109.4
+gov|Government final consumption expenditure|2013|2025|n13|s1323|107.6,98.8,104.7,97.6,97.9,97,112.9,109.2,93.8,97.8,110.2,91.8,103.7
+inv|P.51 Gross fixed capital formation|2013|2025|n13|s1372.7|93,97.8,102.5,88.6,109.7,104.8,104.4,98.5,123.6,114,109,111.9,114.9
+exp_g|P.6 Exports|2013|2025|n13|s1465|108.6,106.4,104.9,121.3,119.3,105,118.6,66.1,118.2,165.5,131.7,127.7,71.7
+imp_g|P.7 Imports|2013|2025|n13|s1400.5|100,97.3,84.7,106.3,124.6,113.3,113.3,68.1,111.5,141.8,130.7,130.4,78.5
+@ EF-NA-08AP03 Changes in GDP production by types of economic activity (previous year = 100)
+agri|A Agriculture, hunting, forestry and fishing|2013|2025|n13|s1303.1|107.6,106.1,113.2,95,94.9,93.1,94.2,96.3,99.2,97.2,99.6,101.5,105.2
+constr_va|F Construction|2013|2025|n13|s1347.1|92.6,95.5,96.9,85.9,102.8,100.6,106.5,94.1,103.1,118.6,115.6,114,120.9
+@ IC-co-1-2024 Index of volumes of construction, total (previous year = 100). The source has two columns for 2025, one of them empty
+constr|Indice of volumes of construction-total (in % of previous year, at comparable prices)|2016|2025|n10|s1071.8|87.5,102.4,104.4,105.1,91.4,111.4,114.1,113.9,119.5,122.1
+@ IC-ind-y-02 Volume of Industrial Production indices, total industry (previous year = 100)
+indp|TOTAL INDUSTRY|2010|2025|n16|s1708.5|111.2,115.9,108.3,106.3,101.5,105.2,106.5,112.3,104.2,108.8,100.6,103.7,108.7,106.4,104.8,104.1
+@ EF-NA-08A GDP by years and GDP per capita
+gdp_amd|GDP, mil. drams|2012|2025|n14|s94565070.1|4266460.5,4555638.2,4828626.3,5043633.2,5067293.5,5564493.3,6017035.2,6543321.8,6181902.6,6991777.8,8501449.4,9492514.3,10193415.3,11317508.7
+gdp_usd|GDP, mil.USD|2012|2025|n14|s217473|10619.4,11121.3,11609.5,10553.3,10546.1,11527.4,12457.9,13619.2,12641.7,13878.9,19513.5,24186,25955.3,29243.5
+gdp_pc|GDP, per capita USD|2012|2025|n14|s72546|3512,3680,3852,3512,3524,3869,4196,4597,4269,4685,6661,8159,8556,9474
+population|Reference average annual de jure population size of RA, ths. persons|2012|2025|n14|s41905.8|3024.1,3022,3013.8,3004.6,2992.3,2979.4,2969,2962.5,2961.5,2962.3,2929.6,2964.3,3033.7,3086.7

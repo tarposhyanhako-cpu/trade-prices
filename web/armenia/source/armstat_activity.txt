@@ -1,0 +1,31 @@
+# Statistical Committee of Armenia (Armstat), statistical indicators, read on 23 December 2026.
+# Volume compared with the same period a year earlier = 100; value in million drams. The page publishes months for the current year only.
+# Format: id|label|first|last|nCOUNT|sSUM|values
+@ https://www.armstat.am/en/?nid=12&id=04001
+constr|Construction, volume index, month|2026-01|2026-10|n10|s1242.1|118.7,121.8,124.0,124.7,127.1,125.4,126.5,123.8,125.9,124.2
+constr_value|Construction, million drams, month|2026-01|2026-10|n10|s697180.8|22262.0,31691.7,41686.4,49009.0,62687.5,74883.4,87023.2,102402.7,112172.2,113362.7
+constr_year|Construction, volume index, year|2010|2025|n16|s1637.3|97.5,91.1,97.4,92.3,100.2,98.8,87.5,102.4,104.4,105.1,91.2,107.4,112.5,114.8,114.5,120.2
+@ https://www.armstat.am/en/?nid=12&id=06000
+trade|Trade turnover, volume index, month|2026-01|2026-10|n10|s1006.6|100.7,105.6,100.2,100.1,100.0,99.9,99.9,100.1,100.0,100.1
+trade_year|Trade turnover, volume index, year|2010|2025|n16|s1699.1|105.6,103.3,103.7,101.1,101.7,91.7,101.1,114.2,108.8,109.9,87.8,107.5,117,125.7,117,103
+@ https://www.armstat.am/en/?nid=12&id=06001
+retail|Retail trade, volume index, month|2026-01|2026-10|n10|s1071.1|107.9,108.3,108.1,106.1,106.3,106.4,106.8,107.0,106.9,107.3
+retail_value|Retail trade, million drams, month|2026-01|2026-10|n10|s1826455.2|136592.7,154853.7,178437.0,175210.4,179925.9,189493.3,198420.1,204087.0,204702.5,204732.6
+retail_year|Retail trade, volume index, year|2013|2025|n13|s1311.4|100.8,99.6,87.2,97.4,105.5,101.4,107.8,84.5,101.6,102.6,111.1,107.9,104
+@ https://www.armstat.am/en/?nid=12&id=06002
+serv|Services without trade, volume index, month|2026-01|2026-10|n10|s1115.1|109.8,111.6,111.5,110.5,113.7,116.0,113.2,108.0,112.3,108.5
+serv_value|Services without trade, million drams, month|2026-01|2026-10|n10|s3829121.2|327059.1,327226.1,365482.8,372323.2,391043.1,406070.9,407209.4,407699.7,415851.7,409155.2
+serv_year|Services without trade, volume index, year|2010|2025|n16|s1745.1|105.9,106.3,110.8,104,108.8,100.7,106.9,114.6,119,114.6,86,107.8,128.2,110.3,110.6,110.6
+@ https://www.armstat.am/en/?nid=12&id=02001
+indp_year|Industrial output, volume index, year|2010|2025|n16|s1706.5|111.2,115.9,108.3,106.3,101.5,105.2,106.5,112.3,104.2,109,99.1,103.3,107.9,106.4,104.7,104.7
+@ https://www.armstat.am/en/?nid=12&id=03001
+agri_year|Gross agricultural output, volume index, year|2014|2025|n12|s1207.3|106.3,108.4,96.2,97.6,92.8,95.9,103.2,99.1,100.4,99.8,102,105.6
+@ https://www.armstat.am/en/?nid=12&id=07003
+ppi|Producer prices in industry, same month a year earlier = 100|2026-01|2026-10|n10|s1086.7|108.6,109.5,109.5,107.9,109.0,108.8,108.5,108.9,108.6,107.4
+ppi_year|Producer prices in industry, year before = 100|2013|2025|n13|s1343.7|104.7,108.5,99.2,101.5,103.9,101.6,100.5,102.4,109.9,102.6,101.5,103.6,103.8
+@ https://www.armstat.am/en/?nid=12&id=17007
+extgov|External public debt, million USD, end of quarter|2026-03|2026-09|n3|s20004.6|6680.6,6629.0,6695.0
+extgov_year|External public debt, million USD, end of year|2013|2025|n13|s72799.5|3899.1,3791.8,4325.3,4803.4,5513.9,5536.0,5784.5,6059.4,6648.4,6445.4,6501.5,6454.2,7036.6
+@ https://www.armstat.am/en/?nid=12&id=01001
+gdp_year|Gross domestic product, volume index, year|2013|2025|n13|s1363.1|103.3,103.6,103.2,100.2,107.5,105.2,107.6,92.8,105.8,112.6,108.3,105.9,107.1
+gdp_amd_year|Gross domestic product, million drams, year|2013|2025|n13|s90380148.2|4555638.2,4828626.3,5043633.2,5067293.5,5564493.3,6017035.2,6543321.8,6181902.6,6991777.8,8501449.4,9492514.3,10249769.9,11342692.7

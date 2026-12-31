@@ -1,0 +1,4 @@
+# Credit ratings of Armenia, long-term foreign currency, read on 23 December 2026. Format: agency|rating|outlook|date|link|read at (own: at the agency's own text)
+Fitch Ratings|BB-|Positive|4 December 2026|https://armbanks.am/en/2026/12/05/284400/|ArmBanks
+Moody's Ratings|Ba3|Positive|28 July 2026|https://www.cba.am/file_manager/Rating_Action-Moodys-Ratings-changes.pdf|own
+S&P Global Ratings|BB-|Positive|21 August 2026|https://www.thearmenianreport.com/post/s-p-keeps-armenia-s-credit-rating-at-bb-with-positive-outlook-possible-upgrade-ahead|The Armenian Report
