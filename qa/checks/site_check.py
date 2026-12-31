@@ -5,7 +5,7 @@ Usage:  python3 qa/checks/site_check.py https://productica.org      (live)
 
 Checks per page: answers 200; internal links and files resolve; no requests to other sites
 (scripts, styles, fonts, images, frames); <html lang>; <title>; meta description; exactly one <h1>;
-alt text on images; canonical link (warning). Site-wide: robots.txt and sitemap.xml (warning).
+alt text on images; no class or id that ad blockers hide; canonical link (warning). Site-wide: robots.txt and sitemap.xml (warning).
 Exit code 1 if any Blocker. Report in Markdown on stdout and in the GitHub job summary.
 """
 import os, re, sys, html, urllib.request, urllib.error, urllib.parse
@@ -23,12 +23,14 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.links, self.loads, self.imgs_no_alt, self.h1 = [], [], [], 0
+        self.ad = []
         self.lang = self.title = self.desc = self.canonical = None; self._t = False
     def handle_starttag(self, t, a):
         a = dict(a)
         if t == "html": self.lang = a.get("lang")
         if t == "title" and self.title is None: self._t = True; self.title = ""   # later ones belong to drawings
         if t == "h1": self.h1 += 1
+        self.ad += [c for c in (a.get("class") or "").split() + [a.get("id") or ""] if re.search(r"(^|[-_])(ads?|advert\w*|banner|sponsor\w*)([-_]|$)", c, re.I)]
         if t == "meta" and (a.get("name") or "").lower() == "description": self.desc = a.get("content")
         if t == "a" and a.get("href"): self.links.append(a["href"])
         if t == "link":
@@ -87,6 +89,7 @@ while queue and pages < MAX_PAGES:
     if not (p.desc or "").strip(): add("Minor", url, "No meta description")
     if p.h1 != 1: add("Minor", url, f"{p.h1} <h1> headings (expected 1)")
     if not p.canonical and b"l.rel='canonical'" not in body: add("Minor", url, "No canonical link")
+    for s in sorted(set(p.ad)): add("Major", url, "Name that ad blockers hide (class or id)", s)
     for s in sorted(set(p.imgs_no_alt)): add("Major", url, "Image without alt text", s)
     for raw in p.loads:
         if raw.startswith(("data:", "blob:")): continue

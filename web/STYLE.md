@@ -56,6 +56,10 @@ stacks. Nothing else may set columns of its own.
 | `.close` | The one violet block, at the end of Home |
 | `.seg`, `.xp`, `.ch`, `.tbl`, `.br`, `.pick` | Tool pages: switch, explorer, chart, table, bar list, country picker |
 
+Every email link is a plain `mailto:` link in the page. `site.js` turns a click on it into the "Write to us" window (copy the
+address, Gmail, Outlook, mail program), because a mailto link alone does nothing for people who read their mail on a web page.
+No class or id may contain the word "ad", "banner" or "sponsor": ad blockers hide it.
+
 A title band has one action, the next thing a visitor can do. On Tools and Data the band lists the products instead (`.ph-nav`).
 On a laptop the heading in the left column stays in view while its matter scrolls. A linked name is underlined.
 
@@ -84,7 +88,7 @@ top, charts in colour, no menus and no buttons: the `@media print` block at the 
 One idea carries all of it: the site is a stack of sheets. It lives in `web/assets/motion.css` and `motion.js`, with no
 library.
 
-- Sections: the dark band stays put while the next sheet slides over it, and the footer is uncovered from below.
+- Sections: the dark band stays put while the next sheet slides over it.
 - Pages: the next page slides over the last. A clicked picture grows into the band of the page it opens. Going back wipes
   the other way. A browser without page transitions just opens the page.
 - Depth: pictures move a little slower than the page. Keep it small enough that nobody names it.

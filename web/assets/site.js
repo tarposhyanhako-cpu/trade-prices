@@ -91,3 +91,65 @@
     });
   });
 })();
+
+// Email links. A plain mailto link does nothing in a browser that has no mail program behind it (most people read their mail
+// on a web page), so a click opens a small window instead: the address to copy, and Gmail, Outlook or the mail program with
+// address and subject filled in. Nothing is sent and no other site is called until the visitor picks one.
+// The window sits in a shadow root: it looks the same on the institute pages and on the tools with their own CSS.
+(function () {
+  if (!window.HTMLDialogElement || !document.documentElement.attachShadow) return;   // very old browser: the link stays a mailto link
+  var root, dlg, t;
+  function $(id) { return root.getElementById(id); }
+  function build() {
+    var host = document.createElement('div');
+    host.id = 'pq-write'; host.lang = 'en';
+    document.body.appendChild(host);
+    root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>' +
+      ':host{all:initial}*{box-sizing:border-box}' +
+      'dialog{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:32px;border:0;border-radius:16px;background:#fff;color:#161616;font:400 18px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}' +
+      'dialog::backdrop{background:rgba(22,22,22,.72)}' +
+      '.top{display:flex;justify-content:space-between;align-items:center;gap:16px}' +
+      'h2{margin:0;font:460 34px/1.12 "Newsreader Display",Georgia,serif;letter-spacing:-.012em}' +
+      'p{margin:20px 0 0}.adr{margin-top:4px;font-weight:600;font-size:22px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}' +
+      '.b{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border:1.5px solid #161616;border-radius:10px;background:none;color:#161616;font:600 17px/1.3 Inter,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}' +
+      '.b:hover{background:#161616;color:#fff}' +
+      '.v{width:100%;margin-top:16px;border-color:#8A2BE2;background:#8A2BE2;color:#fff}.v:hover{border-color:#6A1BB5;background:#6A1BB5}' +
+      '.x{min-height:44px;padding:8px 16px}' +
+      '.w{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}' +
+      ':focus-visible{outline:3px solid #8A2BE2;outline-offset:3px}' +
+      '@media (max-width:520px){dialog{padding:24px 20px}.w{grid-template-columns:1fr}}' +
+      '</style><dialog aria-labelledby="h"><div class="top"><h2 id="h">Write to us</h2><button type="button" class="b x" id="x">Close</button></div>' +
+      '<p>Send your message to</p><p class="adr" id="a"></p>' +
+      '<button type="button" class="b v" id="c" aria-live="polite">Copy the address</button>' +
+      '<p>Or start the email in</p><div class="w"><a class="b" id="g" target="_blank" rel="noopener noreferrer">Gmail</a>' +
+      '<a class="b" id="o" target="_blank" rel="noopener noreferrer">Outlook</a><a class="b" id="m">Mail program</a></div></dialog>';
+    dlg = root.querySelector('dialog');
+    $('x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) {   // a click beside the window closes it
+      var r = dlg.getBoundingClientRect();
+      if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+    });
+    $('c').addEventListener('click', function () {
+      function say(s) { clearTimeout(t); $('c').textContent = s; t = setTimeout(function () { $('c').textContent = 'Copy the address'; }, 2000); }
+      function select() {   // no access to the clipboard: the address is marked, ready to copy by hand
+        var r = document.createRange(), s = window.getSelection(); r.selectNodeContents($('a')); s.removeAllRanges(); s.addRange(r); say('Address selected');
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText($('a').textContent).then(function () { say('Copied'); }, select); else select();
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    // composedPath: on some tool pages the footer sits in a shadow root.
+    var a = e.composedPath().filter(function (n) { return n.tagName === 'A' && /^mailto:/i.test(n.getAttribute('href') || ''); })[0];
+    if (!a || (root && a === $('m'))) return;
+    e.preventDefault();
+    if (!root) build();
+    var u = new URL(a.href), to = decodeURIComponent(u.pathname), s = u.searchParams.get('subject') || '', q = encodeURIComponent;
+    $('a').textContent = to; $('c').textContent = 'Copy the address';
+    $('g').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + q(to) + (s ? '&su=' + q(s) : '');
+    $('o').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + q(to) + (s ? '&subject=' + q(s) : '');
+    $('m').href = a.href;
+    dlg.showModal();
+  });
+})();

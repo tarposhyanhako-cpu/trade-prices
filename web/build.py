@@ -543,13 +543,15 @@ def footer(root):
     inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding"), ("careers/", "Careers")]
             + [(h, l) for h, l in href.items() if h not in known])
     mail = f'<a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a>' if CFG.get("email") else ""
+    contact = f'<a href="mailto:{E(CFG["email"])}">Contact</a>' if mail else "Contact"
     return (
         f'<footer class="ft"><div class="in ft-top">'
         f'<div class="ft-brand">{wordmark("logo-inv").replace("{root}", root or "./")}'
         f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, <span class="nw">fact-based</span> research, data and debate.</p>'
         f'<a class="zb zb-2 ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
         + lst("Our work", work) + lst("Events and media", media) + lst("Institute", inst) +
-        f'<div><p class="ft-h">Contact</p><address class="ft-ad">{mail}<span>Azatutyan Street, 2nd Line</span>'
+        # Never name a class "ad": ad blockers hide it (".ft-ad" is on their lists, and the address was gone for those visitors).
+        f'<div><p class="ft-h">{contact}</p><address class="ft-where">{mail}<span>Azatutyan Street, 2nd Line</span>'
         f'<span>Jrvezh 2227, Kotayk Province</span><span>Armenia</span></address></div>'
         f'</div><div class="in ft-base"><span>© {datetime.date.today().year} {E(FULL)}</span>'
         f'<span class="ft-legal"><a href="{root}imprint/">Imprint</a><a href="{root}privacy/">Privacy</a></span></div></footer>')

@@ -36,8 +36,8 @@
 /* the violet block: its upper edge is a slope, like the wedge of the logo, and levels out */
 .flow-on main>.close{--s:calc(1 - var(--q,1));clip-path:polygon(0 calc(var(--s)*min(17vw,240px)),100% 0,100% 100%,0 100%)}
 .flow-on .close-art{translate:0 calc(var(--s)*26%);scale:1.12;transform-origin:100% 100%}
-/* the footer lies under the page and is uncovered at the end */
-.flow-ft body>.ft{position:sticky;bottom:0;z-index:0}
+/* The footer simply follows the page. It used to lie under it and be uncovered from below, so its last line came first and
+   the contact details last: a visitor who stopped there saw an empty dark block. */
 
 /* ---------- 2. depth: the landscape sinks slowly while the words leave faster; pictures travel inside their frames ---------- */
 .flow-on .hero-art{translate:calc(var(--cx,0)*-16px) calc(var(--p,0)*150px + var(--cy,0)*-6px);scale:1.03;transform-origin:50% 100%}

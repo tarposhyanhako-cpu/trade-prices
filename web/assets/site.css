@@ -284,7 +284,6 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .fig{position:relative;margin:0;border:1px solid var(--rule);border-radius:var(--rl);background:#fff;overflow:hidden;color:var(--ink);--hairline-stroke:1.3;--hairline-edge:#161616;--hairline-mid:#55555D;--hairline-lo:#A9A9B3;--hairline-hi:#8A2BE2;--hairline-plate:#fff}
 .fig-stage{display:block}
 .fig svg .hi{fill:#F3EAFD}
-.fig-read{position:absolute;top:14px;right:16px;font:500 16px/1 var(--sans);font-variant-numeric:tabular-nums;pointer-events:none}
 /* About: heading, statement and figure in the same three columns on every row */
 .mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:first baseline;padding:clamp(32px,3vw,44px) 0;border-top:1px solid var(--rule)}
 .mv:first-child{padding-top:0;border-top:0}.mv:last-child{padding-bottom:0}
@@ -330,16 +329,19 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
 .ft-m{max-width:400px;margin:24px 0 0}
 .ft-btn{margin-top:28px}
 .ft-h{font:500 21px/1.2 var(--serif);margin:3px 0 10px;white-space:nowrap}
+.ft-h a{text-decoration:none}
+.ft-h a:hover{text-decoration:underline}
 .ft ul{list-style:none;margin:0;padding:0}
-.ft li a,.ft-ad a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
-.ft li a:hover,.ft-ad a:hover{text-decoration:underline}
-.ft-ad{font-style:normal;display:flex;flex-direction:column}
-.ft-ad a{text-decoration:underline}
+.ft li a,.ft-where a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
+.ft li a:hover,.ft-where a:hover{text-decoration:underline}
+.where{margin:20px 0 0;font-style:normal}
+.ft-where{font-style:normal;display:flex;flex-direction:column}
+.ft-where a{text-decoration:underline}
 .ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;margin-top:clamp(48px,5vw,72px);padding-top:24px;border-top:1px solid var(--rule-d);font-size:16px}
 .ft-legal{display:flex;gap:24px}
 .ft-legal a{display:inline-flex;align-items:center;min-height:32px}
 @media (max-width:1080px){.ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-brand{grid-column:1/-1}}
-@media (max-width:620px){.ft-top{grid-template-columns:minmax(0,8fr) minmax(0,9fr);gap:32px 16px}.ft-top>div:nth-child(n+4){grid-column:1/-1}.ft-top>div:nth-child(4) ul{display:grid;grid:auto auto/auto-flow;grid-auto-columns:minmax(0,8fr) minmax(0,9fr);column-gap:16px}.ft li a,.ft-ad a{min-height:44px}}
+@media (max-width:620px){.ft-top{grid-template-columns:minmax(0,8fr) minmax(0,9fr);gap:32px 16px}.ft-top>div:nth-child(n+4){grid-column:1/-1}.ft-top>div:nth-child(4) ul{display:grid;grid:auto auto/auto-flow;grid-auto-columns:minmax(0,8fr) minmax(0,9fr);column-gap:16px}.ft li a,.ft-where a{min-height:44px}}
 
 @media (max-width:359px){.ft-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 /* ---------- On paper: white ground, the logo on top, no buttons, chart colours as on screen ---------- */
