@@ -10,7 +10,7 @@
   var wide = matchMedia('(min-width:1081px)');
   // Tools and the Navigator's opening have their own scrolling and long tables: they get the page change, the light and the buttons only.
   var tool = !!document.querySelector('link[href*="assets/tool.css"],.nvx-s');
-  var main = document.getElementById('main'), foot = document.querySelector('body>.ft');
+  var main = document.getElementById('main');
   var band = main && main.querySelector(':scope>.hero,:scope>.ph');
 
   /* ---------- 1. what moves with the scroll ---------- */
@@ -47,8 +47,6 @@
     var vh = window.innerHeight;
     // A band taller than the window is read to its end before the next section slides over it.
     if (band) band.style.setProperty('--st', Math.min(0, vh - band.offsetHeight) + 'px');
-    // The footer waits under the page only where all of it fits in the window.
-    H.classList.toggle('flow-ft', !tool && !!foot && wide.matches && foot.offsetHeight < vh - 90);
     ask();
   }
   if (jobs.length) {
@@ -60,7 +58,6 @@
   document.addEventListener('focusin', function (e) {
     if (!H.classList.contains('flow-on') || !e.target.matches(':focus-visible')) return;
     if (band && band.contains(e.target) && e.target.getBoundingClientRect().bottom > band.nextElementSibling.getBoundingClientRect().top) window.scrollTo({ top: 0, behavior: 'instant' });
-    if (foot && H.classList.contains('flow-ft') && foot.contains(e.target)) window.scrollTo({ top: H.scrollHeight, behavior: 'instant' });
   });
 
   /* ---------- 2. what enters once, when it is reached ---------- */

@@ -1,10 +1,10 @@
 /*
  * The site's host for Hairline figures (lucasmarkes/hairline). It does what
  * the skill's bench page does, for every <figure class="fig" data-hl="name">
- * on the page: makes the svg, hands it to the figure, and shows the read-out
- * in the plate's corner. kernel.js is the skill's kernel, unchanged; each
+ * on the page: makes the svg and hands it to the figure. kernel.js is the skill's kernel, unchanged; each
  * figure file ends with hairline({...}), which this file collects.
- * At rest a figure's read-out is the word "rest": the site shows nothing then.
+ * A figure also names what the pointer is on ("file 1"). The site does not show
+ * those words (Jigyar, 31 Dec 2026); they only tell whether something is chosen.
  */
 (function () {
   var defs = {};
@@ -17,7 +17,7 @@
       var f = defs[box.getAttribute('data-hl')];
       if (!f || box.dataset.mounted) return;
       box.dataset.mounted = '1';
-      var stage = box.querySelector('.fig-stage'), out = box.querySelector('.fig-read');
+      var stage = box.querySelector('.fig-stage');
       stage.setAttribute('data-hairline', f.name);
       stage.setAttribute('role', 'img');
       stage.setAttribute('aria-label', f.means);
@@ -25,7 +25,7 @@
       var text = null;
       var read = {
         get textContent() { return text; },
-        set textContent(v) { text = v == null ? '' : String(v); out.textContent = text === 'rest' ? '' : text; box.classList.toggle('chosen', text !== 'rest' && text !== ''); }
+        set textContent(v) { text = v == null ? '' : String(v); box.classList.toggle('chosen', text !== 'rest' && text !== ''); }
       };
       f.mount({ stage: stage, svg: svg, read: read }, f.range[1]);
       if (text === null) read.textContent = 'rest';
