@@ -805,6 +805,9 @@ def seo_head(here, title, desc, body):
         out.append(ld_script(org_ld(), prod_dataset_ld()))
     elif here.startswith("data/armenia/"):
         out.append(ld_script(org_ld(), *armenia_ld(here, title, desc)))
+    elif here == "reports/":
+        out.append(ld_script(org_ld(), {"@type": "Report", "@id": url + "#complexity-2026", "name": "Armenia’s Economic Complexity Report 2026", "datePublished": "2026-12-31",
+                                        "inLanguage": "en", "url": url + "armenia-economic-complexity-2026.pdf", "author": {"@id": SITE_URL + "#org"}, "publisher": {"@id": SITE_URL + "#org"}}))
     elif here == "about/":
         out.append(ld_script(org_ld(), {"@type": "AboutPage", "url": url, "about": {"@id": SITE_URL + "#org"}}))
     return "".join(out)
@@ -981,6 +984,7 @@ if data_t:
     if os.path.exists(os.path.join(SITE, "productivity", "productivity.csv")) or os.path.exists(os.path.join(DATA, "productivity", "productivity.csv")):
         lines.append(f"- [Productivity Monitor, CSV download]({SITE_URL}productivity/productivity.csv)")
     lines.append("")
+lines += ["## Reports", "", f"- [Armenia’s Economic Complexity Report 2026, PDF]({SITE_URL}reports/armenia-economic-complexity-2026.pdf): Armenia’s rank in the Economic Complexity Index since 1996, what lies behind its rise after 2021 and what would make it last.", ""]
 if CFG.get("data_license"):
     lines += [f"Data licence: {CFG['data_license']}", ""]
 lines += ["## About", ""]
