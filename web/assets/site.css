@@ -281,6 +281,16 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .row-s .fig{border:0;border-radius:0;background:none}.row-s .fig-stage{margin:-9% 0 -3%}
 @media (max-width:1080px){.row-s{grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3))}.row-s .rx{grid-area:1/2/3/3}}
 @media (max-width:860px){.row-s{grid-template-columns:minmax(0,1fr)}.row-s .rx{grid-area:auto}.row-s>.shot{width:100%;max-width:400px}.row-s .fig{width:100%;max-width:300px;margin:0 auto}}
+/* the windows Cite and Share on the page of a report (same look as "Write to us" in site.js) */
+.win{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:32px;border:0;border-radius:16px;background:#fff;color:var(--ink)}
+.win::backdrop{background:rgba(22,22,22,.72)}
+.win-t{display:flex;justify-content:space-between;align-items:center;gap:16px}.win h2{font-size:34px}.win p:not(.acts){margin:20px 0 0}
+.win .win-x{margin-top:6px;font-weight:600;font-size:20px;line-height:1.5;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.win .acts{margin-top:20px}
+.row .rx>.wl{margin:18px 0 0}
+@media (max-width:480px){.ph .acts:has(>:nth-child(3)){gap:10px}.ph .acts:has(>:nth-child(3)) .zb{padding:0 16px}}   /* Download, Cite, Share on one line */
+.win-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.win-g .zb{justify-content:center;padding:0 12px}
+@media (max-width:520px){.win{padding:24px 20px}.win-g{grid-template-columns:1fr 1fr}}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:17px;line-height:1.5}
 .facts dt{font-weight:650}.facts dd{margin:0}
 @media (max-width:860px){.row{grid-template-columns:minmax(0,1fr);padding:44px 0;gap:24px}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}

@@ -53,6 +53,7 @@ stacks. Nothing else may set columns of its own.
 | `.ways` | Two ways to act side by side (Support) |
 | `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
 | `.row.row-s` | A report, one column each: small picture of its first page, its words, the line drawing |
+| `{{report:SLUG}}` + `.win` | The page of a report: Download, Cite, Share, main findings. Its words are in `web/reports.json`; Cite and Share open a window |
 | `.wl` | A list. The bullet is the wedge of the logo |
 | `.zb` / `.zb.zb-2` | First button (violet) / second button (outline). At most one violet button in a group |
 | `.close` | The one violet block, at the end of Home |

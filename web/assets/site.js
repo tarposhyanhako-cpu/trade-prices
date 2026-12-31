@@ -153,3 +153,27 @@
     dlg.showModal();
   });
 })();
+
+// The page of a report: Cite and Share open a window (a dialog in the page). On a phone, Share opens the phone's own share sheet.
+(function () {
+  document.querySelectorAll('[data-win]').forEach(function (b) {
+    var w = document.getElementById(b.dataset.win);
+    b.addEventListener('click', function () {
+      if (b.dataset.url && navigator.share && matchMedia('(pointer:coarse)').matches)
+        navigator.share({ title: b.dataset.title, url: b.dataset.url }).catch(function (e) { if (e.name !== 'AbortError') w.showModal(); });
+      else w.showModal();
+    });
+    w.addEventListener('click', function (e) {   // a click beside the window closes it
+      var r = w.getBoundingClientRect();
+      if (e.target === w && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) w.close();
+    });
+    var c = w.querySelector('[data-copy]'), x = w.querySelector('.win-x'), label = c.textContent, t;
+    c.addEventListener('click', function () {
+      function say(s) { clearTimeout(t); c.textContent = s; t = setTimeout(function () { c.textContent = label; }, 2000); }
+      function select() {   // no access to the clipboard: the text is marked, ready to copy by hand
+        var r = document.createRange(), s = getSelection(); r.selectNodeContents(x); s.removeAllRanges(); s.addRange(r); say('Text selected');
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(x.textContent).then(function () { say('Copied'); }, select); else select();
+    });
+  });
+})();
