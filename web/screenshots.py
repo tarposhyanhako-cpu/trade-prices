@@ -63,8 +63,8 @@ def main():
                 page.goto(SITE + path, wait_until="networkidle", timeout=90_000)
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(2500)   # charts and maps finish drawing
-                if body_only:   # the header and the dark band are the same on every page, so the picture starts below them
-                    page.add_style_tag(content="header.hd,main .ph{display:none!important}main{padding-top:20px!important}")
+                if body_only:   # the header and the dark band are the same on every page, so the picture starts below them and shows the first section only
+                    page.add_style_tag(content="header.hd,main .ph{display:none!important}main{padding-top:20px!important}main>.ph~.sec{min-height:100vh}main>.ph~.sec~.sec{display:none!important}")
                     page.wait_for_timeout(1000)
                 clip = None
                 if part:   # one part of the page, with the same margin on all sides
