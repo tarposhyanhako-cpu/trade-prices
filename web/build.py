@@ -24,7 +24,7 @@ What it does
 Tools that a run did not build (for example city prices before its first
 checked month) are left out of the Tools menu automatically.
 """
-import csv, datetime, html, json, os, re, shutil, sys
+import csv, datetime, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.getcwd()
 WEB = os.path.join(ROOT, "web")
@@ -386,6 +386,54 @@ def art_band(root, name):
     return (f'<picture class="ph-art"><source media="(max-width:620px)" srcset="{a}-tile-1200.webp" width="1200" height="900">'
             f'<img src="{a}-band-1920.webp" srcset="{a}-band-1920.webp 1920w, {a}-band-2880.webp 2880w" sizes="1920px" '
             f'width="2880" height="840" alt="" fetchpriority="high"></picture>')
+
+
+# ---------- the page of a report: what it finds, then Download, Cite and Share ----------
+# A new report: its PDF (and SLUG-data.zip) in web/pages/reports/, an entry in web/reports.json, and a page
+# web/pages/reports/SLUG/index.html that holds the title, the description and {{report:SLUG}}. The rest is made here.
+REPORTS = json.load(open(os.path.join(WEB, "reports.json"), encoding="utf-8"))
+
+
+def report_url(r):
+    return f"{SITE_URL}reports/{r['slug']}/"
+
+
+def report_page(root, slug):
+    r = next((r for r in REPORTS if r["slug"] == slug), None)
+    if not r:
+        fail(f"web/reports.json has no report {slug}.")
+    beside = lambda end: os.path.exists(os.path.join(WEB, "pages", "reports", slug + end))
+    if not beside(".pdf"):
+        fail(f"web/pages/reports/{slug}.pdf is missing.")
+    t, url, pdf = E(r["title"]), report_url(r), f"{root}reports/{slug}.pdf"
+    q = lambda s: urllib.parse.quote(s, safe="")
+    u, tt = q(url), q(r["title"])
+    places = [("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"), ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"),
+              ("X", f"https://x.com/intent/post?text={tt}&url={u}"), ("WhatsApp", f"https://wa.me/?text={tt}%20{u}"),
+              ("Telegram", f"https://t.me/share/url?url={u}&text={tt}"), ("Gmail", f"https://mail.google.com/mail/?view=cm&fs=1&su={tt}&body={u}")]
+    to = "".join(f'<a class="zb zb-2" href="{E(h)}" target="_blank" rel="noopener noreferrer">{n}</a>' for n, h in places)
+    y, m, _ = r["date"].split("-")
+    brk = url.replace("://", "\0").replace("/", "/<wbr>").replace("\0", "://")   # a long address breaks after a slash
+    data = f'<a class="zb zb-2" href="{root}reports/{slug}-data.zip" download="productica-{slug}-data.zip">Data and code</a>' if beside("-data.zip") else ""
+    top = lambda i, h: (f'<div class="win-t"><h2 id="{i}-h">{h}</h2><form method="dialog"><button class="zb zb-2">Close</button></form></div>')
+    return (
+        f'<section class="ph">\n  {art_band(root, "report")}\n  <div class="in">'
+        f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}reports/">Reports</a></nav>'
+        f'<h1>{t}</h1><p class="intro">{E(r["lead"])}</p>'
+        f'<p class="acts"><a class="zb" href="{pdf}" download="productica-{slug}.pdf">Download</a>'
+        '<button type="button" class="zb zb-2" data-win="win-cite" aria-haspopup="dialog">Cite</button>'
+        f'<button type="button" class="zb zb-2" data-win="win-send" data-title="{t}" data-url="{url}" aria-haspopup="dialog">Share</button></p>'
+        '</div>\n</section>\n'
+        '<section class="sec paper"><div class="in"><article class="row">'
+        f'<a class="shot" href="{pdf}" tabindex="-1" aria-hidden="true">{shot(root, r["shot"])}<span class="shot-go">Read online</span></a>'
+        f'<div class="rx"><h2>Main findings</h2><ul class="wl">{"".join(f"<li>{E(x)}</li>" for x in r["findings"])}</ul>'
+        f'<dl class="facts"><dt>Published</dt><dd>{datetime.date(int(y), int(m), 1):%B %Y}</dd><dt>Covers</dt><dd>{E(r["covers"])}</dd><dt>Length</dt><dd>{E(r["length"])}</dd></dl>'
+        f'<p class="acts"><a class="zb zb-2" href="{pdf}">Read online</a>{data}</p></div></article></div></section>\n'
+        f'<dialog class="win" id="win-cite" aria-labelledby="win-cite-h">{top("win-cite", "Cite")}<p>Recommended citation</p>'
+        f'<p class="win-x">Productica ({y}). {t}. {brk}</p><p class="acts"><button type="button" class="zb" data-copy aria-live="polite">Copy the citation</button></p></dialog>\n'
+        f'<dialog class="win" id="win-send" aria-labelledby="win-send-h">{top("win-send", "Share")}<p>Link to this report</p>'
+        f'<p class="win-x">{brk}</p><p class="acts"><button type="button" class="zb" data-copy aria-live="polite">Copy the link</button></p>'
+        f'<p>Or share it on</p><div class="win-g">{to}</div></dialog>\n')
 
 
 def art_tile(root, name):
@@ -775,6 +823,8 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
          "tools/navigator/": "navigator", "tools/navigator/start/": "navigator", "tools/edge/": "export-edge",
          "productivity/": "productivity", "rates/": "dram"}
 
+SHARE.update({f"reports/{r['slug']}/": r["share"] for r in REPORTS})
+
 
 def share_tags(url):
     here = url[len(SITE_URL):].split("?")[0]
@@ -805,9 +855,11 @@ def seo_head(here, title, desc, body):
         out.append(ld_script(org_ld(), prod_dataset_ld()))
     elif here.startswith("data/armenia/"):
         out.append(ld_script(org_ld(), *armenia_ld(here, title, desc)))
-    elif here == "reports/":
-        out.append(ld_script(org_ld(), {"@type": "Report", "@id": url + "#complexity-2026", "name": "Armenia’s Economic Complexity Report 2026", "datePublished": "2026-12-31",
-                                        "inLanguage": "en", "url": url + "armenia-economic-complexity-2026.pdf", "author": {"@id": SITE_URL + "#org"}, "publisher": {"@id": SITE_URL + "#org"}}))
+    elif here.startswith("reports/") and here != "reports/":
+        r = next(r for r in REPORTS if report_url(r) == url)
+        out.append(ld_script(org_ld(), {"@type": "Report", "@id": url + "#report", "name": r["title"], "description": desc, "datePublished": r["date"], "inLanguage": "en", "url": url,
+                                        "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": f"{SITE_URL}reports/{r['slug']}.pdf"},
+                                        "author": {"@id": SITE_URL + "#org"}, "publisher": {"@id": SITE_URL + "#org"}}))
     elif here == "about/":
         out.append(ld_script(org_ld(), {"@type": "AboutPage", "url": url, "about": {"@id": SITE_URL + "#org"}}))
     return "".join(out)
@@ -854,6 +906,7 @@ for dirpath, _, files in os.walk(PAGES):
         if "{{about_tools}}" in body:
             body = body.replace("{{about_tools}}", about_tools(root))
         body = re.sub(r"\{\{#armenia\}\}(.*?)\{\{/armenia\}\}", (lambda m: m.group(1)) if ARM_ON else "", body, flags=re.S)
+        body = re.sub(r"\{\{report:([a-z0-9-]+)\}\}", lambda m: report_page(root, m.group(1)), body)
         body = re.sub(r"\{\{art:([a-z0-9]+)\}\}", lambda m: art_band(root, m.group(1)), body)       # picture of the title band
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
@@ -984,7 +1037,7 @@ if data_t:
     if os.path.exists(os.path.join(SITE, "productivity", "productivity.csv")) or os.path.exists(os.path.join(DATA, "productivity", "productivity.csv")):
         lines.append(f"- [Productivity Monitor, CSV download]({SITE_URL}productivity/productivity.csv)")
     lines.append("")
-lines += ["## Reports", "", f"- [Armenia’s Economic Complexity Report 2026, PDF]({SITE_URL}reports/armenia-economic-complexity-2026.pdf): Armenia’s rank in the Economic Complexity Index since 1996, what lies behind its rise after 2021 and what would make it last.", ""]
+lines += ["## Reports", "", *(f"- [{r['title']}]({report_url(r)}): {r['llms']} PDF: {SITE_URL}reports/{r['slug']}.pdf" for r in REPORTS), ""]
 if CFG.get("data_license"):
     lines += [f"Data licence: {CFG['data_license']}", ""]
 lines += ["## About", ""]
