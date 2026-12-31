@@ -458,24 +458,57 @@ def years(href):
     return f', <span class="nw">{str(d["first"])[:4]}&ndash;{str(d["last"])[:4]}</span>' if d else ""
 
 
-def facts(root, href):
-    """Data page: what a dataset covers, where it comes from and its files. All from the checked data."""
+def file_links(root, href):
+    """The files of a dataset as small links, for its unit on the Data page. Only files that exist."""
     t = next(t for t in CFG["tools"] if t["href"] == href)
-    rows, files = [], []
-    if href == "productivity/" and PF:
-        rows = [("Covers", f"Armenia and {PF['countries'] - 1} other countries, {PF['first']} to {PF['last']}"),
-                ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
-        files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx"), ("productivity.csv", "CSV", "productica-productivity.csv")]
-    elif href == "rates/" and RT:
-        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}, about one day a week"),
-                ("Sources", "Copies of rate.am in the Internet Archive and the Central Bank of Armenia")]
-        files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx"), ("data/months.csv", "CSV", "productica-dram-rates-monthly.csv")]
-    files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
-    dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
-    keep = lambda v: re.sub(r"\d{4} to \d{4}", r'<span class="nw">\g<0></span>', E(v))   # a range of years stays on one line
-    dd = "".join(f"<dt>{k}</dt><dd>{keep(v)}</dd>" for k, v in rows)
-    return (f'<dl class="facts">{dd}</dl>' if dd else "") + (
-        f'<p class="acts"><a class="zb" href="{tool_url(root, t)}">Open the data<span class="vh">: {E(t["label"])}</span></a>{dl}</p>')
+    fs = {"productivity/": [("productivity.xlsx", "Excel", "productica-productivity.xlsx"), ("productivity.csv", "CSV", "productica-productivity.csv")],
+          "rates/": [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx"), ("data/months.csv", "CSV", "productica-dram-rates-monthly.csv")]}.get(href, [])
+    a = "".join(f'<a href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in fs
+                if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f)))
+    return f'<p class="files">{a}</p>' if a else ""
+
+
+def mini(name):
+    """Data page: a small chart of the dataset's own numbers, drawn from the data at every build (empty when the data is missing)."""
+    W, H, B = 312, 164, 24   # units are close to pixels, so 16 stays 16
+    foot = lambda a, b, r=W: f'<text x="0" y="{H - 2}" fill="{INK}">{a}</text><text x="{r}" y="{H - 2}" text-anchor="end" fill="{INK}">{b}</text>'
+    svg = lambda title, inner, now="": f'<span class="mini-c"><span>{title}{now and " <b>" + now + "</b>"}</span><svg viewBox="0 0 {W} {H}">{inner}</svg></span>'
+    line = lambda pts, col, sw: f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"/>'
+    try:
+        if name == "armenia":
+            p = os.path.join(WEB, "pages", "data", "armenia", "files", "productica-armenia-economy.csv")
+            v = [(r["period"], float(r["value"])) for r in csv.DictReader(open(p, encoding="utf-8-sig")) if r["id"] == "gdp_g" and r["frequency"] == "yearly"]
+            hi, lo = max(x for _, x in v), min(x for _, x in v)
+            y = lambda x: 4 + (H - B - 8) * (hi - x) / (hi - lo)
+            st = W / len(v)
+            out = "".join(f'<rect x="{i * st + st * .14:.1f}" y="{min(y(0), y(x)):.1f}" width="{st * .72:.1f}" height="{abs(y(x) - y(0)):.1f}" fill="{RED}"/>' for i, (_, x) in enumerate(v))
+            out += f'<line x1="0" x2="{W}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="{INK}"/>'
+            return svg("GDP growth a year", out + foot(v[0][0], v[-1][0]), f"{v[-1][1]:g}%")
+        if name == "productivity" and PF:
+            cs = [("POL", "#7C7C86", 2), ("GEO", INK, 2), ("ARM", RED, 3)]
+            yrs = [t for t in range(2000, PF["last"] + 1) if all(t in PF["ph"][c] for c, _, _ in cs)]
+            hi, R = max(PF["ph"][c][t] for c, _, _ in cs for t in yrs), W - 72
+            y = lambda x: 8 + (H - B - 14) * (1 - x / hi)
+            out, last = f'<line x1="0" x2="{R}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="{RULE}"/>', None
+            for c, col, sw in cs:
+                out += line([(R * i / (len(yrs) - 1), y(PF["ph"][c][t])) for i, t in enumerate(yrs)], col, sw)
+            for c, col, _ in sorted(cs, key=lambda q: -PF["ph"][q[0]][yrs[-1]]):   # names at the line ends, never on top of each other
+                at = y(PF["ph"][c][yrs[-1]]) + 5
+                at = at if last is None else max(at, last + 18)
+                last = at
+                out += f'<text x="{R + 8}" y="{at:.1f}" fill="{RED if c == "ARM" else INK}"{" style=\"font-weight:650\"" if c == "ARM" else ""}>{E(PF["names"][c])}</text>'
+            return svg("Output per hour worked, PPP dollars", out + foot(yrs[0], yrs[-1], R))
+        if name == "rates" and RT:
+            u = RT["usd"]["bank_cash"]
+            k = lambda m: int(m[:4]) * 12 + int(m[5:7])
+            ms = sorted(u)
+            hi, lo, a, z = max(u.values()), min(u.values()), k(ms[0]), k(ms[-1])
+            y = lambda x: 6 + (H - B - 14) * (hi - x) / (hi - lo)
+            pts = [(W * (k(m) - a) / (z - a), y(u[m])) for m in ms]
+            return svg("Drams for one US dollar", line(pts, RED, 3) + foot(ms[0][:4], ms[-1][:4]), f"{u[ms[-1]]:.0f}")
+    except Exception as e:
+        note(f"small chart {name} skipped: {e}")
+    return ""
 
 
 def hl_js(root, body):
@@ -857,7 +890,8 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{art:([a-z0-9]+)\}\}", lambda m: art_band(root, m.group(1)), body)       # picture of the title band
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
-        body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
+        body = re.sub(r"\{\{files:([a-z/]+)\}\}", lambda m: file_links(root, m.group(1)), body)
+        body = re.sub(r"\{\{mini:([a-z]+)\}\}", lambda m: mini(m.group(1)), body)
         body = re.sub(r"\{\{years:([a-z/]+)\}\}", lambda m: years(m.group(1)), body)
         body = re.sub(r"\{\{shot:([a-z-]+)\}\}", lambda m: shot(root, m.group(1)), body)
         body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
