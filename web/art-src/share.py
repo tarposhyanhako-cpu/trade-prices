@@ -14,6 +14,7 @@ PAGES = {
     "price-monitor": ("Export and Import Price Monitor", "price", 876), "navigator": ("Go-to-Market Navigator", "tools", 900),
     "export-edge": ("Armenia’s Export Edge", "edge", 880), "productivity": ("Productivity Monitor", "output", 852),
     "dram": ("Dram Strength Monitor", "dram", 880),
+    "complexity-report": ("Armenia’s Economic Complexity Report 2026", "report", 890),
 }
 MARK = ('<svg viewBox="0 0 60 60" width="76" height="76"><path d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke="#fff" stroke-width="5.5"/>'
         '<path d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z" fill="#C79BF5"/></svg>')
