@@ -1,4 +1,4 @@
-## Quality check 2026-12-31 23:50 UTC: passed, the page is published
+## Quality check 2027-01-01 00:05 UTC: passed, the page is published
 
 15 passed, 1 warnings, 0 failed.
 
@@ -12,7 +12,7 @@
 | ✅ | incomplete_month | Recent month totals look normal. |
 | ✅ | weight | Share of value with a weight in 202610: exports 100%, imports 100%. |
 | ✅ | download | No download in this run (code change only). |
-| ✅ | fresh | Latest month 202610 is 2 months old (Armenia usually reports with a 2-4 month delay). |
+| ✅ | fresh | Latest month 202610 is 3 months old (Armenia usually reports with a 2-4 month delay). |
 | ✅ | names | 99.8% of products have an Armenian name. |
 | ✅ | n_products | Products: 5394 now, 5394 before. |
 | ✅ | latest | Data from 201601 to 202610 (before: 201601 to 202610). |
