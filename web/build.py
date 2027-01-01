@@ -478,6 +478,84 @@ def open_now(root, arg=""):
             f'{items}</div></section>')
 
 
+# ---------- events: the list on the Events page and a page for each ----------
+# A new event: an entry in web/events.json and a page web/pages/events/SLUG/index.html that holds the title, the description and
+# {{event:SLUG}}. The rest is made here. Nothing is invented: a speaker without a name is shown as "To be announced".
+# On the day after an event the next build moves it from "Upcoming events" to "Past events" by itself.
+EVENTS = sorted(json.load(open(os.path.join(WEB, "events.json"), encoding="utf-8")), key=lambda e: e["date"])
+# the date in Yerevan; BUILD_DATE=2027-05-04 shows how the page will look on another day
+TODAY = os.environ.get("BUILD_DATE") or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).date().isoformat()
+coming = lambda e: e["date"] >= TODAY
+
+
+def event_kind(e):
+    return e["type"] + ", " + " and ".join([e["city"]] * bool(e["city"]) + ["online"] * e["online"])
+
+
+def event_rows(root, evs):
+    return '<div class="evs">' + "".join(
+        f'<a class="do ev" href="{root}events/{e["slug"]}/">{art_tile(root, e["art"])}<div><p class="ev-d"><time datetime="{e["date"]}">{fmt_date(e["date"])}</time>'
+        f'<span>{E(event_kind(e))}</span></p><h3 class="do-h">{E(e["title"])}</h3><p class="do-d">{E(e["line"])}</p></div></a>' for e in evs) + "</div>"
+
+
+def events_list(root):
+    up, past = [e for e in EVENTS if coming(e)], [e for e in EVENTS if not coming(e)][::-1]
+    fig = '<figure class="fig" data-hl="hall"><div class="fig-stage"></div></figure>'
+    if up:
+        top = f'<div class="mv mv-h"><h2>Upcoming events</h2>{fig}</div>{event_rows(root, up)}'
+    else:
+        top = (f'<div class="mv"><h2>Upcoming events</h2><div><p class="mv-t">New dates will be announced on this page.</p></div>{fig}</div>')
+    out = f'<section class="sec paper" id="upcoming"><div class="in">{top}</div></section>\n'
+    if past:
+        out += f'<section class="sec" id="past"><div class="in"><div class="sh"><h2>Past events</h2></div>{event_rows(root, past)}</div></section>\n'
+    return out
+
+
+def event_page(root, slug):
+    """In the order think tanks use: title and picture, date and place, speakers, agenda, description, partners."""
+    e = next((e for e in EVENTS if e["slug"] == slug), None)
+    if not e:
+        fail(f"web/events.json has no event {slug}.")
+    day = datetime.date.fromisoformat(e["date"])
+    clock = lambda t: t.lstrip("0")
+    when = e["time"] or f'{clock(e["start"])}-{clock(e["end"])}, Yerevan time'
+    tba = "To be announced"
+    row = lambda a, b: f'<li><span class="ev-l">{a}</span><div>{b}</div></li>'
+    ppl = "".join(row(E(r), f'<p class="ev-n">{E(n or tba)}</p>') for r, n in e["speakers"])
+    age = "".join(row(f'<span class="nw">{E(t)}</span>', f'<h3>{E(what)}</h3>' + (f"<p>{E(who)}</p>" if who else "")) for t, what, who in e["agenda"])
+    by = {t["href"]: t for t in tools}
+    def link(m):
+        t = by.get(m.group(1)) or next(t for t in CFG["tools"] if t["href"] == m.group(1))
+        return f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' if t["href"] in by else E(t["label"])
+    about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z/]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
+    sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
+    ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote("Register: " + e["title"])}">Register your interest</a></p>' if coming(e) else "")
+    return (
+        f'<section class="ph ph-ev">\n  {art_band(root, e["art"])}\n  <div class="in">'
+        f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
+        f'<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
+        + sec(True, "when", "Date and place", f'<p class="big"><time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time></p><dl class="facts"><dt>Time</dt><dd>{E(when)}</dd>'
+              f'<dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>')
+        + sec(False, "speakers", "Speakers", f'<ul class="ev-r">{ppl}</ul>')
+        + sec(True, "agenda", "Agenda", f'<ol class="ev-r">{age}</ol>')
+        + sec(False, "about", "About the event", about)
+        + sec(True, "partners", "Partners", f'<p class="lede">Organised by {E(FULL)}. Partners will be announced here.</p>')
+        + open_now(root, "Facts for the debate|" + e["tools"]))
+
+
+def event_ld(e):
+    url = f"{SITE_URL}events/{e['slug']}/"
+    at = lambda t: f"{e['date']}T{t}:00+04:00" if t else e["date"]
+    here, web = {"@type": "Place", "name": e["city"], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressCountry": "AM"}}, {"@type": "VirtualLocation", "url": url}
+    d = {"@type": "Event", "@id": url + "#event", "name": e["title"], "description": e["line"], "url": url, "startDate": at(e["start"]),
+         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/{e['share']}.jpg", "inLanguage": "en",
+         "eventAttendanceMode": "https://schema.org/" + ("MixedEventAttendanceMode" if e["city"] and e["online"] else "OnlineEventAttendanceMode" if e["online"] else "OfflineEventAttendanceMode"),
+         "location": [here] * bool(e["city"]) + [web] * e["online"], "organizer": {"@id": SITE_URL + "#org"}}
+    if e["end"]:
+        d["endDate"] = at(e["end"])
+    return d
+
+
 # At the end of a tool or a dataset: the three others that its reader needs next.
 SEE_ALSO = {
     "trade/": ["tools/navigator/", "tools/edge/", "rates/"],
@@ -826,6 +904,7 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
          "productivity/": "productivity", "rates/": "dram"}
 
 SHARE.update({f"reports/{r['slug']}/": r["share"] for r in REPORTS})
+SHARE.update({f"events/{e['slug']}/": e["share"] for e in EVENTS})
 
 
 def share_tags(url):
@@ -862,6 +941,8 @@ def seo_head(here, title, desc, body):
         out.append(ld_script(org_ld(), {"@type": "Report", "@id": url + "#report", "name": r["title"], "description": desc, "datePublished": r["date"], "inLanguage": "en", "url": url,
                                         "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": f"{SITE_URL}reports/{r['slug']}.pdf"},
                                         "author": {"@id": SITE_URL + "#org"}, "publisher": {"@id": SITE_URL + "#org"}}))
+    elif here.startswith("events/") and here != "events/":
+        out.append(ld_script(org_ld(), event_ld(next(e for e in EVENTS if here == f"events/{e['slug']}/"))))
     elif here == "about/":
         out.append(ld_script(org_ld(), {"@type": "AboutPage", "url": url, "about": {"@id": SITE_URL + "#org"}}))
     return "".join(out)
@@ -909,6 +990,9 @@ for dirpath, _, files in os.walk(PAGES):
             body = body.replace("{{about_tools}}", about_tools(root))
         body = re.sub(r"\{\{#armenia\}\}(.*?)\{\{/armenia\}\}", (lambda m: m.group(1)) if ARM_ON else "", body, flags=re.S)
         body = re.sub(r"\{\{report:([a-z0-9-]+)\}\}", lambda m: report_page(root, m.group(1)), body)
+        body = re.sub(r"\{\{event:([a-z0-9-]+)\}\}", lambda m: event_page(root, m.group(1)), body)
+        if "{{events_list}}" in body:
+            body = body.replace("{{events_list}}", events_list(root))
         body = re.sub(r"\{\{art:([a-z0-9]+)\}\}", lambda m: art_band(root, m.group(1)), body)       # picture of the title band
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
@@ -1040,6 +1124,8 @@ if data_t:
         lines.append(f"- [Productivity Monitor, CSV download]({SITE_URL}productivity/productivity.csv)")
     lines.append("")
 lines += ["## Reports", "", *(f"- [{r['title']}]({report_url(r)}): {r['llms']} PDF: {SITE_URL}reports/{r['slug']}.pdf" for r in REPORTS), ""]
+if any(map(coming, EVENTS)):
+    lines += ["## Upcoming events", "", *(f"- [{e['title']}]({SITE_URL}events/{e['slug']}/): {fmt_date(e['date'])}, {event_kind(e)}. {e['line']}" for e in EVENTS if coming(e)), ""]
 if CFG.get("data_license"):
     lines += [f"Data licence: {CFG['data_license']}", ""]
 lines += ["## About", ""]

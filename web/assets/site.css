@@ -314,6 +314,22 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 @media (max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.cols2{grid-template-columns:minmax(0,1fr)}}
 
+/* events: the list (picture left, words right), and the rows of speakers and agenda on the page of an event */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3));gap:var(--g);align-items:center;padding:clamp(32px,3.4vw,48px) 0;border-top:1px solid var(--rule)}
+.ev:last-child{padding-bottom:0}#past .ev:first-child{padding-top:0;border-top:0}
+.ev .pic{margin:0}.ev p{margin:0}.ev>div{max-width:740px}
+.ev-d{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:20px;line-height:1.4}.ev-d time{font-weight:650}
+.ev .do-h{margin-top:12px}.ev .do-d{margin-top:12px;font-size:var(--lead);line-height:1.5}
+.ph-ev h1{font-size:clamp(34px,1.5rem + 1.7vw,50px);line-height:1.1}   /* the titles of events are long */
+.ev-r{list-style:none;margin:0;padding:0}
+.ev-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px var(--g);padding:18px 0;border-top:1px solid var(--rule)}
+.ev-r li:first-child{padding-top:0;border-top:0}.ev-r li:last-child{padding-bottom:0}
+.ev-l{font-weight:650}
+.ev-r h3{font-size:24px;line-height:1.25}.ev-r h3+p{margin-top:6px}
+#when .big{margin-bottom:0}
+@media (max-width:860px){.ev{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:620px){.ev-r li{grid-template-columns:minmax(0,1fr)}}
+
 /* long text, tables, legal pages */
 .prose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3));column-gap:var(--g);align-items:first baseline}   /* a heading left, its text in the two columns next to it */
 .prose>*{grid-column:2;margin:0;max-width:760px}
@@ -365,7 +381,7 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
   .in{max-width:none;padding-left:0;padding-right:0}
   .ph,.hero{display:block;min-height:0;padding:0}.ph>.in,.hero>.in{padding-top:0;padding-bottom:0}.ph :is(h1,.intro,.ph-lead),.hero :is(h1,p){max-width:none}
   .sec{padding:9mm 0 0}.sec.next{display:none}
-  .two,.xp,.row{display:block!important}
+  .two,.xp,.row{display:block!important}.ev,.ev-r li{break-inside:avoid}
   .two>.sh,.xp-l{margin-bottom:5mm}
   h1,h2,h3,h4,.sh,.sh p,.sub,.key,dt,thead{break-after:avoid}
   h1,h2,h3,h4,p,li,tr,figure,img,svg,.pic{break-inside:avoid}
