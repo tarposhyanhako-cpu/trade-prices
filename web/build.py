@@ -506,13 +506,24 @@ def years(href):
     return f', <span class="nw">{str(d["first"])[:4]}-{str(d["last"])[:4]}</span>' if d else ""
 
 
-def open_data(root, href):
-    """Data page: the buttons of a dataset, its page and its Excel file (left out when there is no file)."""
+def facts(root, href):
+    """Data page: what a dataset covers, where it comes from and its files. All from the checked data."""
     t = next(t for t in CFG["tools"] if t["href"] == href)
-    f, name = {"productivity/": ("productivity.xlsx", "productica-productivity.xlsx"), "rates/": ("data/rates.xlsx", "productica-dram-rates.xlsx")}[href]
-    vh = f'<span class="vh">: {E(t["label"])}</span>'
-    xl = f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">Excel{vh}</a>' if any(os.path.exists(os.path.join(d, href, f)) for d in (SITE, DATA)) else ""
-    return f'<p class="acts"><a class="zb" href="{tool_url(root, t)}">Open the data{vh}</a>{xl}</p>'
+    rows, files = [], []
+    if href == "productivity/" and PF:
+        rows = [("Covers", f"Armenia and {PF['countries'] - 1} other countries, {PF['first']} to {PF['last']}"),
+                ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
+        files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx")]
+    elif href == "rates/" and RT:
+        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}, about one day a week"),
+                ("Sources", "Copies of rate.am in the Internet Archive and the Central Bank of Armenia")]
+        files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx")]
+    files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
+    dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
+    keep = lambda v: re.sub(r"\d{4} to \d{4}", r'<span class="nw">\g<0></span>', E(v))   # a range of years stays on one line
+    dd = "".join(f"<dt>{k}</dt><dd>{keep(v)}</dd>" for k, v in rows)
+    return (f'<dl class="facts">{dd}</dl>' if dd else "") + (
+        f'<p class="acts"><a class="zb" href="{tool_url(root, t)}">Open the data<span class="vh">: {E(t["label"])}</span></a>{dl}</p>')
 
 
 def hl_js(root, body):
@@ -899,7 +910,7 @@ for dirpath, _, files in os.walk(PAGES):
         body = re.sub(r"\{\{art:([a-z0-9]+)\}\}", lambda m: art_band(root, m.group(1)), body)       # picture of the title band
         body = re.sub(r"\{\{tile:([a-z0-9]+)\}\}", lambda m: art_tile(root, m.group(1)), body)      # the same object, cut for a card
         body = re.sub(r"\{\{who:([a-z]+)\}\}", lambda m: who_pic(root, m.group(1)), body)
-        body = re.sub(r"\{\{open:([a-z/]+)\}\}", lambda m: open_data(root, m.group(1)), body)
+        body = re.sub(r"\{\{facts:([a-z/]+)\}\}", lambda m: facts(root, m.group(1)), body)
         body = re.sub(r"\{\{years:([a-z/]+)\}\}", lambda m: years(m.group(1)), body)
         body = re.sub(r"\{\{shot:([a-z-]+)\}\}", lambda m: shot(root, m.group(1)), body)
         body = re.sub(r"\{\{see_also:([^}]*)\}\}", lambda m: see_also(root, m.group(1), paper=False), body)
@@ -1039,7 +1050,7 @@ open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write("\n".join(line
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
 if not ARM_ON:
     shutil.rmtree(os.path.join(SITE, "assets", "armenia"), ignore_errors=True)
-    for f in ("share/armenia.jpg",):
+    for f in ("tools/armenia.webp", "tools/armenia-1080.webp", "share/armenia.jpg"):
         if os.path.exists(os.path.join(SITE, "assets", f)):
             os.remove(os.path.join(SITE, "assets", f))
 

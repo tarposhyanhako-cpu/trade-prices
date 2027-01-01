@@ -270,12 +270,6 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .shot:is(:hover,:focus-visible),a:is(:hover,:focus-visible)>.shot{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),0 14px 30px rgba(22,22,22,.14);transform:translateY(-4px)}
 .shot:is(:hover,:focus-visible)::after,a:is(:hover,:focus-visible)>.shot::after{opacity:.62}
 .shot:is(:hover,:focus-visible) .shot-go,a:is(:hover,:focus-visible)>.shot .shot-go{opacity:1;transform:translate(-50%,-50%)}
-/* datasets, three on a line (two on a tablet, one on a phone); a fourth starts the next line, so any number of them fits */
-.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 var(--g);margin-bottom:-56px}
-.unit{display:grid;grid-template-rows:subgrid;grid-row:span 4;padding-bottom:56px}   /* a name on two lines does not push the texts out of line */
-.unit .shot{margin-bottom:22px}.unit .pic{display:block;height:100%;margin:0;border-radius:0}
-.unit h3{font-size:28px}.unit h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--violet-l);text-decoration-thickness:2px;text-underline-offset:.16em;transition:text-decoration-color var(--t2) var(--ease)}.unit h3 a:hover{text-decoration-color:var(--violet)}
-.unit p:not(.acts){margin:12px 0 0}.unit .acts{margin-top:22px}
 .row{display:grid;grid-template-columns:minmax(0,calc((200% - var(--g))/3)) minmax(0,1fr);gap:var(--g);align-items:center;padding:56px 0;border-top:1px solid var(--rule)}
 .row:first-of-type{padding-top:0;border-top:0}.row:last-of-type{padding-bottom:0}
 .row :is(h2,h3){font-size:clamp(28px,2.5vw,36px)}
