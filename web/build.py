@@ -501,9 +501,9 @@ def closing(root):
 
 
 def years(href):
-    """", 1990–2025" after a dataset's name, read from the data so that it never goes out of date."""
+    """", 1990-2025" after a dataset's name, read from the data so that it never goes out of date."""
     d = PF if href == "productivity/" else RT
-    return f', <span class="nw">{str(d["first"])[:4]}&ndash;{str(d["last"])[:4]}</span>' if d else ""
+    return f', <span class="nw">{str(d["first"])[:4]}-{str(d["last"])[:4]}</span>' if d else ""
 
 
 def facts(root, href):

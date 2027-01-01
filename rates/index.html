@@ -62,11 +62,11 @@ const MH=['հունվար','փետրվար','մարտ','ապրիլ','մայիս'
 const ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const T={
 hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյալներ'],
- dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}–${b}`,
+ dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${b}`,
  stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ ամիսների, 2009 թվականից։',
  metaL:(a,b)=>`Վերջին օրը, որի համար տվյալներ կան՝ ${b}։ Թարմացվել է ${a}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
- cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}–${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
+ cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
  about:'Որտեղից են վերցված փոխարժեքները',intro:(n,c)=>`<p>rate.am կայքը ամեն օր ցույց է տալիս, թե ինչ գնով են բանկերն ու փոխանակման կետերը գնում և վաճառում արտարժույթը։ Կայքը նախորդ օրերի փոխարժեքները չի պահում։ Ինտերնետ արխիվը 2009 թվականից պահպանել է կայքի էջերի պատճենները։ Մենք կարդացել ենք ${c} պատճեն և ստացել ենք ${n} օրվա փոխարժեքներ։</p>
  <p><b>Պատճենները ամեն օրվա համար չեն։</b> Միջինում շաբաթական մեկ պատճեն ենք վերցնում բանկերի և մեկ պատճեն՝ փոխանակման կետերի համար։ Ամսվա թիվը այդ ամսվա՝ պատճեն ունեցող օրերի միջինն է։ Օրերի թիվը նշված է ամեն ամսվա կողքին։ Առանց պատճենի ամիսները դատարկ են։ Մենք դրանք չենք լրացնում։</p>`,
  tEx:'Առքի և վաճառքի փոխարժեքներ',cur:'Արժույթ',ser:'Ում մոտ',
@@ -88,18 +88,18 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  <ul class="wl"><li>Աղբյուրը rate.am կայքի էջերն են, որոնք պահպանել է Ինտերնետ արխիվը (web.archive.org)։ Կայքը երկու անգամ փոխել է իր տեսքը (2012 և 2024), ուստի պատճենները կարդում ենք երեք տարբեր ձևով։</li>
  <li>Մեկ օրվա փոխարժեքը՝ բոլոր կազմակերպությունների առքի և վաճառքի փոխարժեքների մեդիանն է (առնվազն 3 կազմակերպություն)։ Չենք հաշվում այն փոխարժեքը, որը տվյալ օրվա մեդիանից տարբերվում է ավելի քան 10%-ով (հին կամ սխալ մուտքագրված փոխարժեք), և այն, որի վաճառքը ցածր է առքից։</li>
  <li>Ամսվա թիվը՝ այդ ամսվա պատճեն ունեցող օրերի միջինն է։ ԿԲ պաշտոնական փոխարժեքը՝ նույն օրերի միջինը, որպեսզի համեմատությունը ճիշտ լինի։</li>
- <li>Բանկեր, կանխիկ՝ 2011-ից։ Բանկեր, անկանխիկ՝ 2009-ից։ Փոխանակման կետեր, կանխիկ՝ 2011-ից (2024-ից rate.am-ը այս փոխարժեքն անվանում է «ֆիզիկական անձանց համար»)։ 2009–2014 թթ. այն պատճենները, որոնցում նշված չէ՝ կանխիկ է, թե անկանխիկ, չենք ներառել։ Քարտային և իրավաբանական անձանց փոխարժեքները նույնպես չենք ներառել։</li>
+ <li>Բանկեր, կանխիկ՝ 2011-ից։ Բանկեր, անկանխիկ՝ 2009-ից։ Փոխանակման կետեր, կանխիկ՝ 2011-ից (2024-ից rate.am-ը այս փոխարժեքն անվանում է «ֆիզիկական անձանց համար»)։ 2009-2014 թթ. այն պատճենները, որոնցում նշված չէ՝ կանխիկ է, թե անկանխիկ, չենք ներառել։ Քարտային և իրավաբանական անձանց փոխարժեքները նույնպես չենք ներառել։</li>
  <li>Ամեն շաբաթ նոր պատճենները ավելանում են ինքնաշխատ, իսկ հրապարակումից առաջ ստուգվում են։</li></ul>
  <h2>Աղբյուրներ</h2>
  <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, բանկերի և փոխանակման կետերի փոխարժեքների էջեր՝ <a href="https://web.archive.org/">Ինտերնետ արխիվի</a> պատճենները։</li><li>ՀՀ կենտրոնական բանկ, <a href="https://api.cba.am/exchangerates.asmx">արտարժույթների պաշտոնական փոխարժեքներ</a>։</li></ul>
  <h2>Ինչպես հղում անել</h2>`,
  dec:',',grp:' ',mon:(y,m)=>`${MH[m-1]} ${y}`},
 en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
- dtitle:(a,b)=>`Dram Strength Monitor, ${a}–${b}`,
+ dtitle:(a,b)=>`Dram Strength Monitor, ${a}-${b}`,
  stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, month by month since 2009.',
  metaL:(a,b)=>`The latest day with data is ${b}. Updated on ${a}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
- cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}–${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
+ cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}-${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
  about:'Where the rates come from',intro:(n,c)=>`<p>Every day rate.am shows the rates at which banks and exchange points buy and sell foreign currency. The site does not keep past rates. The Internet Archive has saved copies of its pages since 2009. We read ${c} of these copies and got the rates of ${n} days.</p>
  <p><b>The copies do not cover every day.</b> We take about one copy a week for banks and one for exchange points. A month’s figure is the average of the days of that month that have a copy, and the number of days is shown with every month. Months without a copy are left empty. We do not fill them in.</p>`,
  tEx:'Buy and sell rates',cur:'Currency',ser:'Where',
@@ -121,7 +121,7 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  <ul class="wl"><li>The source is rate.am’s pages as saved by the Internet Archive (web.archive.org). The site changed its design twice (2012 and 2024), so the copies are read in three ways.</li>
  <li>The rate of one day is the median of all organisations’ buy and sell rates (at least 3 organisations). A rate more than 10% away from that day’s median (an old or mistyped rate) and a sell rate below the buy rate are left out.</li>
  <li>A month’s figure is the average of the days of that month that have a copy. The Central Bank official rate is the average of the same days, so the two compare like with like.</li>
- <li>Banks, cash: from 2011. Banks, non-cash: from 2009. Exchange points, cash: from 2011 (from 2024 rate.am calls this the rate for individuals). Copies from 2009–2014 that do not say whether the rates are cash or non-cash are left out, as are card rates and exchange point rates for companies.</li>
+ <li>Banks, cash: from 2011. Banks, non-cash: from 2009. Exchange points, cash: from 2011 (from 2024 rate.am calls this the rate for individuals). Copies from 2009-2014 that do not say whether the rates are cash or non-cash are left out, as are card rates and exchange point rates for companies.</li>
  <li>New copies are added automatically every week and checked before they are published.</li></ul>
  <h2>Sources</h2>
  <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, bank and exchange point rate pages, copies saved by the <a href="https://web.archive.org/">Internet Archive</a>.</li><li>Central Bank of Armenia, <a href="https://api.cba.am/exchangerates.asmx">official exchange rates</a>.</li></ul>
@@ -129,7 +129,7 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  dec:'.',grp:',',mon:(y,m)=>`${ME[m-1]} ${y}`}};
 let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,C='USD',S='bank_cash',ALL=false,CITE='';
 const $=id=>document.getElementById(id),t=k=>T[L][k];
-const fmt=(v,d=2)=>{if(v==null||!isFinite(v))return '–';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'−':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
+const fmt=(v,d=2)=>{if(v==null||!isFinite(v))return '-';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'-':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
 const mon=s=>t('mon')(+s.slice(0,4),+s.slice(5,7));
 const day=s=>L==='en'?`${+s.slice(8,10)}\u00a0${ME[+s.slice(5,7)-1]}\u00a0${s.slice(0,4)}`:`${s.slice(8,10)}.${s.slice(5,7)}.${s.slice(0,4)}`;
 // a month or a day inside a sentence (Armenian puts the case ending on the month)
@@ -237,7 +237,7 @@ function latest(){
 // The text goes to the clipboard; where a browser refuses, it is marked on the page, ready to copy.
 const copy=x=>navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject();
 const mark=id=>{const r=document.createRange(),s=getSelection();r.selectNodeContents($(typeof id==='string'?id:'citeT'));s.removeAllRanges();s.addRange(r)};
-const keep=x=>x.replace(/\d{4}–\d{4}|CC BY 4\.0/g,'<span class="nw">$&</span>');   // a range of years and the name of the licence stay on one line
+const keep=x=>x.replace(/\d{4}-\d{4}|CC BY 4\.0/g,'<span class="nw">$&</span>');   // a range of years and the name of the licence stay on one line
 const cite=x=>{$('citeT').innerHTML=keep(x)};
 const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},2200)};
 const back=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true})};   // the buttons are drawn anew: the pressed one keeps the focus

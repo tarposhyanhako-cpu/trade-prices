@@ -63,7 +63,7 @@ WORDS = "zero one two three four five six seven eight nine ten eleven twelve".sp
 word = lambda n: WORDS[n] if n < len(WORDS) else str(n)
 
 mio = lambda v: f"{v / 1e6:,.1f}"                                                        # $ million, one decimal in every row
-sg = lambda v, d: f"{v:+.{d}f}".replace("-", "−")                                       # +0.14, −0.72
+sg = lambda v, d: f"{v:+.{d}f}"                                      # +0.14, -0.72
 pct = lambda v: sg(v * 100, 1 if abs(v) < .005 else 0) + "%"
 
 # ---------- the chart: complexity across, world demand upwards; the upper right corner is where an edge can be ----------
@@ -153,7 +153,7 @@ def table(ds, caption, last=False):
 data = [[d["name"], mio(d["v"]), pct(d["y"]), sg(d["x"], 2), d["n"]] for d in P]
 total = sum(d["v"] for d in edge) / 1e6
 page = f'''<!-- title: Armenia’s Export Edge
-description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica’s calculation from UN Comtrade data, 2022–2024.
+description: The products Armenia makes that are complex, in growing world demand and made by few countries. Productica’s calculation from UN Comtrade data, 2022-2024.
 css: tool -->
 <section class="ph ph-tool">
   {{{{art:edge}}}}
@@ -217,7 +217,7 @@ css: tool -->
     <p>Countries with total exports under $1 billion are left out of the complexity calculation.</p>
     <dl class="facts ed-facts">
       <dt>Source</dt><dd><a href="https://comtrade.un.org/en">UN Comtrade</a>, annual trade by product (HS) of all reporting countries, {S["years"][0]} to {S["years"][-1]}, as reported by exporters</dd>
-      <dt>How to cite</dt><dd id="edcite">Productica (2026). Armenia&rsquo;s Export Edge, {S["years"][0]}&ndash;{S["years"][-1]}. https://productica.org/tools/edge/</dd>
+      <dt>How to cite</dt><dd id="edcite">Productica (2026). Armenia&rsquo;s Export Edge, {S["years"][0]}-{S["years"][-1]}. https://productica.org/tools/edge/</dd>
     </dl>
     <p class="acts"><button type="button" class="zb zb-2" id="edc2">Copy the citation</button></p>
     </div>

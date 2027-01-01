@@ -4,9 +4,10 @@ Productica, Institute for Competitiveness and Productivity, productica.org. Data
 FILES
 ranks.csv          Score and rank in the Economic Complexity Index, 146 countries, 1996 to 2024 (1992 product classification)
 rank_periods.csv   Median rank of each country in five periods, its rank in 2024 and the change (Table 1)
-armenia_goods.csv  Armenia by year: number of goods with strong exports, complex goods of its own and also imported (Figure 2), exports in million US dollars
+armenia_goods.csv  Armenia by year: number of goods with strong exports, complex goods of its own and also imported (Figure 3), exports in million US dollars
 rank_tests.csv     Armenia's rank after goods that are also imported are removed, 2021 to 2024
-facts.json         Every number quoted in the report
+facts.json         Numbers quoted in the report, with the ranks of 1992 to 1995, the largest falls (Figure 2),
+                   the goods of 1997 (Table 2) and the early estimate for 2025
 fetch.py           Downloads the raw data from the Growth Lab's public interface
 build.py           Makes all the files above from the raw data (the customs figures come from UN Comtrade files kept by Productica)
 
@@ -16,7 +17,11 @@ Complex good     Product Complexity Index above 0, the average of all goods in t
 Strong exporter  Revealed comparative advantage of 1 or more
 Also imported    Imports of the good are worth at least half of the exports of it
 
+Early estimate   The method applied to exports that countries already reported to UN Comtrade for 2025, with product
+                 scores of 2024, among the 105 countries of the ranking that reported both 2024 and 2025
+
 LIMITS
+Ranks before 1996 come from an older classification (SITC) and rest on recorded exports of $12 to $86 million.
 Past ranks change whenever the Growth Lab revises its method, as it did in 2026.
 The re-ranking follows the published score closely (correlation 0.99) without copying it.
 Tests with customs records add Armenia's own import records for Armenia only, not for other countries.
