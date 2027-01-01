@@ -6,11 +6,11 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, "..", "assets", "")
-# name of the file: (title, band picture, where the middle of the thing stands, 0 to 1200)
+# name of the file: (title, band picture, where the middle of the thing stands, 0 to 1200[, size of the picture if the thing is too wide])
 PAGES = {
     "tools": ("Tools", "tools", 880), "reports": ("Reports", "report", 860), "data": ("Data", "data", 850),
     "events": ("Events", "events", 850), "podcasts": ("Podcasts", "podcast", 880), "blog": ("Blog", "blog", 880),
-    "about": ("About Productica", "about", 890), "careers": ("Careers", "careers", 880), "support": ("Support Our Work", "support", 842),
+    "about": ("About Productica", "about", 890), "careers": ("Careers", "careers", 880), "support": ("Support Our Work", "support", 826, .80),
     "price-monitor": ("Export and Import Price Monitor", "price", 876), "navigator": ("Go-to-Market Navigator", "tools", 900),
     "export-edge": ("Armenia’s Export Edge", "edge", 880), "productivity": ("Productivity Monitor", "output", 852),
     "dram": ("Dram Strength Monitor", "dram", 880),
@@ -32,10 +32,10 @@ with sync_playwright() as p:
     tmp = os.path.join(HERE, "out", "_share.html")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     for name in sys.argv[1:] or PAGES:
-        title, art, mid = PAGES[name]
+        title, art, mid, *size = PAGES[name]; k = size[0] if size else 1
         # in every band the thing stands 17% of the width right of the middle: .67 x 2160 = 1447
         open(tmp, "w", encoding="utf-8").write(
-            f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><img src="file://{A}art/{art}-band-2880.webp" style="left:{mid - 1447}px"><div class="f"></div>'
+            f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><img src="file://{A}art/{art}-band-2880.webp" style="left:{mid - 1447 * k:.0f}px;width:{2160 * k:.0f}px;height:{630 * k:.0f}px;top:{315 * (1 - k):.0f}px"><div class="f"></div>'
             f'<div class="l">{MARK}Productica</div><h1>{title}</h1>')
         g.goto("file://" + os.path.abspath(tmp)); g.evaluate("document.fonts.ready"); g.wait_for_timeout(150)
         im = Image.open(io.BytesIO(g.screenshot())).convert("RGB")
