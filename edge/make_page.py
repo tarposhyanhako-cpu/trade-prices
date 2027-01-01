@@ -14,11 +14,12 @@ DIR = os.path.join(os.path.dirname(HERE), "web", "pages", "tools", "edge")
 PAGE, CSV = os.path.join(DIR, "index.html"), os.path.join(DIR, "armenia-export-edge.csv")
 SUM = os.path.join(HERE, "summary.json")
 COLS = ["hs6", "name", "arm_export", "arm_rank", "arm_share", "rca", "n_rca", "pci", "demand_growth", "arm_import",
-        "strong", "complex", "growing", "few_rivals", "own_product", "material", "edge"]
+        "strong", "complex", "growing", "few_rivals", "own_product", "material", "edge", "source"]
+SOURCE = "UN Comtrade yearly data 2022-2024; calculated by Productica"   # in every row of the download: change the years with new data
 if len(sys.argv) > 1:
     new = list(csv.DictReader(open(os.path.join(sys.argv[1], "armenia_products.csv"), encoding="utf-8")))
     with open(CSV, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, COLS, extrasaction="ignore"); w.writeheader(); w.writerows(new)
+        w = csv.DictWriter(f, COLS, extrasaction="ignore"); w.writeheader(); w.writerows({**r, "source": SOURCE} for r in new)
     s = json.load(open(os.path.join(sys.argv[1], "summary.json")))
     json.dump({k: s[k] for k in ("years", "n_countries_pci", "n_balanced_importers")}, open(SUM, "w"), indent=1)
 S = json.load(open(SUM))

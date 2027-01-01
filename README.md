@@ -13,6 +13,7 @@ Everything runs in **R**:
 | `R/fetch_compare.R` | Downloads yearly trade of all reporting countries for the products Armenia trades (last 5 complete years, partners: World + Armenia's 20 main partners) into `data/compare/`. Stops at the free daily limit and continues the next day. |
 | `R/build.R` | Prepares the page data in `site/data/` (one file per product) and the Excel/CSV downloads. The page computes prices with the user's filters. |
 | `R/check.R` | Quality checks on the new build before it is published (see below). |
+| `R/data_date.R` | Keeps the day a dataset last changed (`data/qc/data_date.json`, `data/productivity/data_date.json`). The pages, citations and sitemap show that day, not the day of the build. |
 
 Packages: `httr2`, `jsonlite`, `data.table`, `openxlsx`, `R.utils`.
 

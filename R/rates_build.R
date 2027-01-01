@@ -78,7 +78,14 @@ add("cba", !nrow(far), if (!nrow(cmp)) "No CBA rates yet: the page shows the mar
 cba_cov <- if (nrow(m)) mean(!is.na(m$cba)) else 0
 add("cba_cover", cba_cov >= 0.9, sprintf("%.0f%% of months have the CBA rate on all their days.", 100 * cba_cov), warn = TRUE)
 last <- max(d$day)
-add("fresh", as.numeric(Sys.Date() - as.Date(last)) <= 45, sprintf("Latest day with rates: %s.", format(last)), warn = TRUE)
+ends <- d[, .(last = max(day)), by = series]   # each series by itself: one that stops must not hide behind the others
+late <- ends[as.numeric(Sys.Date() - as.Date(last)) > 45]
+add("fresh", !nrow(late), sprintf("Latest day with rates: %s.%s", paste(ends[, sprintf("%s %s", series, format(last))], collapse = ", "),
+    if (nrow(late)) sprintf(" Older than 45 days: %s.", paste(late$series, collapse = ", ")) else ""), warn = TRUE)
+# the day the newest copies were read: the pages show it instead of the day of the build
+snap <- fread(file.path("data", "rates", "archive", "snapshots.csv"), colClasses = list(character = c("ts", "read_at")))
+updated <- substr(max(snap[status == "ok", read_at]), 1, 10)
+RATE_SRC <- "rate.am, copies in the Internet Archive; column cba: Central Bank of Armenia"
 jump <- m[, .(month, series, currency, ch = (buy / shift(buy) - 1)), by = .(series, currency)][abs(ch) > 0.25]
 add("jumps", !nrow(jump), sprintf("%d months where the buy rate moved more than 25%% from the month before%s.", nrow(jump),
     if (nrow(jump)) paste0(" (", paste(head(jump[, paste(series, currency, month)], 8), collapse = ", "), ")") else ""), warn = TRUE)
@@ -97,8 +104,8 @@ if (!ok) { message(paste(readLines(REPORT), collapse = "\n")); quit(status = 1) 
 unlink(PUB, recursive = TRUE); dir.create(PUB, recursive = TRUE)
 r2 <- function(x) round(x, 4)
 fwrite(m[, .(month, series, currency, days, organisations = orgs, buy = r2(buy), sell = r2(sell), spread = r2(spread),
-             spread_pct = round(spread_pct, 3), cba = r2(cba))], file.path(PUB, "months.csv"))
-fwrite(d[, .(day, series, currency, organisations = orgs, buy, sell, best_buy, best_sell, cba = r2(cba))], file.path(PUB, "days.csv"))
+             spread_pct = round(spread_pct, 3), cba = r2(cba), source = RATE_SRC)], file.path(PUB, "months.csv"))
+fwrite(d[, .(day, series, currency, organisations = orgs, buy, sell, best_buy, best_sell, cba = r2(cba), source = RATE_SRC)], file.path(PUB, "days.csv"))
 
 # English names for the English page: the newest name the organisation has on rate.am's English pages
 # (a name without Armenian or Russian letters); otherwise its Armenian or Russian name written in Latin letters.
@@ -140,7 +147,7 @@ latest <- lapply(SERIES, function(s) {
 })
 names(latest) <- SERIES
 
-out <- list(built = format(Sys.Date()), first = format(min(d$day)), last = format(last), days = nd, copies = n_copies,
+out <- list(built = format(Sys.Date()), updated = updated, first = format(min(d$day)), last = format(last), days = nd, copies = n_copies,
             cur = CUR, series = SERIES, cba = any(!is.na(m$cba)),
             m = lapply(split(m, paste(m$series, m$currency, sep = "|")),
                        function(x) lapply(seq_len(nrow(x)), function(i) list(x$month[i], round(x$buy[i], 3), round(x$sell[i], 3),
@@ -176,7 +183,7 @@ lt <- rbindlist(lapply(SERIES, function(s) { ld <- max(d[series == s]$day); a[se
 addWorksheet(wb, "Latest day"); writeData(wb, "Latest day", lt, headerStyle = hs); freezePane(wb, "Latest day", firstRow = TRUE); setColWidths(wb, "Latest day", 1:6, "auto")
 source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(PUB, "rates.xlsx"), stamp = format(last))
 
-writeLines(toJSON(list(built = format(Sys.Date()), first = format(min(d$day)), last = format(last), days = nd), auto_unbox = TRUE), file.path(PUB, "meta.json"))
+writeLines(toJSON(list(built = format(Sys.Date()), updated = updated, first = format(min(d$day)), last = format(last), days = nd), auto_unbox = TRUE), file.path(PUB, "meta.json"))
 
 # ---------- page ----------
 site <- file.path("site", "rates")

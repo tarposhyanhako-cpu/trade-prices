@@ -10,7 +10,8 @@ on:
         default: "0"
 
 permissions:
-  contents: write
+  contents: write   # saves new data to the repository
+  issues: write     # opens an issue when a list of copies fails or a series stops
 
 concurrency:
   group: rates-archive
@@ -39,6 +40,22 @@ jobs:
       - name: Official Central Bank rates for the same days
         continue-on-error: true   # the market rates are saved even if the Central Bank service does not answer
         run: Rscript R/rates_cba.R
+      - name: Tell the owner (GitHub issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create rates-data --color 1d76db --description "Dram rates from the Internet Archive" --force
+          n=$(gh issue list --state open --label rates-data --json number -q '.[0].number')
+          f=data/rates/archive/warnings.txt
+          if [ "${{ job.status }}" != "success" ] || [ -s "$f" ]; then
+            { [ "${{ job.status }}" != "success" ] && echo "The run stopped with an error."; [ -s "$f" ] && sed 's/^/- /' "$f"; echo; echo "The Dram Strength Monitor keeps the rates it has. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+            if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+            else gh issue create --title "Dram rates: new copies are missing" --label rates-data -F body.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -c "All lists of copies were read and every series is up to date on $(date -u +%Y-%m-%d)."
+          fi
+          rm -f body.md
       - name: Save data
         if: always()
         run: |

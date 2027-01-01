@@ -304,6 +304,7 @@ FIXED = {   # no download route: kept as they are, and the report shows how old 
 # ---------------------------------------------------------------- checks
 
 NEGATIVE_OK = {"wgi_political_stability", "wgi_regulatory_quality"}
+LOWER = {"gov_education_exp_pct": 1}   # no state spends less than 1% of its budget on education: such a value is a mistake in the source
 UPPER = {"aipi_": 1, "gender_gap_index": 1, "aei_usage_tier": 4, "wgi_": 2.6}
 
 
@@ -423,6 +424,12 @@ def main(only):
         new["year"] = new["year"].astype(int)
         known = old_values.dropna(subset=["year"]).astype({"year": int})
         accepted |= repaired(new, known)
+        for var, low in LOWER.items():   # wrong on either side: never taken over and never kept
+            bad = new[(new["var"] == var) & (new["value"] < low)]
+            report += [f"- ⚠️ {var}: {r.iso3} {tidy(r.value):g} ({r.year}) from the source left out, below {low}" for r in bad.itertuples()]
+            new = new.drop(bad.index)
+            values = values[~((values["var"] == var) & (values["value"] < low))]
+            known = known[~((known["var"] == var) & (known["value"] < low))]
         shares = held_together(new, known, accepted)
         for var in sorted(new["var"].unique()):
             if var not in set(variables["id"]):
@@ -470,8 +477,8 @@ def main(only):
     values["value"] = values["value"].map(repr)
     values.to_csv(os.path.join(DATA, "values.csv"), index=False, lineterminator="\n")
     variables.to_csv(os.path.join(DATA, "variables.csv"), index=False, lineterminator="\n")
-    head = (f"## Go-to-Market Navigator data, {TODAY}: " + ("all checks passed" if not problems else f"{len(problems)} problem(s)")
-            + (f", {len(held)} single values held for review" if held else "") + INTRO)
+    head = (f"## Go-to-Market Navigator data, {TODAY}: " + ("every variable passed its checks" if not problems else f"{len(problems)} problem(s)")
+            + (f", {len(held)} single values still need a review by hand" if held else "") + INTRO)
     open(os.path.join(DATA, "report.md"), "w", encoding="utf-8").write(head + "\n".join(report) + "\n")
     json.dump({"date": str(TODAY), "ok": not problems, "problems": problems, "held": len(held)}, open(os.path.join(DATA, "status.json"), "w"), indent=1)
     print(open(os.path.join(DATA, "report.md"), encoding="utf-8").read())

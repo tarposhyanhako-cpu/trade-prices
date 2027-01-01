@@ -56,6 +56,13 @@ def parts_of_gdp():
     return out
 
 
+def other_table(k):
+    """Armstat publishes two sets of yearly growth rates and does not say which one is final: say so, with the widest gap of the last three years."""
+    a, b = AC[k + "_year"], AA[k]
+    y = max((y for y in list(b.v)[-3:] if a[y] is not None and b[y] is not None), key=lambda y: abs(a[y] - b[y]))
+    return f" Years come from Armstat\u2019s list of indicators; its database gives {n(b[y] - 100)}% for {y}, not {n(a[y] - 100)}%."
+
+
 def indicators():
     """id, theme, name, unit, decimals, what it means, {"A","Q","M": published series}, worked out by Productica: which frequencies."""
     X, M = CM["x"], CM["m"]
@@ -70,7 +77,7 @@ def indicators():
         ("gdp_g", "growth", "GDP growth", YOY, 1, "Change in the volume of everything produced in the country, after taking out price changes.", {"A": d.GROWTH, "Q": AQ["gdp_g"].pct()}, ""),
         ("gdp_qoq", "growth", "Growth on the quarter before", "% on the quarter before", 1, "Change in the volume of GDP from one quarter to the next, without seasonal swings.", {"Q": qoq}, "Q"),
         ("gdp_level", "growth", "GDP level", "2015 = 100", 1, "Volume of GDP by quarter, without seasonal swings.", {"Q": AQ["gdp_sa"]}, ""),
-        ("gdp_amd", "growth", "GDP in drams", "billion drams", 1, "Value of everything produced in the country, at the prices of the time.", {"A": bn(AC["gdp_amd_year"]), "Q": bn(AQ["gdp_amd"])}, ""),
+        ("gdp_amd", "growth", "GDP in drams", "billion drams", 1, f"Value of everything produced in the country, at the prices of the time. The year is the sum of its quarters; Armstat\u2019s yearly table gives {n(AA['gdp_amd']['2024'] / 1000)} for 2024.", {"A": bn(AC["gdp_amd_year"]), "Q": bn(AQ["gdp_amd"])}, ""),
         ("gdp_usd", "growth", "GDP in US dollars", USDB, 1, "The same value turned into dollars at the average rate of the year.", y("gdp_usd"), ""),
         ("gdp_pc", "growth", "GDP per person", "US dollars", 0, "GDP in dollars divided by the number of people.", y("gdp_pc"), ""),
         ("pop", "growth", "Population", "million people", 3, "People living in Armenia, as used by the IMF.", y("pop"), ""),
@@ -81,9 +88,9 @@ def indicators():
         ("imp_g", "growth", "Imports of goods and services", YOY, 1, "Volume of what is bought abroad.", {"A": AA["imp_g"].pct(), "Q": AQ["imp_g"].pct()}, ""),
         ("eai", "activity", "Economic activity", YOY, 1, "Armstat\u2019s monthly measure of output in the main sectors. It comes out before GDP.", {"M": AM["eai"].pct()}, ""),
         ("indp", "activity", "Industrial output", YOY, 1, "Volume of output of mines, factories, and energy and water companies.", {"A": AC["indp_year"].pct(), "M": AM["indp"].pct()}, ""),
-        ("constr", "activity", "Construction", YOY, 1, "Volume of building work. Months are published for 2026 only.", {"A": AC["constr_year"].pct(), "M": AC["constr"].pct()}, ""),
-        ("retail", "activity", "Retail trade", YOY, 1, "Volume of sales by shops. Months are published for 2026 only.", {"A": AC["retail_year"].pct(), "M": AC["retail"].pct()}, ""),
-        ("serv", "activity", "Services", YOY, 1, "Volume of services sold, without trade. Months are published for 2026 only.", {"A": AC["serv_year"].pct(), "M": AC["serv"].pct()}, ""),
+        ("constr", "activity", "Construction", YOY, 1, "Volume of building work. Months are published for 2026 only." + other_table("constr"), {"A": AC["constr_year"].pct(), "M": AC["constr"].pct()}, ""),
+        ("retail", "activity", "Retail trade", YOY, 1, "Volume of sales by shops. Months are published for 2026 only." + other_table("retail"), {"A": AC["retail_year"].pct(), "M": AC["retail"].pct()}, ""),
+        ("serv", "activity", "Services", YOY, 1, "Volume of services sold, without trade. Months are published for 2026 only." + other_table("serv"), {"A": AC["serv_year"].pct(), "M": AC["serv"].pct()}, ""),
         ("agri", "activity", "Farm output", YOY, 1, "Volume of output of farms, forestry and fishing.", {"A": AC["agri_year"].pct()}, ""),
         ("tour", "activity", "Tourists", "thousand people", 1, "Tourists who came to Armenia. The Central Bank adds the months up from January; Productica took them apart.", {"A": d.TOUR_YEAR, "M": d.TOUR}, "M"),
     ] + [
