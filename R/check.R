@@ -112,6 +112,13 @@ summ <- list(
   months = setNames(lapply(split(tot, by = "period"), function(d) setNames(as.list(round(d$v)), d$flowCode)), unique(tot$period)),
   top = setNames(lapply(seq_len(nrow(top)), function(i) list(v = round(top$v[i]), p = top$p[i])), paste0(top$cmdCode, top$flowCode)))
 
+# The day the trade data last changed (month totals in whole dollars), shown on the page instead of the day of the build.
+source(file.path("R", "data_date.R"))
+month_lines <- tot[order(period, flowCode), sprintf("%s %s %.0f", period, flowCode, round(v))]
+updated <- data_date(file.path(QC, "data_date.json"), month_lines, write = FALSE)
+f <- file.path(OUT, "products.json")
+if (file.exists(f)) writeLines(sub('"updated":"[^"]*"', sprintf('"updated":"%s"', updated), readLines(f, encoding = "UTF-8", warn = FALSE)), f, useBytes = TRUE)
+
 # ---------- 6. Compared with the last published build ----------
 if (is.null(old)) {
   add("history", "pass", "First run: no earlier build to compare with. This build becomes the reference.")
@@ -169,3 +176,4 @@ write_json(list(date = format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"), pas
 write_json(list(checked = format(Sys.Date()), passed = ok, n_checks = length(checks), n_warn = sum(lv == "warn"), latest = latest),
            file.path(OUT, "qc.json"), auto_unbox = TRUE)
 if (!ok) quit(status = 1)
+invisible(data_date(file.path(QC, "data_date.json"), month_lines))   # kept only when the checks pass

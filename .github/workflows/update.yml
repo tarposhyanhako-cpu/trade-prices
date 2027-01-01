@@ -12,7 +12,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/prod_build.R", "R/prod_armstat.R", "R/xlsx_save.R", "R/rates_build.R", "rates/**", "productivity/**", "data/productivity/**", "tests/productivity/**", ".github/workflows/update.yml", "site/**", "data/ref/**", "web/**"]
+    paths: ["R/build.R", "R/fetch.R", "R/check.R", "R/data_date.R", "R/prod_build.R", "R/prod_armstat.R", "R/xlsx_save.R", "R/rates_build.R", "rates/**", "productivity/**", "data/productivity/**", "tests/productivity/**", ".github/workflows/update.yml", "site/**", "data/ref/**", "web/**"]
 
 permissions: {}   # each job asks only for what it needs
 

@@ -352,11 +352,11 @@ function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12)
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;['X','M'].forEach(k=>{const e=$('f'+k),on=flow===k;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
-  const b=META.built.split('-'),gone=[...Array(to-from+1).keys()].map(k=>from+k).filter(missing).map(mname).join(', ');
+  const b=META.updated.split('-'),gone=[...Array(to-from+1).keys()].map(k=>from+k).filter(missing).map(mname).join(', ');
   $('foot').innerHTML=`<p>${t('method')}</p><dl class="facts"><dt>${t('srcl')}</dt><dd>${t('src')}</dd><dt>${t('updated')}</dt><dd>${day(b)}</dd>${gone?`<dt>${t('missl')}</dt><dd>${gone}</dd>`:''}<dt>${t('citel')}</dt><dd id="citeT"></dd></dl><p class="acts"><button type="button" class="zb" id="dlx">${t('dlb')}</button><button type="button" class="zb zb-2" id="dlc">CSV</button><button type="button" class="zb zb-2" id="dcite">${t('copy')}</button></p>`;
   $('dlx').onclick=()=>download('xlsx');$('dlc').onclick=()=>download('csv');
   history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}${cmpY?'/c'+cmpY:''}`);
-  $('citeT').textContent=t('cite')(META.built,`${short(rec)||prodName(rec)} (${L==='hy'?'ԱՏԳ ԱԱ':'HS'} ${rec.hs}), ${t(flow==='X'?'export':'import').toLowerCase()}, ${mname(from)} – ${mname(to)}`,`https://productica.org/trade/?lang=${L}${location.hash}`);
+  $('citeT').textContent=t('cite')(META.updated,`${short(rec)||prodName(rec)} (${L==='hy'?'ԱՏԳ ԱԱ':'HS'} ${rec.hs}), ${t(flow==='X'?'export':'import').toLowerCase()}, ${mname(from)} – ${mname(to)}`,`https://productica.org/trade/?lang=${L}${location.hash}`);
   $('dcite').onclick=()=>{const x=$('citeT').textContent,ok=()=>{$('dcite').textContent=t('done');setTimeout(()=>{$('dcite').textContent=t('copy')},1600)};
     navigator.clipboard?navigator.clipboard.writeText(x).then(ok,()=>pick()):pick();function pick(){const g=document.createRange(),q=getSelection();g.selectNodeContents($('citeT'));q.removeAllRanges();q.addRange(g)}};
   syncFilters();

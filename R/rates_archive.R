@@ -180,6 +180,7 @@ EXACT <- c("rate.am", paste0("rate.am/", LANGS, "/"), paste0("rate.am/", LANGS))
 PREFIX <- c(paste0("rate.am/", LANGS, "/armenian-dram-exchange-rates/banks"),
             paste0("rate.am/", LANGS, "/armenian-dram-exchange-rates/exchange-points"))
 
+CDX_FAILED <- character()   # lists of copies the Archive did not give in this run
 # a long list (prefix) is asked in one go; when the Archive times out, it is asked again one year at a time
 cdx <- function(u, match, from = NULL, to = NULL) {
   q <- list(url = u, matchType = match, output = "json", fl = "timestamp,original,digest",
@@ -188,7 +189,7 @@ cdx <- function(u, match, from = NULL, to = NULL) {
   t0 <- Sys.time()
   r <- get("https://web.archive.org/cdx/search/cdx", q, tries = 4)
   message(u, " ", from %||% "", ": ", if (is.null(r)) "no answer" else resp_status(r), ", ", round(as.numeric(difftime(Sys.time(), t0, units = "secs"))), " s")
-  if (is.null(r) || resp_status(r) != 200) { message("CDX failed: ", u, " ", from %||% ""); return(NULL) }
+  if (is.null(r) || resp_status(r) != 200) { message("CDX failed: ", u, " ", from %||% ""); CDX_FAILED <<- c(CDX_FAILED, trimws(paste(u, from %||% ""))); return(NULL) }
   j <- tryCatch(fromJSON(resp_body_string(r)), error = function(e) NULL)
   if (is.null(j) || !is.matrix(j) || nrow(j) < 2) return(NULL)
   data.table(ts = j[-1, 1], url = j[-1, 2], digest = j[-1, 3])
@@ -197,7 +198,7 @@ message("Asking the Archive which copies exist...")
 YEARS <- 2009:as.integer(format(Sys.Date(), "%Y"))
 by_prefix <- function(p) {
   r <- cdx(p, "prefix")
-  if (is.null(r)) r <- rbindlist(lapply(YEARS, function(y) cdx(p, "prefix", y, y)))
+  if (is.null(r)) { CDX_FAILED <<- setdiff(CDX_FAILED, p); r <- rbindlist(lapply(YEARS, function(y) cdx(p, "prefix", y, y))) }   # only the years that fail as well count
   r
 }
 cands <- rbindlist(c(lapply(EXACT, cdx, match = "exact"), lapply(PREFIX, by_prefix)))
@@ -302,5 +303,14 @@ if (length(fs)) {
     "", "Copies read, by result and page design:", paste0("- ", st$status, ", ", st$layout, ": ", st$N)),
     file.path(OUT, "report.md"))
 }
+# What the owner should know (the workflow opens a GitHub issue when this file is not empty): lists of copies that failed,
+# and banks or exchange points without a new day for more than 45 days.
+warn <- if (length(CDX_FAILED)) sprintf("The Internet Archive did not give the list of copies for: %s.", paste(unique(CDX_FAILED), collapse = ", ")) else character()
+if (length(fs)) {
+  ends <- a[, .(last = max(as.Date(rate_day))), by = kind][as.numeric(Sys.Date() - last) > 45]
+  if (nrow(ends)) warn <- c(warn, sprintf("No new %s rates since %s.", ends$kind, format(ends$last)))
+}
+writeLines(warn, file.path(OUT, "warnings.txt"))
+if (length(warn)) message(paste(c("WARNINGS", warn), collapse = "\n"))
 message("Done in ", round(as.numeric(difftime(Sys.time(), T0, units = "mins")), 1), " minutes")
 }

@@ -13,6 +13,7 @@ Everything runs in **R**:
 | `R/fetch_compare.R` | Downloads yearly trade of all reporting countries for the products Armenia trades (last 5 complete years, partners: World + Armenia's 20 main partners) into `data/compare/`. Stops at the free daily limit and continues the next day. |
 | `R/build.R` | Prepares the page data in `site/data/` (one file per product) and the Excel/CSV downloads. The page computes prices with the user's filters. |
 | `R/check.R` | Quality checks on the new build before it is published (see below). |
+| `R/data_date.R` | Keeps the day a dataset last changed (`data/qc/data_date.json`, `data/productivity/data_date.json`). The pages, citations and sitemap show that day, not the day of the build. |
 
 Packages: `httr2`, `jsonlite`, `data.table`, `openxlsx`, `R.utils`.
 
@@ -44,7 +45,7 @@ source("R/fetch.R"); source("R/fetch_compare.R"); source("R/build.R")
 
 ## City prices
 
-Removed on 15 December 2026: Numbeo's terms do not allow its data to be republished without written permission.
+The city prices page was removed on 15 December 2026 and is not published. Numbeo data is used in the Go-to-Market Navigator, with credit to Numbeo; the owner holds Numbeo's permission (see `qa/house-rules.md`).
 
 ## Productivity page (`/productivity/`)
 
