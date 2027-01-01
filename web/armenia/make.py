@@ -177,7 +177,7 @@ def latest():
 
 
 def ratings():
-    li = "".join(f'<li><b>{E(r["agency"])}</b><strong>{E(r["rating"]).replace("-", chr(8722))}</strong><span>{r["outlook"]} outlook</span></li>' for r in d.RATINGS)
+    li = "".join(f'<li><b>{E(r["agency"])}</b><strong>{E(r["rating"])}</strong><span>{r["outlook"]} outlook</span></li>' for r in d.RATINGS)
     return f'<ul class="ae-r">{li}</ul>'
 
 
@@ -229,7 +229,7 @@ def overview():
 
 def credit():
     """The grades with their dates, as the agencies' newest decisions."""
-    li = "".join(f'<li><b>{E(r["agency"])}, <a href="{E(r["link"])}">{r["date"]}</a></b><span>Rating {E(r["rating"]).replace("-", chr(8722))}, {low(r["outlook"])} outlook{"" if r["at"] == "own" else f", as reported by {E(r['at'])}"}.</span></li>' for r in d.RATINGS)
+    li = "".join(f'<li><b>{E(r["agency"])}, <a href="{E(r["link"])}">{r["date"]}</a></b><span>Rating {E(r["rating"])}, {low(r["outlook"])} outlook{"" if r["at"] == "own" else f", as reported by {E(r['at'])}"}.</span></li>' for r in d.RATINGS)
     if any(r["outlook"] != "Positive" for r in d.RATINGS):
         stop("credit ratings: not all outlooks are positive any more")
     return (ratings() + '<p>Three agencies grade how safely Armenia pays its debts. All three stand three steps below investment grade, the level that many large funds require. A positive outlook means that the next change is more likely up than down.</p>'

@@ -502,9 +502,9 @@ def closing(root):
 
 
 def years(href):
-    """", 1990–2025" after a dataset's name, read from the data so that it never goes out of date."""
+    """", 1990-2025" after a dataset's name, read from the data so that it never goes out of date."""
     d = PF if href == "productivity/" else RT
-    return f', <span class="nw">{str(d["first"])[:4]}&ndash;{str(d["last"])[:4]}</span>' if d else ""
+    return f', <span class="nw">{str(d["first"])[:4]}-{str(d["last"])[:4]}</span>' if d else ""
 
 
 def facts(root, href):
@@ -514,11 +514,11 @@ def facts(root, href):
     if href == "productivity/" and PF:
         rows = [("Covers", f"Armenia and {PF['countries'] - 1} other countries, {PF['first']} to {PF['last']}"),
                 ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
-        files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx"), ("productivity.csv", "CSV", "productica-productivity.csv")]
+        files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx")]
     elif href == "rates/" and RT:
         rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}, about one day a week"),
                 ("Sources", "Copies of rate.am in the Internet Archive and the Central Bank of Armenia")]
-        files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx"), ("data/months.csv", "CSV", "productica-dram-rates-monthly.csv")]
+        files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx")]
     files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
     dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
     keep = lambda v: re.sub(r"\d{4} to \d{4}", r'<span class="nw">\g<0></span>', E(v))   # a range of years stays on one line

@@ -519,7 +519,7 @@ def file_rows():
     link = lambda w, u: f'<a class="ae-l-s" href="{E(u)}">{E(w)}</a>'
     arm, cba, nb, x = link(d.ARM, AT["xc_russia"].link), link(d.CBA, d.LINK["curve"][0]), d.NB["gdp_g_ge"], AT["xc_russia"]
     k = [len([1 for q in partners() if q[0][:3] == c]) - 2 for c in ("xc_", "mc_")]
-    xl, r = f"{URL}files/{XLSX}", [q["rating"].replace("-", "\u2212") for q in d.RATINGS]
+    xl, r = f"{URL}files/{XLSX}", [q["rating"] for q in d.RATINGS]
     return {"growth": [("Share of each sector in GDP", f"{len(d.SECTORS)} sectors, taxes on products and bank services paid through interest.", "% of GDP", link(d.ARM, AS["y_agri"].link), span(AS["y_agri"]), xl, "Excel", "structure composition agriculture industry services"),
                        ("Armenia and its neighbours", "Growth, GDP per person, inflation, unemployment, public debt, current account and population of five countries.", "By year", link("IMF", nb.link), span(nb), URL + "#region", "Chart", "georgia azerbaijan iran turkey region caucasus comparison countries")],
             "inflation": [("Prices by group of goods", "Twelve groups, from food to restaurants.", YOY, cba.replace(E(d.LINK["curve"][0]), E(d.LINK["groups_2026_11"][0])), "Nov 2026", xl, "Excel", "cpi food housing transport health")],

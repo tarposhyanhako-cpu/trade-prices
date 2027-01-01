@@ -18,7 +18,7 @@
   var forms = {};
   function num(v, d) {
     var s = (forms[d] = forms[d] || new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })).format(Math.abs(v));
-    return (v < 0 && +Math.abs(v).toFixed(d) !== 0 ? '\u2212' : '') + s;
+    return (v < 0 && +Math.abs(v).toFixed(d) !== 0 ? '-' : '') + s;
   }
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 

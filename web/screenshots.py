@@ -1,6 +1,6 @@
 """Pictures of the tools for the Tools and Data pages (web/assets/tools/), taken from the live site.
 
-Each picture is the top of the tool's page as a visitor sees it on a laptop: a 1440 x 1080 window, taken at
+Each picture is the top of the tool's page as a visitor sees it on a laptop: a 1440 x 1080 window (1160 x 870 for the datasets, so that their charts fill the picture), taken at
 double resolution and scaled down to 1920 px. Phones get a picture of their own, taken in a window of 1100 x 825 and
 saved at 1080 px, in which the words are a third larger. Two more pictures show the Price
 Monitor at work, for its landing page: a part of the page with an even margin around it, in full double resolution. Run every month by .github/workflows/screenshots.yml; it only saves a picture whose content changed.
@@ -21,13 +21,14 @@ SHOTS = {   # picture file: (page in English, width and height of the window[, f
     "price-monitor.webp": ("tools/trade/", 1440, 1080),   # the landing page: what opens from the Tools page
     "navigator.webp": ("tools/navigator/", 1440, 1080),   # the landing page, as above
     "edge.webp": ("tools/edge/", 1440, 1080),
-    "productivity.webp": ("productivity/?lang=en", 1440, 1080),
-    "rates.webp": ("rates/?lang=en", 1440, 1080),
-    "armenia.webp": ("data/armenia/", 1440, 1080),   # only when the page is public, or when asked for by name
+    "productivity.webp": ("productivity/?lang=en", 1160, 870),
+    "rates.webp": ("rates/?lang=en", 1160, 870),
+    "armenia.webp": ("data/armenia/", 1160, 870),   # only when the page is public, or when asked for by name
     "price-monitor-tool.webp": ("trade/?lang=en", 1440, 860, ".pm .in", "#map", 24),   # from the search box to the foot of the map
     "price-monitor-phone.webp": ("trade/?lang=en", 390, 844, ".pm .in", "#answer", 20),   # the search box and the price, for readers on a phone
 }
 
+BODY = ("productivity.webp", "rates.webp", "armenia.webp")   # the datasets: without the header and the title band
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8") as f:
     if json.load(f).get("armenia_live") is not True and "armenia.webp" not in ONLY:
@@ -56,11 +57,15 @@ def main():
             if ONLY and name not in ONLY:
                 continue
             errors.clear()
+            body_only = name in BODY
             try:
                 page.set_viewport_size({"width": W, "height": H})
                 page.goto(SITE + path, wait_until="networkidle", timeout=90_000)
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(2500)   # charts and maps finish drawing
+                if body_only:   # the header and the dark band are the same on every page, so the picture starts below them and shows the first section only
+                    page.add_style_tag(content="header.hd,main .ph{display:none!important}main{padding-top:20px!important}main>.ph~.sec{min-height:100vh}main>.ph~.sec~.sec{display:none!important}")
+                    page.wait_for_timeout(1000)
                 clip = None
                 if part:   # one part of the page, with the same margin on all sides
                     page.add_style_tag(content="header.hd{display:none!important}")

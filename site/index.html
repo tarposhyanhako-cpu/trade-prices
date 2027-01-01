@@ -229,7 +229,7 @@ const T_E={en:s=>s.replace('$/kg','$/1,000 kWh').replace('Net weight, kg','Quant
 const t=k=>{const v=T[L][k];return isE()?(typeof v==='string'?T_E[L](v):k==='dl'?Object.fromEntries(Object.entries(v).map(([a,b])=>[a,T_E[L](b)])):typeof v==='function'?(...a)=>T_E[L](v(...a)):v):v};
 // numbers as each language writes them: 1,234.5 in English, 1 234,5 in Armenian (browsers do not all know the Armenian format)
 const nf=(x,o)=>{const s=x.toLocaleString('en-GB',o);return L==='en'?s:s.replace(/[.,]/g,c=>c===','?'\u00a0':',')};
-const fmtP=x=>x==null||!isFinite(x)?'–':nf(x,{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
+const fmtP=x=>x==null||!isFinite(x)?'-':nf(x,{minimumFractionDigits:x>=100?0:2,maximumFractionDigits:x>=100?0:(x>=1?2:3)});
 const money=(x,u)=>L==='en'?`$${fmtP(x)} per ${u||(isE()?'1,000 kWh':'kg')}`:`${fmtP(x)} ${u?t('perunit')(u):t('perkg')}`, usd=x=>L==='en'?'$'+t('vfmt')(x):t('vfmt')(x)+' $', usdL=x=>x>=1e7?(L==='en'?`$${nf(Math.round(x/1e6))}m`:nf(Math.round(x/1e6))+'\u00a0մլն $'):usd(x);
 const pct=x=>nf(100*x,{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const MHY=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սեպ','հոկ','նոյ','դեկ'],MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -347,8 +347,8 @@ function compute(a=from,b=to,drop=null){
 
 /* ---------- render ---------- */
 function chg(a,b){if(a==null||!(b>0))return a>0&&b===0?`<span class="chg">${t('newm')}</span>`:'';const p=(a/b-1)*100,r=Math.round(p);
-  return `<span class="chg">${r?`<svg viewBox="0 0 11 10" aria-hidden="true"><path d="${r>0?'M5.5 0L11 10H0z':'M0 0h11L5.5 10z'}" fill="currentColor"/></svg>`:''}${r>1000?'>1,000%':(r>0?'+':r<0?'−':'')+Math.abs(r)+'%'}</span>`}
-function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12);return y1===y2?String(y1):`${y1}–${y2}`}
+  return `<span class="chg">${r?`<svg viewBox="0 0 11 10" aria-hidden="true"><path d="${r>0?'M5.5 0L11 10H0z':'M0 0h11L5.5 10z'}" fill="currentColor"/></svg>`:''}${r>1000?'>1,000%':(r>0?'+':r<0?'-':'')+Math.abs(r)+'%'}</span>`}
+function pyr(){const y1=Math.floor(mabs(CMP.a)/12),y2=Math.floor(mabs(CMP.b)/12);return y1===y2?String(y1):`${y1}-${y2}`}
 function render(fit){
   if(!rec)return;
   $('fX').disabled=!rec.f.X;$('fM').disabled=!rec.f.M;['X','M'].forEach(k=>{const e=$('f'+k),on=flow===k;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
@@ -356,7 +356,7 @@ function render(fit){
   $('foot').innerHTML=`<p>${t('method')}</p><dl class="facts"><dt>${t('srcl')}</dt><dd>${t('src')}</dd><dt>${t('updated')}</dt><dd>${day(b)}</dd>${gone?`<dt>${t('missl')}</dt><dd>${gone}</dd>`:''}<dt>${t('citel')}</dt><dd id="citeT"></dd></dl><p class="acts"><button type="button" class="zb" id="dlx">${t('dlb')}</button><button type="button" class="zb zb-2" id="dlc">CSV</button><button type="button" class="zb zb-2" id="dcite">${t('copy')}</button></p>`;
   $('dlx').onclick=()=>download('xlsx');$('dlc').onclick=()=>download('csv');
   history.replaceState(null,'',location.pathname+location.search+`#${rec.hs}/${flow}/${from}-${to}${cmpY?'/c'+cmpY:''}`);
-  $('citeT').textContent=t('cite')(META.updated,`${short(rec)||prodName(rec)} (${L==='hy'?'ԱՏԳ ԱԱ':'HS'} ${rec.hs}), ${t(flow==='X'?'export':'import').toLowerCase()}, ${mname(from)} – ${mname(to)}`,`https://productica.org/trade/?lang=${L}${location.hash}`);
+  $('citeT').textContent=t('cite')(META.updated,`${short(rec)||prodName(rec)} (${L==='hy'?'ԱՏԳ ԱԱ':'HS'} ${rec.hs}), ${t(flow==='X'?'export':'import').toLowerCase()}, ${mname(from)} - ${mname(to)}`,`https://productica.org/trade/?lang=${L}${location.hash}`);
   $('dcite').onclick=()=>{const x=$('citeT').textContent,ok=()=>{$('dcite').textContent=t('done');setTimeout(()=>{$('dcite').textContent=t('copy')},1600)};
     navigator.clipboard?navigator.clipboard.writeText(x).then(ok,()=>pick()):pick();function pick(){const g=document.createRange(),q=getSelection();g.selectNodeContents($('citeT'));q.removeAllRanges();q.addRange(g)}};
   syncFilters();
@@ -381,9 +381,9 @@ function render(fit){
   // spirits are counted in litres of pure alcohol and drinks are weighed in the bottle, so a price per litre is left out for the first and explained for the second
   const lit=/^22(03|04|05|06)/.test(rec.hs),second=tot.pq&&!/^220[78]/.test(rec.hs)?`<div class="cmpline"><b>${money(tot.pq,uname)}</b>${lit?($en?'. ':'։ ')+t('bot'):''}</div>`:'';
   $('answer').innerHTML=`<div>
-      <div class="price${isE()?' long':''}">${tot.pkg==null?'–':$en?`$${fmtP(tot.pkg)}<small>per ${isE()?'1,000 kWh':'kg'}</small>`:`${fmtP(tot.pkg)}<small>${t('perkg')}</small>`}${C?chg(tot.pkg,C.pkg):''}</div>
-      <div class="plabel">${t('avg_'+flow)}, <span class="nw">${mname(from)} – ${mname(to)}</span></div>
-      ${C?`<div class="cmpline">${mname(CMP.a)} – ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${C.pkg==null?t(C.v>0?'nowt':'notr'):money(C.pkg)}</b></div>`:''}${second}
+      <div class="price${isE()?' long':''}">${tot.pkg==null?'-':$en?`$${fmtP(tot.pkg)}<small>per ${isE()?'1,000 kWh':'kg'}</small>`:`${fmtP(tot.pkg)}<small>${t('perkg')}</small>`}${C?chg(tot.pkg,C.pkg):''}</div>
+      <div class="plabel">${t('avg_'+flow)}, <span class="nw">${mname(from)} - ${mname(to)}</span></div>
+      ${C?`<div class="cmpline">${mname(CMP.a)} - ${mname(CMP.b)}${L==='hy'?'՝':':'} <b>${C.pkg==null?t(C.v>0?'nowt':'notr'):money(C.pkg)}</b></div>`:''}${second}
       ${noC&&cmpAsked?`<div class="gapn">${t('nocmp')}</div>`:''}</div>
       <div class="pf">${fact(tot.v,$en?'Value':t('value'),C&&C.v,1)}${fact(tot.kg,t(ton?'qtyt':'qty'),C&&C.kg,0,wf)}</div>`;
   $('cttitle').textContent=t('ct_'+flow);$('mapT').textContent=t('mapT')(prodName(rec),t('avg_'+flow));
@@ -420,7 +420,7 @@ function syncFilters(){
 let openC=null,tsWhat='p';
 function drawTable(){
   const tot=R.tot.v||1,CP=RC?new Map(RC.parts.map(p=>[p.c,p])):null,nc=CP?5:4;
-  // in comparison mode, countries that bought a year earlier but not now stay in the table (value 0, −100%)
+  // in comparison mode, countries that bought a year earlier but not now stay in the table (value 0, -100%)
   const lost=CP?RC.parts.filter(p=>p.v>0&&!R.parts.some(a=>a.c===p.c)).map(p=>({c:p.c,v:0,pkg:null,lost:true})):[];
   const rows=[...R.parts,...lost].sort((a,b)=>sortKey==='p'?((b.pkg||0)-(a.pkg||0)):(b.v-a.v));
   if(openC!=null&&!rows.some(a=>a.c===openC))openC=null;
@@ -429,7 +429,7 @@ function drawTable(){
   const sortB=(k,x)=>`<button type="button" class="th-b" data-s="${k}" aria-pressed="${sortKey===k}">${x}</button>`;
   $('ct').classList.toggle('long',isE());
   $('ct').innerHTML=`<thead><tr><th scope="col">${t('country')}</th><th scope="col" class="n">${sortB('p',t('price'))}</th><th scope="col" class="n">${sortB('v',t('value'))}${CP?`<span class="vch">${t('chgs')}</span>`:''}</th><th scope="col" class="n">${t('share')}</th>${CP?`<th scope="col" class="n">${t('chgcol')}</th>`:''}</tr></thead><tbody>`+
-    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><button type="button" class="nm" aria-expanded="${a.c===openC}">${escH(pname(a.c))}</button></td><td class="n"><b>${a.lost?'–':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}${CP?`<span class="vch">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</span>`:''}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
+    show.map(a=>`<tr class="${a.c===openC?'open':''}" data-c="${a.c}"><td><button type="button" class="nm" aria-expanded="${a.c===openC}">${escH(pname(a.c))}</button></td><td class="n"><b>${a.lost?'-':fmtP(a.pkg)}</b></td><td class="n">${a.lost?'0':t('vfmt')(a.v)}${CP?`<span class="vch">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</span>`:''}</td><td class="n">${pct(a.v/tot)}</td>${CP?`<td class="n">${chg(a.v,CP.has(a.c)?CP.get(a.c).v:0)}</td>`:''}</tr>`+
       (a.c===openC?`<tr class="det"><td colspan="${nc}"><div class="det-h"><div class="seg" role="group"><button type="button" data-w="p" class="${tsWhat==='p'?'on':''}" aria-pressed="${tsWhat==='p'}">${t('cw')}, ${t('perkg')}</button><button type="button" data-w="v" class="${tsWhat==='v'?'on':''}" aria-pressed="${tsWhat==='v'}">${t('value')}</button></div><div class="seg" role="group"><button type="button" data-m="Y" class="${tsMode==='Y'?'on':''}" aria-pressed="${tsMode==='Y'}">${t('yearly')}</button><button type="button" data-m="M" class="${tsMode==='M'?'on':''}" aria-pressed="${tsMode==='M'}">${t('monthly')}</button></div></div><svg id="dsv" role="img" aria-label="${escH(pname(a.c))}: ${tsWhat==='p'?t('perkg'):t('tsval')}"></svg><p class="src" id="dsn"></p></td></tr>`:'')).join('')+'</tbody>';
   $('ct').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sortKey=b.dataset.s;drawTable();$('ct').querySelector(`[data-s="${sortKey}"]`).focus({preventScroll:true})});
   $('ct').querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=e=>{const kb=!!e.target.closest('.nm'),c=tr.dataset.c;openCountry(+c,false);if(kb){const n=$('ct').querySelector(`tr[data-c="${c}"] .nm`);if(n)n.focus({preventScroll:true})}});
@@ -470,7 +470,7 @@ function drawTrend(){
   const off=()=>{cur.style('display','none');dot.style('display','none');$('trtip').style.display='none'};
   const at=e=>{const b=box.getBoundingClientRect(),i=Math.round(x.invert((e.clientX-b.left)*w/b.width)),d=has.find(q=>q.i===Math.max(has[0].i,Math.min(end,i)));if(!d)return off();
     cur.attr('x1',x(d.i)).attr('x2',x(d.i)).style('display',null);dot.attr('cx',x(d.i)).attr('cy',y(d.p)).style('display',null);
-    const T=$('trtip');T.innerHTML=`<b>${money(d.p)}</b>${mname(d.i-11)} – ${mname(d.i)}`;T.style.display='block';T.style.top='0px';const tw=T.offsetWidth,px=x(d.i)*b.width/w;T.style.left=(px+16+tw>b.width?px-16-tw:px+16)+'px'};
+    const T=$('trtip');T.innerHTML=`<b>${money(d.p)}</b>${mname(d.i-11)} - ${mname(d.i)}`;T.style.display='block';T.style.top='0px';const tw=T.offsetWidth,px=x(d.i)*b.width/w;T.style.left=(px+16+tw>b.width?px-16-tw:px+16)+'px'};
   el.append('rect').attr('x',m.l).attr('y',0).attr('width',w-m.l).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',at).on('pointerleave',off);
 }
 /* value of one country over time: yearly (last 5 years) or monthly (last 36 months) */
@@ -499,7 +499,7 @@ function drawDetail(c){
   el.append('g').attr('class','ax').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(bins.filter((b,i)=>(bins.length-1-i)%every===0&&(tsMode==='Y'||x(b.key)+x.bandwidth()/2-m.l>42)).map(b=>b.key)).tickFormat(k=>bins.find(b=>b.key===k).lab).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em')
     .each(function(k){if(tsMode==='M'&&k===bins.at(-1).key)d3.select(this).attr('text-anchor','end').attr('x',x.bandwidth()/2)});
   const part=tsMode==='Y'?bins.filter(b=>b.lab.endsWith('*')):[];
-  $('dsn').textContent=part.length?'* '+part.map(b=>`${mname(b.a)} – ${mname(b.b)}`).join(', '):'';$('dsn').hidden=!part.length;
+  $('dsn').textContent=part.length?'* '+part.map(b=>`${mname(b.a)} - ${mname(b.b)}`).join(', '):'';$('dsn').hidden=!part.length;
   el.append('g').selectAll('rect').data(bins).join('rect').attr('class',b=>'bar'+(b.sel?' sel':'')).attr('x',b=>x(b.key)).attr('width',x.bandwidth())
     .attr('y',b=>y(b.y)).attr('height',b=>y(0)-y(b.y)).attr('rx',2)
     .on('mousemove',(e,b)=>{$('tip').innerHTML=`<p class="tt-h">${b.lab}</p><table><tr><td>${t('value')}</td><td>${t('vfmt')(b.v)}</td></tr><tr><td>${t('qty')}</td><td>${t('vfmt')(b.kg)}</td></tr><tr><td>${t('perkg')}</td><td>${fmtP(b.kg>0?b.p:null)}</td></tr></table>`;placeTip(e)})
@@ -563,8 +563,8 @@ function placeLabels(){
   const [ax,ay]=tr.apply(proj(YEREVAN)),pts=[{x:ax,y:ay,r:7,am:true,n:t('am')},...LAB.map(a=>{const [x,y]=tr.apply([a.x,a.y]);return {x,y,r:a.r,n:pname(a.c),p:fmtP(a.pkg)}})];
   pts.forEach(p=>used.push([p.x-p.r-1,p.y-p.r-1,p.x+p.r+1,p.y+p.r+1]));
   gLab.selectAll('text').data(pts).join('text').attr('class',p=>p.am?'am':null).each(function(p){
-    const e=d3.select(this).style('display',null);e.text(p.n);if(p.p&&p.p!=='–')e.append('tspan').attr('dx',6).text(p.p);
-    const w=this.getComputedTextLength()+(p.p&&p.p!=='–'?6:0),g=p.r+7,opt=[[p.x+g,p.y+5],[p.x-g-w,p.y+5],[p.x-w/2,p.y-g-2],[p.x-w/2,p.y+g+13]];
+    const e=d3.select(this).style('display',null);e.text(p.n);if(p.p&&p.p!=='-')e.append('tspan').attr('dx',6).text(p.p);
+    const w=this.getComputedTextLength()+(p.p&&p.p!=='-'?6:0),g=p.r+7,opt=[[p.x+g,p.y+5],[p.x-g-w,p.y+5],[p.x-w/2,p.y-g-2],[p.x-w/2,p.y+g+13]];
     const ok=p.x>0&&p.x<W&&p.y>0&&p.y<H&&opt.find(([x,y])=>{const b=[x-4,y-16,x+w+4,y+6];return b[0]>4&&b[2]<W-4&&b[1]>4&&b[3]<H-4&&!used.some(u=>hits(b,u))});
     e.style('display',ok?null:'none');if(ok){e.attr('x',ok[0]).attr('y',ok[1]);used.push([ok[0]-4,ok[1]-16,ok[0]+w+4,ok[1]+6])}});
 }

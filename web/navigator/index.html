@@ -486,8 +486,8 @@ const YR=(id,i)=>YRS[VI[id]][i];
    the size of the table. Both are cleaned once, here, at load. */
 CO.forEach(c=>{ c[1]=c[1].replace('Cote d','C\u00f4te d').replace(/'/g,'\u2019'); });
 VARS.forEach(v=>{
-  if(v.label) v.label=v.label.replace(/\s+\u2014\s+/g,', ').replace(/\u2014/g,'-');
-  if(v.unit)  v.unit =v.unit.replace(/\s+\u2014\s+/g,', ').replace(/\u2014/g,'-');
+  if(v.label) v.label=v.label.replace(/\s+\u2014\s+/g,', ').replace(/[\u2012-\u2014\u2212]/g,'-');
+  if(v.unit)  v.unit =v.unit.replace(/\s+\u2014\s+/g,', ').replace(/[\u2012-\u2014\u2212]/g,'-');
 });
 /* The price names lost their punctuation when they were collected. It is put back here, once, at load. */
 const NAMES={'Clothing: Jeans levi s 501 or similar':'Clothing: Jeans (Levi\u2019s 501 or similar)',
@@ -540,7 +540,7 @@ function quant(id,q){ const s=sorted(id); if(!s.length)return null;
 function qrank(id,val){ const s=sorted(id); if(!s.length)return 0;
   let lo=0,hi=s.length; while(lo<hi){const m=(lo+hi)>>1; if(s[m]<val)lo=m+1; else hi=m;} return lo/s.length; }
 /* numbers as they are shown: a true minus sign, no space before %, an index with its range in brackets */
-const fmt=(id,v)=>v==null?null:fmtRaw(id,v).replace(/^-/,'\u2212');
+const fmt=(id,v)=>v==null?null:fmtRaw(id,v);
 const unit1=u=>u==='millions'?'million':u==='thousands'?'thousand':u||'';   // 10 million, not 10 millions
 const withUnit=(v,u)=>!u?v:u[0]==='%'?v+u:/^index /.test(u)?v+' ('+u+')':v+' '+unit1(u);
 /* every figure of one variable has the same number of decimals, set by the size of its middle value */
@@ -553,9 +553,9 @@ function fmtRaw(id,v){ const a=Math.abs(v), d=decs(id);
   if(v&&a<.5*10**-d)return String(+v.toPrecision(2));
   return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
 /* the ends of a scale, and a limit as it was typed: no zeros added */
-const ends=(id,v)=>v==null?null:v.toLocaleString('en-US',{maximumFractionDigits:Math.max(decs(id),v&&Math.abs(v)<.1?3:0)}).replace(/^-/,'\u2212');
-const lim=v=>v.toLocaleString('en-US',{maximumFractionDigits:6}).replace(/^-/,'\u2212');
-const typed=x=>parseFloat(x.replace(/[,\s\u00a0]/g,'').replace('\u2212','-'));   // what someone types into a limit: 11,000 or 11000, −0.45 or -0.45
+const ends=(id,v)=>v==null?null:v.toLocaleString('en-US',{maximumFractionDigits:Math.max(decs(id),v&&Math.abs(v)<.1?3:0)});
+const lim=v=>v.toLocaleString('en-US',{maximumFractionDigits:6});
+const typed=x=>parseFloat(x.replace(/[,\s\u00a0]/g,'').replace('\u2212','-'));   // what someone types into a limit: 11,000 or 11000, -0.45 or -0.45
 function niceStep(id){ const s=sorted(id), r=s[s.length-1]-s[0];
   if(r>=100000)return 1000; if(r>=10000)return 100; if(r>=1000)return 10;
   if(r>=100)return 1; if(r>=10)return .5; if(r>=1)return .05; return .01; }
@@ -942,8 +942,8 @@ let R=null,SC=[];
 /* very specific human name for each variable (falls back to the label) */
 const SNAME={
  population_millions:'Total population',
- working_age_pct:'Working-age population (15\u201364), share of total',
- youth_share_pct:'Population aged 0\u201314, share of total',
+ working_age_pct:'Working-age population (15-64), share of total',
+ youth_share_pct:'Population aged 0-14, share of total',
  age65plus_share_pct:'Population aged 65 and over, share of total',
  median_age:'Median age of the population',
  birth_rate:'Crude birth rate',
@@ -992,14 +992,14 @@ const SNAME={
 const sname=id=>SNAME[id]||vmeta(id).label;
 /* the source written out: the data file uses the short names of each dataset */
 const SRC={'World Bank WDI/WGI':'World Bank','World Bank Global Findex':'World Bank, Global Findex',
- 'GEM APS (2002-2022 pooled)':'Global Entrepreneurship Monitor, 2002\u20132022',
+ 'GEM APS (2002-2022 pooled)':'Global Entrepreneurship Monitor, 2002-2022',
  'UN WPP 2024':'UN World Population Prospects 2024','UN WPP 2024 (derived)':'UN World Population Prospects 2024',
  'UN DESA Int\'l Migrant Stock 2024':'UN International Migrant Stock 2024','UNSD National Accounts (AMA)':'UN National Accounts',
  'ILOSTAT':'International Labour Organization','IMF AI Preparedness Index':'International Monetary Fund',
  'WEF Global Gender Gap 2025':'World Economic Forum, 2025','UNCTAD TRAINS / GTAP11 AVE':'UNCTAD and GTAP',
  'OECD Taxing Wages':'OECD, Taxing Wages'};
 /* a range such as 15-64 or a word such as ad-valorem never breaks over two lines */
-const keep=h=>h.replace(/\(?\d+\u2013\d+\)?,?|international \$|[A-Za-z]+-[a-z]+/g,'<span class="nw">$&</span>');
+const keep=h=>h.replace(/\(?\d+-\d+\)?,?|international \$|[A-Za-z]+-[a-z]+/g,'<span class="nw">$&</span>');
 const nameH=id=>keep(esc(sname(id)));
 const srcName=id=>SRC[vmeta(id).source]||vmeta(id).source;
 
@@ -1238,7 +1238,7 @@ function renderFunnel(){
   $('#funnel').innerHTML=R.steps.length?R.steps.map(s=>{
     const k=s.after/N*100,x=s.cut/N*100,m=s.nd/N*100;
     return `<div class="fr"><div class="t"><span class="nm">${nameH(s.c.id)}</span>
-      <span class="c">${s.after}</span><span class="d">${s.cut?'\u2212'+s.cut:''}</span></div>
+      <span class="c">${s.after}</span><span class="d">${s.cut?'-'+s.cut:''}</span></div>
       <div class="bw"><i class="k" style="width:${k}%"></i><i class="x" style="width:${x}%"></i><i class="m" style="width:${m}%"></i></div></div>`;
   }).join('')+'<div class="frk"><span><i class="k"></i>still in</span><span><i class="x"></i>removed</span><span><i class="m"></i>no published figure</span></div>'
   :'<div class="fr"><span class="meta">No criteria applied.</span></div>';
@@ -1288,7 +1288,7 @@ function renderFunnelChart(){
        `<line class="fn-arrow" x1="${lx}" y1="${my}" x2="${ax}" y2="${my}"/>`+
        ln.map((t,j)=>`<text class="fn-lab" x="${tx}" y="${my+4-up/2+j*22}" text-anchor="${anch}">${esc(t)}</text>`).join('')+
        `<text class="fn-lab fn-sub" x="${tx}" y="${my+26+up/2}" text-anchor="${anch}">${step.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(lim(step.c.val),vmeta(step.c.id).unit))}</text>`+
-       (step.cut?`<text class="fn-cut" x="${tx}" y="${my-18-up/2}" text-anchor="${anch}">\u2212${step.cut}${step.nd?`<tspan class="fn-nd">, and ${step.nd} without a figure</tspan>`:''}</text>`:step.nd?`<text class="fn-cut fn-nd" x="${tx}" y="${my-18-up/2}" text-anchor="${anch}">\u2212${step.nd} without a figure</text>`:'')+
+       (step.cut?`<text class="fn-cut" x="${tx}" y="${my-18-up/2}" text-anchor="${anch}">-${step.cut}${step.nd?`<tspan class="fn-nd">, and ${step.nd} without a figure</tspan>`:''}</text>`:step.nd?`<text class="fn-cut fn-nd" x="${tx}" y="${my-18-up/2}" text-anchor="${anch}">-${step.nd} without a figure</text>`:'')+
        `<rect class="fnhit" x="${CX-TOP/2}" y="${yT}" width="${TOP}" height="${H}"/>`+
        `</g>`;
   });
@@ -1306,7 +1306,7 @@ function renderFunnelChart(){
   box.innerHTML=`<h3>Funnel for shortlisting</h3>`+
     `<div class="fsub">Each criterion is applied in turn to every country. Red figures are the countries that miss the limit at that step. A country without a published figure drops out as well. The funnel is not drawn to scale.</div>`+
     svg+
-    '<ol class="fn-list">'+st.map(x=>`<li><b>\u2212${x.cut}</b><span><strong>${nameH(x.c.id)}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(lim(x.c.val),vmeta(x.c.id).unit))}${x.nd?`<br>${x.nd} more without a figure`:''}</span></li>`).join('')+'</ol>'+
+    '<ol class="fn-list">'+st.map(x=>`<li><b>-${x.cut}</b><span><strong>${nameH(x.c.id)}</strong> ${x.c.dir==='min'?'\u2265':'\u2264'} ${esc(withUnit(lim(x.c.val),vmeta(x.c.id).unit))}${x.nd?`<br>${x.nd} more without a figure`:''}</span></li>`).join('')+'</ol>'+
     flags;
 }
 /* ================= minimal XLSX writer (store-only zip) ================= */
