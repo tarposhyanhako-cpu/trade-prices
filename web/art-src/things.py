@@ -196,7 +196,7 @@ def t_support():
         lathe([(2.05,.03),(2.12,.12),(2.12,.46),(2.05,.56),(0,.565)],22,T(x-.5,y,z)@rz(9*i),MV,seed=50+i,jit=.006)
     M=T(-.62,0,1.24+.565+.05)@rz(0); mark(M,ML,ML,k=.052,depth=.10,s=.5)
 def t_support3():
-    # three coins, one for each dollar of the monthly membership
+    # three coins: the monthly membership
     for i,(x,y,a) in enumerate(((-2.9,1.5,-34),(.0,.45,-24),(2.9,-.6,-14))):
         M=T(x,y,1.62)@rz(a)@rx(90); coin(M,60+i*3,1.62); mark(M@T(0,0,.17),ML,ML,k=.033,depth=.14,s=.5)
 def glyph(ch,font,size,depth,M,m,seed=1):
