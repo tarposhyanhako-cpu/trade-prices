@@ -52,7 +52,7 @@ stacks. Nothing else may set columns of its own.
 | `.three.mini` | The same as a low strip: small picture, name, one line. `{{open_now:Heading\|href,href,href}}` on pages that have nothing of their own yet, "See also" at the end of a tool |
 | `.ways` | Two ways to act side by side (Support) |
 | `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
-| `.row.row-s` | A report: picture of its first page in one column, its words in two |
+| `.row.row-s` | A report: its whole first page in one column, its words in two |
 | `.mv.mv-h` | Opens a list (Data, Reports): the title left, the line drawing of the page in the last column, the items below. Items come and go, this part stays |
 | `{{report:SLUG}}` + `.win` | The page of a report: Download, Cite, Share, main findings. Its words are in `web/reports.json`; Cite and Share open a window |
 | `.wl` | A list. The bullet is the wedge of the logo |
@@ -75,7 +75,7 @@ reload the page. On phones the header is solid graphite, tables show their most 
 
 One landscape, many things: every band is the same night scene of faceted hills with one object. How they are made:
 `web/art-src/README.md`. A new page gets a new object, rendered with the same light and camera, never a photo.
-A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. Pictures of datasets and reports start below the header and the dark band. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
+A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. Pictures of datasets start below the header and the dark band. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
 On white rows use a line drawing instead (`<figure class="fig" data-hl="NAME">`, from `web/assets/hairline/`).
 
 Phones get pictures of their own where a scaled-down one would be unreadable: `ararat-phone.webp`, `price-monitor-phone.webp`,

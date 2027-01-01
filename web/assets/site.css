@@ -276,7 +276,8 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .row :is(h2,h3) a{color:inherit;text-decoration:underline;text-decoration-color:var(--violet-l);text-decoration-thickness:2px;text-underline-offset:.16em;transition:text-decoration-color var(--t2) var(--ease)}
 .row :is(h2,h3) a:hover{color:inherit;text-decoration-color:var(--violet)}
 .row .rx>p:not(.acts){margin:16px 0 0}
-/* a report: the picture takes one column, its words two */
+/* a report: its whole first page takes one column, its words two */
+.row-s>.shot{aspect-ratio:210/297}
 .row-s{grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3))}
 /* the windows Cite and Share on the page of a report (same look as "Write to us" in site.js) */
 .win{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:32px;border:0;border-radius:16px;background:#fff;color:var(--ink)}
@@ -290,7 +291,7 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 @media (max-width:520px){.win{padding:24px 20px}.win-g{grid-template-columns:1fr 1fr}}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:17px;line-height:1.5}
 .facts dt{font-weight:650}.facts dd{margin:0}
-@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr);padding:44px 0;gap:24px}.row-s>.shot{max-width:480px;width:100%}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr);padding:44px 0;gap:24px}.row-s>.shot{max-width:320px;width:100%}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}
 @media (max-width:480px){.facts+.acts .zb{padding:0 18px}}   /* three buttons on one line */
 
 /* line figures (Hairline): they answer the pointer */
