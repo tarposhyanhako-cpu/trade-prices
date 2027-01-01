@@ -316,7 +316,6 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .cols3 h3{padding-top:20px;border-top:2px solid var(--ink)}
 .cols3 p{margin-top:12px}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--g)}   /* stands in the two right-hand columns of .two */
-.ways>div{display:flex;flex-direction:column;align-items:flex-start;padding-top:20px;border-top:2px solid var(--ink)}.ways p:not(.acts){margin:12px 0 0;max-width:520px;font-size:var(--lead);line-height:1.55}.ways .acts{margin-top:auto;padding-top:24px}
 @media (max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.cols2{grid-template-columns:minmax(0,1fr)}}
 
@@ -424,3 +423,23 @@ body:has(.nvx) :is(.hd,.ft){display:none}
   .nvx-cap{position:relative;right:auto;bottom:auto;max-width:none;margin:20px var(--gut) 24px}
 }
 @media (max-width:480px){.nvx-act{display:grid;justify-content:start}.nvx-hd .zb{display:none}.nvx-n{width:42px;height:42px;font-size:19px}.nvx-t h2{gap:14px}}
+
+/* ---------- Support Our Work: everything in the middle, as Jigyar drew it on 2 January 2027 ---------- */
+.sup{text-align:center}.sup h2{font-weight:560}.sup h3{font-weight:600}
+.sup .lede{max-width:60em;margin:0 auto 20px;text-wrap:balance}
+.sup-b{gap:18px;min-height:76px;margin-top:20px;padding:16px 44px;background:var(--violet-d);border-color:var(--violet-d);font-size:22px;border-radius:14px}
+.sup-b:hover{background:var(--violet);border-color:var(--violet)}
+.sup-b svg{flex:none}
+.sup-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px}
+.sup-3>div{padding:4px 20px}
+.sup-3>div+div{border-left:1px solid #C3C7D6}
+.sup-3 svg{display:block;width:60px;height:60px;margin:0 auto 16px;fill:none;stroke:var(--violet-d);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sup-3 p{margin:12px 0 0;text-wrap:balance}
+@media (min-width:1081px){.sup .lede .ln{display:block}}
+@media (min-width:1240px){.sup-3 .ln{display:block}}
+@media (max-width:860px){
+  .sup-3{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .sup-3>div{padding:36px 0}.sup-3>div:first-child{padding-top:0}.sup-3>div:last-child{padding-bottom:0}
+  .sup-3>div+div{border-left:0;border-top:1px solid #C3C7D6}
+}
+@media (max-width:480px){.sup-b{gap:12px;min-height:64px;padding:12px 22px;font-size:19px}}
