@@ -7,7 +7,7 @@ and nothing was made by an image generator.
 | Script | Makes |
 | --- | --- |
 | `facets.py` | The shared kit: facets, light, camera, and the colour ramp from graphite over violet to ice |
-| `things.py NAME band 2880 840 40` / `NAME tile 1200 900 40` | One object on its hills, wide or 4:3. Names: about, report, hour, data, events, tools, price, edge, dram, industry, podcast, blog, careers, support3, lost |
+| `things.py NAME band 2880 840 40` / `NAME tile 1200 900 40` | One object on its hills, wide or 4:3. Names: about, report, hour, data, events, tools, price, edge, dram, industry, podcast, blog, careers, handshake, lost |
 | `elevation.py`, then `ararat.py 3200 1200 48 hero` | Mount Ararat on the home page, from measured heights (SRTM, courtesy of the U.S. Geological Survey, from the Terrain Tiles collection). Heights are drawn 1.42 times taller than they are |
 | `close.py` | The hills in the violet block at the end of the home page |
 | `audience.py NAME sq 1200 1200 48` | The five pictures of "Who our work serves" on Home: gov, biz, res, don, med. `audience.py abacus …` makes the abacus of the Data page. The exact calls stand at the top of the file |

@@ -10,7 +10,7 @@ A = os.path.join(HERE, "..", "assets", "")
 PAGES = {
     "tools": ("Tools", "tools", 880), "reports": ("Reports", "report", 860), "data": ("Data", "data", 850),
     "events": ("Events", "events", 850), "podcasts": ("Podcasts", "podcast", 880), "blog": ("Blog", "blog", 880),
-    "about": ("About Productica", "about", 890), "careers": ("Careers", "careers", 880), "support": ("Support Our Work", "support", 850),
+    "about": ("About Productica", "about", 890), "careers": ("Careers", "careers", 880), "support": ("Support Our Work", "support", 842),
     "price-monitor": ("Export and Import Price Monitor", "price", 876), "navigator": ("Go-to-Market Navigator", "tools", 900),
     "export-edge": ("Armenia’s Export Edge", "edge", 880), "productivity": ("Productivity Monitor", "output", 852),
     "dram": ("Dram Strength Monitor", "dram", 880),

@@ -191,14 +191,6 @@ def t_blog():
         plate(h if sg>0 else h[::-1],.07,.5,seed=5+sg,m=ML,M=Q@Matrix.Rotation(math.radians(24*sg),4,'Y'))
     lathe([(.52,2.45),(.60,2.62),(.66,3.0),(.74,4.4),(.80,6.9),(.72,7.3),(.3,7.45)],11,M,MV,seed=11,jit=.008)
     lathe([(.70,2.86),(.72,2.95),(.72,3.12),(.70,3.2)],11,M@T(0,0,.12),ML,seed=12)
-def t_support():
-    for i,(x,y,z) in enumerate(((0,0,0),(.16,.05,.62),(-.12,.0,1.24))):
-        lathe([(2.05,.03),(2.12,.12),(2.12,.46),(2.05,.56),(0,.565)],22,T(x-.5,y,z)@rz(9*i),MV,seed=50+i,jit=.006)
-    M=T(-.62,0,1.24+.565+.05)@rz(0); mark(M,ML,ML,k=.052,depth=.10,s=.5)
-def t_support3():
-    # three coins: the monthly membership
-    for i,(x,y,a) in enumerate(((-2.9,1.5,-34),(.0,.45,-24),(2.9,-.6,-14))):
-        M=T(x,y,1.62)@rz(a)@rx(90); coin(M,60+i*3,1.62); mark(M@T(0,0,.17),ML,ML,k=.033,depth=.14,s=.5)
 def glyph(ch,font,size,depth,M,m,seed=1):
     f=bpy.data.fonts.load(font,check_existing=True); c=bpy.data.curves.new('t','FONT'); c.body=ch; c.font=f; c.size=size; c.extrude=depth/2; c.align_x='CENTER'; c.resolution_u=2
     o=bpy.data.objects.new('t',c); bpy.context.collection.objects.link(o); bpy.context.view_layer.update()
@@ -351,19 +343,46 @@ def t_edge():
         patch(E,top+low[2:0:-1],.012,.03,.018,81); tone(obj('glint',spot(E,[(.035,.085,.034),(.095,.045,.030),(.02,.030,.040)]),[(0,1,2)],tone_mat(),82),1.0,0,82)
         lid(E,[(-.28,-.03),(-.13,.18),(.06,.20),(.26,.0)],top,.045,.72,83); lid(E,[(-.28,-.03),(-.11,-.16),(.08,-.16),(.26,.0)],low,.028,.60,87)
         patch((2.80,.05,-50),[(-.09,.0),(-.03,.036),(.04,.04),(.08,.008),(.03,-.028),(-.03,-.024)],.01,.012,.03,85)
+def limb(P,m,n=8,seed=1,jit=.012,up=(0,0,1),name='limb',cut=None):
+    """A limb: rings along points (x, y, z, half height, half depth), with a blunt end; cut into facets."""
+    C=[Vector(p[:3]) for p in P]; R=[]; r=random.Random(seed)
+    for k,p in enumerate(P):
+        d=(C[min(k+1,len(C)-1)]-C[max(k-1,0)]).normalized(); s=d.cross(Vector(up)).normalized(); u=s.cross(d).normalized(); tw=(.5 if k%2 else 0)
+        R.append([C[k]+u*p[3]*math.sin(2*math.pi*(i+tw)/n)+s*p[4]*math.cos(2*math.pi*(i+tw)/n)+Vector([(r.random()-.5)*2*jit for _ in range(3)]) for i in range(n)])
+    o=skin(R,seed=seed,jit=0,name=name)
+    if cut is not None:                                # stands on the ground: nothing shows below it
+        bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,cut),plane_no=(0,0,1),clear_inner=True); bm.to_mesh(o.data); bm.free()
+    o.data.materials.clear(); o.data.materials.append(m); rr=random.Random(seed+900)
+    o.data.attributes['v'].data.foreach_set('value',[rr.random() for _ in o.data.polygons]); return o
+def t_handshake():
+    # two hands that meet, and rays over them. Near hand light, far hand violet, so that each can be told from the other
+    A=mat('hand',.66,rough=.5,spec=.3,vary=.30); B=MV
+    def finger(q,r_,m,seed,up=(0,0,1)): (a,b,c)=q; l=lambda p,o,t: tuple(p[i]+(o[i]-p[i])*t for i in range(3)); limb([(*a,r_,r_),(*l(a,b,.55),r_*.94,r_*.94),(*b,r_*1.06,r_*1.06),(*l(b,c,.6),r_*.92,r_*.92),(*c,r_*.74,r_*.74),(*(c[i]+(c[i]-b[i])*.13 for i in range(3)),r_*.34,r_*.34)],m,7,seed,.008,up)
+    for sg,m,y in ((-1,A,-.12),(1,B,.22)):           # sleeve, cuff, hand
+        limb([(sg*5.0,y,-1.1,1.12,1.0),(sg*4.55,y,-.25,1.08,.96),(sg*4.05,y,.52,1.03,.92),(sg*3.52,y,1.25,.98,.88),(sg*3.0,y,1.84,.90,.80)],MV if sg<0 else MX,10,5+sg,.03,cut=0)
+        limb([(sg*3.10,y,1.78,.98,.86),(sg*3.02,y,1.84,1.02,.90),(sg*2.74,y,2.04,1.0,.88),(sg*2.68,y,2.09,.84,.74)],ML,10,15+sg,.01)
+        limb([(sg*2.9,y,1.92,.60,.44),(sg*2.35,y,2.20,.60,.42),(sg*1.75,y,2.44,.80,.42),(sg*1.05,y,2.64,.94,.40),(sg*.38,y,2.74,.90,.36),(sg*.10,y,2.76,.76,.26)],m,10,25+sg,.03)
+    for i,q in enumerate((((-.20,-.28,3.26),(.92,-.52,3.16),(1.78,-.44,2.62)),((-.12,-.32,2.86),(.98,-.58,2.66),(1.74,-.48,2.06)),((-.18,-.32,2.44),(.82,-.56,2.18),(1.46,-.46,1.62)),((-.34,-.28,2.06),(.52,-.50,1.76),(1.02,-.42,1.30)))): finger(q,(.27,.27,.25,.22)[i],A,40+i)
+    for i,x in enumerate((-.52,-.98,-1.42,-1.84)): finger(((x+.34,.10,1.46),(x+.10,-.60,1.66),(x-.20,-.64,2.36-.06*i)),(.235,.235,.225,.20)[i],B,50+i,(1,0,0))
+    finger(((-1.55,-.02,2.95),(-.62,.02,3.62),(.34,.30,3.72)),.27,A,60)
+    finger(((1.45,.05,3.0),(.52,-.34,3.66),(-.52,-.72,3.10)),.30,B,61)
+    for i in range(7):
+        a=18+24*i; ra,rb=2.05,(3.15 if i%2 else 3.55); w0,w1=.085,.15
+        plate([(ra,-w0),(rb,-w1),(rb,w1),(ra,w0)],.16,.55,seed=70+i,m=ML,M=T(0,.1,2.55)@rx(90)@rz(a))
 THINGS={k[2:]:v for k,v in list(globals().items()) if k.startswith('t_')}
-FRAME={'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'support':(0,1.4),'support3':(0,1.7),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
+FRAME={'handshake':(0,3.0),'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
 if __name__=='__main__':
     name,mode,w,h,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]); s=reset(w,h,spp); mats()
-    THINGS[name](); ground(seed={'about':12,'report':4,'data':21,'events':9,'careers':16,'tools':27,'lost':12,'podcast':33,'blog':6,'support3':18,'price':41,'edge':30,'dram':52,'industry':24,'hour':16}.get(name,7)); std_lights(key=float(os.environ.get('KEY','3.4')),fill=float(os.environ.get('FILL','.55')))
+    if name=='handshake': os.environ.setdefault('RIDGE','.02')      # low hills, so that the rays stand clear
+    THINGS[name](); ground(seed={'handshake':18,'about':12,'report':4,'data':21,'events':9,'careers':16,'tools':27,'lost':12,'podcast':33,'blog':6,'price':41,'edge':30,'dram':52,'industry':24,'hour':16}.get(name,7)); std_lights(key=float(os.environ.get('KEY','3.4')),fill=float(os.environ.get('FILL','.55')))
     x,z=FRAME[name]
     if name=='edge': sun((.35,.9,.12),.6,.1)      # a little light from the front, for the muzzle
-    elev=float(os.environ.get('EL',{'events':'36','support':'30','edge':'11'}.get(name,'13'))); D_=26; tz=z*.92
+    elev=float(os.environ.get('EL',{'events':'36','edge':'11'}.get(name,'13'))); D_=26; tz=z*.92
     # the chairs and the horn need a little more room in the 4:3 picture, or phones and the menu cut them off
-    lens=float(os.environ.get('LENS',({'careers':'84','events':'85','edge':'108'}.get(name) if mode=='tile' else None) or {'events':'92','careers':'96','tools':'88','price':'100','blog':'98','support3':'98','data':'104','about':'93','lost':'92','report':'96','edge':'112','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
+    lens=float(os.environ.get('LENS',({'handshake':'80','careers':'84','events':'85','edge':'108'}.get(name) if mode=='tile' else None) or {'handshake':'88','events':'92','careers':'96','tools':'88','price':'100','blog':'98','data':'104','about':'93','lost':'92','report':'96','edge':'112','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
     if mode=='tile': cam((x+0,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens)
     else:   # band, 24:7, anchored to the middle of the page: the thing stands 17% right of the middle, clear of the menu above it
-        c=cam((x,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens*float(os.environ.get('SCALE',{'edge':'.92'}.get(name,'.80'))),shift=(float(os.environ.get('SX','-.17')),float(os.environ.get('SY','.022')))); c.data.sensor_width=36*w/h/1.3333
+        c=cam((x,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens*float(os.environ.get('SCALE',{'edge':'.92','handshake':'.80'}.get(name,'.80'))),shift=(float(os.environ.get('SX',{'handshake':'-.185'}.get(name,'-.17'))),float(os.environ.get('SY','.022')))); c.data.sensor_width=36*w/h/1.3333
     t=time.time(); a=render(f'{name}-{mode}')
     q=np.linspace(0,1,w); sm=lambda a,b: (lambda t:t*t*(3-2*t))(np.clip((q-a)/(b-a),0,1))
     g_=(.20+.80*sm(.26,.56))*sm(0,.12)*(1-sm(.90,1))      # darker under the text, and gone at both ends
