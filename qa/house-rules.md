@@ -21,6 +21,7 @@ The approver is Jigyar: agents report and suggest; they never publish, merge or 
 - Audience text is for C-level readers: no data specifics, the bold lead is one verb, the points do not overlap (MECE).
 - The About page does not explain economic terms.
 - Text changes are proposed to Jigyar first and changed only after approval.
+- Use only the hyphen (-), never an en dash or em dash, also in number ranges such as 1996-2002 (Jigyar, 1 Jan 2027). Reports follow this; older pages still need it.
 
 ## 4. Banned design and copy signs (Jigyar's "20 signs of AI slop", 12 Dec 2026)
 1. Arrows on every button

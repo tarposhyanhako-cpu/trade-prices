@@ -100,6 +100,37 @@ F["also_imported_share_2024"] = {"Armenia": round(float(two["51"]), 3), "median"
 own24 = a[(a.year == 2024) & a.special & a.complex & ~a.also_imported]
 F["own_2024"] = {"goods": len(own24), "goods_with_customs_records": sum((k, 2024) not in set(N.index[N.M >= .5 * N.X]) for k in own24.code),
                  "exports_musd": round(own24.exportValue.sum() / 1e6), "monitors_musd": round(own24[own24.code == "8528"].exportValue.sum() / 1e6)}
+# The furthest fall among the 40 or so most complex economies of 1996-2002
+top = t[t["1996-2002"] <= 40]; f40 = (top["2015-2019"] - top["1996-2002"]).sort_values(ascending=False)
+F["fall_to_2024"] = {n: float(t[t.country == n].eval("`2024` - `1996-2002`").iloc[0]) for n in ("Armenia", "Russia", "Australia")}
+F["fall_among_top"] = {"countries": len(top), "largest": {top.country[i]: float(v) for i, v in f40.head(8).items()}}
+# Best and worst year: 1997 and 2016
+w = (p.loc[2016] - p.loc[1997]).dropna().sort_values(ascending=False); F["fall_1997_2016"] = {"places": int(w.ARM), "position": int((w > w.ARM).sum()) + 1, "countries": len(w), "larger": [t.country[i] for i in w.index[w > w.ARM]]}
+# Years before 1996: only the older classification (SITC) has them, on very little recorded trade
+e = table("country_year_sitc"); e = e[e.countryId.isin(ranked) & e.eci.notna()]; e["rank"] = e.groupby("year").eci.rank(ascending=False, method="min")
+q = table("armenia_products_sitc_4").groupby("year").exportValue.sum() / 1e6
+F["early_years_sitc"] = {int(r.year): {"rank": int(r["rank"]), "exports_musd": round(float(q[r.year]), 1)} for _, r in e[(e.countryId == "country-51") & (e.year <= 1996)].iterrows()}
+# What became of the complex goods of 1997 that Armenia did not also import
+o97 = a[(a.year == 1997) & a.special & a.complex & ~a.also_imported]; now = a[a.year == 2024].set_index("code")
+s98 = a[(a.year == 1998) & a.special].code
+F["goods_1997"] = {"goods": len(o97), "all_complex": int(((a.year == 1997) & a.special & a.complex).sum()), "still_strong_1998": int(o97.code.isin(s98).sum()), "still_strong_2024": int(now.special.reindex(o97.code).fillna(False).astype(bool).sum()),
+                   "table": {r.code: [r.nameShortEn, round(r.exportValue / 1e6, 2), round(float(now.exportValue.get(r.code, 0)) / 1e6, 2)] for _, r in o97.sort_values("exportValue", ascending=False).head(35).iterrows()}}
+# Early estimate for 2025: the Atlas stops at 2024. Countries' own customs records, the complexity of goods of the first year,
+# countries in the ranking that reported both years. Tested on the three pairs of years before it.
+pci = {y: g.set_index("code").pci for y, g in py.merge(pr[["productId", "code"]], on="productId").dropna(subset=["pci"]).groupby("year")}
+other = {842: 840, 251: 250, 699: 356, 757: 756, 579: 578}; cid = lambda r: f"country-{other.get(r, r)}"
+def reported(y):
+    x = pd.read_csv(f"data/compare/X_{y}.csv.gz", usecols=["reporterCode", "partnerCode", "cmdCode", "primaryValue"], dtype={"cmdCode": str}).query("partnerCode==0")
+    x = x[x.cmdCode.str.len() == 6]; return x.groupby([x.cmdCode.str[:4], "reporterCode"]).primaryValue.sum().unstack(fill_value=0)
+rep = {y: reported(y) for y in range(2021, 2026)}
+def early(y, cs, weights):
+    x = rep[y][cs]; x = x[x.index.isin(weights.index)]; r = (x / x.sum()).div(x.sum(axis=1) / x.values.sum(), axis=0).fillna(0); m = r / (1 + r)
+    return int((m.mul(weights.reindex(x.index), axis=0).sum() / m.sum()).rank(ascending=False)[51])
+F["early_estimate"] = {}
+for y in range(2022, 2026):
+    cs = [r for r in rep[y - 1].columns.intersection(rep[y].columns) if cid(r) in ranked]; iso = [c.iso3Code[cid(r)] for r in cs]
+    pub = [int(p.loc[k, [i for i in iso if i in p]].rank()["ARM"]) if k in p.index else None for k in (y - 1, y)]
+    F["early_estimate"][y] = {"countries": len(cs), "estimate": [early(y - 1, cs, pci[y - 1]), early(y, cs, pci[y - 1])], "published_same_countries": pub}
 F["comtrade"] = {}
 for y in range(2021, 2026):
     q = {f: pd.read_csv(f"data/compare/{f}_{y}.csv.gz", dtype={"cmdCode": str}).query("reporterCode==51 and partnerCode==0") for f in "XM"}

@@ -806,6 +806,283 @@
   "exports_musd": 329,
   "monitors_musd": 234
  },
+ "fall_to_2024": {
+  "Armenia": 8.0,
+  "Russia": 49.0,
+  "Australia": 35.0
+ },
+ "fall_among_top": {
+  "countries": 40,
+  "largest": {
+   "Armenia": 32.0,
+   "Australia": 25.0,
+   "Russia": 22.0,
+   "Ukraine": 19.0,
+   "Brazil": 18.0,
+   "Norway": 16.0,
+   "South Africa": 14.0,
+   "Spain": 11.0
+  }
+ },
+ "fall_1997_2016": {
+  "places": 58,
+  "position": 2,
+  "countries": 141,
+  "larger": [
+   "Libya"
+  ]
+ },
+ "early_years_sitc": {
+  "1992": {
+   "rank": 36,
+   "exports_musd": 11.8
+  },
+  "1993": {
+   "rank": 69,
+   "exports_musd": 47.7
+  },
+  "1994": {
+   "rank": 75,
+   "exports_musd": 58.6
+  },
+  "1995": {
+   "rank": 79,
+   "exports_musd": 86.4
+  },
+  "1996": {
+   "rank": 27,
+   "exports_musd": 185.7
+  }
+ },
+ "goods_1997": {
+  "goods": 64,
+  "all_complex": 82,
+  "still_strong_1998": 25,
+  "still_strong_2024": 10,
+  "table": {
+   "4002": [
+    "Synthetic rubber",
+    7.42,
+    0.04
+   ],
+   "8504": [
+    "Electrical transformers",
+    3.39,
+    1.91
+   ],
+   "8459": [
+    "Machine tools for drilling by removing metal",
+    2.79,
+    1.31
+   ],
+   "8501": [
+    "Electric motors and generators",
+    2.52,
+    1.76
+   ],
+   "8458": [
+    "Lathes for removing metal",
+    2.45,
+    0.01
+   ],
+   "7202": [
+    "Ferroalloys",
+    2.28,
+    129.05
+   ],
+   "9406": [
+    "Prefabricated buildings",
+    1.83,
+    0.02
+   ],
+   "8446": [
+    "Looms",
+    1.71,
+    0.0
+   ],
+   "7304": [
+    "Tubes, seamless, of iron or steel",
+    1.45,
+    0.01
+   ],
+   "8462": [
+    "Machine tools for molding and forging metals",
+    1.25,
+    0.95
+   ],
+   "8502": [
+    "Electric generating sets and rotary converters",
+    1.23,
+    8.66
+   ],
+   "7207": [
+    "Semifinished products of iron or nonalloy steel",
+    1.12,
+    29.9
+   ],
+   "8413": [
+    "Pumps for liquids",
+    1.0,
+    5.33
+   ],
+   "7305": [
+    "Other tubes and pipes, diameter > 406.4 mm, of iron or steel",
+    0.92,
+    0.0
+   ],
+   "7228": [
+    "Other bars and rods of other alloy steel",
+    0.9,
+    0.0
+   ],
+   "8460": [
+    "Machines with grinding stones for finishing metal",
+    0.88,
+    0.11
+   ],
+   "8537": [
+    "Electrical boards",
+    0.85,
+    0.85
+   ],
+   "9005": [
+    "Binoculars and telescopes",
+    0.7,
+    0.08
+   ],
+   "8447": [
+    "Knitting machines",
+    0.69,
+    1.2
+   ],
+   "7607": [
+    "Aluminum foil < 0.2 mm",
+    0.68,
+    63.03
+   ],
+   "7213": [
+    "Hot rolled bars of iron",
+    0.64,
+    0.0
+   ],
+   "8461": [
+    "Other machine tools for planing and cutting metals",
+    0.63,
+    0.92
+   ],
+   "8468": [
+    "Machinery for soldering",
+    0.62,
+    0.17
+   ],
+   "8453": [
+    "Machinery for preparing leather",
+    0.6,
+    0.01
+   ],
+   "8454": [
+    "Machines used in metallurgy",
+    0.59,
+    2.42
+   ],
+   "7110": [
+    "Platinum",
+    0.59,
+    463.49
+   ],
+   "8451": [
+    "Machinery for processing fabrics",
+    0.57,
+    5.18
+   ],
+   "9101": [
+    "Watches with precious metal",
+    0.46,
+    0.97
+   ],
+   "8526": [
+    "Radar",
+    0.44,
+    0.1
+   ],
+   "8605": [
+    "Railway coaches, not self-propelled",
+    0.42,
+    2.46
+   ],
+   "8480": [
+    "Molding boxes for metal foundry",
+    0.41,
+    0.41
+   ],
+   "7215": [
+    "Other bars and rods of iron or nonalloy steel",
+    0.31,
+    0.0
+   ],
+   "7302": [
+    "Railway construction material of iron or steel",
+    0.24,
+    0.47
+   ],
+   "8456": [
+    "Machines for working materials by laser and similar means",
+    0.24,
+    1.01
+   ],
+   "7211": [
+    "Flat-rolled iron, width < 600mm, not clad",
+    0.22,
+    0.05
+   ]
+  }
+ },
+ "early_estimate": {
+  "2022": {
+   "countries": 131,
+   "estimate": [
+    66,
+    46
+   ],
+   "published_same_countries": [
+    64,
+    42
+   ]
+  },
+  "2023": {
+   "countries": 129,
+   "estimate": [
+    44,
+    40
+   ],
+   "published_same_countries": [
+    42,
+    38
+   ]
+  },
+  "2024": {
+   "countries": 119,
+   "estimate": [
+    39,
+    48
+   ],
+   "published_same_countries": [
+    38,
+    43
+   ]
+  },
+  "2025": {
+   "countries": 105,
+   "estimate": [
+    46,
+    47
+   ],
+   "published_same_countries": [
+    43,
+    null
+   ]
+  }
+ },
  "comtrade": {
   "2021": {
    "exports": 2965,

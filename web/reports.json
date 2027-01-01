@@ -2,17 +2,17 @@
   {
     "slug": "armenia-economic-complexity-2026",
     "title": "Armenia’s Economic Complexity Report 2026",
-    "lead": "Armenia has won back much of its lost rank. Nearly all of the increase is in complex goods that it also imports.",
+    "lead": "Armenia took one of the sharpest falls in the world. It has since won back much of its place.",
     "date": "2026-12-31",
     "shot": "complexity-report",
     "share": "complexity-report",
     "covers": "146 countries, 1996 to 2024",
     "length": "4 pages, in English",
     "findings": [
-      "Armenia ranks 46th of 146 countries in the Economic Complexity Index for 2024, up from 67th in 2021.",
-      "The climb follows a long fall, from 38th in 1996–2002 to 70th in 2015–2019.",
-      "Armenia is a strong exporter of 42 complex goods. It also imports 32 of them in large amounts."
+      "Armenia fell from 38th place in 1996-2002 to 70th in 2015-2019. Only five of 145 countries fell further.",
+      "Of the 64 complex goods that Armenia exported in its own right in 1997, its best year, 10 were still strong exports in 2024.",
+      "Armenia is back at 46th of 146 countries. Nearly all of the increase in complex goods since 2021 is in goods that it also imports."
     ],
-    "llms": "Armenia’s rank in the Economic Complexity Index since 1996, what lies behind its rise after 2021 and what would make it last."
+    "llms": "Armenia’s rank in the Economic Complexity Index since 1996: its long fall, what was lost, what lies behind the rise after 2021 and what would make it last."
   }
 ]
