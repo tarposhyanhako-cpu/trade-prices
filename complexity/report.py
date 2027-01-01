@@ -1,16 +1,15 @@
 """Typeset the Armenia complexity report: numbers from data/complexity, words from body.html, PDF through Chrome.
 
-  python3 complexity/report.py                        writes web/pages/reports/armenia-economic-complexity-2026.pdf
-  python3 complexity/report.py body-trends.html X.pdf the same report in the style of Armenian Trends, to X.pdf only
+  python3 complexity/report.py          writes web/pages/reports/armenia-economic-complexity-2026.pdf
 Needs: pip install playwright pandas, and Google Chrome.
 """
-import json, os, pathlib, re, sys
+import json, os, pathlib, re
 import pandas as pd
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = ROOT / "data/complexity"
 HERE = pathlib.Path(__file__).resolve().parent
-TEXT, PDF = (HERE / sys.argv[1], pathlib.Path(sys.argv[2])) if len(sys.argv) == 3 else (HERE / "body.html", ROOT / "web/pages/reports/armenia-economic-complexity-2026.pdf")
+TEXT, PDF = HERE / "body.html", ROOT / "web/pages/reports/armenia-economic-complexity-2026.pdf"
 F = json.load(open(D / "facts.json"))
 R = pd.read_csv(D / "ranks.csv"); T = pd.read_csv(D / "rank_periods.csv").set_index("iso3"); G = pd.read_csv(D / "armenia_goods.csv").set_index("year")
 INK, VIOLET, ICE, LINE = "#161616", "#8A2BE2", "#F4F6FC", "#D5D9E6"
@@ -19,7 +18,7 @@ def tx(x, y, s, a="start", w=400, size=8.6, fill=INK):
     return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" font-weight="{w}" font-size="{size}" fill="{fill}">{s}</text>'
 
 def fig_rank():
-    W, H, L, B, TOP = 505, 136, 26, 16, 6
+    W, H, L, B, TOP = 505, 165, 26, 16, 6
     X = lambda y: L + (y - 1992) / 33 * (W - L - 72); Y = lambda r: TOP + (r - 1) / 129 * (H - TOP - B)
     o = [f'<rect x="{X(1992):.1f}" y="{TOP}" width="{X(1996) - X(1992):.1f}" height="{H - TOP - B}" fill="{ICE}"/>']
     for r in (1, 25, 50, 75, 100, 125):
@@ -36,11 +35,12 @@ def fig_rank():
     for y in (1997, 2016): v = F["armenia_rank"][str(y)]; o.append(tx(X(y), Y(v) + (-6 if y == 1997 else 13), f"{v} in {y}", "middle", 700, 9))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
-def fig_falls():
-    q = dict(list(F["fall_among_top"]["largest"].items())[:5]); W, L, rh = 250, 66, 15.5; H = rh * len(q) + 2; o = []
-    for i, (n, v) in enumerate(q.items()):
-        y = i * rh + 2; a, b = T[T.country == n].iloc[0][["1996-2002", "2015-2019"]]; w = v / 32 * 112
-        o.append(tx(0, y + 9, n, w=700 if i == 0 else 400) + f'<rect x="{L}" y="{y}" width="{w:.1f}" height="11.5" fill="{VIOLET if i == 0 else "#B9BAC4"}"/>' + tx(L + w + 5, y + 9, f"{v:.0f}", w=700) + tx(W, y + 9, f"{a:.0f} to {b:.0f}", "end"))
+NAMES = {"7108": "Gold", "7113": "Jewellery", "8525": "Phones and similar equipment", "2603": "Copper ore", "7106": "Silver", "7102": "Diamonds", "7110": "Platinum", "2402": "Cigarettes and cigars", "2208": "Spirits", "8528": "Monitors and projectors"}
+def fig_exports():
+    q = F["exports_2024"]["top"]; W, L, rh = 250, 130, 15.5; H = rh * len(q) + 2; o = []
+    for i, (k, (_, _, v, cx)) in enumerate(q.items()):
+        y = i * rh + 2; w = max(1.5, v / 43 * (W - L - 24))
+        o.append(tx(0, y + 9, NAMES[k]) + f'<rect x="{L}" y="{y}" width="{w:.1f}" height="11.5" fill="{VIOLET if cx else "#B9BAC4"}"/>' + tx(L + w + 5, y + 9, f"{v:.0f}", w=700))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
 def fig_goods():
@@ -69,15 +69,10 @@ def fig_gii():
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
 def tab():
-    per = ["1996-2002", "2015-2019", "2024"]; f = lambda v: f"{v:.0f}" if v == int(v) else f"{v:.1f}"
-    near = T[T["1996-2002"].between(32, 43) & (T.index != "ARM")].sort_values("2024").index.tolist(); nb = [i for i in T.sort_values("2024").index if i in ("TUR", "RUS", "IRN", "AZE")]
+    per = ["1996-2002", "2003-2009", "2010-2014", "2015-2019", "2024"]; f = lambda v: f"{v:.0f}" if v == int(v) else f"{v:.1f}"
     row = lambda i: f'<tr{" class=me" if i == "ARM" else ""}><th>{T.country[i].replace("Turkiye", "Türkiye")}</th>' + "".join(f"<td>{f(T.loc[i, k])}</td>" for k in per) + "</tr>"
-    head = lambda h: f'<tr class="grp"><th colspan="4">{h}</th></tr>'
-    return '<table class="t1"><thead><tr><th>Country</th>' + "".join(f"<th>{k}</th>" for k in per) + "</tr></thead><tbody>" + row("ARM") + head("Started near Armenia") + "".join(map(row, near)) + head("Other neighbours and Russia") + "".join(map(row, nb)) + "</tbody></table>"
-GOODS = {"Almost gone": {"4002": "Synthetic rubber", "8458": "Lathes for metal", "8446": "Looms", "7304": "Seamless steel tubes", "9005": "Binoculars and telescopes"}, "Smaller": {"8504": "Electrical transformers", "8501": "Electric motors and generators"}, "Grown": {"7607": "Aluminium foil", "7202": "Ferroalloys"}}
-def tab_goods():
-    v = F["goods_1997"]["table"]; f = lambda x: f"{x:.1f}" if x >= 0.1 else "under 0.1"
-    return '<table class="t1"><thead><tr><th>Exports, million dollars</th><th>1997</th><th>2024</th></tr></thead><tbody>' + "".join(f'<tr class="grp"><th colspan="3">{h}</th></tr>' + "".join(f"<tr><th>{n}</th><td>{f(v[k][1])}</td><td>{f(v[k][2])}</td></tr>" for k, n in q.items()) for h, q in GOODS.items()) + "</tbody></table>"
+    grp = lambda h, q: f'<tr class="grp"><th colspan="6">{h}</th></tr>' + "".join(row(i) for i in T.loc[q.split()].sort_values("2024").index)
+    return '<table class="t1"><thead><tr><th>Country</th>' + "".join(f"<th>{k[:5]}<br>{k[5:]}</th>" if "-" in k else f"<th>{k}</th>" for k in per) + "</tr></thead><tbody>" + row("ARM") + grp("Neighbours and region", "TUR GEO AZE IRN RUS BLR UKR KAZ") + grp("Selected other countries", "CHN EST ROU LVA HUN POL") + "</tbody></table>"
 
 r, g, t = F["armenia_rank"], F["goods"], F["rank_tests"]
 P = T.loc["ARM"]; a24, a97, a21 = g["2024"], g["1997"], g["2021"]; ct = F["comtrade"]; ex = F["examples"]
@@ -94,6 +89,10 @@ L97, TOP, EY = F["goods_1997"], F["fall_among_top"], F["early_years_sitc"]; rk =
 assert list(TOP["largest"])[0] == "Armenia" and TOP["countries"] == 40 and TOP["largest"]["Armenia"] == N["fall"] and F["fall_1997_2016"]["larger"] == ["Libya"] and (rk("DNK", 1997), rk("ARM", 1997), rk("DOM", 2016), rk("ARM", 2016), rk("KAZ", 2016)) == (22, 23, 80, 81, 82)
 assert all(abs(v["estimate"][1] - v["published_same_countries"][1]) <= 5 for y, v in F["early_estimate"].items() if y != "2025")
 assert med("DJI", "1996-2002") == "43" and L97["all_complex"] == N["own97"] + int(a97["complex_also_imported"])
+X24, CS = F["exports_2024"]["top"], F["complex_share"]
+assert all(r[str(y)] >= r["2023"] for y in range(2008, 2023)) and r["2007"] < r["2023"] and max(r.values()) == r["2016"] and min(r.values()) == r["1997"]
+assert 0.72 < CS["2024"] * X24["7108"][1] / X24["7108"][2] / (CS["2023"] * g["2023"]["exports_musd"] / 100) < 0.77
+assert 2.7 < g["2024"]["gold_musd"] / g["2023"]["gold_musd"] < 3
 assert F["fall_rank"] == 6 and N["rank"] == F["rank_hs12_2024"] and all(v["2024"] < v["2021"] for v in tests + cust) and min(v["2021"] - v["2024"] for v in tests) >= t["no test"]["2021"] - t["no test"]["2024"]
 c = lambda *n: '<sup>' + ",".join(map(str, n)) + '</sup>'
 
@@ -129,7 +128,6 @@ with sync_playwright() as p:
     assert min(room) >= 12 or os.environ.get("DRAFT"), "a page overflows"
     assert pg.evaluate("(h => h.getBoundingClientRect().bottom - h.lastElementChild.getBoundingClientRect().bottom > 8)(document.querySelector('header'))"), "the title band cuts its text"
     pg.pdf(path=str(PDF), prefer_css_page_size=True, print_background=True, tagged=True, outline=True); b.close()
-if TEXT.name != "body.html": sys.exit()
 # The first page as a picture for the Reports page, and the tables and code as one file to download
 import zipfile, pypdfium2
 im = pypdfium2.PdfDocument(str(PDF))[0].render(scale=1920 / 595.3).to_pil().convert("RGB").crop((0, 0, 1920, 1440))

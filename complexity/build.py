@@ -112,6 +112,10 @@ q = table("armenia_products_sitc_4").groupby("year").exportValue.sum() / 1e6
 F["early_years_sitc"] = {int(r.year): {"rank": int(r["rank"]), "exports_musd": round(float(q[r.year]), 1)} for _, r in e[(e.countryId == "country-51") & (e.year <= 1996)].iterrows()}
 # What became of the complex goods of 1997 that Armenia did not also import
 o97 = a[(a.year == 1997) & a.special & a.complex & ~a.also_imported]; now = a[a.year == 2024].set_index("code")
+# What Armenia exports in the last year, and the share of complex goods in exports
+b = a[a.year == 2024].sort_values("exportValue", ascending=False); b_sum = b.exportValue.sum()
+F["exports_2024"] = {"total_musd": round(b_sum / 1e6, 1), "top": {r.code: [r.nameShortEn, round(r.exportValue / 1e6, 1), round(r.exportValue / b_sum * 100, 1), bool(r.complex)] for _, r in b.head(10).iterrows()}}
+F["complex_share"] = {int(y): round(float(g.exportValue[g.complex].sum() / g.exportValue.sum() * 100), 1) for y, g in a.groupby("year")}
 s98 = a[(a.year == 1998) & a.special].code
 F["goods_1997"] = {"goods": len(o97), "all_complex": int(((a.year == 1997) & a.special & a.complex).sum()), "still_strong_1998": int(o97.code.isin(s98).sum()), "still_strong_2024": int(now.special.reindex(o97.code).fillna(False).astype(bool).sum()),
                    "table": {r.code: [r.nameShortEn, round(r.exportValue / 1e6, 2), round(float(now.exportValue.get(r.code, 0)) / 1e6, 2)] for _, r in o97.sort_values("exportValue", ascending=False).head(35).iterrows()}}
