@@ -23,7 +23,7 @@ Read these reports. Any FAIL is a Blocker; any WARNING must be explained or list
 6. **Level 5, other organisations.** Armenia's productivity against ILO, Penn World Table and the World Bank figures named in README.md (for example 2024: about $10.3 per hour); dram monthly averages against the Central Bank of Armenia.
 7. **Site matches data.** Every number printed on the home page, Data page and tool pages is recomputed from the clean files and matches (rounding aside). Use `python3 qa/checks/site_check.py` output and read the built pages.
 8. **Dates.** The "last updated" date on each page equals the date of the data behind it; no dataset is older than its promised update cycle (trade: 5 months; rates archive copy: 45 days).
-9. **Sources and licences.** Every page and every Excel/CSV download names its source. No raw UN Comtrade records, Numbeo data or Long-Term Productivity database values are published.
+9. **Sources and licences.** Every page and every Excel/CSV download names its source. No raw UN Comtrade records or Long-Term Productivity database values are published. Numbeo data is allowed in the Go-to-Market Navigator with credit (see `qa/house-rules.md`).
 
 ## How to report
 Write one Markdown report:

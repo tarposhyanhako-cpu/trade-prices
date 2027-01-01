@@ -45,7 +45,7 @@ source("R/fetch.R"); source("R/fetch_compare.R"); source("R/build.R")
 
 ## City prices
 
-Removed on 15 December 2026: Numbeo's terms do not allow its data to be republished without written permission.
+The city prices page was removed on 15 December 2026 and is not published. Numbeo data is used in the Go-to-Market Navigator, with credit to Numbeo; the owner holds Numbeo's permission (see `qa/house-rules.md`).
 
 ## Productivity page (`/productivity/`)
 
