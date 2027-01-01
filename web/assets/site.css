@@ -425,6 +425,7 @@ body:has(.nvx) :is(.hd,.ft){display:none}
 .sup-b{gap:18px;min-height:76px;margin-top:20px;padding:16px 44px;background:var(--violet-d);border-color:var(--violet-d);font-size:22px;border-radius:14px}
 .sup-b:hover{background:var(--violet);border-color:var(--violet)}
 .sup-b svg{flex:none}
+.sup-end{margin:36px 0 0}
 .sup-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px}
 .sup-3>div{padding:4px 20px}
 .sup-3>div+div{border-left:1px solid #C3C7D6}
