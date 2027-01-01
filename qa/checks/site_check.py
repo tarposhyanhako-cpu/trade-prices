@@ -55,7 +55,7 @@ def get(url):
     try:
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=30) as r:
-            body = r.read() if "html" in r.headers.get("Content-Type", "") or url.endswith(".css") else b""
+            body = r.read() if "html" in r.headers.get("Content-Type", "") or url.split("?")[0].endswith(".css") else b""
             res = (r.status, r.headers.get("Content-Type", ""), body, r.geturl())
     except urllib.error.HTTPError as e:
         res = (e.code, "", b"", url)
@@ -99,7 +99,7 @@ while queue and pages < MAX_PAGES:
         else:
             st = get(u)[0]
             if st != 200: add("Blocker", url, f"Missing file (HTTP {st})", u)
-            elif u.endswith(".css"):   # fonts and images inside CSS
+            elif u.split("?")[0].endswith(".css"):   # fonts and images inside CSS
                 css = get(u)[2].decode("utf-8", "replace")
                 for m in re.findall(r"url\(\s*['\"]?([^'\")]+)", css):
                     if m.startswith("data:"): continue
