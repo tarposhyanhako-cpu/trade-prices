@@ -32,7 +32,7 @@ jobs:
       - name: Install R packages
         run: Rscript -e 'install.packages(c("httr2", "jsonlite", "data.table", "openxlsx", "R.utils"))'
       - name: Raw UN Comtrade files (kept in the Actions cache, not in the public repository)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: data/raw
           key: comtrade-raw-${{ github.run_id }}
