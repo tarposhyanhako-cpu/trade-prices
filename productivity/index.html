@@ -59,7 +59,7 @@ hy:{brand:'Արտադրողականություն',
  crumb:['Գլխավոր','Տվյալներ'],
  dtitle:'Արտադրողականությունը Հայաստանում և 26 երկրում, 1990-2025',
  stand:'Որքան է արտադրվում մեկ աշխատաժամում Հայաստանում և 26 այլ երկրներում։ Excel ֆայլում կան նաև ՀՆԱ-ն մեկ շնչի և մեկ զբաղվածի հաշվով, կապիտալը, աշխատաժամերը և համախառն գործոնային արտադրողականությունը։',
- metaL:(a,b)=>`Հրապարակվել է ${a}, թարմացվել է ${b}։`,
+ metaL:(a,b)=>a===b?`Հրապարակվել է ${a}։`:`Հրապարակվել է ${a}, թարմացվել է ${b}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:b=>`Productica (${b.slice(-4)})։ «Արտադրողականությունը Հայաստանում և 26 երկրում, 1990-2025», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/productivity/`,
  intro:`<p>Արտադրողականությունը որոշում է, թե երկիրը որքան կարող է վճարել իր աշխատողներին և որքան արագ կարող է աճել կենսամակարդակը։ Այս բազան հավաքում է Հայաստանի և 26 համեմատվող երկրների պաշտոնական տվյալները և բոլորի համար հաշվում է նույն ցուցանիշները նույն մեթոդով, որպեսզի թվերը համեմատելի լինեն։</p>
@@ -104,7 +104,7 @@ en:{brand:'Productivity Monitor',
  crumb:['Home','Data'],
  dtitle:'Productivity in Armenia and 26 countries, 1990-2025',
  stand:'What one hour of work produces in Armenia and in 26 other countries. The Excel file adds output per person and per worker, capital, hours and total factor productivity.',
- metaL:(a,b)=>`Published on ${a}, updated on ${b}.`,
+ metaL:(a,b)=>a===b?`Published on ${a}.`:`Published on ${a}, updated on ${b}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:b=>`Productica (${b.slice(-4)}). Productivity Monitor, 1990-2025. Dataset, updated ${b}. https://productica.org/productivity/?lang=en`,
  intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
@@ -171,7 +171,7 @@ function head(){
   document.querySelector('.ph+.sec').dataset.wait=t('wait');
   document.documentElement.lang=L;document.title=`${t('dtitle')} | Productica`;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
-  const bd=D?day(D.built):'',cr=t('crumb');
+  const bd=D?day(D.updated):'',cr=t('crumb');
   $('crumb').innerHTML=`<a href="../">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="../data/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
   $('title').textContent=shy(t('brand'));$('stand').textContent=t('stand');
   $('meta').textContent=bd?t('metaL')(day('2026-11-30'),bd):'\u00a0';
@@ -263,7 +263,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.x){SEL=SEL.filter(i=>i!==b.dataset.x);draw();($('add')||$('line')).focus({preventScroll:true})}
   else if(b.id==='add')picker();
   else if(b.id==='pickX')$('pick').close();
-  else if(b.id==='bCite'){const c=$('citeBox');cite(t('cite')(day(D.built)));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
+  else if(b.id==='bCite'){const c=$('citeBox');cite(t('cite')(day(D.updated)));c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
   else if(b.id==='bCopy')copy($('citeT').textContent).then(()=>flash(b,t('done'),t('copy'))).catch(mark);
   else if(b.id==='bCopy2')copy($('cite2').textContent).then(()=>flash(b,t('done'),t('copyc'))).catch(()=>mark('cite2'));
   else if(b.id==='bShare'){const u=location.href;copy(u).then(()=>flash(b,t('copied'),t('bShare'))).catch(()=>{$('citeT').textContent=u;$('citeBox').hidden=false;mark()})}

@@ -178,7 +178,8 @@ def load_trade():
     try:
         q = json.load(open(os.path.join(DATA, "qc", "last_good.json"), encoding="utf-8"))
         months = sorted(q["months"])
-        return {"built": q["built"], "latest": q["latest"], "first": q["first"], "n": q["n_products"],
+        day = json.load(open(os.path.join(DATA, "qc", "data_date.json"), encoding="utf-8"))["updated"]   # the day the data last changed
+        return {"updated": day, "latest": q["latest"], "first": q["first"], "n": q["n_products"],
                 "x": [(m, q["months"][m]["X"] / 1e6) for m in months if q["months"][m].get("X")],
                 "m": [(m, q["months"][m]["M"] / 1e6) for m in months if q["months"][m].get("M")]}
     except Exception as e:
@@ -215,7 +216,7 @@ def load_city():
         vals = json.load(open(os.path.join(p, "p", item + ".json"), encoding="utf-8"))
         label = next(i["en"] for i in meta["items"] if i["id"] == item)
         pts = sorted((v[0], int(k)) for k, v in vals.items() if v and v[0])
-        return {"built": meta["built"], "month": meta["month"], "n": len(cities), "home": meta["home"], "items": len(meta["items"]),
+        return {"updated": meta["built"], "month": meta["month"], "n": len(cities), "home": meta["home"], "items": len(meta["items"]),
                 "cities": cities, "label": label, "pts": pts}
     except Exception as e:
         note("city figures skipped: " + str(e))
@@ -227,7 +228,7 @@ def load_rates():
     try:
         r = json.load(open(p, encoding="utf-8"))
         usd = {k.split("|")[0]: {row[0]: row[2] for row in v} for k, v in r["m"].items() if k.endswith("|USD")}
-        return {"built": r["built"], "first": r["first"], "last": r["last"], "days": r["days"], "usd": usd}
+        return {"updated": r["updated"], "first": r["first"], "last": r["last"], "days": r["days"], "usd": usd}
     except Exception as e:
         note("rates figures skipped: " + str(e))
         return None
@@ -666,11 +667,11 @@ def tool_links(root):
 def releases(root):
     items = []
     if TR:
-        items.append((TR["built"], "Data update", "trade/",
+        items.append((TR["updated"], "Data update", "trade/",
                       f"Export and Import Price Monitor: UN Comtrade data to {fmt_month(TR['latest'])}",
                       f"Average prices for {TR['n']:,} products, by partner country, monthly from {fmt_month(TR['first'])}."))
     if CT:
-        items.append((CT["built"], "Data update", "city/",
+        items.append((CT["updated"], "Data update", "city/",
                       f"City prices for {fmt_month(CT['month'])}: Yerevan and {CT['n'] - 1} other cities",
                       "Restaurants, shops, transport, home and bills, sport and leisure, children, clothes and salaries, item by item."))
     if PF:
@@ -678,7 +679,7 @@ def releases(root):
                       f"Productivity Monitor, {PF['first']} to {PF['last']}",
                       "Output per hour, per worker and per person, capital per hour and total factor productivity."))
     if RT:
-        items.append((RT["built"], "Dataset", "rates/",
+        items.append((RT["updated"], "Dataset", "rates/",
                       f"Dram Strength Monitor, {RT['first'][:4]} to {RT['last'][:4]}",
                       f"Buy and sell rates for {RT['days']:,} days, rebuilt from copies of rate.am saved by the Internet Archive."))
     items.sort(key=lambda r: r[0], reverse=True)
@@ -964,9 +965,9 @@ def og_tags(url, title, desc):
 
 
 def data_day(t):
-    """The day the tool's data was last built, for the sitemap; empty if it is not known."""
+    """The day the tool's data last changed, for the sitemap; empty if it is not known."""
     d = {"trade/": TR, "rates/": RT, "city/": CT}.get(t["href"])
-    return str(d["built"])[:10] if d and re.match(r"\d{4}-\d\d-\d\d", str(d["built"])) else ""
+    return str(d["updated"])[:10] if d and re.match(r"\d{4}-\d\d-\d\d", str(d["updated"])) else ""
 
 
 def page_leads(path):

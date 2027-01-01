@@ -7,7 +7,7 @@
     {"id": "armenia-excluded", "answers": {"home_country": "Armenia"}, "must": ["Armenia is not in the shortlist of export markets"]},
     {"id": "missing-data", "answers": {}, "must": ["a country without a value for a chosen criterion is marked as missing data, not ranked as zero"]},
     {"id": "excel-matches-screen", "answers": {}, "must": ["the Excel download lists the same countries and values as the screen"]},
-    {"id": "no-numbeo", "answers": {}, "must": ["no Numbeo variable is shown or downloadable"]},
+    {"id": "numbeo-credit", "answers": {}, "must": ["every Numbeo variable names Numbeo as its source, on the screen and in the download"]},
     {"id": "long-text", "answers": {"free_text": "<script>alert(1)</script> and 5,000 characters"}, "must": ["text is shown as text, never run", "page stays responsive"]}
   ]
 }

@@ -19,6 +19,7 @@
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(data.table); library(openxlsx); library(jsonlite) })
 DIR <- file.path("data", "productivity"); S <- file.path(DIR, "sources")
+source(file.path("R", "data_date.R"))
 SRC_DATE <- "2026-11-29"   # date the source files were downloaded (update with R/prod_sources.R)
 ALPHA <- 0.3; DS <- 0.025; DE <- 0.10; G0 <- 0.03; Y0 <- 1990; Y1 <- 2025
 cty <- fread(file.path(DIR, "countries.csv"), encoding = "UTF-8")
@@ -181,7 +182,11 @@ long <- melt(x[, .(iso3, country = en, group, year, estimate,
                    hours_per_worker = avh, employment_per_100_people = emp_rate, tfp_us_100 = tfp_rel, tfp_index_2010_100 = tfp_idx,
                    gdp_per_person_ppp = gdp_pc, gdp_per_worker_ppp = gdp_pw, gdp_per_hour_ppp = gdp_ph, capital_per_hour_ppp = k_ph)],
              id.vars = c("iso3", "country", "group", "year", "estimate"), variable.name = "variable")
-fwrite(long[is.finite(value)][, value := signif(value, 6)], file.path(DIR, "productivity.csv"))
+long <- long[is.finite(value)][, value := signif(value, 6)]
+tmp <- tempfile(); fwrite(long, tmp)
+UPDATED <- data_date(file.path(DIR, "data_date.json"), readLines(tmp, encoding = "UTF-8")); unlink(tmp)   # the day the values last changed
+long[, source := fifelse(iso3 == "ARM", "Productica, calculated from Armstat; World Bank; Penn World Table 11.0", "Productica, calculated from World Bank; ILO; Penn World Table 11.0")]
+fwrite(long, file.path(DIR, "productivity.csv"))
 
 wide <- function(v, digits) { d <- dcast(x, en + group ~ year, value.var = v); d[, (names(d)[-(1:2)]) := lapply(.SD, round, digits), .SDcols = -(1:2)]; setnames(d, c("en", "group"), c("Country", "Group")); d[order(Group != "Armenia", Group, Country)] }
 wb <- createWorkbook()
@@ -200,7 +205,7 @@ readme <- c("Productivity Monitor: productivity in Armenia, its region, Europe a
   "The data for the other 26 countries come from the World Bank and the ILO, as described below.",
   "GDP comes from the World Bank. The money values use GDP in current US dollars, and growth, capital and TFP use GDP in constant 2021 PPP dollars. GDP per person is the World Bank's own published figure. Capital per hour in US dollars is the capital-to-GDP ratio times GDP per hour in US dollars.",
   "Hours worked are ILO persons employed times ILO weekly hours actually worked times 52. Both are ILO modelled estimates (November 2025).",
-  "The ILO has hours only from 2005. Before 2005 we use hours only for the 16 countries where the Penn World Table 11.0 has official hours. For them we take the ILO 2005 level and move it back in time with the Penn World Table change. For the other 11 countries, including Armenia, GDP per hour, hours, capital per hour and TFP start in 2005.",
+  "The ILO has hours only from 2005. Before 2005 we use hours only for the 16 countries where the Penn World Table 11.0 has official hours. For them we take the ILO 2005 level and move it back in time with the Penn World Table change. For 10 other countries GDP per hour, hours, capital per hour and TFP start in 2005. For Armenia they start in 2008, the first year of Armstat's Labour Force Survey.",
   "Capital is the sum of structures (2.5% depreciation a year) and equipment (10% a year). We build it from World Bank investment, starting in the first year with data (1960-1995, depending on the country), and split it with the Penn World Table 11.0 shares by asset. Where investment data start after 1990 (Estonia, Latvia, Lithuania, Moldova, Poland), the missing early years take the first observed value.",
   "TFP = GDP / (capital^0.3 x hours^0.7). The number 0.3 is the share of capital in income. We use 0.3 for every country, as in the Long-Term Productivity database. TFP is measured with constant PPP prices, because only these make output and capital comparable across countries and years. It is shown as % of the United States.",
   "Growth accounting splits average GDP growth a year into three parts that add up to it. The parts are more hours worked, more capital per hour (capital deepening, counted with the weight 0.3) and TFP. The split is made in logarithms and then scaled to ordinary % growth.",
@@ -255,9 +260,10 @@ pub <- data.table(
   Source = c("Ministry of Economy of Armenia, activity report 2025 (mineconomy.am/en/news/3907)", "IMF, Selected Issues, Country Report 23/417 (2023)", "IMF, Selected Issues, Country Report 23/417 (2023)", "IMF, 2025 Article IV, Country Report 25/323", "World Bank, Systematic Country Diagnostic Update (2023)", "World Bank, Systematic Country Diagnostic (2018)"),
   `What it measures` = c("Labour productivity 2024, US$ per hour worked", "TFP growth a year, last 10 years", "TFP growth a year, last 5 years", "Share of GDP growth from TFP, last 10 years", "Share of GDP growth from TFP, 2000-2022", "TFP growth a year, 2005-2014"),
   Published = c("$10.3", "2.9%", "2.7%", "almost half", "56%", "1.3%"),
-  `This dataset` = c(sprintf("$%.1f", x[iso3 == "ARM" & year == 2024, gdp_ph_usd]), sprintf("%.1f%% (2012-2022)", tg(2012, 2022)), sprintf("%.1f%% (2017-2022)", tg(2017, 2022)), sprintf("%.0f%% (2014-2024)", sh(2014, 2024)), sprintf("%.0f%% (2005-2022; hours start in 2005)", sh(2005, 2022)), sprintf("%.1f%% (2005-2014)", tg(2005, 2014))),
-  `This dataset, capital weight 0.45` = c("", sprintf("%.1f%%", tg45(2012, 2022)), sprintf("%.1f%%", tg45(2017, 2022)), sprintf("%.0f%%", sh45(2014, 2024)), sprintf("%.0f%%", sh45(2005, 2022)), sprintf("%.1f%%", tg45(2005, 2014))),
+  `This dataset` = c(sprintf("$%.1f", x[iso3 == "ARM" & year == 2024, gdp_ph_usd]), sprintf("%.1f%% (2012-2022)", tg(2012, 2022)), sprintf("%.1f%% (2017-2022)", tg(2017, 2022)), sprintf("%.0f%% (2014-2024)", sh(2014, 2024)), "not compared: Armstat's hours start in 2008", "not compared: Armstat's hours start in 2008"),
+  `This dataset, capital weight 0.45` = c("", sprintf("%.1f%%", tg45(2012, 2022)), sprintf("%.1f%%", tg45(2017, 2022)), sprintf("%.0f%%", sh45(2014, 2024)), "", ""),
   Note = c("Same measure: GDP in US dollars divided by hours worked.", "The IMF uses a capital weight of 0.45, persons aged 15-64 instead of hours, and smoothed trends.", "Same method as the line above.", "We did not check the IMF's method for this figure.", "The World Bank uses a capital weight of 0.45 and counts human capital separately.", "The World Bank used Penn World Table 9. Penn World Table 11 gives 1.2% for the same years."))
+if (any(grepl("\\bNA\\b|NaN|Inf", unlist(pub)))) stopf("the sheet Published figures has a comparison without data: %s", paste(grep("\\bNA\\b|NaN|Inf", unlist(pub), value = TRUE), collapse = ", "))
 addWorksheet(wb, "Published figures"); writeData(wb, "Published figures", "Armenia: productivity in official reports and in this dataset", colNames = FALSE)
 writeData(wb, "Published figures", pub, startRow = 3, headerStyle = hs); setColWidths(wb, "Published figures", 1:6, c(48, 40, 14, 34, 22, 80))
 ppp <- rbindlist(lapply(list(c("GDP per person (PPP $)", "gdp_pc", 0), c("GDP per worker (PPP $)", "gdp_pw", 0), c("GDP per hour (PPP $)", "gdp_ph", 1), c("Capital per hour (PPP $)", "k_ph", 1)), function(m) {
@@ -273,7 +279,7 @@ source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(DIR, "productivit
 # ---------- page data ----------
 out <- file.path("site", "productivity"); dir.create(out, recursive = TRUE, showWarnings = FALSE)
 ser <- function(v, d) setNames(lapply(sort(unique(x$iso3)), function(i) { z <- x[iso3 == i]; round(z[[v]][match(Y0:Y1, z$year)], d) }), sort(unique(x$iso3)))   # one value per year, in year order
-js <- list(built = format(Sys.Date()), years = Y0:Y1, estimate_from = 2024, no_estimate = list("ARM"), hours_from = 2005,
+js <- list(built = format(Sys.Date()), updated = UPDATED, years = Y0:Y1, estimate_from = 2024, no_estimate = list("ARM"), hours_from = 2005,
   countries = lapply(seq_len(nrow(cty)), function(i) as.list(cty[i])),
   series = list(gdp_ph = ser("gdp_ph_usd", 5), gdp_pw = ser("gdp_pw_usd", 0), gdp_pc = ser("gdp_pc_usd", 0), avh = ser("avh", 0), emp_rate = ser("emp_rate", 4), k_ph = ser("k_ph_usd", 5), tfp_rel = ser("tfp_rel", 5), tfp_idx = ser("tfp_idx", 1)),
   ga = lapply(split(ga, ga$iso3), function(z) lapply(seq_len(nrow(z)), function(i) list(p = z$period[i], g = round(z$gdp[i], 2), h = round(z$hours[i], 2), k = round(z$capital_deepening[i], 2), t = round(z$tfp[i], 2)))),

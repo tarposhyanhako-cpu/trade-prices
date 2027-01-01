@@ -64,7 +64,7 @@ const T={
 hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյալներ'],
  dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${b}`,
  stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ ամիսների, 2009 թվականից։',
- metaL:(a,b)=>`Վերջին օրը, որի համար տվյալներ կան՝ ${b}։ Թարմացվել է ${a}։`,
+ metaL:(a,b,s)=>`${s}. վերջին օրը, որի համար տվյալներ կան՝ ${b}։ Թարմացվել է ${a}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
  about:'Որտեղից են վերցված փոխարժեքները',intro:(n,c)=>`<p>rate.am կայքը ամեն օր ցույց է տալիս, թե ինչ գնով են բանկերն ու փոխանակման կետերը գնում և վաճառում արտարժույթը։ Կայքը նախորդ օրերի փոխարժեքները չի պահում։ Ինտերնետ արխիվը 2009 թվականից պահպանել է կայքի էջերի պատճենները։ Մենք կարդացել ենք ${c} պատճեն և ստացել ենք ${n} օրվա փոխարժեքներ։</p>
@@ -97,7 +97,7 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
 en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  dtitle:(a,b)=>`Dram Strength Monitor, ${a}-${b}`,
  stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, month by month since 2009.',
- metaL:(a,b)=>`The latest day with data is ${b}. Updated on ${a}.`,
+ metaL:(a,b,s)=>`${s}: the latest day with data is ${b}. Updated on ${a}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}-${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
  about:'Where the rates come from',intro:(n,c)=>`<p>Every day rate.am shows the rates at which banks and exchange points buy and sell foreign currency. The site does not keep past rates. The Internet Archive has saved copies of its pages since 2009. We read ${c} of these copies and got the rates of ${n} days.</p>
@@ -145,11 +145,11 @@ function head(){
   document.querySelector('.ph+.sec').dataset.wait=t('wait');
   document.documentElement.lang=L;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
-  const a=D?D.first.slice(0,4):'2009',z=D?D.last.slice(0,4):'2026',bd=D?day(D.built):'',cr=t('crumb');
+  const a=D?D.first.slice(0,4):'2009',z=D?D.last.slice(0,4):'2026',bd=D?day(D.updated):'',cr=t('crumb');
   document.title=`${t('dtitle')(a,z)} | Productica`;
   $('crumb').innerHTML=`<a href="../">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="../data/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
   $('title').textContent=t('brand');$('stand').textContent=t('stand');
-  $('meta').textContent=D?t('metaL')(bd,day(D.last)):'\u00a0';
+  $('meta').textContent=D?t('metaL')(bd,day((D.latest[S]||{}).day||D.last),t('sn')[S]):'\u00a0';
   $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download="productica-dram-rates.xlsx">${t('bDl')}</a><a class="zb zb-2" href="data/months.csv" download="productica-dram-rates-monthly.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
   CITE=t('cite')(bd,a,z);cite(CITE);$('bCopy').textContent=t('copy');$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lSer').textContent=t('ser');
   if(!D)return;

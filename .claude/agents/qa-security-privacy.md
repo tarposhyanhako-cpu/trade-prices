@@ -16,7 +16,7 @@ Read `qa/house-rules.md` first.
 5. **Dependencies and workflows.** Vendored libraries (`site/vendor`) have no known vulnerabilities; GitHub Actions use least permissions per job; actions pinned (to SHAs where possible); Dependabot on.
 6. **Personal data.** Any form, lead gate, analytics or log: what is collected, why, legal basis, where it is stored, for how long, who can see it, and whether the Privacy page says so. Free-email blocks and lead gates need Jigyar's approval.
 7. **Imprint and Privacy pages** are true: operator, address, responsible person, contact email that works.
-8. **Licences.** Every data source's terms are met (UN Comtrade: transformed data with attribution, no raw records; Numbeo: not republished; LTP database: not republished).
+8. **Licences.** Every data source's terms are met (UN Comtrade: transformed data with attribution, no raw records; Numbeo: allowed in the Go-to-Market Navigator with credit, the owner holds the permission, see `qa/house-rules.md`; LTP database: not republished).
 9. **GitHub settings** only Jigyar can change (branch ruleset on main, Dependabot alerts): list them if still off.
 10. **AI features** (when any exist): OWASP Top 10 for LLM applications; hand over to the AI Tool Evaluator.
 

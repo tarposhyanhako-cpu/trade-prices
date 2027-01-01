@@ -6,7 +6,8 @@ The approver is Jigyar: agents report and suggest; they never publish, merge or 
 ## 1. Content
 - **Never make up content.** Every number, claim, date, name, quote, bio, event, news item or forecast must come from checked data in this repository or from Jigyar's own words. If there is nothing real yet, cut the section or write a short "Coming soon".
 - No placeholder emails, addresses, taglines, newsletters, people or contact links until they exist.
-- Every dataset and download names its source (for example "Source: UN Comtrade"). Raw third-party data is not republished where the licence forbids it (UN Comtrade raw records, Numbeo, Long-Term Productivity database).
+- Every dataset and download names its source (for example "Source: UN Comtrade"). Raw third-party data is not republished where the licence forbids it (UN Comtrade raw records, Long-Term Productivity database).
+- Numbeo: its data may be shown in the Go-to-Market Navigator, with credit to Numbeo. The owner confirmed on 1 January 2027 that they hold Numbeo's permission and keep the document themselves. The checks have not seen it; they do not ask for it and do not report its absence.
 - The Board is shown without faces or names for now.
 
 ## 2. Names and words

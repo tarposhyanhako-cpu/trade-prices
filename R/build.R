@@ -75,7 +75,7 @@ for (g in split(df, by = "cmdCode", keep.by = TRUE)) {
   products[[length(products) + 1]] <- list(h, short(desc[h]), hyname(h), I(sort(names(rec$f))), v12)
 }
 
-meta <- list(first = first, latest = latest, months = months, built = format(Sys.Date()),
+meta <- list(first = first, latest = latest, months = months, built = format(Sys.Date()), updated = format(Sys.Date()),   # updated: R/check.R puts the day the data last changed
              n_products = length(products), names_hy = length(hy) > 0)
 writeLines(js(list(meta = meta, products = products)), file.path(OUT, "products.json"), useBytes = TRUE)
 file.copy(file.path(REF, "partners.json"), file.path(OUT, "partners.json"), overwrite = TRUE)
@@ -89,7 +89,7 @@ dl <- rbindlist(lapply(c(12, 36), function(n) {
         `Value (USD)` = round(v), `Net weight (kg)` = round(kg),
         `Average price (USD per kg)` = fifelse(kg > 0, round(v / kg, 4), NA_real_))]
 }))
-fwrite(dl, file.path(OUT, "armenia_trade_prices.csv"), bom = TRUE)
+fwrite(cbind(dl, Source = "UN Comtrade, monthly data reported by Armenia; average prices calculated by Productica"), file.path(OUT, "armenia_trade_prices.csv"), bom = TRUE)
 wb <- createWorkbook()
 addWorksheet(wb, "About")
 writeData(wb, "About", data.frame(About = c(
