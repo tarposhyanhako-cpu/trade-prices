@@ -64,7 +64,7 @@ Every email link is a plain `mailto:` link in the page. `site.js` turns a click 
 address, Gmail, Outlook, mail program), because a mailto link alone does nothing for people who read their mail on a web page.
 No class or id may contain the word "ad", "banner" or "sponsor": ad blockers hide it.
 
-A title band has one action, the next thing a visitor can do. On Tools the band lists the products instead (`.ph-nav`). On Data and Reports it says what the page is for and does not name or count what is listed below.
+A title band has one action, the next thing a visitor can do. It never holds a row of links to the parts of the page (Jigyar, 1 January 2027). On Data and Reports it says what the page is for and does not name or count what is listed below.
 On a laptop the heading in the left column stays in view while its matter scrolls. A linked name is underlined.
 
 Every tool ends the same way: where the numbers come from, how to cite them (with a Copy button that says "Copied" for two
