@@ -889,7 +889,6 @@ for dirpath, _, files in os.walk(PAGES):
             fail(f"web/pages/{rel}: first lines must be <!-- title: ... / description: ... -->")
         title, desc, body = m.group(1), m.group(2), raw[m.end():]
         title = title.replace("{{short}}", SHORT)
-        desc = desc.replace("{{fee}}", CFG["membership"]["price"])
         full_title = FULL if title == "{{name}}" else f"{title} | {NAME}"
         if rel == "index.html":
             body = (body.replace("{{lead}}", lead(root) or f'<h1 class="vh">{E(FULL)}</h1>').replace("{{releases}}", releases(root))
@@ -921,7 +920,7 @@ for dirpath, _, files in os.walk(PAGES):
         for t in CFG["tools"]:   # {{tool:trade/}} in a page becomes the link to that tool
             body = body.replace("{{tool:" + t["href"] + "}}", tool_url(root, t))
         body = (body.replace("{{name}}", E(NAME)).replace("{{full}}", E(FULL)).replace("{{short}}", E(SHORT)).replace("{{adj}}", E(ADJ))
-                    .replace("{{email}}", E(CFG["email"])).replace("{{join}}", E(CFG["membership"]["url"])).replace("{{fee}}", E(CFG["membership"]["price"])).replace("{{root}}", root))
+                    .replace("{{email}}", E(CFG["email"])).replace("{{join}}", E(CFG["membership"]["url"])).replace("{{root}}", root))
         page = (
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
