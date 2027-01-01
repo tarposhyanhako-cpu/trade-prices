@@ -130,7 +130,9 @@ with sync_playwright() as p:
     pg.pdf(path=str(PDF), prefer_css_page_size=True, print_background=True, tagged=True, outline=True); b.close()
 # The first page as a picture for the Reports page, and the tables and code as one file to download
 import zipfile, pypdfium2
-im = pypdfium2.PdfDocument(str(PDF))[0].render(scale=1920 / 595.3).to_pil().convert("RGB").crop((0, 0, 1920, 1440))
+im = pypdfium2.PdfDocument(str(PDF))[0].render(scale=1920 / 595.3).to_pil().convert("RGB")
+im.resize((1080, 1528)).save(ROOT / "web/assets/tools/complexity-report-page.webp", quality=86, method=6)   # the whole page, for the list on Reports
+im = im.crop((0, 0, 1920, 1440))
 im.save(ROOT / "web/assets/tools/complexity-report.webp", quality=84, method=6)
 im.resize((1080, 810)).save(ROOT / "web/assets/tools/complexity-report-1080.webp", quality=84, method=6)
 D = ROOT / "data/complexity"

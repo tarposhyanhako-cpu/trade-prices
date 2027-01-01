@@ -6,26 +6,28 @@ description: Open data on Armenia’s productivity and competitiveness from Prod
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{root}}">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Data</span></nav>
     <h1>Data</h1>
     <p class="intro">Reliable numbers are where good economic policy starts. We build open data on Armenia&rsquo;s productivity and competitiveness, filling gaps in what is published today, and share it free for anyone to use and check.</p>
-    <nav class="ph-nav{{#armenia}} of4{{/armenia}}" aria-label="On this page"><ul>{{#armenia}}<li><a href="#armenia">Armenia&rsquo;s economy</a></li>{{/armenia}}<li><a href="#productivity">Productivity Monitor</a></li><li><a href="#dram">Dram Strength Monitor</a></li><li><a href="#licence">Licence</a></li></ul></nav>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec paper">
   <div class="in">
-    <h2 class="vh">Datasets</h2>
+    <div class="mv mv-h">
+      <h2>Published datasets</h2>
+      <figure class="fig" data-hl="abacus"><div class="fig-stage"></div></figure>
+    </div>
     {{#armenia}}<article class="row" id="armenia">
       <a class="shot" href="{{root}}data/armenia/" tabindex="-1" aria-hidden="true">{{shot:armenia}}<span class="shot-go">Open the data</span></a>
       <div class="rx">
-        <h2 class="yr"><a href="{{root}}data/armenia/">Armenia&rsquo;s economy, <span class="nw">2001&ndash;2026</span></a></h2>
+        <h3 class="yr"><a href="{{root}}data/armenia/">Armenia&rsquo;s economy, <span class="nw">2001-2026</span></a></h3>
         <p>Growth, prices, jobs, interest rates, the dram, the budget and trade on one page. Each subject has a table of the latest official figures and a chart that draws every row of it.</p>
         <dl class="facts"><dt>Covers</dt><dd>Months, quarters and years, published figures only</dd><dt>Sources</dt><dd>Armstat, the Central Bank of Armenia, the IMF and the World Bank</dd></dl>
-        <p class="acts"><a class="zb" href="{{root}}data/armenia/">Open the data<span class="vh">: Armenia&rsquo;s economy</span></a><a class="zb zb-2" href="{{root}}data/armenia/files/productica-armenia-economy.xlsx" download>Excel<span class="vh">: Armenia&rsquo;s economy</span></a><a class="zb zb-2" href="{{root}}data/armenia/files/productica-armenia-economy.csv" download>CSV<span class="vh">: Armenia&rsquo;s economy</span></a></p>
+        <p class="acts"><a class="zb" href="{{root}}data/armenia/">Open the data<span class="vh">: Armenia&rsquo;s economy</span></a><a class="zb zb-2" href="{{root}}data/armenia/files/productica-armenia-economy.xlsx" download>Excel<span class="vh">: Armenia&rsquo;s economy</span></a></p>
       </div>
     </article>
     {{/armenia}}<article class="row" id="productivity">
       <a class="shot" href="{{tool:productivity/}}" tabindex="-1" aria-hidden="true">{{shot:productivity}}<span class="shot-go">Open the data</span></a>
       <div class="rx">
-        <h2 class="yr"><a href="{{tool:productivity/}}">Productivity Monitor{{years:productivity/}}</a></h2>
+        <h3 class="yr"><a href="{{tool:productivity/}}">Productivity Monitor{{years:productivity/}}</a></h3>
         <p>How much Armenia produces per hour, per worker and per person, compared with its neighbours, other former Soviet countries, new EU members and advanced economies. It shows where Armenia is catching up and where it still lags.</p>
         {{facts:productivity/}}
       </div>
@@ -33,7 +35,7 @@ description: Open data on Armenia’s productivity and competitiveness from Prod
     <article class="row" id="dram">
       <a class="shot" href="{{tool:rates/}}" tabindex="-1" aria-hidden="true">{{shot:rates}}<span class="shot-go">Open the data</span></a>
       <div class="rx">
-        <h2 class="yr"><a href="{{tool:rates/}}">Dram Strength Monitor{{years:rates/}}</a></h2>
+        <h3 class="yr"><a href="{{tool:rates/}}">Dram Strength Monitor{{years:rates/}}</a></h3>
         <p>What banks and exchange points in Armenia charged to buy and sell foreign currency, month by month, rebuilt from archived copies of rate.am. It shows how much people and firms pay to change money.</p>
         {{facts:rates/}}
       </div>
@@ -41,7 +43,7 @@ description: Open data on Armenia’s productivity and competitiveness from Prod
   </div>
 </section>
 
-<section class="sec paper" id="licence">
+<section class="sec" id="licence">
   <div class="in two">
     <div class="sh"><h2>Licence</h2></div>
     <div class="two-b">

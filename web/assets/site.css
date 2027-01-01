@@ -142,7 +142,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 .ph-tool{min-height:clamp(380px,28vw,430px)}.ph-tool>.in{padding-bottom:48px}.ph-tool .ph-art img{top:57%;height:min(92%,600px,41vw)}.ph-tool+.sec{padding-top:clamp(48px,4.6vw,64px)}   /* a tool or a dataset: a low band, so that its numbers are on the first screen */
 .ph-art{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .ph-art img{position:absolute;top:50%;left:50%;height:min(100%,600px,41vw);width:auto;max-width:none;transform:translate(-50%,-50%)}
-.ph h1{max-width:min(700px,50vw)}.ph .intro,.ph-lead{max-width:min(620px,47vw)}.ph-nav{max-width:min(820px,57vw)}   /* clear of the object on the right */
+.ph h1{max-width:min(700px,50vw)}.ph .intro,.ph-lead{max-width:min(620px,47vw)}   /* clear of the object on the right */
 .ph .intro{font-size:var(--lead);line-height:1.5;margin:20px 0 0}
 .ph-lead{font:460 clamp(24px,2.1vw,30px)/1.3 var(--serif);margin:16px 0 0;text-wrap:balance}
 .ph .intro+.intro{margin-top:14px}
@@ -150,10 +150,6 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 .crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .crumb span[aria-hidden]{margin:0 8px}
 @media (max-width:620px){.crumb :is([aria-current],span:has(+[aria-current])){display:none}}   /* phones: the title below says where you are */
-.ph-nav{margin-top:36px}
-.ph-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-.ph-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-@media (min-width:1101px) and (max-width:1270px){.ph-nav.of4{max-width:calc(55.6vw - 20px)}}   /* four links: the last one goes to a second line before it touches the object */
 .ph-plain{min-height:0}.ph-plain>.in{padding-bottom:56px}
 @media (max-width:860px){
   .hero{min-height:0}
@@ -164,7 +160,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
   .ph{flex-direction:column;min-height:0}
   .ph>.in{padding-bottom:40px}
   .ph-tool .ph-art{display:none}
-  .ph h1,.ph .intro,.ph-lead,.ph-nav{max-width:680px}
+  .ph h1,.ph .intro,.ph-lead{max-width:680px}
   .ph-art{position:static;order:2}
   .ph-art img{position:static;transform:none;width:100%;height:clamp(300px,42vw,350px);object-fit:cover;object-position:100% 50%;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
   .ph-plain>.in{padding-bottom:48px}
@@ -272,15 +268,13 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .shot:is(:hover,:focus-visible) .shot-go,a:is(:hover,:focus-visible)>.shot .shot-go{opacity:1;transform:translate(-50%,-50%)}
 .row{display:grid;grid-template-columns:minmax(0,calc((200% - var(--g))/3)) minmax(0,1fr);gap:var(--g);align-items:center;padding:56px 0;border-top:1px solid var(--rule)}
 .row:first-of-type{padding-top:0;border-top:0}.row:last-of-type{padding-bottom:0}
-.row h2{font-size:clamp(28px,2.5vw,36px)}
-.row h2 a{color:inherit;text-decoration:underline;text-decoration-color:var(--violet-l);text-decoration-thickness:2px;text-underline-offset:.16em;transition:text-decoration-color var(--t2) var(--ease)}
-.row h2 a:hover{color:inherit;text-decoration-color:var(--violet)}
+.row :is(h2,h3){font-size:clamp(28px,2.5vw,36px)}
+.row :is(h2,h3) a{color:inherit;text-decoration:underline;text-decoration-color:var(--violet-l);text-decoration-thickness:2px;text-underline-offset:.16em;transition:text-decoration-color var(--t2) var(--ease)}
+.row :is(h2,h3) a:hover{color:inherit;text-decoration-color:var(--violet)}
 .row .rx>p:not(.acts){margin:16px 0 0}
-/* a report: small picture of its first page, its words, and the line drawing of the page, one column each */
-.row-s{grid-template-columns:repeat(3,minmax(0,1fr))}
-.row-s .fig{border:0;border-radius:0;background:none}.row-s .fig-stage{margin:-9% 0 -3%}
-@media (max-width:1080px){.row-s{grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3))}.row-s .rx{grid-area:1/2/3/3}}
-@media (max-width:860px){.row-s{grid-template-columns:minmax(0,1fr)}.row-s .rx{grid-area:auto}.row-s>.shot{width:100%;max-width:400px}.row-s .fig{width:100%;max-width:300px;margin:0 auto}}
+/* a report: its whole first page takes one column, its words two */
+.row-s>.shot{aspect-ratio:210/297}
+.row-s{grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3))}
 /* the windows Cite and Share on the page of a report (same look as "Write to us" in site.js) */
 .win{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:32px;border:0;border-radius:16px;background:#fff;color:var(--ink)}
 .win::backdrop{background:rgba(22,22,22,.72)}
@@ -293,7 +287,7 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 @media (max-width:520px){.win{padding:24px 20px}.win-g{grid-template-columns:1fr 1fr}}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:17px;line-height:1.5}
 .facts dt{font-weight:650}.facts dd{margin:0}
-@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr);padding:44px 0;gap:24px}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr);padding:44px 0;gap:24px}.row-s>.shot{max-width:320px;width:100%}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}
 @media (max-width:480px){.facts+.acts .zb{padding:0 18px}}   /* three buttons on one line */
 
 /* line figures (Hairline): they answer the pointer */
@@ -307,7 +301,8 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .mv-p{margin:18px 0 0;line-height:1.55;max-width:24em}
 .mv .fig{border:0;border-radius:0;align-self:center}
 .mv .fig-stage{margin:-9% 0 -3%}   /* the drawings leave room above for their movement */
-@media (max-width:1080px){.mv{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;row-gap:16px}.mv .fig{grid-area:1/2/3/3}.mv-t,.mv>div,.mv .vals{align-self:start}}
+.mv-h{align-items:start;padding-bottom:clamp(32px,3vw,44px)!important}.mv-h h2{grid-column:span 2}   /* over a list (Data, Reports): the title left, the line drawing in the last column */
+@media (max-width:1080px){.mv{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;row-gap:16px}.mv .fig{grid-area:1/2/3/3}.mv-h h2{grid-column:auto}.mv-t,.mv>div,.mv .vals{align-self:start}}
 @media (max-width:620px){.mv{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mv .fig{grid-area:auto;width:100%;max-width:300px;margin:0 auto}}
 .vals{list-style:none;margin:0;padding:0}
 .vals li{text-wrap:balance;font:460 clamp(21px,1.75vw,25px)/1.3 var(--serif);padding:13px 0;border-top:1px solid var(--rule)}
@@ -363,7 +358,7 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
 @media print{
   @page{margin:15mm}
   *,::before,::after{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
-  .skip,.menu-btn,.hd nav,.ft,.close,.acts,.ph-nav,.ph-art,.hero-art,.crumb,.zb,.next,.btns{display:none!important}
+  .skip,.menu-btn,.hd nav,.ft,.close,.acts,.ph-art,.hero-art,.crumb,.zb,.next,.btns{display:none!important}
   html,body,.sec,.ph,.hero,.hd{background:#fff!important}
   body,.ph,.ph :is(h1,p,a,b,span,small),.hero :is(h1,p){color:var(--ink)!important}
   .hd{position:static}.hd>.in{height:auto;padding-bottom:6mm}.hd .logo{color:var(--ink)}.hd .mk-w{fill:var(--violet)}.hd .wm-d{display:block}

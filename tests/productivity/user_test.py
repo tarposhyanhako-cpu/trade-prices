@@ -46,7 +46,7 @@ with sync_playwright() as p:
     note(who, "wants to add Kazakhstan: the page tells her how", pg.locator("#add").count() == 1 or pg.is_visible("#addP"),
          pg.inner_text("#addP") if pg.locator("#addP").count() else "no Add button and no message")
     pg.click("#chips button[data-x=POL]"); pg.wait_for_timeout(200)
-    titles_ok = pg.inner_text("#tLine") == "ՀՆԱ մեկ աշխատաժամում, 1990–2025" and pg.inner_text("#tRank").startswith("ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների,")
+    titles_ok = pg.inner_text("#tLine") == "ՀՆԱ մեկ աշխատաժամում, 1990-2025" and pg.inner_text("#tRank").startswith("ՀՆԱ մեկ աշխատաժամում՝ ըստ երկրների,")
     note(who, "chart and ranking titles name the measure and years", titles_ok, pg.inner_text("#tLine") + " | " + pg.inner_text("#tRank"))
     note(who, "reads only Armenian terms: no 'TFP' on the Armenian page", "TFP" not in pg.inner_text("body"))
     pg.click("#add"); pg.wait_for_timeout(200)
@@ -101,7 +101,7 @@ with sync_playwright() as p:
     note(who, "no sideways scrolling on the phone", pg.evaluate("document.documentElement.scrollWidth") <= 390)
     note(who, "big number label matches the Armenian one (GDP per hour worked)", pg.inner_text("#big span").startswith("GDP per hour worked"), pg.inner_text("#big span"))
     note(who, "chart subtitle reads cleanly (no text glued in)", "Up to 4" not in pg.inner_text("#sLine") and not re.search(r"[a-z][A-Z]", pg.inner_text("#sLine")), pg.inner_text("#sLine"))
-    note(who, "chart title keeps the years together (no line break inside 1990–2025)", pg.evaluate("(()=>{const s=document.querySelector('#tLine .nw');return !!s&&s.getClientRects().length===1})()"))
+    note(who, "chart title keeps the years together (no line break inside 1990-2025)", pg.evaluate("(()=>{const s=document.querySelector('#tLine .nw');return !!s&&s.getClientRects().length===1})()"))
     q = ctx.new_page(); q.goto(URL + "?lang=hy"); q.wait_for_selector("#big b"); q.wait_for_timeout(400)
     hb = [q.evaluate("(()=>{const b=document.querySelector('#title');return b.scrollWidth<=b.clientWidth+1})()"), pg.evaluate("(()=>{const b=document.querySelector('#title');return b.scrollWidth<=b.clientWidth+1})()")]
     note(who, "page name in the phone top bar is not cut off (Armenian and English)", all(hb), q.inner_text("#title")); q.close()

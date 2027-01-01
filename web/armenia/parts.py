@@ -21,7 +21,7 @@ def half(v, dec):
 
 def n(v, dec=1):
     s = f"{abs(half(v, dec)):,.{dec}f}"
-    return ("\u2212" if v < 0 and float(s.replace(",", "")) else "") + s
+    return ("-" if v < 0 and float(s.replace(",", "")) else "") + s
 
 
 def low(t):
@@ -167,7 +167,7 @@ def table(id_, tabs, about, what="Indicator"):
                 continue
             nm, u, cells, to = r
             body += (f'<tr{f""" data-i="{to}\"""" if to else ""}><th scope="row"><span class="ae-rn">{E(nm)}{f" <small>({u})</small>" if u else ""}</span></th>'
-                     + "".join(f'<td>{c or "&ndash;"}</td>' for c in cells) + "</tr>")
+                     + "".join(f'<td>{c or "-"}</td>' for c in cells) + "</tr>")
         out += (f'<div class="ae-t" data-f="{key}" data-n="{E(name)}" tabindex="0" role="region" aria-label="{E(title)}, {E(low(name))}"><table><colgroup><col class="a"></colgroup><thead><tr><th scope="col">{what}</th>'
                 + "".join(f'<th scope="col">{h}</th>' for h in heads) + f"</tr></thead><tbody>{body}</tbody></table></div>")
     return (f'<div class="ae-dt" data-dt="{id_}"><div class="ae-dt-h"><h3>Data</h3><details class="ae-i"><summary aria-label="What the figures mean: {E(title)}">{INFO}</summary><div class="ae-i-p">{about}</div></details>'
