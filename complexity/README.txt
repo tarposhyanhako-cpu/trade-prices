@@ -6,8 +6,8 @@ ranks.csv          Score and rank in the Economic Complexity Index, 146 countrie
 rank_periods.csv   Median rank of each country in five periods, its rank in 2024 and the change (Table 1)
 armenia_goods.csv  Armenia by year: number of goods with strong exports, complex goods of its own and also imported (Figure 3), exports in million US dollars
 rank_tests.csv     Armenia's rank after goods that are also imported are removed, 2021 to 2024
-facts.json         Numbers quoted in the report, with the ranks of 1992 to 1995, the largest falls (Figure 2),
-                   the goods of 1997 (Table 2) and the early estimate for 2025
+facts.json         Numbers quoted in the report, with the ranks of 1992 to 1995, the largest exports
+                   of 2024 (Figure 2) and the early estimate for 2025
 fetch.py           Downloads the raw data from the Growth Lab's public interface
 build.py           Makes all the files above from the raw data (the customs figures come from UN Comtrade files kept by Productica)
 
