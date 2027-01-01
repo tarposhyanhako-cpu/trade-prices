@@ -1,5 +1,5 @@
 """Renders in out/ -> the pictures in web/assets/art. python export.py [names]; without names it takes everything in out/.
-Three renders have another name on the site: support3 is `support`, data (the eight stones) is `output`, abacus is `data`."""
+Three renders have another name on the site: handshake is `support`, data (the eight stones) is `output`, abacus is `data`."""
 import sys,os; HERE=os.path.dirname(os.path.abspath(__file__))
 import numpy as np
 from PIL import Image
@@ -28,7 +28,7 @@ for f in sorted(os.listdir(O)):
     else:
         if im.width<1200: continue
         sz_=(1200,640)
-    k,part=n.split('-'); n={'support3':'support','data':'output','abacus':'data'}.get(k,k)+'-'+part
+    k,part=n.split('-'); n={'handshake':'support','data':'output','abacus':'data'}.get(k,k)+'-'+part
     for W in sz_: save(im if W==im.width else im.resize((W,round(im.height*W/im.width)),Image.LANCZOS),f'{n}-{W}.webp',95 if n.endswith('band') else 92)
     sz[n]=os.path.getsize(A+f'{n}-{sz_[0]}.webp')//1024
 for n in ('gov','biz','res','don','med'):   # the audience pictures are square

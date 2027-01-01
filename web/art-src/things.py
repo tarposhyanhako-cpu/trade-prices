@@ -191,14 +191,6 @@ def t_blog():
         plate(h if sg>0 else h[::-1],.07,.5,seed=5+sg,m=ML,M=Q@Matrix.Rotation(math.radians(24*sg),4,'Y'))
     lathe([(.52,2.45),(.60,2.62),(.66,3.0),(.74,4.4),(.80,6.9),(.72,7.3),(.3,7.45)],11,M,MV,seed=11,jit=.008)
     lathe([(.70,2.86),(.72,2.95),(.72,3.12),(.70,3.2)],11,M@T(0,0,.12),ML,seed=12)
-def t_support():
-    for i,(x,y,z) in enumerate(((0,0,0),(.16,.05,.62),(-.12,.0,1.24))):
-        lathe([(2.05,.03),(2.12,.12),(2.12,.46),(2.05,.56),(0,.565)],22,T(x-.5,y,z)@rz(9*i),MV,seed=50+i,jit=.006)
-    M=T(-.62,0,1.24+.565+.05)@rz(0); mark(M,ML,ML,k=.052,depth=.10,s=.5)
-def t_support3():
-    # three coins, one for each dollar of the monthly membership
-    for i,(x,y,a) in enumerate(((-2.9,1.5,-34),(.0,.45,-24),(2.9,-.6,-14))):
-        M=T(x,y,1.62)@rz(a)@rx(90); coin(M,60+i*3,1.62); mark(M@T(0,0,.17),ML,ML,k=.033,depth=.14,s=.5)
 def glyph(ch,font,size,depth,M,m,seed=1):
     f=bpy.data.fonts.load(font,check_existing=True); c=bpy.data.curves.new('t','FONT'); c.body=ch; c.font=f; c.size=size; c.extrude=depth/2; c.align_x='CENTER'; c.resolution_u=2
     o=bpy.data.objects.new('t',c); bpy.context.collection.objects.link(o); bpy.context.view_layer.update()
@@ -351,16 +343,20 @@ def t_edge():
         patch(E,top+low[2:0:-1],.012,.03,.018,81); tone(obj('glint',spot(E,[(.035,.085,.034),(.095,.045,.030),(.02,.030,.040)]),[(0,1,2)],tone_mat(),82),1.0,0,82)
         lid(E,[(-.28,-.03),(-.13,.18),(.06,.20),(.26,.0)],top,.045,.72,83); lid(E,[(-.28,-.03),(-.11,-.16),(.08,-.16),(.26,.0)],low,.028,.60,87)
         patch((2.80,.05,-50),[(-.09,.0),(-.03,.036),(.04,.04),(.08,.008),(.03,-.028),(-.03,-.024)],.01,.012,.03,85)
+def t_hills():
+    # nothing but the hills: the handshake of the page Support Our Work is drawn over them (handshake.py)
+    mats()
 THINGS={k[2:]:v for k,v in list(globals().items()) if k.startswith('t_')}
-FRAME={'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'support':(0,1.4),'support3':(0,1.7),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
+FRAME={'hills':(0,3.0),'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
 if __name__=='__main__':
     name,mode,w,h,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]); s=reset(w,h,spp); mats()
-    THINGS[name](); ground(seed={'about':12,'report':4,'data':21,'events':9,'careers':16,'tools':27,'lost':12,'podcast':33,'blog':6,'support3':18,'price':41,'edge':30,'dram':52,'industry':24,'hour':16}.get(name,7)); std_lights(key=float(os.environ.get('KEY','3.4')),fill=float(os.environ.get('FILL','.55')))
+    if name=='hills': os.environ.setdefault('RIDGE','.010')      # low hills, behind a light drawing
+    THINGS[name](); ground(seed={'hills':18,'about':12,'report':4,'data':21,'events':9,'careers':16,'tools':27,'lost':12,'podcast':33,'blog':6,'price':41,'edge':30,'dram':52,'industry':24,'hour':16}.get(name,7)); std_lights(key=float(os.environ.get('KEY','3.4')),fill=float(os.environ.get('FILL','.55')))
     x,z=FRAME[name]
     if name=='edge': sun((.35,.9,.12),.6,.1)      # a little light from the front, for the muzzle
-    elev=float(os.environ.get('EL',{'events':'36','support':'30','edge':'11'}.get(name,'13'))); D_=26; tz=z*.92
+    elev=float(os.environ.get('EL',{'events':'36','edge':'11'}.get(name,'13'))); D_=26; tz=z*.92
     # the chairs and the horn need a little more room in the 4:3 picture, or phones and the menu cut them off
-    lens=float(os.environ.get('LENS',({'careers':'84','events':'85','edge':'108'}.get(name) if mode=='tile' else None) or {'events':'92','careers':'96','tools':'88','price':'100','blog':'98','support3':'98','data':'104','about':'93','lost':'92','report':'96','edge':'112','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
+    lens=float(os.environ.get('LENS',({'careers':'84','events':'85','edge':'108'}.get(name) if mode=='tile' else None) or {'events':'92','careers':'96','tools':'88','price':'100','blog':'98','data':'104','about':'93','lost':'92','report':'96','edge':'112','dram':'104','industry':'112','hour':'96'}.get(name,'100')))
     if mode=='tile': cam((x+0,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens)
     else:   # band, 24:7, anchored to the middle of the page: the thing stands 17% right of the middle, clear of the menu above it
         c=cam((x,-D_*math.cos(math.radians(elev)),tz+D_*math.sin(math.radians(elev))),(x,0,tz),lens=lens*float(os.environ.get('SCALE',{'edge':'.92'}.get(name,'.80'))),shift=(float(os.environ.get('SX','-.17')),float(os.environ.get('SY','.022')))); c.data.sensor_width=36*w/h/1.3333
