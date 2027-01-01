@@ -15,7 +15,8 @@ What it does
    checked data in the repository (data/qc/last_good.json,
    data/productivity/productivity.csv, data/city/published/). If some data is
    missing, the blocks that need it are left out.
-3. Copies web/assets/ to site/assets/.
+3. Copies web/assets/ to site/assets/ and puts a version made from the content
+   on the address of every style, script and picture (site.css?v=1a2b3c4d).
    Also writes what search engines and AI assistants read: sitemap.xml,
    robots.txt, llms.txt, canonical links, link previews and structured data.
 4. Checks the result and stops with an error if something is missing, so a
@@ -24,7 +25,7 @@ What it does
 Tools that a run did not build (for example city prices before its first
 checked month) are left out of the Tools menu automatically.
 """
-import csv, datetime, html, json, os, re, shutil, sys, urllib.parse
+import csv, datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.getcwd()
 WEB = os.path.join(ROOT, "web")
@@ -1054,6 +1055,40 @@ if not ARM_ON:
     for f in ("tools/armenia.webp", "tools/armenia-1080.webp", "share/armenia.jpg"):
         if os.path.exists(os.path.join(SITE, "assets", f)):
             os.remove(os.path.join(SITE, "assets", f))
+
+# ---------- 3b. fresh files ----------
+# Browsers may keep a file for ten minutes. So every style, script and picture carries a version made from its content
+# (site.css?v=1a2b3c4d): a changed file has a new address, and a new page can never be shown with an old style or picture.
+# Fonts stay as they are: they do not change, and a preload must have the same address as the one in the style.
+FRESH = re.compile(r'(?<![\w./:-])((?:' + re.escape(SITE_URL) + r'|/|(?:\.\./)+)?(?:assets|vendor)/[\w./-]+?\.(?:css|js|webp|png|jpe?g|svg|json))(?![\w.?])')
+versions = {}
+
+
+def fresh(path):
+    """The page with a version on the address of each of our own files."""
+    page = open(path, encoding="utf-8").read()
+    base = re.search(r'<base href="([^"]*)"', page)                    # the trade tool has one
+    here = os.path.join(os.path.dirname(path), base.group(1) if base else "")
+
+    def one(m):
+        u = m.group(1)
+        f = (os.path.join(SITE, u[len(SITE_URL):]) if u.startswith(SITE_URL) else os.path.join(SITE, u[1:]) if u.startswith("/") else os.path.join(here, u))
+        f = os.path.normpath(f)
+        if f not in versions:
+            versions[f] = hashlib.sha256(open(f, "rb").read()).hexdigest()[:8] if os.path.isfile(f) else ""
+        return f"{u}?v={versions[f]}" if versions[f] else u
+    new = FRESH.sub(one, page)
+    if new != page:
+        open(path, "w", encoding="utf-8").write(new)
+
+
+for folder, _, files in os.walk(SITE):
+    for f in files:
+        if f.endswith(".html"):
+            fresh(os.path.join(folder, f))
+            m = re.search(r'(?:assets|vendor)/[\w./-]+\.(?:css|js|webp|png|jpg|svg)["\s\']', open(os.path.join(folder, f), encoding="utf-8").read())
+            if m:
+                fail(f"{os.path.join(folder, f)}: {m.group(0)} has no version, so browsers could show an old one.")
 
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js", "assets/motion.js",

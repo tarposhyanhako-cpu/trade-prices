@@ -27,4 +27,4 @@ with the Armenian flag of the government building.
 
 Setup: Python 3.13 with `pip install bpy numpy pillow scipy`. A tile takes about 30 seconds on four cores.
 
-Icons on Support Our Work: layers and people from Lucide (ISC licence), speech bubbles drawn to match; the Patreon mark is from Simple Icons (CC0) and stays a trademark of Patreon.
+Icons on Support Our Work: layers and people from Lucide (ISC licence), speech bubbles drawn to match.
