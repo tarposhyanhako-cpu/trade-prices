@@ -15,6 +15,7 @@
 # Settings (environment): RATES_MAX_MINUTES (default 300) stops the run in time to save;
 # RATES_LIMIT (default 0 = no limit) reads at most this many new copies, for test runs;
 # RATES_SAMPLE: day (default) or week, one copy per day or per week; RATES_FROM (default 2019-06-01): the first day read;
+# RATES_LIST=1 only counts the days that have a copy;
 # RATES_PAUSE (default 1.5) seconds between two downloads, to be polite to the Archive.
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(httr2); library(jsonlite); library(data.table); library(xml2) })
@@ -238,6 +239,11 @@ message(nrow(cands), " copies found, ", nrow(pick), " kept (", SAMPLE, " sample)
         uniqueN(pick$day), " days from ", min(pick$day), " to ", max(pick$day))
 
 SNAP <- file.path(OUT, "snapshots.csv")
+if (Sys.getenv("RATES_LIST") == "1") {   # only says how many days have a copy, and stops
+  print(dcast(pick[, .(days = uniqueN(day)), by = .(year = format(day, "%Y"), page = paste(kind, fifelse(is.na(url_type), "", url_type)))], year ~ page, value.var = "days"))
+  print(pick[, .(any = uniqueN(day), both = length(intersect(day[kind == "bank"], day[kind == "exchange point"]))), by = .(year = format(day, "%Y"))])
+  quit(status = 0)
+}
 done <- if (file.exists(SNAP)) fread(SNAP, colClasses = list(character = "ts")) else
   data.table(ts = character(), url = character(), status = character(), layout = character(), rows = integer(), read_at = character())
 todo <- pick[!done[status %in% c("ok", "empty")], on = .(ts, url)]

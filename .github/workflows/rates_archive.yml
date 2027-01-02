@@ -11,13 +11,16 @@ on:
       live:
         description: "Also read today's rates from rate.am (yes or no)"
         default: "no"
+      archive:
+        description: "Read the copies (yes), or only count the days that have one (count)"
+        default: "yes"
 
 permissions:
   contents: write   # saves new data to the repository
   issues: write     # opens an issue when a list of copies fails or a series stops
 
 concurrency:
-  group: rates-archive
+  group: ${{ github.event.inputs.archive == 'count' && 'rates-count' || 'rates-archive' }}
   cancel-in-progress: false
 
 jobs:
@@ -43,6 +46,7 @@ jobs:
         env:
           RATES_LIMIT: ${{ github.event.inputs.limit || '0' }}
           RATES_MAX_MINUTES: "300"
+          RATES_LIST: ${{ github.event.inputs.archive == 'count' && '1' || '0' }}
         run: Rscript R/rates_archive.R
       - name: Official Central Bank rates for the same days
         continue-on-error: true   # the market rates are saved even if the Central Bank service does not answer
