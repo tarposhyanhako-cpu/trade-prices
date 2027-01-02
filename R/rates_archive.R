@@ -14,7 +14,7 @@
 #
 # Settings (environment): RATES_MAX_MINUTES (default 300) stops the run in time to save;
 # RATES_LIMIT (default 0 = no limit) reads at most this many new copies, for test runs;
-# RATES_SAMPLE: day (default) or week, one copy per day or per week; RATES_FROM (default 2019-06-01): the first day read;
+# RATES_SAMPLE: day (default) or week, one copy per day or per week; RATES_FROM (default 2009-08-01): the first day read;
 # RATES_LIST=1 only counts the days that have a copy;
 # RATES_PAUSE (default 1.5) seconds between two downloads, to be polite to the Archive.
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
@@ -28,7 +28,7 @@ PAUSE <- as.numeric(Sys.getenv("RATES_PAUSE", "1.5"))
 T0 <- Sys.time()
 UA <- "Mozilla/5.0 (compatible; exchange-rate-monitor/1.0)"
 SAMPLE <- Sys.getenv("RATES_SAMPLE", "day")
-FROM <- as.Date(Sys.getenv("RATES_FROM", "2019-06-01"))
+FROM <- as.Date(Sys.getenv("RATES_FROM", "2009-08-01"))
 
 # ---------- helpers ----------
 # a rate of 0 means the bank does not trade that currency: kept as empty
@@ -247,7 +247,7 @@ if (Sys.getenv("RATES_LIST") == "1") {   # only says how many days have a copy, 
 done <- if (file.exists(SNAP)) fread(SNAP, colClasses = list(character = "ts")) else
   data.table(ts = character(), url = character(), status = character(), layout = character(), rows = integer(), read_at = character())
 todo <- pick[!done[status %in% c("ok", "empty")], on = .(ts, url)]
-setorder(todo, ts)
+todo[, first := is.na(url_type) | url_type != "cash"]; setorder(todo, first, ts)   # cash pages first: a run stopped by the clock then loses the least
 if (LIMIT > 0 && nrow(todo) > LIMIT) todo <- todo[unique(round(seq(1, nrow(todo), length.out = LIMIT)))]
 message(nrow(todo), " copies to read in this run")
 

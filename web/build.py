@@ -613,7 +613,7 @@ def facts(root, href):
                 ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
         files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx")]
     elif href == "rates/" and RT:
-        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}; the days in between that nobody saved are left empty"),
+        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}; days without a saved copy are skipped"),
                 ("Sources", "rate.am, read daily and from copies in the Internet Archive, and the Central Bank of Armenia")]
         files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx")]
     files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]

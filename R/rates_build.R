@@ -1,4 +1,4 @@
-# Dram rates page: daily buy and sell rates of the dram at banks and exchange points since 1 June 2019, next to the official
+# Dram rates page: daily buy and sell rates of the dram at banks and exchange points since 2009, next to the official
 # rate of the Central Bank (R/rates_cba.R). Two sources of the same rate.am pages:
 #   data/rates/live/          read from rate.am every day by R/rates_daily.R (from January 2027)
 #   data/rates/archive/rows/  copies that the Internet Archive happened to save (R/rates_archive.R); not every day has one
@@ -16,7 +16,7 @@
 #            banks, so a day with only one of the two would move the median without any change in the market.
 # One month: the average of the days of that month that have data. The number of days is shown with every month.
 # CBA:       the official rate on the same day (on a day without one, the closest earlier day's).
-# A day without data stays empty. Nothing is filled in.
+# A day without data is left out. Nothing is filled in.
 #
 # Writes data/rates/published/ (rates.json for the page, days.csv, months.csv, rates.xlsx, meta) and data/rates/report.md,
 # only when no check fails; then copies the page and data into site/rates/.
@@ -24,7 +24,6 @@ invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(data.table); library(jsonlite); library(openxlsx) })
 
 IN <- file.path("data", "rates", c("live", "archive/rows"))
-START <- as.IDate("2019-06-01")
 PUB <- file.path("data", "rates", "published")
 REPORT <- file.path("data", "rates", "report.md")
 CUR <- c("USD", "EUR", "RUB", "GEL", "GBP")
@@ -35,7 +34,6 @@ MIN_MONTHS <- 24L
 fs <- list.files(IN, pattern = "\\.csv$", full.names = TRUE)
 if (!length(fs)) { message("Dram rates: no rows yet, page not built."); quit(status = 0) }
 a <- rbindlist(lapply(fs, fread, encoding = "UTF-8", colClasses = list(character = c("rate_type", "org", "org_code", "snap_ts", "updated"))), fill = TRUE)
-a <- a[as.IDate(rate_day) >= START]
 setorder(a, -snap_ts)   # when a day was read more than once, the latest reading counts
 a[is.na(rate_type), rate_type := ""]
 a[, series := fcase(kind == "bank" & rate_type == "cash", "bank_cash",
