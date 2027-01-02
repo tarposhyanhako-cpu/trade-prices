@@ -180,7 +180,7 @@ function hover(box,W,H,p,X,xs,rowsAt,title){
 // the first day of each year, or of each month when the period is short.
 function ticks(r,X,W){
   const o=[],long=r.length>1&&r.at(-1)[0]-r[0][0]>800*DAY,key=x=>x[1].slice(0,long?4:7),lab=x=>long?x[1].slice(0,4):`${(L==='en'?ME:MH)[+x[1].slice(5,7)-1].slice(0,3)} ${x[1].slice(0,4)}`;
-  let last=-1e9;r.forEach((x,i)=>{if(i&&key(x)===key(r[i-1]))return;const q=X(i),w=long?50:92;if(q-last>=w&&q<=W-w/2){o.push([q,lab(x),i]);last=q}});
+  let last=-1e9;r.forEach((x,i)=>{if(i&&key(x)===key(r[i-1]))return;const q=X(i),w=long?50:92;if(q-last>=w&&q<=W-w/2){o.push([q,lab(x),i]);last=i?q:q+w/2}});
   return o}
 function frame(W,H,tk,r,yfmt){
   const p={l:Math.max(...tk.map(v=>yfmt(v).length))*9+14,r:20,t:12,b:34};
