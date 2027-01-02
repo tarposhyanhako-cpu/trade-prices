@@ -2,13 +2,13 @@
 # Source: https://api.cba.am/exchangerates.asmx, operation ExchangeRatesByDateRangeByISO (rates between two days).
 # Saves data/rates/cba_daily.csv (day, currency, amount, rate, per_unit). `day` is the day for which the CBA set the rate;
 # weekends and holidays have no row. Nothing is filled in.
-# The first run asks for everything since 1993, when the dram was introduced. Later runs ask for the last 45 days again,
-# so a late correction by the CBA gets in. CBA_ALL=1 asks for everything again.
-# The Russian rouble is kept from 1998 (ISO code RUB, after the three zeros were dropped), the euro from 1999.
+# The first run asks for everything. The service has rates from January 2000 (asked from November 1993, when the dram was
+# introduced: empty until then). Later runs ask for the last 45 days again, so a late correction by the CBA gets in.
+# CBA_ALL=1 asks for everything again.
 suppressPackageStartupMessages({ library(httr2); library(data.table); library(xml2) })
 OUT <- file.path("data", "rates", "cba_daily.csv")
 CUR <- c("USD", "EUR", "RUB")
-START <- as.Date("1993-11-22")
+START <- as.Date("2000-01-01")
 today <- as.Date(format(Sys.time(), tz = "Asia/Yerevan", "%Y-%m-%d"))
 
 ask <- function(from, to) {
@@ -26,21 +26,19 @@ read_rates <- function(x) {
   data.table(day = substr(v("RateDate"), 1, 10), currency = v("ISO"), amount = as.numeric(v("Amount")), rate = as.numeric(v("Rate")))
 }
 
-if (!interactive() && Sys.getenv("CBA_TEST") != "1") {
+if (!interactive()) {
   old <- if (file.exists(OUT) && Sys.getenv("CBA_ALL") != "1") fread(OUT, colClasses = list(character = "day")) else NULL
   from <- if (is.null(old)) START else as.Date(max(old$day)) - 45
   cuts <- seq(from, today, by = "1 year")
   got <- lapply(seq_along(cuts), function(i) {
     a <- cuts[i]; b <- if (i < length(cuts)) cuts[i + 1] - 1 else today
-    x <- ask(a, b); r <- read_rates(x)
-    if (i == 1) message(substr(x, 1, 1500))
+    r <- read_rates(ask(a, b))
     message(sprintf("%s to %s: %d rates", a, b, if (is.null(r)) 0L else nrow(r)))
     Sys.sleep(1); r
   })
   new <- rbindlist(got)
   if (!nrow(new)) stop("The Central Bank service gave no rates.")
   new <- new[currency %in% CUR & is.finite(rate) & rate > 0 & amount > 0]
-  new <- new[!(currency == "RUB" & day < "1998-01-01") & !(currency == "EUR" & day < "1999-01-01")]
   new[, per_unit := round(rate / amount, 6)]
   all <- rbind(new, if (!is.null(old)) old[day < as.character(from)])   # the days asked again replace what was saved
   all <- unique(all, by = c("day", "currency"))

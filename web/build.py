@@ -228,14 +228,11 @@ def load_rates():
     p = os.path.join(SITE, "rates", "data", "rates.json")   # written by R/rates_build.R in this run
     try:
         r = json.load(open(p, encoding="utf-8"))
-        usd = {}   # US dollar sell rate, average of the days of each month
-        for k, v in r["d"].items():
-            if k.endswith("|USD"):
-                by = {}
-                for row in v:
-                    by.setdefault(row[0][:7], []).append(row[2])
-                usd[k.split("|")[0]] = {m: sum(x) / len(x) for m, x in by.items()}
-        return {"updated": r["updated"], "first": r["first"], "last": r["last"], "days": r["days"], "usd": usd}
+        by = {}   # US dollar, average of the days of each month
+        for y, days in r["d"].items():
+            for n, v in zip(days, r["v"]["USD"][y]):
+                by.setdefault(f"{y}-{n // 100:02d}", []).append(v)
+        return {"updated": r["last"], "first": r["first"], "last": r["last"], "days": r["days"], "usd": {m: sum(x) / len(x) for m, x in by.items()}}
     except Exception as e:
         note("rates figures skipped: " + str(e))
         return None
@@ -355,19 +352,17 @@ def chart_city(w=400, h=230):
 
 
 def chart_rates(w=400, h=230):
-    """US dollar sell rate at banks (cash), monthly."""
+    """US dollar, official rate of the Central Bank, monthly average."""
     u = RT["usd"]
-    months = sorted(set(u.get("bank_cash", {})) | set(u.get("point_cash", {})))
+    months = sorted(u)
     if len(months) < 24:
         return ""
     y0, y1 = int(months[0][:4]), int(months[-1][:4])
     grid = [f"{y}-{m:02d}" for y in range(y0, y1 + 1) for m in range(1, 13) if months[0] <= f"{y}-{m:02d}" <= months[-1]]
-    if "bank_cash" not in u:
-        return ""
-    vals = [u["bank_cash"].get(m) for m in grid]
+    vals = [u.get(m) for m in grid]
     base = int(min(v for v in vals if v is not None) / 50) * 50   # the axis starts near the lowest rate, not at 0
     top = nice_top(max(v for v in vals if v is not None) - base, 50)
-    return line_chart([("Banks", RED, 2.0, [None if v is None else v - base for v in vals])],
+    return line_chart([("US dollar", RED, 2.0, [None if v is None else v - base for v in vals])],
                       w, h, top, 50, lambda g: f"{g + base}", [(0, y0), (len(grid) - 1, y1)], end_labels=False, pad_r=20)
 
 
@@ -613,8 +608,8 @@ def facts(root, href):
                 ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
         files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx")]
     elif href == "rates/" and RT:
-        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}; days without a saved copy are skipped"),
-                ("Sources", "rate.am, read daily and from copies in the Internet Archive, and the Central Bank of Armenia")]
+        rows = [("Covers", f"US dollar, euro and rouble, every day with an official rate, {fmt_date(RT['first'])} to {fmt_date(RT['last'])}"),
+                ("Sources", "Central Bank of Armenia, read every day")]
         files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx")]
     files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
     dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
@@ -783,7 +778,7 @@ def releases(root):
     if RT:
         items.append((RT["updated"], "Dataset", "rates/",
                       f"Dram Strength Monitor, {RT['first'][:4]} to {RT['last'][:4]}",
-                      f"Buy and sell rates of banks and exchange points against the Central Bank rate, for {RT['days']:,} days."))
+                      "The Central Bank of Armenia's official rate for the US dollar, euro and rouble, one line per year."))
     items.sort(key=lambda r: r[0], reverse=True)
     return "".join(
         f'<li><p class="meta">{E(k)}{f", <time>{fmt_date(d)}</time>" if d else ""}</p>'
@@ -805,9 +800,9 @@ def tool_list(root, hn="h3"):
     thumbs = {"productivity/": chart_prod_thumb() if PF else "", "trade/": chart_trade() if TR else "", "city/": chart_city() if CT else "",
               "rates/": chart_rates() if RT else ""}
     caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
-            "city/": (CT["label"] + ", thousand dram a month") if CT else "", "rates/": "US dollar sell rate at banks, cash, dram, monthly"}
+            "city/": (CT["label"] + ", thousand dram a month") if CT else "", "rates/": "US dollar, Central Bank rate, dram, monthly average"}
     tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living"],
-            "rates/": ["exchange rates", "banks", "daily"]}
+            "rates/": ["exchange rates", "Central Bank", "daily"]}
     out = []
     for t in menu_tools:
         th = thumbs.get(t["href"], "")
@@ -843,13 +838,12 @@ def data_table(root):
                      f"Prices of {CT['items']} everyday products and services in Yerevan and {CT['n'] - 1} other cities, in drams.",
                      "Numbeo, converted at the official rate of the Central Bank of Armenia", fmt_month(CT["month"])))
     if RT and False:
-        dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
+        dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("days.csv", "CSV"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
         rows.append((f"{root}rates/?lang=en", "Dram Strength Monitor",
-                     f"Buy and sell rates of the dram for the US dollar, euro and rouble at banks (cash and non-cash) "
-                     f"and exchange points, {RT['days']:,} days from {fmt_date(RT['first'])}, with monthly averages."
+                     f"Official rates of the Central Bank of Armenia for the US dollar, euro and rouble, {RT['days']:,} days from {fmt_date(RT['first'])}."
                      f"{f'<br>Download:{dl}' if dl else ''}",
-                     "rate.am copies in the Internet Archive; Central Bank of Armenia", fmt_date(RT["last"])))
+                     "Central Bank of Armenia", fmt_date(RT["last"])))
     if not rows:
         return '<p class="empty">The datasets will be listed here soon.</p>'
     return ('<table class="prog prog4"><thead><tr><th>Dataset</th><th>What it covers</th><th>Source</th><th>Latest data</th></tr></thead><tbody>'

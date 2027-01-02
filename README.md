@@ -64,24 +64,23 @@ Armenia against 26 countries (neighbours, former USSR, new EU members, advanced 
 
 The comparison with the Long-Term Productivity database (version 2.6) was done once, on 30 November 2026, with a script outside this repository. That database is for non-commercial use and is not republished here.
 
-## Dram exchange rates (`/rates/`)
+## Dram Strength Monitor (`/rates/`)
 
-Buy and sell rates of the dram for the US dollar, euro and rouble at banks and exchange points, day by day,
-against the official rate of the Central Bank. rate.am does not keep past rates. From January 2027 the site is read
-every day; for earlier days the only record is the copies that the Internet Archive saved, and it did not save every day. Days
-without data stay empty and are never filled in.
+Official rates of the Central Bank of Armenia (CBA) for the US dollar, euro and rouble, day by day since January 2000.
+One chart, January to December, one line per year, with a choice of years. Weekends and holidays have no rate and are not filled in.
 
 | File | What it does |
 |---|---|
-| `R/rates_daily.R` | Every day (`rates_daily.yml`, with a second try later in the day): reads the two rate.am pages once and saves the rates in `data/rates/live/<year>.csv`, then the site is published again. A page that cannot be read opens a GitHub issue. |
-| `R/rates_archive.R` | Every Sunday (`rates_archive.yml`): asks the Internet Archive which rate.am copies exist, reads the new ones (one per day and page type; three page designs) and saves every rate in `data/rates/archive/rows/<year>.csv`. |
-| `R/rates_cba.R` | In both workflows: the official rate of the Central Bank of Armenia for every day that has market rates, saved in `data/rates/cba.csv`. |
-| `R/rates_build.R` | Builds four series (banks and exchange points together, banks cash, exchange points cash, banks non-cash): per day the median rate across organisations (at least 3; a rate more than 10% from the day's median is dropped) and its difference from the CBA rate. Runs the checks, writes `data/rates/report.md`, then `site/rates/` (page, `rates.json`, `days.csv`, `months.csv`, `rates.xlsx`). Stops and leaves the page out if a check fails. |
+| `R/rates_cba.R` | Every day (`rates_cba.yml`, with a second try the next morning): asks the CBA service for the last 45 days and saves every rate in `data/rates/cba_daily.csv`, then the site is published again. `CBA_ALL=1` asks for everything again (the service has rates from January 2000). A failure opens a GitHub issue; no day is lost, because the next run asks for it again. |
+| `R/rates_build.R` | Checks the rates and writes the page's data, CSV and Excel. Eleven non-working days of January 2000 with figures that do not fit the days around them are left out. |
 | `rates/index.html` | The page (Armenian and English). |
 
-Checks: at least 300 days; the three US dollar series present; monthly sell never below buy; no month more than 15% away from the CBA
-rate. Warnings: months without the CBA rate, latest copy older than 45 days, a monthly move above 25% (real in December 2014 and
-March 2022), more than 5% of rates dropped. Both publishing workflows run `R/rates_build.R` before `web/build.py`.
+Checks: positive rates, one per day and currency, the same days for all three currencies, at least 240 days in every full year, no gap above
+14 days, no US dollar rate that jumps and comes straight back, no change above 25%. Warning: latest rate older than 14 days. Both publishing
+workflows run `R/rates_build.R` before `web/build.py`.
+
+Until January 2027 the page showed buy and sell rates of banks and exchange points from rate.am. That data is in the Git history
+(`data/rates/archive/`, up to commit 3e2fb14).
 
 ## Institute website (home page and Tools menu)
 
