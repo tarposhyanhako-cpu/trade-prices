@@ -530,7 +530,7 @@ def event_page(root, slug):
         return f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' if t["href"] in by else E(t["label"])
     about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z/]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
     sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
-    ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote("Register: " + e["title"])}">Register your interest</a></p>' if coming(e) else "")
+    ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote(("Invitation: " if e.get("ask") else "Register: ") + e["title"])}">{E(e.get("ask") or "Register your interest")}</a></p>' if coming(e) else "")
     crumb = f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
     facts = f'<dt>Time</dt><dd>{E(when)}</dd><dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>'
     date = f'<time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time>'
