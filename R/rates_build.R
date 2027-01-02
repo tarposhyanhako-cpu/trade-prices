@@ -5,7 +5,7 @@
 # WRONG_2000: eleven days of January 2000, all weekends and one holiday (6 January), for which the service gives other figures (the US
 # dollar 4-6% above the days on both sides, the euro up to 13% below). They are left out.
 #
-# Writes data/rates/published/ (rates.json for the page, days.csv, rates.xlsx, meta.json) and data/rates/report.md,
+# Writes data/rates/published/ (rates.json for the page, days.csv, months.csv, rates.xlsx, meta.json) and data/rates/report.md,
 # only when no check fails; then copies the page and data into site/rates/.
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(data.table); library(jsonlite); library(openxlsx) })
@@ -55,6 +55,9 @@ if (!ok) { message(paste(readLines(REPORT), collapse = "\n")); quit(status = 1) 
 unlink(PUB, recursive = TRUE); dir.create(PUB, recursive = TRUE)
 fwrite(d[order(day, currency), .(day, currency, rate, source = SRC)], file.path(PUB, "days.csv"))
 
+mo <- d[order(match(currency, CUR), day), .(days = .N, median = round(median(rate), 4)), by = .(month = format(day, "%Y-%m"), currency)]
+fwrite(mo[order(month, currency), .(month, currency, days_with_a_rate = days, median_rate = median, source = SRC)], file.path(PUB, "months.csv"))
+
 # days: month and day as a number (315 = 15 March), by year; v: the rates on those days, by currency and year
 by_year <- function(x, f) lapply(split(x, by = "year"), f)
 out <- list(first = format(first), last = format(last), days = nd, cur = CUR,
@@ -72,11 +75,14 @@ readme <- c("Dram Strength Monitor: official exchange rates of the Central Bank 
             "Rate: drams for one unit of the currency. A lower rate means a stronger dram.",
             "Weekends and holidays have no row, because the Central Bank sets no rate for them. Nothing is filled in.",
             sprintf("Left out: %d days of January 2000 (1, 2, 6, 8, 9, 15, 16, 22, 23, 29 and 30), for which the Central Bank service gives figures that do not fit the days around them.", length(WRONG_2000)),
+            "Sheet 'Monthly median': the middle one of all daily rates of the month. For a month that is not over, the days so far.",
             "Sheet 'By year': average, lowest and highest rate of the days of each year, and the last rate of the year. The newest year is not complete until its end.")
 addWorksheet(wb, "Read me"); writeData(wb, "Read me", data.frame(x = readme), colNames = FALSE); setColWidths(wb, "Read me", 1, 120)
 dx <- dcast(d, day ~ factor(currency, CUR), value.var = "rate"); dx[, day := as.Date(day)]; setnames(dx, "day", "Day")
 addWorksheet(wb, "Daily"); writeData(wb, "Daily", dx, headerStyle = hs); freezePane(wb, "Daily", firstRow = TRUE); setColWidths(wb, "Daily", 1:4, 14)
 yx <- d[order(match(currency, CUR), year, day), .(`Days with a rate` = .N, Average = round(mean(rate), 2), Lowest = min(rate), Highest = max(rate), `Last rate` = rate[.N], `Day of the last rate` = as.Date(day[.N])), by = .(Currency = currency, Year = year)]
+mx <- merge(unique(mo[currency == "USD", .(Month = month, `Days with a rate` = days)]), dcast(mo, month ~ factor(currency, CUR), value.var = "median"), by.x = "Month", by.y = "month")
+addWorksheet(wb, "Monthly median"); writeData(wb, "Monthly median", mx, headerStyle = hs); freezePane(wb, "Monthly median", firstRow = TRUE); setColWidths(wb, "Monthly median", 1:5, 17)
 addWorksheet(wb, "By year"); writeData(wb, "By year", yx, headerStyle = hs); freezePane(wb, "By year", firstRow = TRUE); setColWidths(wb, "By year", 1:8, "auto")
 source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(PUB, "rates.xlsx"), stamp = format(last))
 

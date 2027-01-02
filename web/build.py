@@ -838,7 +838,7 @@ def data_table(root):
                      f"Prices of {CT['items']} everyday products and services in Yerevan and {CT['n'] - 1} other cities, in drams.",
                      "Numbeo, converted at the official rate of the Central Bank of Armenia", fmt_month(CT["month"])))
     if RT and False:
-        dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("days.csv", "CSV"))
+        dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("days.csv", "CSV, daily"), ("months.csv", "CSV, monthly median"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
         rows.append((f"{root}rates/?lang=en", "Dram Strength Monitor",
                      f"Official rates of the Central Bank of Armenia for the US dollar, euro and rouble, {RT['days']:,} days from {fmt_date(RT['first'])}."

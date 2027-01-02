@@ -28,6 +28,7 @@
     <div class="xp">
       <div class="xp-l">
         <div role="group" aria-labelledby="lCur"><span class="lab" id="lCur"></span><div class="seg" id="segC"></div></div>
+        <div role="group" aria-labelledby="lView"><span class="lab" id="lView"></span><div class="seg" id="segV"></div></div>
         <div class="wide" role="group" aria-labelledby="lYr"><span class="lab" id="lYr"></span><div class="seg" id="segP"></div><div class="yrs" id="yrs"></div></div>
         <div class="wide"><div class="nums" id="big"></div></div>
       </div>
@@ -55,17 +56,18 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  metaL:b=>`Վերջին փոխարժեքը՝ ${b}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի պաշտոնական փոխարժեքը, ${a}-${z}», տվյալների բազա՝ ըստ ՀՀ կենտրոնական բանկի, մինչև ${b}։ https://productica.org/rates/`,
- tEx:'Փոխարժեքն ըստ տարիների',cur:'Արժույթ',yr:'Տարիներ',pn:{5:'Վերջին 5-ը',10:'Վերջին 10-ը',all:'Բոլորը'},
+ tEx:'Փոխարժեքն ըստ տարիների',cur:'Արժույթ',view:'Փոխարժեք',vn:{day:'Օրական',month:'Ամսական մեդիան'},yr:'Տարիներ',pn:{5:'Վերջին 5-ը',10:'Վերջին 10-ը',all:'Բոլորը'},
  cn:{USD:'ԱՄՆ դոլար',EUR:'Եվրո',RUB:'Ռուսական ռուբլի'},one:{USD:'մեկ ԱՄՆ դոլարն',EUR:'մեկ եվրոն',RUB:'մեկ ռուսական ռուբլին'},
  say:(w,c,v,p)=>`${w} ԿԲ պաշտոնական փոխարժեքով ${c} արժեր ${v} դրամ՝ `+(Math.abs(p)<.05?'գրեթե նույնքան, որքան մեկ տարի առաջ։':`${fmt(Math.abs(p),1)}%-ով ${p<0?'պակաս':'ավելի'}, քան մեկ տարի առաջ։ Դրամն ${p<0?'ուժեղացել':'թուլացել'} է։`),
  ago:'մեկ տարի առաջ',
- tLine:c=>`${c}. ԿԲ պաշտոնական փոխարժեքը, հունվարից դեկտեմբեր`,sLine:'Դրամ՝ արժույթի 1 միավորի դիմաց։ Որքան ցածր է գիծը, այնքան ուժեղ է դրամը։',
+ tLine:c=>`${c}. ԿԲ պաշտոնական փոխարժեքը, ${V==='month'?'ամսական մեդիան':'հունվարից դեկտեմբեր'}`,sLine:'Դրամ՝ արժույթի 1 միավորի դիմաց։ Որքան ցածր է գիծը, այնքան ուժեղ է դրամը։',
  prev:'Հանգստյան և տոն օրերին՝ նախորդ փոխարժեքը։',
  nLine:'Աղբյուրը՝ ՀՀ կենտրոնական բանկ։ Սեղմեք տարին՝ նրա գիծն ավելացնելու կամ հանելու համար։',
  method:`<h2>Տվյալների մասին</h2>
  <ul class="wl"><li>Ցույց է տրված ՀՀ կենտրոնական բանկի պաշտոնական փոխարժեքը՝ 2000 թվականի հունվարից։ Ավելի վաղ օրերի փոխարժեքներ ԿԲ ծառայությունը չի տալիս։</li>
  <li>Փոխարժեքները կարդում ենք կենտրոնական բանկից ամեն օր։</li>
  <li>Հանգստյան և տոն օրերին ԿԲ-ն նոր փոխարժեք չի սահմանում։ Այդ օրերի համար տվյալ չկա, և գիծն ուղիղ միացնում է հարևան օրերը։</li>
+ <li>Ամսական մեդիանը ամսվա բոլոր օրական փոխարժեքների միջնարժեքն է. օրերի կեսին փոխարժեքը դրանից ցածր է, կեսին՝ բարձր։ Մեկ օրվա կտրուկ թռիչքը այն գրեթե չի փոխում։ Ընթացիկ ամսվա մեդիանը մինչև վերջին փոխարժեքն է։</li>
  <li>2000 թվականի հունվարի 11 ոչ աշխատանքային օրվա թվերը չենք ներառել. դրանք չեն համապատասխանում հարևան օրերի փոխարժեքներին։</li></ul>
  <h2>Աղբյուր</h2>
  <ul class="wl"><li>ՀՀ կենտրոնական բանկ, <a href="https://api.cba.am/exchangerates.asmx">արտարժույթների պաշտոնական փոխարժեքներ</a>։</li></ul>
@@ -77,23 +79,24 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  metaL:b=>`Latest rate: ${b}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}-${z}. Dataset based on Central Bank of Armenia rates, data to ${b}. https://productica.org/rates/?lang=en`,
- tEx:'The dram, year by year',cur:'Currency',yr:'Years',pn:{5:'Last 5',10:'Last 10',all:'All'},
+ tEx:'The dram, year by year',cur:'Currency',view:'Rate',vn:{day:'Daily',month:'Monthly median'},yr:'Years',pn:{5:'Last 5',10:'Last 10',all:'All'},
  cn:{USD:'US dollar',EUR:'Euro',RUB:'Russian rouble'},one:{USD:'one US dollar',EUR:'one euro',RUB:'one Russian rouble'},
  say:(w,c,v,p)=>`On ${w} the Central Bank rate for ${c} was ${v} drams, `+(Math.abs(p)<.05?'about the same as a year earlier.':`${fmt(Math.abs(p),1)}% ${p<0?'lower':'higher'} than a year earlier. The dram is ${p<0?'stronger':'weaker'}.`),
  ago:'a year earlier',
- tLine:c=>`${c}: Central Bank rate, January to December`,sLine:'Drams for 1 unit of the currency. The lower the line, the stronger the dram.',
+ tLine:c=>`${c}: Central Bank rate, ${V==='month'?'median of each month':'January to December'}`,sLine:'Drams for 1 unit of the currency. The lower the line, the stronger the dram.',
  prev:'Weekends and holidays: the rate before.',
  nLine:'Source: Central Bank of Armenia. Press a year to add its line or take it off.',
  method:`<h2>About the data</h2>
  <ul class="wl"><li>The chart shows the official rate of the Central Bank of Armenia from January 2000. The bank’s data service has no rates for earlier days.</li>
  <li>We read the rates from the Central Bank every day.</li>
  <li>The Central Bank sets no new rate on weekends and holidays. These days have no data, and the line joins the days on both sides.</li>
+ <li>The monthly median is the middle one of all daily rates of the month: half of the days had a lower rate and half a higher one. A jump on a single day hardly moves it. For a month that is not over, it covers the days so far.</li>
  <li>The figures for 11 non-working days in January 2000 are left out, because they do not fit the rates of the days around them.</li></ul>
  <h2>Source</h2>
  <ul class="wl"><li>Central Bank of Armenia, <a href="https://api.cba.am/exchangerates.asmx">official exchange rates</a>.</li></ul>
  <h2>How to cite</h2>`,
  dec:'.',grp:','}};
-let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,C='USD',Y=[],YS=[],CITE='';
+let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,C='USD',V='day',Y=[],YS=[],CITE='';
 const $=id=>document.getElementById(id),t=k=>T[L][k];
 const fmt=(v,d=2)=>{if(v==null||!isFinite(v))return '-';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'-':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
 const day=s=>L==='en'?`${+s.slice(8,10)}\u00a0${ME[+s.slice(5,7)-1]}\u00a0${s.slice(0,4)}`:`${s.slice(8,10)}.${s.slice(5,7)}.${s.slice(0,4)}`;
@@ -104,11 +107,14 @@ const md=n=>Math.round((Date.UTC(2000,Math.floor(n/100)-1,n%100)-Date.UTC(2000,0
 const MS=['հնվ','փտվ','մրտ','ապր','մյս','հնս','հլս','օգս','սպտ','հկտ','նմբ','դկտ'];
 const dm=(n,short)=>{const m=Math.floor(n/100)-1;return L==='en'?`${n%100}\u00a0${short?ME[m].slice(0,3):ME[m]}`:`${short?MS[m]:MH[m]+'ի'}\u00a0${n%100}`};
 const colour=y=>HUE[(y-2020+800)%8],dash=y=>DASH[(Math.floor((+YS[0]-2020)/8)-Math.floor((y-2020)/8))%DASH.length];
+// what the chart draws for a year: every day, or the median of each month, standing in the middle of the month
+const med=a=>{const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function serie(y){const d=D.d[y],v=D.v[C][y];if(V==='day')return [d,v];const by={};d.forEach((n,i)=>{const m=Math.floor(n/100);(by[m]=by[m]||[]).push(v[i])});const k=Object.keys(by).map(Number).sort((a,b)=>a-b);return [k.map(m=>m*100+15),k.map(m=>med(by[m]))]}
 // the last rate on or before a day of a year; null before the first rate and after the last one of the newest year
 function at(y,n){const d=D.d[y],v=D.v[C][y];if(n<d[0]||(y===YS[0]&&n>d.at(-1)))return null;let i=d.length-1;while(d[i]>n)i--;return [d[i],v[i]]}
 const preset=p=>p==='all'?YS:YS.slice(0,+p),PRE=['5','10','all'],same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-function readHash(){const [c,s]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;const w=(s||'').split(',');Y=PRE.includes(s)?preset(s):YS.filter(y=>w.includes(y));if(!Y.length)Y=preset('5')}
-function writeHash(){const p=PRE.find(p=>same(preset(p),Y));history.replaceState(null,'',`${location.pathname}${location.search}#${C}/${p||Y.join(',')}`)}
+function readHash(){const [c,s,w0]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;V=w0==='month'?'month':'day';const w=(s||'').split(',');Y=PRE.includes(s)?preset(s):YS.filter(y=>w.includes(y));if(!Y.length)Y=preset('5')}
+function writeHash(){const p=PRE.find(p=>same(preset(p),Y));history.replaceState(null,'',`${location.pathname}${location.search}#${C}/${p||Y.join(',')}${V==='month'?'/month':''}`)}
 const parts=h=>h.split('<h2>').slice(1).map(x=>{const k=x.indexOf('</h2>');return [x.slice(0,k),x.slice(k+5)]});
 const sect=(h,b,paper)=>`<section class="sec${paper?' paper':''}"><div class="in two"><div class="sh"><h2>${h}</h2></div><div class="two-b">${b}</div></div></section>`;
 // The words stand at once; numbers follow when the data file is in.
@@ -121,8 +127,8 @@ function head(){
   $('crumb').innerHTML=`<a href="../">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="../data/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
   $('title').textContent=t('brand');$('stand').textContent=t('stand');
   $('meta').textContent=D?t('metaL')(bd):'\u00a0';
-  $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download="productica-dram-rates.xlsx">${t('bDl')}</a><a class="zb zb-2" href="data/days.csv" download="productica-dram-rates-daily.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
-  CITE=t('cite')(bd,a,z);cite(CITE);$('bCopy').textContent=t('copy');$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lYr').textContent=t('yr');
+  $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download="productica-dram-rates.xlsx">${t('bDl')}</a><a class="zb zb-2" href="data/${V==='month'?'months':'days'}.csv" download="productica-dram-rates-${V==='month'?'monthly-median':'daily'}.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
+  CITE=t('cite')(bd,a,z);cite(CITE);$('bCopy').textContent=t('copy');$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lYr').textContent=t('yr');$('lView').textContent=t('view');
   if(!D)return;
   const m=parts(t('method'));
   $('text').innerHTML=m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===0)).join('');
@@ -131,6 +137,7 @@ const sw=y=>`<svg width="26" height="4" viewBox="0 0 26 4" aria-hidden="true"><l
 function draw(){
   $('main').classList.remove('load');head();
   $('segC').innerHTML=D.cur.map(c=>`<button type="button" data-c="${c}" class="${c===C?'on':''}" aria-pressed="${c===C}" title="${t('cn')[c]}">${c}</button>`).join('');
+  $('segV').innerHTML=['day','month'].map(k=>`<button type="button" data-v="${k}" class="${k===V?'on':''}" aria-pressed="${k===V}">${t('vn')[k]}</button>`).join('');
   $('segP').innerHTML=PRE.map(p=>{const o=same(preset(p),Y);return `<button type="button" data-p="${p}" class="${o?'on':''}" aria-pressed="${o}">${t('pn')[p]}</button>`}).join('');
   $('yrs').innerHTML=YS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${Y.includes(y)}">${y}${sw(y)}</button>`).join('');
   const y=YS[0],n=D.d[y].at(-1),v=D.v[C][y].at(-1),b=String(y-1),p=(at(b,n)||[0,D.v[C][y-2].at(-1)])[1];
@@ -155,15 +162,17 @@ function hover(box,W,H,p,X,xs,rowsAt,title){
 function chart(){
   $('tLine').textContent=t('tLine')(t('cn')[C]);$('sLine').textContent=t('sLine');$('nLine').textContent=t('nLine');
   const box=$('line'),W=Math.min(1140,box.clientWidth||800),narrow=W<560,GAP=19,H=Math.max(narrow?380:540,Y.length*GAP+70);
-  let lo=1e9,hi=0;Y.forEach(y=>D.v[C][y].forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)}));const pad=(hi-lo)*.05||1;
+  const S=Object.fromEntries(Y.map(y=>[y,serie(y)])),mon=V==='month';
+  let lo=1e9,hi=0;Y.forEach(y=>S[y][1].forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)}));const pad=(hi-lo)*.05||1;
   const tk=axis(lo-pad,hi+pad),st=tk[1]-tk[0],de=st<.1?2:st<1?1:0,yf=v=>fmt(v,de),p={l:Math.max(...tk.map(v=>yf(v).length))*9+14,r:66,t:12,b:34};
   const X=i=>p.l+i/365*(W-p.l-p.r),Q=v=>H-p.b-(v-tk[0])/(tk.at(-1)-tk[0])*(H-p.t-p.b);
   let g='';tk.forEach(v=>g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Q(v)}" y2="${Q(v)}"/><text x="${p.l-10}" y="${Q(v)+5}" text-anchor="end">${yf(v)}</text></g>`);
   const M=L==='en'?ME:MS;for(let m=0;m<12;m++){const x=X(md((m+1)*100+1)),e=m<11?X(md((m+2)*100+1)):X(365);g+=`<line x1="${x}" x2="${x}" y1="${H-p.b}" y2="${H-p.b+6}" stroke="#161616"/>`;if(!narrow||m%3===0)g+=`<text x="${narrow?x:(x+e)/2}" y="${H-6}" text-anchor="${narrow?'start':'middle'}">${M[m].slice(0,3)}</text>`}
   // the newest year is drawn last and thickest; while it has only a few days, so is the year before it
   const few=D.d[YS[0]].length<60,top=y=>y===YS[0]||few&&y===YS[1],ends=[];
-  Y.slice().reverse().forEach(y=>{const d=D.d[y],v=D.v[C][y],w=top(y)?3.5:Y.length>12?1.5:2,x=X(md(d.at(-1))),q=Q(v.at(-1));
+  Y.slice().reverse().forEach(y=>{const [d,v]=S[y],w=top(y)?3.5:Y.length>12?1.5:2,x=X(md(d.at(-1))),q=Q(v.at(-1));
     let s=`<path d="M${d.map((n,i)=>`${X(md(n)).toFixed(1)},${Q(v[i]).toFixed(1)}`).join('L')}" fill="none" stroke="${colour(y)}" stroke-width="${w}" stroke-dasharray="${dash(y)}" stroke-linejoin="round"/>`;
+    if(mon&&Y.length<=10)d.forEach((n,i)=>{s+=`<circle cx="${X(md(n)).toFixed(1)}" cy="${Q(v[i]).toFixed(1)}" r="${top(y)?4.5:3.5}" fill="${colour(y)}"/>`});
     if(top(y))s+=`<circle cx="${x}" cy="${q}" r="4.5" fill="${colour(y)}"/>`;
     const late=d.at(-1)>=1215;if(late)ends.push({y,x,q,l:q});else s+=`<text class="nm" x="${x+10}" y="${q+6}">${y}</text>`;
     g+=`<g class="yl" data-l="${y}">${s}</g>`});
@@ -173,7 +182,9 @@ function chart(){
   ends.forEach(e=>{g+=`<g class="yl" data-l="${e.y}"><path d="M${e.x},${e.q}L${W-p.r+16},${e.l}" stroke="${colour(e.y)}" stroke-width="1.5" fill="none"/><text x="${W-p.r+20}" y="${e.l+5.5}"${top(e.y)?' style="font-weight:700"':''}>${e.y}</text></g>`});
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('tLine')(t('cn')[C])}: ${Y.join(', ')}">${g}</svg>`;
   const key=[];for(let i=0;i<366;i++){const d=new Date(Date.UTC(2000,0,1+i));key.push((d.getUTCMonth()+1)*100+d.getUTCDate())}
-  HOUT=null;hover(box,W,H,p,X,[...key.keys()],k=>{const n=key[k],brief=Y.length>6;let old=false;
+  HOUT=null;
+  if(mon){const ms=[...Array(12).keys()].map(m=>(m+1)*100+15);hover(box,W,H,p,i=>X(md(ms[i])),[...ms.keys()],k=>[Y.map(y=>{const i=S[y][0].indexOf(ms[k]);return i<0?null:[sw(y),y,fmt(S[y][1][i])]}).filter(Boolean),''],k=>L==='en'?ME[k]:MH[k][0].toUpperCase()+MH[k].slice(1));return}
+  hover(box,W,H,p,X,[...key.keys()],k=>{const n=key[k],brief=Y.length>6;let old=false;
     const r=Y.map(y=>{const a=at(y,n);if(!a)return null;const o=a[0]!==n;old=old||o;return [sw(y),y,fmt(a[1])+(o&&!brief?` (${dm(a[0],true)})`:'')]}).filter(Boolean);
     return [r,old&&brief?t('prev'):'']},k=>dm(key[k]));
 }
@@ -190,6 +201,7 @@ const back=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:tru
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
   if(b.dataset.l){L=b.dataset.l;const q=new URLSearchParams(location.search);L==='en'?q.set('lang','en'):q.delete('lang');history.replaceState(null,'',`${location.pathname}${q.toString()?'?'+q:''}${location.hash}`);draw()}
   else if(b.dataset.c){C=b.dataset.c;draw();back(`[data-c="${C}"]`)}
+  else if(b.dataset.v){V=b.dataset.v;draw();back(`[data-v="${V}"]`)}
   else if(b.dataset.p){Y=preset(b.dataset.p).slice();draw();back(`[data-p="${b.dataset.p}"]`)}
   else if(b.dataset.y){const y=b.dataset.y,n=Y.includes(y)?Y.filter(x=>x!==y):YS.filter(x=>x===y||Y.includes(x));if(n.length){Y=n;draw();back(`[data-y="${y}"]`)}}
   else if(b.id==='bCite'){const c=$('citeBox');cite(CITE);c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}

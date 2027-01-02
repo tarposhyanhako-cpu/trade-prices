@@ -67,7 +67,7 @@ The comparison with the Long-Term Productivity database (version 2.6) was done o
 ## Dram Strength Monitor (`/rates/`)
 
 Official rates of the Central Bank of Armenia (CBA) for the US dollar, euro and rouble, day by day since January 2000.
-One chart, January to December, one line per year, with a choice of years. Weekends and holidays have no rate and are not filled in.
+One chart, January to December, one line per year, with a choice of years and of daily rates or the median of each month. Weekends and holidays have no rate and are not filled in.
 
 | File | What it does |
 |---|---|
