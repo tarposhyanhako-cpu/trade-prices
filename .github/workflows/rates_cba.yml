@@ -1,0 +1,72 @@
+name: Dram rates of the day (Central Bank of Armenia)
+
+on:
+  schedule:
+    - cron: "23 13 * * *"   # every day, 17:23 in Yerevan, after the Central Bank sets the rate
+    - cron: "23 3 * * *"    # 07:23 the next morning, catches a late rate
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Ask for every day since 1993 again (1 = yes)"
+        default: "0"
+  push:
+    branches-ignore: [main]
+    paths: [R/rates_cba.R, .github/workflows/rates_cba.yml]   # test a change of the reader on its branch
+
+permissions:
+  contents: write   # saves new data to the repository
+  issues: write     # opens an issue when the rates could not be read
+  actions: write    # starts the publishing of the site
+
+concurrency:
+  group: rates-cba
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("httr2", "data.table", "xml2"))'
+      - name: Official rates of the Central Bank
+        env:
+          CBA_ALL: ${{ inputs.all || '0' }}
+        run: Rscript R/rates_cba.R
+      - name: Save data
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates/cba_daily.csv
+          if git commit -m "Central Bank dram rates to $(tail -1 data/rates/cba_daily.csv | cut -d, -f1)"; then
+            ok=no
+            for i in 1 2 3; do git pull --rebase && git push && ok=yes && break; sleep 20; done
+            [ "$ok" = yes ]
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish
+        if: steps.save.outputs.new == 'yes' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml --ref main
+      - name: Tell the owner (GitHub issue)
+        if: always() && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create rates-daily --color 1d76db --description "Dram rates of the day" --force
+          n=$(gh issue list --state open --label rates-daily --json number -q '.[0].number')
+          if [ "${{ job.status }}" != "success" ]; then
+            echo "The Central Bank rates could not be read or saved. Nothing is lost: the next good run also reads the days before it. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > body.md
+            if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+            else gh issue create --title "Dram rates: the Central Bank rates were not updated" --label rates-daily -F body.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -c "The rates were read again."
+          fi
