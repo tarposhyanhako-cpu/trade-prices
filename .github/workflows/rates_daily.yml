@@ -1,0 +1,77 @@
+name: Dram rates of the day (rate.am)
+
+on:
+  schedule:
+    - cron: "11 8 * * *"    # every day, 12:11 in Yerevan
+    - cron: "11 12 * * *"   # second try, 16:11 in Yerevan: it stops at once when the day is already saved
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # saves new data to the repository
+  issues: write     # opens an issue when a page could not be read
+  actions: write    # starts the publishing of the site
+
+concurrency:
+  group: rates-archive   # never at the same time as the reading of the Archive
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Is today saved already?
+        id: today
+        run: |
+          f="data/rates/live/$(TZ=Asia/Yerevan date +%Y).csv"; d=$(TZ=Asia/Yerevan date +%Y-%m-%d)
+          if [ -f "$f" ] && grep -q "^$d,[^,]*,[^,]*,bank," "$f" && grep -q "^$d,[^,]*,[^,]*,exchange point," "$f"; then echo "saved=yes" >> "$GITHUB_OUTPUT"; else echo "saved=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: r-lib/actions/setup-r@v2
+        if: steps.today.outputs.saved == 'no'
+        with:
+          use-public-rspm: true
+      - name: Install R packages
+        if: steps.today.outputs.saved == 'no'
+        run: Rscript -e 'install.packages(c("httr2", "jsonlite", "data.table", "xml2"))'
+      - name: Today's rates of banks and exchange points
+        if: steps.today.outputs.saved == 'no'
+        id: read
+        run: Rscript R/rates_daily.R
+      - name: Official Central Bank rate of the day
+        if: always() && steps.read.outcome != 'skipped'
+        continue-on-error: true   # the market rates are saved even if the Central Bank service does not answer
+        run: Rscript R/rates_cba.R
+      - name: Save data
+        id: save
+        if: always() && steps.read.outcome != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates
+          if git commit -m "Dram rates of $(TZ=Asia/Yerevan date +%Y-%m-%d)"; then
+            for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 20; done
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish
+        if: always() && steps.save.outputs.new == 'yes' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml --ref main
+      - name: Tell the owner (GitHub issue)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create rates-daily --color 1d76db --description "Dram rates of the day" --force
+          n=$(gh issue list --state open --label rates-daily --json number -q '.[0].number')
+          f=data/rates/live/warnings.txt
+          if [ "${{ job.status }}" != "success" ]; then
+            { echo "Today's rates could not be read in full. A day that is not read today is lost unless the Internet Archive saved it."; [ -s "$f" ] && sed 's/^/- /' "$f"; echo; echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+            if [ -n "$n" ]; then gh issue comment "$n" -F body.md
+            else gh issue create --title "Dram rates: today is missing" --label rates-daily -F body.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" -c "The rates of $(TZ=Asia/Yerevan date +%Y-%m-%d) were read."
+          fi
+          rm -f body.md

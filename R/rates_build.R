@@ -1,42 +1,53 @@
-# Dram rates page: monthly buy and sell rates of the dram at banks and exchange points, built from the rate.am
-# copies that R/rates_archive.R read from the Internet Archive, next to the official rate of the Central Bank (R/rates_cba.R).
+# Dram rates page: daily buy and sell rates of the dram at banks and exchange points since 1 June 2019, next to the official
+# rate of the Central Bank (R/rates_cba.R). Two sources of the same rate.am pages:
+#   data/rates/live/          read from rate.am every day by R/rates_daily.R (from January 2027)
+#   data/rates/archive/rows/  copies that the Internet Archive happened to save (R/rates_archive.R); not every day has one
 #
-# Series (rate.am shows several tables; only these three are long enough to follow over time):
-#   bank_cash     banks, cash rates                          (rate.am "cash", 2011 onwards)
-#   bank_noncash  banks, non-cash rates                      (rate.am "non-cash", 2009 onwards)
+# Series:
+#   all_cash      banks and exchange points together, cash rates: the median of all of them (the page opens with it)
+#   bank_cash     banks, cash rates
 #   point_cash    exchange points, cash rates                (rate.am "cash" until 2024, then "retail", the rate for people)
-# Copies where the page did not say whether the rates were cash or non-cash (2009-2014) are kept in the archive files
-# but left out of the series. Exchange point "corporate" rates (2024 onwards) and bank card rates are left out too.
+#   bank_noncash  banks, non-cash rates
+# Exchange point "corporate" rates (2024 onwards) and bank card rates are left out.
 #
 # One day:   for each series and currency, the median buy and sell rate across organisations (at least 3), after
 #            dropping a rate more than 10% away from that day's median (an old or mistyped rate) and a sell rate below buy.
-# One month: the average of the days of that month that have a copy. The number of days is shown with every month.
-# CBA:       the average official rate on the same days, so the market and official rates compare like with like.
+#            all_cash needs at least 3 banks and 3 exchange points on the same day: exchange points work with a smaller gap than
+#            banks, so a day with only one of the two would move the median without any change in the market.
+# One month: the average of the days of that month that have data. The number of days is shown with every month.
+# CBA:       the official rate on the same day (on a day without one, the closest earlier day's).
+# A day without data stays empty. Nothing is filled in.
 #
-# Writes data/rates/published/ (rates.json for the page, months.csv, days.csv, rates.xlsx, meta) and data/rates/report.md,
+# Writes data/rates/published/ (rates.json for the page, days.csv, months.csv, rates.xlsx, meta) and data/rates/report.md,
 # only when no check fails; then copies the page and data into site/rates/.
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(data.table); library(jsonlite); library(openxlsx) })
 
-IN <- file.path("data", "rates", "archive", "rows")
+IN <- file.path("data", "rates", c("live", "archive/rows"))
+START <- as.IDate("2019-06-01")
 PUB <- file.path("data", "rates", "published")
 REPORT <- file.path("data", "rates", "report.md")
 CUR <- c("USD", "EUR", "RUB", "GEL", "GBP")
-SERIES <- c("bank_cash", "bank_noncash", "point_cash")
+SERIES <- c("all_cash", "bank_cash", "point_cash", "bank_noncash")
 MIN_ORGS <- 3L
 MIN_MONTHS <- 24L
 
 fs <- list.files(IN, pattern = "\\.csv$", full.names = TRUE)
-if (!length(fs)) { message("Dram rates: no archive rows yet, page not built."); quit(status = 0) }
-a <- rbindlist(lapply(fs, fread, encoding = "UTF-8", colClasses = list(character = c("rate_type", "org", "org_code"))), fill = TRUE)
+if (!length(fs)) { message("Dram rates: no rows yet, page not built."); quit(status = 0) }
+a <- rbindlist(lapply(fs, fread, encoding = "UTF-8", colClasses = list(character = c("rate_type", "org", "org_code", "snap_ts", "updated"))), fill = TRUE)
+a <- a[as.IDate(rate_day) >= START]
+setorder(a, -snap_ts)   # when a day was read more than once, the latest reading counts
 a[is.na(rate_type), rate_type := ""]
 a[, series := fcase(kind == "bank" & rate_type == "cash", "bank_cash",
                     kind == "bank" & rate_type == "non-cash", "bank_noncash",
                     kind == "exchange point" & rate_type %in% c("cash", "retail"), "point_cash", default = NA_character_)]
-n_rows <- nrow(a); n_copies <- uniqueN(a$snap_ts)
 a <- a[!is.na(series) & currency %in% CUR & !is.na(buy) & !is.na(sell) & buy > 0 & sell > 0 & sell >= buy]
 a[, `:=`(buy = buy / unit, sell = sell / unit, day = as.IDate(rate_day))]
+a[is.na(org_code) | org_code == "", org_code := org]
 a <- unique(a, by = c("day", "series", "currency", "org_code"))   # one rate per organisation and day
+both <- a[series %in% c("bank_cash", "point_cash"), .(b = sum(series == "bank_cash"), p = sum(series == "point_cash")), by = .(day, currency)][b >= MIN_ORGS & p >= MIN_ORGS]
+al <- a[series %in% c("bank_cash", "point_cash")][both[, .(day, currency)], on = .(day, currency)][, series := "all_cash"]
+a <- rbind(a, al)
 a[, mid := (buy + sell) / 2][, dmed := median(mid), by = .(day, series, currency)]
 dropped <- a[abs(mid / dmed - 1) > 0.10]
 a <- a[abs(mid / dmed - 1) <= 0.10]
@@ -67,7 +78,7 @@ chk <- list()
 add <- function(id, ok, msg, warn = FALSE) chk[[length(chk) + 1]] <<- list(id = id, status = if (ok) "pass" else if (warn) "warn" else "fail", msg = msg)
 nd <- uniqueN(d$day)
 add("days", nd >= 300, sprintf("%d days with rates from at least %d organisations.", nd, MIN_ORGS))
-add("series", all(c("bank_cash|USD", "bank_noncash|USD", "point_cash|USD") %in% keep[, paste(series, currency, sep = "|")]),
+add("series", all(paste0(SERIES, "|USD") %in% keep[, paste(series, currency, sep = "|")]),
     sprintf("Series kept (at least %d months): %s.", MIN_MONTHS, paste(keep[, paste(series, currency)], collapse = ", ")))
 add("order", m[, all(sell >= buy)], "Monthly sell rate is never below the buy rate.")
 cmp <- m[!is.na(cba)]
@@ -79,13 +90,11 @@ cba_cov <- if (nrow(m)) mean(!is.na(m$cba)) else 0
 add("cba_cover", cba_cov >= 0.9, sprintf("%.0f%% of months have the CBA rate on all their days.", 100 * cba_cov), warn = TRUE)
 last <- max(d$day)
 ends <- d[, .(last = max(day)), by = series]   # each series by itself: one that stops must not hide behind the others
-late <- ends[as.numeric(Sys.Date() - as.Date(last)) > 45]
+late <- ends[as.numeric(Sys.Date() - as.Date(last)) > 3]
 add("fresh", !nrow(late), sprintf("Latest day with rates: %s.%s", paste(ends[, sprintf("%s %s", series, format(last))], collapse = ", "),
-    if (nrow(late)) sprintf(" Older than 45 days: %s.", paste(late$series, collapse = ", ")) else ""), warn = TRUE)
-# the day the newest copies were read: the pages show it instead of the day of the build
-snap <- fread(file.path("data", "rates", "archive", "snapshots.csv"), colClasses = list(character = c("ts", "read_at")))
-updated <- substr(max(snap[status == "ok", read_at]), 1, 10)
-RATE_SRC <- "rate.am, copies in the Internet Archive; column cba: Central Bank of Armenia"
+    if (nrow(late)) sprintf(" Older than 3 days: %s.", paste(late$series, collapse = ", ")) else ""), warn = TRUE)
+updated <- { z <- max(a$snap_ts); paste(substr(z, 1, 4), substr(z, 5, 6), substr(z, 7, 8), sep = "-") }   # the day of the newest reading
+RATE_SRC <- "rate.am, read daily and from copies in the Internet Archive; column cba: Central Bank of Armenia"
 jump <- m[, .(month, series, currency, ch = (buy / shift(buy) - 1)), by = .(series, currency)][abs(ch) > 0.25]
 add("jumps", !nrow(jump), sprintf("%d months where the buy rate moved more than 25%% from the month before%s.", nrow(jump),
     if (nrow(jump)) paste0(" (", paste(head(jump[, paste(series, currency, month)], 8), collapse = ", "), ")") else ""), warn = TRUE)
@@ -105,82 +114,43 @@ unlink(PUB, recursive = TRUE); dir.create(PUB, recursive = TRUE)
 r2 <- function(x) round(x, 4)
 fwrite(m[, .(month, series, currency, days, organisations = orgs, buy = r2(buy), sell = r2(sell), spread = r2(spread),
              spread_pct = round(spread_pct, 3), cba = r2(cba), source = RATE_SRC)], file.path(PUB, "months.csv"))
-fwrite(d[, .(day, series, currency, organisations = orgs, buy, sell, best_buy, best_sell, cba = r2(cba), source = RATE_SRC)], file.path(PUB, "days.csv"))
+fwrite(d[, .(day, series, currency, organisations = orgs, buy, sell, cba = r2(cba), buy_minus_cba = r2(buy - cba), sell_minus_cba = r2(sell - cba), best_buy, best_sell, source = RATE_SRC)], file.path(PUB, "days.csv"))
 
-# English names for the English page: the newest name the organisation has on rate.am's English pages
-# (a name without Armenian or Russian letters); otherwise its Armenian or Russian name written in Latin letters.
-translit <- function(x) {
-  x <- gsub("\u0548\u0582", "u", x); x <- gsub("\u0578\u0582", "u", x); x <- gsub("\u0587", "ev", x)
-  hy <- c("\u0531"="A","\u0532"="B","\u0533"="G","\u0534"="D","\u0535"="E","\u0536"="Z","\u0537"="E","\u0538"="Y","\u0539"="T","\u053A"="Zh",
-          "\u053B"="I","\u053C"="L","\u053D"="Kh","\u053E"="Ts","\u053F"="K","\u0540"="H","\u0541"="Dz","\u0542"="Gh","\u0543"="Ch","\u0544"="M",
-          "\u0545"="Y","\u0546"="N","\u0547"="Sh","\u0548"="O","\u0549"="Ch","\u054A"="P","\u054B"="J","\u054C"="R","\u054D"="S","\u054E"="V",
-          "\u054F"="T","\u0550"="R","\u0551"="Ts","\u0552"="V","\u0553"="P","\u0554"="Q","\u0555"="O","\u0556"="F",
-          "\u0410"="A","\u0411"="B","\u0412"="V","\u0413"="G","\u0414"="D","\u0415"="E","\u0401"="Yo","\u0416"="Zh","\u0417"="Z","\u0418"="I",
-          "\u0419"="Y","\u041A"="K","\u041B"="L","\u041C"="M","\u041D"="N","\u041E"="O","\u041F"="P","\u0420"="R","\u0421"="S","\u0422"="T",
-          "\u0423"="U","\u0424"="F","\u0425"="Kh","\u0426"="Ts","\u0427"="Ch","\u0428"="Sh","\u0429"="Shch","\u042A"="","\u042B"="Y","\u042C"="",
-          "\u042D"="E","\u042E"="Yu","\u042F"="Ya")
-  low <- setNames(tolower(hy), tolower(names(hy)))
-  low[c("\u0581")] <- "ts"   # lower-case forms not covered by tolower() in every locale
-  map <- c(hy, low)
-  vapply(strsplit(x, ""), function(ch) paste0(ifelse(ch %in% names(map), map[ch], ch), collapse = ""), "")
-}
-latin <- function(x) !grepl("[\u0531-\u0587\u0400-\u04FF]", x, perl = TRUE)
-clean <- function(x) trimws(gsub('"+', '"', gsub("\\s+", " ", x)))
-nm <- unique(a[, .(org_code, org = clean(org), day)])[order(-day)]
-en_names <- nm[latin(org), .(en = org[1]), by = org_code]
-name_en <- function(code, org) {
-  e <- en_names$en[match(code, en_names$org_code)]
-  ifelse(is.na(e), clean(translit(clean(org))), e)
-}
-
-# the latest day of each series: every organisation's rates, as rate.am showed them
-latest <- lapply(SERIES, function(s) {
-  x <- a[series == s]
-  if (!nrow(x)) return(NULL)
-  ld <- max(d[series == s]$day)
-  x <- x[day == ld]
-  w <- dcast(x, org + org_code ~ currency, value.var = c("buy", "sell"))
-  list(day = format(ld), en = name_en(w$org_code, w$org), cba = lapply(split(d[series == s & day == ld]$cba, d[series == s & day == ld]$currency), function(v) if (is.na(v)) NULL else round(v, 3)),
-       rows = lapply(seq_len(nrow(w)), function(i) c(list(w$org[i]), lapply(CUR, function(cc) {
-         b <- w[[paste0("buy_", cc)]][i]; sl <- w[[paste0("sell_", cc)]][i]
-         if (is.null(b) || is.na(b)) NULL else c(b, sl) }))))
-})
-names(latest) <- SERIES
-
-out <- list(built = format(Sys.Date()), updated = updated, first = format(min(d$day)), last = format(last), days = nd, copies = n_copies,
-            cur = CUR, series = SERIES, cba = any(!is.na(m$cba)),
-            m = lapply(split(m, paste(m$series, m$currency, sep = "|")),
-                       function(x) lapply(seq_len(nrow(x)), function(i) list(x$month[i], round(x$buy[i], 3), round(x$sell[i], 3),
-                                                                              x$days[i], x$orgs[i], if (is.na(x$cba[i])) NULL else round(x$cba[i], 3)))),
-            latest = latest)
+# one row per day: day, buy, sell, organisations, official rate
+live_f <- list.files(IN[1], pattern = "^[0-9]{4}\\.csv$", full.names = TRUE)
+live_from <- if (length(live_f)) min(unlist(lapply(live_f, function(f) format(fread(f, select = "rate_day")$rate_day)))) else NULL
+out <- list(updated = updated, first = format(min(d$day)), last = format(last), days = nd, live = live_from, cur = CUR, series = SERIES,
+            n = lapply(split(d[currency == "USD"], by = "series"), function(x) as.list(table(format(x$day, "%Y")))),
+            d = lapply(split(d, paste(d$series, d$currency, sep = "|")),
+                       function(x) lapply(seq_len(nrow(x)), function(i) list(format(x$day[i]), round(x$buy[i], 3), round(x$sell[i], 3), x$orgs[i],
+                                                                              if (is.na(x$cba[i])) NULL else round(x$cba[i], 3)))))
 writeLines(toJSON(out, auto_unbox = TRUE, null = "null", digits = NA), file.path(PUB, "rates.json"), useBytes = TRUE)
 
 # Excel
-lab <- c(bank_cash = "Banks, cash", bank_noncash = "Banks, non-cash", point_cash = "Exchange points, cash")
+lab <- c(all_cash = "Banks and exchange points, cash", bank_cash = "Banks, cash", bank_noncash = "Banks, non-cash", point_cash = "Exchange points, cash")
 wb <- createWorkbook()
 hs <- createStyle(textDecoration = "bold", border = "bottom")
 readme <- c("Dram Strength Monitor: exchange rates at banks and exchange points in Armenia",
             sprintf("Days with rates: %d, from %s to %s. Built %s.", nd, format(min(d$day)), format(last), format(Sys.Date())),
             "",
-            "Source: rate.am pages saved by the Internet Archive (web.archive.org), about one copy a week for banks and one for exchange points.",
+            "Source: rate.am. Read from the site every day since January 2027; before that, from the copies of its pages that the Internet Archive (web.archive.org) saved.",
+            "The Archive did not save every day. A day without data is missing, not filled in.",
             "Official rate: Central Bank of Armenia (api.cba.am), on the same days.",
             "",
             "Day: median buy and sell rate across organisations (at least 3), in drams for one unit of the currency.",
             "A rate more than 10% away from the day's median, or a sell rate below the buy rate, is left out.",
-            "Month: average of the days of that month that have a copy. 'days' says how many.",
-            "Spread: sell minus buy; spread % = spread / average of buy and sell.",
-            "Series: Banks, cash (2011 on); Banks, non-cash (2009 on); Exchange points, cash ('cash' until 2024, then 'retail').",
-            "Copies that do not say whether rates are cash or non-cash (2009-2014) are left out.",
-            "Months without a copy are missing, not filled in.")
+            "Banks and exchange points, cash: the median of all of them together, on days with at least 3 banks and 3 exchange points.",
+            "Buy and sell minus CBA: the rate minus the Central Bank official rate of the same day, in drams.",
+            "Month: average of the days of that month that have data. 'Days' says how many.",
+            "Spread: sell minus buy; spread % = spread / average of buy and sell.")
 addWorksheet(wb, "Read me"); writeData(wb, "Read me", data.frame(x = readme), colNames = FALSE); setColWidths(wb, "Read me", 1, 120)
-mx <- m[, .(Month = month, Series = lab[series], Currency = currency, `Days with a copy` = days, `Organisations (most on a day)` = orgs,
+dx <- d[, .(Day = as.Date(day), Series = lab[series], Currency = currency, Organisations = orgs, `Buy, median` = buy, `Sell, median` = sell,
+            `CBA rate` = round(cba, 4),
+            `Buy minus CBA` = round(buy - cba, 4), `Sell minus CBA` = round(sell - cba, 4), `Best buy` = best_buy, `Best sell` = best_sell)]
+addWorksheet(wb, "Daily"); writeData(wb, "Daily", dx, headerStyle = hs); freezePane(wb, "Daily", firstRow = TRUE); setColWidths(wb, "Daily", 1:11, "auto")
+mx <- m[, .(Month = month, Series = lab[series], Currency = currency, `Days with data` = days, `Organisations (most on a day)` = orgs,
             Buy = round(buy, 2), Sell = round(sell, 2), Spread = round(spread, 2), `Spread %` = round(spread_pct, 2), `CBA rate` = round(cba, 2))]
 addWorksheet(wb, "Monthly"); writeData(wb, "Monthly", mx, headerStyle = hs); freezePane(wb, "Monthly", firstRow = TRUE); setColWidths(wb, "Monthly", 1:10, "auto")
-dx <- d[, .(Day = as.Date(day), Series = lab[series], Currency = currency, Organisations = orgs, `Buy, median` = buy, `Sell, median` = sell,
-            `Best buy` = best_buy, `Best sell` = best_sell, `CBA rate` = round(cba, 4))]
-addWorksheet(wb, "Daily"); writeData(wb, "Daily", dx, headerStyle = hs); freezePane(wb, "Daily", firstRow = TRUE); setColWidths(wb, "Daily", 1:9, "auto")
-lt <- rbindlist(lapply(SERIES, function(s) { ld <- max(d[series == s]$day); a[series == s & day == ld, .(Day = as.Date(day), Series = lab[s], Organisation = org, Currency = currency, Buy = buy, Sell = sell)] }))
-addWorksheet(wb, "Latest day"); writeData(wb, "Latest day", lt, headerStyle = hs); freezePane(wb, "Latest day", firstRow = TRUE); setColWidths(wb, "Latest day", 1:6, "auto")
 source(file.path("R", "xlsx_save.R")); save_xlsx(wb, file.path(PUB, "rates.xlsx"), stamp = format(last))
 
 writeLines(toJSON(list(built = format(Sys.Date()), updated = updated, first = format(min(d$day)), last = format(last), days = nd), auto_unbox = TRUE), file.path(PUB, "meta.json"))

@@ -66,16 +66,17 @@ The comparison with the Long-Term Productivity database (version 2.6) was done o
 
 ## Dram exchange rates (`/rates/`)
 
-Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks and exchange points, from 2009,
-rebuilt from the copies of rate.am that the Internet Archive saved. rate.am does not keep past rates, so the archive copies are
-the only record. About one copy a week is read for banks and one for exchange points, so a month's figure is the average of the
-days of that month that have a copy; months without a copy stay empty and are never filled in.
+Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks and exchange points, day by day since
+1 June 2019, against the official rate of the Central Bank. rate.am does not keep past rates. From January 2027 the site is read
+every day; for earlier days the only record is the copies that the Internet Archive saved, and it did not save every day. Days
+without data stay empty and are never filled in.
 
 | File | What it does |
 |---|---|
-| `R/rates_archive.R` | Every Sunday (`rates_archive.yml`): asks the Internet Archive which rate.am copies exist, reads the new ones (three page designs: 2009-2011, 2012-2024, 2024 on) and saves every rate in `data/rates/archive/rows/<year>.csv`. |
-| `R/rates_cba.R` | Same workflow: the official rate of the Central Bank of Armenia for every day that has market rates, saved in `data/rates/cba.csv`. Uses the CBA service of `R/city_fx.R`. |
-| `R/rates_build.R` | Builds three series (banks cash, banks non-cash, exchange points cash): per day the median rate across organisations (at least 3; a rate more than 10% from the day's median is dropped), per month the average of the days, and the CBA rate on the same days. Runs the checks, writes `data/rates/report.md`, then `site/rates/` (page, `rates.json`, `months.csv`, `days.csv`, `rates.xlsx`). Stops and leaves the page out if a check fails. |
+| `R/rates_daily.R` | Every day (`rates_daily.yml`, with a second try later in the day): reads the two rate.am pages once and saves the rates in `data/rates/live/<year>.csv`, then the site is published again. A page that cannot be read opens a GitHub issue. |
+| `R/rates_archive.R` | Every Sunday (`rates_archive.yml`): asks the Internet Archive which rate.am copies exist since June 2019, reads the new ones (one per day and page type; three page designs) and saves every rate in `data/rates/archive/rows/<year>.csv`. |
+| `R/rates_cba.R` | In both workflows: the official rate of the Central Bank of Armenia for every day that has market rates, saved in `data/rates/cba.csv`. |
+| `R/rates_build.R` | Builds four series (banks and exchange points together, banks cash, exchange points cash, banks non-cash): per day the median rate across organisations (at least 3; a rate more than 10% from the day's median is dropped) and its difference from the CBA rate. Runs the checks, writes `data/rates/report.md`, then `site/rates/` (page, `rates.json`, `days.csv`, `months.csv`, `rates.xlsx`). Stops and leaves the page out if a check fails. |
 | `rates/index.html` | The page (Armenian and English). |
 
 Checks: at least 300 days; the three US dollar series present; monthly sell never below buy; no month more than 15% away from the CBA

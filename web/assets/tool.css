@@ -39,7 +39,8 @@
 /* the explorer: choices and values in the left third, the chart in the right two thirds */
 .xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3));gap:40px var(--g);align-items:start}
 .xp-l>*+*{margin-top:24px}
-.xp h3{margin:0 0 6px}
+.xp h3{margin:0 0 6px}.xp h3.h-2{margin-top:56px}
+@media (min-width:1081px){.xp-s{position:sticky;top:104px}}   /* the choices stay in sight next to two charts */
 .sub{margin:0 0 20px;font-size:17px;line-height:1.5}
 .num{margin:0}
 .num b{display:block;margin-left:-.04em;font:460 clamp(60px,6.2vw,92px)/1 var(--serif);letter-spacing:-.025em;font-variant-numeric:lining-nums}
@@ -56,8 +57,8 @@
 .ctry .x:hover{background:var(--ink);color:#fff}
 
 /* charts (the places keep their height while the data file is on its way) */
-#line{min-height:440px}#spr{min-height:360px}#chips{min-height:258px}.num b{min-height:1em}
-@media (max-width:640px){#line{min-height:300px}#spr{min-height:260px}}
+#line{min-height:440px}#spr{min-height:400px}#chips{min-height:258px}.num b{min-height:1em}
+@media (max-width:640px){#line{min-height:300px}#spr{min-height:300px}}
 .ch{position:relative;touch-action:pan-y}
 .ch svg{display:block;width:100%;height:auto;overflow:visible}
 .ch text,.ax text{fill:var(--ink);font:500 16px/1 var(--sans);font-variant-numeric:tabular-nums}
@@ -117,7 +118,6 @@
 @media (max-width:480px){.tw .tbl{font-size:16px}.tw .tbl th,.tw .tbl td{padding-right:6px}.tw .tbl .n{padding-left:12px;padding-right:0}:lang(hy) .tw .tbl .n{padding-left:6px}
   :lang(hy) .ph h1{font-size:min(33px,7.6vw)}:lang(hy) h2{font-size:29px}}
 .nums+.src{margin-top:14px;font-weight:600}
-.note.cba{margin-top:24px}
 
 /* ---------- Armenia's Export Edge ---------- */
 .ed-fig{margin:0}

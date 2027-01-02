@@ -228,7 +228,13 @@ def load_rates():
     p = os.path.join(SITE, "rates", "data", "rates.json")   # written by R/rates_build.R in this run
     try:
         r = json.load(open(p, encoding="utf-8"))
-        usd = {k.split("|")[0]: {row[0]: row[2] for row in v} for k, v in r["m"].items() if k.endswith("|USD")}
+        usd = {}   # US dollar sell rate, average of the days of each month
+        for k, v in r["d"].items():
+            if k.endswith("|USD"):
+                by = {}
+                for row in v:
+                    by.setdefault(row[0][:7], []).append(row[2])
+                usd[k.split("|")[0]] = {m: sum(x) / len(x) for m, x in by.items()}
         return {"updated": r["updated"], "first": r["first"], "last": r["last"], "days": r["days"], "usd": usd}
     except Exception as e:
         note("rates figures skipped: " + str(e))
@@ -607,8 +613,8 @@ def facts(root, href):
                 ("Sources", "Armstat, ILO, World Bank, Penn World Table and Maddison Project")]
         files = [("productivity.xlsx", "Excel", "productica-productivity.xlsx")]
     elif href == "rates/" and RT:
-        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}, about one day a week"),
-                ("Sources", "Copies of rate.am in the Internet Archive and the Central Bank of Armenia")]
+        rows = [("Covers", f"{fmt_date(RT['first'])} to {fmt_date(RT['last'])}; the days in between that nobody saved are left empty"),
+                ("Sources", "rate.am, read daily and from copies in the Internet Archive, and the Central Bank of Armenia")]
         files = [("data/rates.xlsx", "Excel", "productica-dram-rates.xlsx")]
     files = [(f, lab, name) for f, lab, name in files if os.path.exists(os.path.join(SITE, href, f)) or os.path.exists(os.path.join(DATA, href, f))]
     dl = "".join(f'<a class="zb zb-2" href="{root}{href}{f}" download="{name}">{lab}<span class="vh">: {E(t["label"])}</span></a>' for f, lab, name in files)
@@ -777,7 +783,7 @@ def releases(root):
     if RT:
         items.append((RT["updated"], "Dataset", "rates/",
                       f"Dram Strength Monitor, {RT['first'][:4]} to {RT['last'][:4]}",
-                      f"Buy and sell rates for {RT['days']:,} days, rebuilt from copies of rate.am saved by the Internet Archive."))
+                      f"Buy and sell rates of banks and exchange points against the Central Bank rate, for {RT['days']:,} days."))
     items.sort(key=lambda r: r[0], reverse=True)
     return "".join(
         f'<li><p class="meta">{E(k)}{f", <time>{fmt_date(d)}</time>" if d else ""}</p>'
@@ -801,7 +807,7 @@ def tool_list(root, hn="h3"):
     caps = {"productivity/": "GDP per hour, US$ at PPP", "trade/": "Monthly exports and imports, US$ million",
             "city/": (CT["label"] + ", thousand dram a month") if CT else "", "rates/": "US dollar sell rate at banks, cash, dram, monthly"}
     tags = {"trade/": ["trade", "prices", "monthly"], "productivity/": ["productivity", "international comparison"], "city/": ["prices", "cost of living"],
-            "rates/": ["exchange rates", "banks", "weekly"]}
+            "rates/": ["exchange rates", "banks", "daily"]}
     out = []
     for t in menu_tools:
         th = thumbs.get(t["href"], "")
@@ -841,7 +847,7 @@ def data_table(root):
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
         rows.append((f"{root}rates/?lang=en", "Dram Strength Monitor",
                      f"Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks (cash and non-cash) "
-                     f"and exchange points, {RT['days']:,} days from {fmt_date(RT['first'])}, about one day a week, with monthly averages."
+                     f"and exchange points, {RT['days']:,} days from {fmt_date(RT['first'])}, with monthly averages."
                      f"{f'<br>Download:{dl}' if dl else ''}",
                      "rate.am copies in the Internet Archive; Central Bank of Armenia", fmt_date(RT["last"])))
     if not rows:

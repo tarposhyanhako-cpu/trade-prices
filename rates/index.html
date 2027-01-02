@@ -26,13 +26,16 @@
   <div class="in">
     <div class="sh"><h2 id="tEx"></h2><p id="say"></p></div>
     <div class="xp">
-      <div class="xp-l">
+      <div class="xp-l xp-s">
         <div role="group" aria-labelledby="lCur"><span class="lab" id="lCur"></span><div class="seg" id="segC"></div></div>
+        <div role="group" aria-labelledby="lPer"><span class="lab" id="lPer"></span><div class="seg" id="segP"></div></div>
         <div role="group" aria-labelledby="lSer"><span class="lab" id="lSer"></span><div class="seg seg-v" id="segS"></div></div>
         <div class="wide"><div class="nums" id="big"></div><p class="src" id="bigL"></p></div>
       </div>
       <div class="xp-r">
-        <h3 id="tLine"></h3><p class="sub" id="sLine"></p><p class="key" id="kLine"></p>
+        <h3 id="tGap"></h3><p class="sub" id="sGap"></p><p class="key" id="kGap"></p>
+        <div class="ch" id="spr"></div>
+        <h3 class="h-2" id="tLine"></h3><p class="sub" id="sLine"></p><p class="key" id="kLine"></p>
         <div class="ch" id="line"></div>
         <p class="src" id="nLine"></p>
       </div>
@@ -40,104 +43,95 @@
   </div>
 </section>
 
-<section class="sec paper">
-  <div class="in two">
-    <div class="sh"><h2 id="tSpr"></h2><p id="sSpr"></p></div>
-    <div><p class="key" id="kSpr"></p><div class="ch" id="spr"></div><p class="src" id="nSpr"></p></div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="in two">
-    <div class="sh"><h2 id="tLt"></h2><p id="sLt"></p></div>
-    <div id="lt"></div>
-  </div>
-</section>
-
 <div id="text"></div>
 </main>
 <script>
-const SC={bank_cash:'#8A2BE2',bank_noncash:'#B57BF0',point_cash:'#161616'},BAND='#C79BF5',CB='#161616';
+const SELL='#8A2BE2',BUY='#B57BF0',BAND='#C79BF5',CB='#161616',DAY=864e5;
 const MH=['հունվար','փետրվար','մարտ','ապրիլ','մայիս','հունիս','հուլիս','օգոստոս','սեպտեմբեր','հոկտեմբեր','նոյեմբեր','դեկտեմբեր'];
 const ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const T={
 hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյալներ'],
  dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${b}`,
- stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ ամիսների, 2009 թվականից։',
+ stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ օրերի, 2019 թվականի հունիսից։',
  metaL:(a,b,s)=>`${s}. վերջին օրը, որի համար տվյալներ կան՝ ${b}։ Թարմացվել է ${a}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
- about:'Որտեղից են վերցված փոխարժեքները',intro:(n,c)=>`<p>rate.am կայքը ամեն օր ցույց է տալիս, թե ինչ գնով են բանկերն ու փոխանակման կետերը գնում և վաճառում արտարժույթը։ Կայքը նախորդ օրերի փոխարժեքները չի պահում։ Ինտերնետ արխիվը 2009 թվականից պահպանել է կայքի էջերի պատճենները։ Մենք կարդացել ենք ${c} պատճեն և ստացել ենք ${n} օրվա փոխարժեքներ։</p>
- <p><b>Պատճենները ամեն օրվա համար չեն։</b> Միջինում շաբաթական մեկ պատճեն ենք վերցնում բանկերի և մեկ պատճեն՝ փոխանակման կետերի համար։ Ամսվա թիվը այդ ամսվա՝ պատճեն ունեցող օրերի միջինն է։ Օրերի թիվը նշված է ամեն ամսվա կողքին։ Առանց պատճենի ամիսները դատարկ են։ Մենք դրանք չենք լրացնում։</p>`,
- tEx:'Առքի և վաճառքի փոխարժեքներ',cur:'Արժույթ',ser:'Ում մոտ',
+ about:'Որտեղից են վերցված փոխարժեքները',intro:d=>`<p>rate.am կայքը ցույց է տալիս, թե ինչ գնով են բանկերն ու փոխանակման կետերը գնում և վաճառում արտարժույթը։ Կայքը նախորդ օրերի փոխարժեքները չի պահում։ ${d.live?`${when(d.live).replace(/ին$/,'ից')} սկսած՝ փոխարժեքները կարդում ենք կայքից ամեն օր։ `:''}Մինչ այդ եղած օրերի փոխարժեքները կայքի էջերի այն պատճեններից են, որոնք պահպանել է Ինտերնետ արխիվը։</p>
+ <p><b>Արխիվը ամեն օր չի պահպանել։</b> ${cover(d)} Առանց տվյալի օրերը դատարկ են։ Մենք դրանք չենք լրացնում։</p>`,
+ cover:(y,z)=>`Բանկերի և փոխանակման կետերի կանխիկ փոխարժեքներ, օրերի թիվը՝ ${y}։`,
+ tEx:'Առքի և վաճառքի փոխարժեքներն ըստ օրերի',cur:'Արժույթ',ser:'Ում մոտ',
  cn:{USD:'ԱՄՆ դոլար',EUR:'Եվրո',RUB:'Ռուսական ռուբլի',GEL:'Վրացական լարի',GBP:'Բրիտանական ֆունտ'},
- sn:{bank_cash:'Բանկեր, կանխիկ',bank_noncash:'Բանկեր, անկանխիկ',point_cash:'Փոխանակման կետեր, կանխիկ'},
- buy:'Առք',sell:'Վաճառք',bs:'Առքից մինչև վաճառք',cba:'ԿԲ պաշտոնական փոխարժեք',gap:'Տարբե&shy;րություն',
- bigL:(m,d)=>`${m}՝ ${d} օրվա միջին`,
- who:{bank_cash:'բանկերը',bank_noncash:'բանկերը',point_cash:'փոխանակման կետերը'},one:{USD:'մեկ ԱՄՆ դոլարը',EUR:'մեկ եվրոն',RUB:'մեկ ռուսական ռուբլին',GEL:'մեկ վրացական լարին',GBP:'մեկ բրիտանական ֆունտը'},
- say:(w,c,v,q,m)=>`${w[0]} ${w[1]} ${c} վաճառել են ${v} դրամով${q==null?'':q[0]===0?`՝ նույնքանով, որքան ${m}`:`՝ ${q[1]}%-ով ${q[0]<0?'էժան':'թանկ'}, քան ${m}`}։ Որքան ցածր է փոխարժեքը, այնքան ուժեղ է դրամը։`,
- tLine:(c,s)=>`${c}, ${s.toLowerCase()}, ամսական միջին`,sLine:'Դրամ՝ արժույթի 1 միավորի դիմաց։',
- days:'օր՝ պատճենով',orgs:'կազմակերպություն',noData:'Այս ամսվա պատճեն չկա',
- nLine:'Գիծը ընդհատվում է այն ամիսներում, որոնց համար տվյալներ չկան։',
+ sn:{all_cash:'Բանկեր և կետեր, կանխիկ',bank_cash:'Բանկեր, կանխիկ',point_cash:'Փոխանակման կետեր, կանխիկ',bank_noncash:'Բանկեր, անկանխիկ'},
+ per:'Ժամանակաշրջան',pn:{all:'2019-ից',y:'1 տարի',q:'3 ամիս'},
+ buy:'Առք',sell:'Վաճառք',bs:'Առքից մինչև վաճառք',cba:'ԿԲ պաշտոնական փոխարժեք',
+ who:{all_cash:'բանկերն ու փոխանակման կետերը',bank_cash:'բանկերը',bank_noncash:'բանկերը',point_cash:'փոխանակման կետերը'},one:{USD:'մեկ ԱՄՆ դոլարը',EUR:'մեկ եվրոն',RUB:'մեկ ռուսական ռուբլին',GEL:'մեկ վրացական լարին',GBP:'մեկ բրիտանական ֆունտը'},
+ say:(w,c,b,v,x,y)=>`${w[0]} ${w[1]} ${c} գնել են ${b} դրամով և վաճառել ${v} դրամով։ ԿԲ պաշտոնական փոխարժեքի համեմատ առքը ${x}, վաճառքը՝ ${y}։`,
+ off:(v,f)=>v==null?'-':Math.abs(v)<.005?'նույնն է':`${f} դրամով ${v<0?'ցածր':'բարձր'} է`,
+ tGap:(c,s)=>`${c}. տարբերությունը ԿԲ փոխարժեքից`,sGap:s=>`${s}, օրական մեդիան՝ հանած նույն օրվա ԿԲ պաշտոնական փոխարժեքը, դրամ։ Զրոյի գիծը ԿԲ փոխարժեքն է։`,
+ kS:'Վաճառք',kB:'Առք',kZ:'ԿԲ փոխարժեք = 0',diff:'ԿԲ-ից տարբերություն',
+ tLine:(c,s)=>`${c}, ${s.toLowerCase()}, օրական մեդիան`,sLine:'Դրամ՝ արժույթի 1 միավորի դիմաց։',
+ orgs:'կազմակերպություն',
+ nLine:'Ամեն կետը մեկ օր է, որի համար տվյալ կա։ Գիծը միացնում է միայն իրարից ամենաշատը 7 օր հեռու կետերը։ Մնացած օրերը դատարկ են։',
+ none:'Այս ժամանակաշրջանի համար տվյալ չկա։',
  noCba:'ԿԲ պաշտոնական փոխարժեքը կավելացվի առաջիկա թարմացմամբ։',
- tSpr:'Առքի և վաճառքի տարբերությունը',sSpr:c=>`${c}, տարեկան միջին։ Որքան փոքր է տարբերությունը, այնքան քիչ է վճարում հաճախորդը փոխանակման համար։ Դա վաճառքի և առքի փոխարժեքների տարբերությունն է՝ միջին փոխարժեքի տոկոսով։`,
- nSpr:'Ցույց ենք տալիս միայն այն տարիները, որոնց համար կա առնվազն 3 ամսվա տվյալ։',
- tLt:(s,d)=>`${s}՝ ${d}`,sLt:c=>`${c}։ Լավագույն առքը (ամենաբարձր) և լավագույն վաճառքը (ամենացածր)՝ գունավոր։ Անվանումները՝ ինչպես rate.am-ում։`,
- org:'Կազմակեր&shy;պություն',more:n=>`Ցույց տալ բոլոր ${n}-ը`,less:'Ցույց տալ քիչ',ltNo:'Այս օրվա համար այս արժույթի փոխարժեք չկա։',
  method:`<h2>Մեթոդը</h2>
- <ul class="wl"><li>Աղբյուրը rate.am կայքի էջերն են, որոնք պահպանել է Ինտերնետ արխիվը (web.archive.org)։ Կայքը երկու անգամ փոխել է իր տեսքը (2012 և 2024), ուստի պատճենները կարդում ենք երեք տարբեր ձևով։</li>
- <li>Մեկ օրվա փոխարժեքը՝ բոլոր կազմակերպությունների առքի և վաճառքի փոխարժեքների մեդիանն է (առնվազն 3 կազմակերպություն)։ Չենք հաշվում այն փոխարժեքը, որը տվյալ օրվա մեդիանից տարբերվում է ավելի քան 10%-ով (հին կամ սխալ մուտքագրված փոխարժեք), և այն, որի վաճառքը ցածր է առքից։</li>
- <li>Ամսվա թիվը՝ այդ ամսվա պատճեն ունեցող օրերի միջինն է։ ԿԲ պաշտոնական փոխարժեքը՝ նույն օրերի միջինը, որպեսզի համեմատությունը ճիշտ լինի։</li>
- <li>Բանկեր, կանխիկ՝ 2011-ից։ Բանկեր, անկանխիկ՝ 2009-ից։ Փոխանակման կետեր, կանխիկ՝ 2011-ից (2024-ից rate.am-ը այս փոխարժեքն անվանում է «ֆիզիկական անձանց համար»)։ 2009-2014 թթ. այն պատճենները, որոնցում նշված չէ՝ կանխիկ է, թե անկանխիկ, չենք ներառել։ Քարտային և իրավաբանական անձանց փոխարժեքները նույնպես չենք ներառել։</li>
- <li>Ամեն շաբաթ նոր պատճենները ավելանում են ինքնաշխատ, իսկ հրապարակումից առաջ ստուգվում են։</li></ul>
+ <ul class="wl"><li>Աղբյուրը rate.am կայքի էջերն են՝ կարդացված կայքից կամ Ինտերնետ արխիվի (web.archive.org) պատճեններից։</li>
+ <li>Մեկ օրվա փոխարժեքը բոլոր կազմակերպությունների առքի և վաճառքի փոխարժեքների մեդիանն է (առնվազն 3 կազմակերպություն)։ Չենք հաշվում այն փոխարժեքը, որը տվյալ օրվա մեդիանից տարբերվում է ավելի քան 10%-ով (հին կամ սխալ մուտքագրված փոխարժեք), և այն, որի վաճառքը ցածր է առքից։</li>
+ <li>«Բանկեր և կետեր»՝ բոլորի ընդհանուր մեդիանը այն օրերին, երբ կա առնվազն 3 բանկի և 3 փոխանակման կետի փոխարժեք։ Փոխանակման կետերում տարբերությունն ավելի փոքր է, քան բանկերում, ուստի միայն մեկի տվյալներով օրը մեդիանը կփոխեր, թեև շուկան չի փոխվել։</li>
+ <li>ԿԲ պաշտոնական փոխարժեքը նույն օրվանն է, իսկ եթե այդ օրը չկա՝ ամենամոտ նախորդ օրվանը։</li>
+ <li>Փոխանակման կետերի համար վերցնում ենք կանխիկ փոխարժեքը (2024-ից rate.am-ը այն անվանում է «ֆիզիկական անձանց համար»)։ Քարտային և իրավաբանական անձանց փոխարժեքները չենք ներառել։</li></ul>
  <h2>Աղբյուրներ</h2>
- <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, բանկերի և փոխանակման կետերի փոխարժեքների էջեր՝ <a href="https://web.archive.org/">Ինտերնետ արխիվի</a> պատճենները։</li><li>ՀՀ կենտրոնական բանկ, <a href="https://api.cba.am/exchangerates.asmx">արտարժույթների պաշտոնական փոխարժեքներ</a>։</li></ul>
+ <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, բանկերի և փոխանակման կետերի փոխարժեքների էջեր, նաև <a href="https://web.archive.org/">Ինտերնետ արխիվի</a> պատճենները։</li><li>ՀՀ կենտրոնական բանկ, <a href="https://api.cba.am/exchangerates.asmx">արտարժույթների պաշտոնական փոխարժեքներ</a>։</li></ul>
  <h2>Ինչպես հղում անել</h2>`,
- dec:',',grp:' ',mon:(y,m)=>`${MH[m-1]} ${y}`},
+ dec:',',grp:' '},
 en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  dtitle:(a,b)=>`Dram Strength Monitor, ${a}-${b}`,
- stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, month by month since 2009.',
+ stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, day by day since June 2019.',
  metaL:(a,b,s)=>`${s}: the latest day with data is ${b}. Updated on ${a}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}-${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
- about:'Where the rates come from',intro:(n,c)=>`<p>Every day rate.am shows the rates at which banks and exchange points buy and sell foreign currency. The site does not keep past rates. The Internet Archive has saved copies of its pages since 2009. We read ${c} of these copies and got the rates of ${n} days.</p>
- <p><b>The copies do not cover every day.</b> We take about one copy a week for banks and one for exchange points. A month’s figure is the average of the days of that month that have a copy, and the number of days is shown with every month. Months without a copy are left empty. We do not fill them in.</p>`,
- tEx:'Buy and sell rates',cur:'Currency',ser:'Where',
+ about:'Where the rates come from',intro:d=>`<p>rate.am shows the rates at which banks and exchange points buy and sell foreign currency. The site does not keep past rates. ${d.live?`Since ${day(d.live)} we read them from the site every day. `:''}Rates for earlier days come from the copies of its pages that the Internet Archive saved.</p>
+ <p><b>The Archive did not save every day.</b> ${cover(d)} Days without data are left empty. We do not fill them in.</p>`,
+ cover:y=>`Days with cash rates from both banks and exchange points: ${y}.`,
+ tEx:'Buy and sell rates, day by day',cur:'Currency',ser:'Where',
  cn:{USD:'US dollar',EUR:'Euro',RUB:'Russian rouble',GEL:'Georgian lari',GBP:'British pound'},
- sn:{bank_cash:'Banks, cash',bank_noncash:'Banks, non-cash',point_cash:'Exchange points, cash'},
- buy:'Buy',sell:'Sell',bs:'From buy to sell rate',cba:'Central Bank official rate',gap:'Gap',
- bigL:(m,d)=>`${m}, average of ${d} days`,
- who:{bank_cash:'banks',bank_noncash:'banks',point_cash:'exchange points'},one:{USD:'one US dollar',EUR:'one euro',RUB:'one Russian rouble',GEL:'one Georgian lari',GBP:'one British pound'},
- say:(w,c,v,q,m,one)=>`${one?'On':'In'} ${w[0]} ${w[1]} sold ${c} for ${v} drams${q==null?'':q[0]===0?`, the same as in ${m}`:`, ${q[1]}% ${q[0]<0?'less':'more'} than in ${m}`}. A lower rate means a stronger dram.`,
- tLine:(c,s)=>`${c}, ${s.toLowerCase()}, monthly average`,sLine:'Drams for 1 unit of the currency.',
- days:'days with a copy',orgs:'organisations',noData:'No copy this month',
- nLine:'The line breaks in months without data.',
+ sn:{all_cash:'Banks and exchange points, cash',bank_cash:'Banks, cash',point_cash:'Exchange points, cash',bank_noncash:'Banks, non-cash'},
+ per:'Period',pn:{all:'Since 2019',y:'1 year',q:'3 months'},
+ buy:'Buy',sell:'Sell',bs:'From buy to sell rate',cba:'Central Bank official rate',
+ who:{all_cash:'banks and exchange points',bank_cash:'banks',bank_noncash:'banks',point_cash:'exchange points'},one:{USD:'one US dollar',EUR:'one euro',RUB:'one Russian rouble',GEL:'one Georgian lari',GBP:'one British pound'},
+ say:(w,c,b,v,x,y)=>`On ${w[0]} ${w[1]} bought ${c} for ${b} drams and sold it for ${v}. Against the Central Bank rate, the buy rate was ${x} and the sell rate ${y}.`,
+ off:(v,f)=>v==null?'-':Math.abs(v)<.005?'the same':`${f} ${v<0?'lower':'higher'}`,
+ tGap:(c,s)=>`${c}: difference from the Central Bank rate`,sGap:s=>`${s}: daily median minus the Central Bank official rate of the same day, in drams. The zero line is the Central Bank rate.`,
+ kS:'Sell',kB:'Buy',kZ:'Central Bank rate = 0',diff:'from the Central Bank rate',
+ tLine:(c,s)=>`${c}, ${s.toLowerCase()}, daily median`,sLine:'Drams for 1 unit of the currency.',
+ orgs:'organisations',
+ nLine:'Each dot is a day with data. The line joins only dots at most 7 days apart. All other days are left empty.',
+ none:'No data for this period.',
  noCba:'The Central Bank official rate will be added with the next update.',
- tSpr:'Gap between buy and sell rates',sSpr:c=>`${c}, yearly average. The smaller the gap, the less a customer pays to change money. It is the sell rate minus the buy rate, as a percentage of the middle rate.`,
- nSpr:'Only years with at least 3 months of data are shown.',
- tLt:(s,d)=>`${s}, ${d}`,sLt:c=>`${c}. Best buy rate (highest) and best sell rate (lowest) are in violet. Names as on rate.am’s English pages; where it has none, the name is written in Latin letters.`,
- org:'Organisation',more:n=>`Show all ${n}`,less:'Show fewer',ltNo:'No rate for this currency on this day.',
  method:`<h2>Method</h2>
- <ul class="wl"><li>The source is rate.am’s pages as saved by the Internet Archive (web.archive.org). The site changed its design twice (2012 and 2024), so the copies are read in three ways.</li>
+ <ul class="wl"><li>The source is rate.am, read from the site or from the copies saved by the Internet Archive (web.archive.org).</li>
  <li>The rate of one day is the median of all organisations’ buy and sell rates (at least 3 organisations). A rate more than 10% away from that day’s median (an old or mistyped rate) and a sell rate below the buy rate are left out.</li>
- <li>A month’s figure is the average of the days of that month that have a copy. The Central Bank official rate is the average of the same days, so the two compare like with like.</li>
- <li>Banks, cash: from 2011. Banks, non-cash: from 2009. Exchange points, cash: from 2011 (from 2024 rate.am calls this the rate for individuals). Copies from 2009-2014 that do not say whether the rates are cash or non-cash are left out, as are card rates and exchange point rates for companies.</li>
- <li>New copies are added automatically every week and checked before they are published.</li></ul>
+ <li>“Banks and exchange points” is one median of all of them together, on days with rates from at least 3 banks and 3 exchange points. Exchange points work with a smaller gap than banks, so a day with only one of the two would move the median without any change in the market.</li>
+ <li>The Central Bank official rate is that of the same day or, when there is none, of the closest earlier day.</li>
+ <li>For exchange points we take the cash rate (from 2024 rate.am calls it the rate for individuals). Card rates and rates for companies are left out.</li></ul>
  <h2>Sources</h2>
- <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, bank and exchange point rate pages, copies saved by the <a href="https://web.archive.org/">Internet Archive</a>.</li><li>Central Bank of Armenia, <a href="https://api.cba.am/exchangerates.asmx">official exchange rates</a>.</li></ul>
+ <ul class="wl"><li><a href="https://rate.am/">rate.am</a>, bank and exchange point rate pages, including copies saved by the <a href="https://web.archive.org/">Internet Archive</a>.</li><li>Central Bank of Armenia, <a href="https://api.cba.am/exchangerates.asmx">official exchange rates</a>.</li></ul>
  <h2>How to cite</h2>`,
- dec:'.',grp:',',mon:(y,m)=>`${ME[m-1]} ${y}`}};
-let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,C='USD',S='bank_cash',ALL=false,CITE='';
+ dec:'.',grp:','}};
+let L=new URLSearchParams(location.search).get('lang')==='en'?'en':'hy',D,C='USD',S='all_cash',P='all',CITE='';
 const $=id=>document.getElementById(id),t=k=>T[L][k];
 const fmt=(v,d=2)=>{if(v==null||!isFinite(v))return '-';const s=Math.abs(v).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,t('grp'));return (v<0?'-':'')+s[0]+(s[1]?t('dec')+s[1]:'')};
-const mon=s=>t('mon')(+s.slice(0,4),+s.slice(5,7));
 const day=s=>L==='en'?`${+s.slice(8,10)}\u00a0${ME[+s.slice(5,7)-1]}\u00a0${s.slice(0,4)}`:`${s.slice(8,10)}.${s.slice(5,7)}.${s.slice(0,4)}`;
-// a month or a day inside a sentence (Armenian puts the case ending on the month)
-const when=s=>L==='en'?(s.length>7?day(s):mon(s)):`${s.slice(0,4)}\u00a0թ․ ${MH[+s.slice(5,7)-1]}${s.length>7?`ի ${+s.slice(8,10)}-ին`:'ին'}`;
-const xm=s=>+s.slice(0,4)+(+s.slice(5,7)-1)/12;
-const ser=(s,c)=>D.m[`${s}|${c}`]||[];
-function readHash(){const [c,s]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;if(D.series.includes(s))S=s}
-function writeHash(){history.replaceState(null,'',`${location.pathname}${location.search}#${C}/${S}`)}
+// a day inside a sentence (Armenian puts the case ending on the month)
+const when=s=>L==='en'?day(s):`${s.slice(0,4)}\u00a0թ․ ${MH[+s.slice(5,7)-1]}ի ${+s.slice(8,10)}-ին`;
+const dn=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const signed=v=>(v>0?'+':v<0?'-':'')+fmt(Math.abs(v));
+const ser=(s,c)=>D.d[`${s}|${c}`]||[];
+// the rows of the period: [time, day, buy, sell, organisations, official rate]; the periods end on the latest day with data
+const rowsOf=()=>{const r=ser(S,C).map(x=>[dn(x[0]),...x]),z=dn(D.last);return P==='all'?r:r.filter(x=>x[0]>z-(P==='y'?366:92)*DAY)};
+const cover=d=>{const n=d.n.all_cash||{};return t('cover')(Object.keys(n).map(y=>`${n[y]} ${L==='en'?'in':'-'} ${y}`).join(', '))};
+function readHash(){const [c,s,p]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;if(D.series.includes(s))S=s;if(['all','y','q'].includes(p))P=p}
+function writeHash(){history.replaceState(null,'',`${location.pathname}${location.search}#${C}/${S}/${P}`)}
 const parts=h=>h.split('<h2>').slice(1).map(x=>{const k=x.indexOf('</h2>');return [x.slice(0,k),x.slice(k+5)]});
 const sect=(h,b,paper)=>`<section class="sec${paper?' paper':''}"><div class="in two"><div class="sh"><h2>${h}</h2></div><div class="two-b">${b}</div></div></section>`;
 // The words stand at once; numbers follow when the data file is in.
@@ -145,28 +139,28 @@ function head(){
   document.querySelector('.ph+.sec').dataset.wait=t('wait');
   document.documentElement.lang=L;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
-  const a=D?D.first.slice(0,4):'2009',z=D?D.last.slice(0,4):'2026',bd=D?day(D.updated):'',cr=t('crumb');
+  const a=D?D.first.slice(0,4):'2019',z=D?D.last.slice(0,4):'2026',bd=D?day(D.updated):'',cr=t('crumb');
   document.title=`${t('dtitle')(a,z)} | Productica`;
   $('crumb').innerHTML=`<a href="../">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="../data/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
   $('title').textContent=t('brand');$('stand').textContent=t('stand');
-  $('meta').textContent=D?t('metaL')(bd,day((D.latest[S]||{}).day||D.last),t('sn')[S]):'\u00a0';
-  $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download="productica-dram-rates.xlsx">${t('bDl')}</a><a class="zb zb-2" href="data/months.csv" download="productica-dram-rates-monthly.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
-  CITE=t('cite')(bd,a,z);cite(CITE);$('bCopy').textContent=t('copy');$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lSer').textContent=t('ser');
+  $('meta').textContent=D?t('metaL')(bd,day((ser(S,C).at(-1)||[D.last])[0]),t('sn')[S]):'\u00a0';
+  $('btns').innerHTML=`<a class="zb" href="data/rates.xlsx" download="productica-dram-rates.xlsx">${t('bDl')}</a><a class="zb zb-2" href="data/days.csv" download="productica-dram-rates-daily.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
+  CITE=t('cite')(bd,a,z);cite(CITE);$('bCopy').textContent=t('copy');$('tEx').textContent=t('tEx');$('lCur').textContent=t('cur');$('lPer').textContent=t('per');$('lSer').textContent=t('ser');
   if(!D)return;
   const m=parts(t('method'));
-  $('text').innerHTML=sect(t('about'),t('intro')(fmt(D.days,0),fmt(D.copies,0)),true)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===1)).join('');
+  $('text').innerHTML=sect(t('about'),t('intro')(D),true)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===1)).join('');
 }
 function draw(){
   $('main').classList.remove('load');head();
   $('segC').innerHTML=D.cur.map(c=>`<button type="button" data-c="${c}" class="${c===C?'on':''}" aria-pressed="${c===C}" title="${t('cn')[c]}">${c}</button>`).join('');
   $('segS').innerHTML=D.series.map(s=>`<button type="button" data-s="${s}" class="${s===S?'on':''}" aria-pressed="${s===S}">${t('sn')[s]}</button>`).join('');
-  const r=ser(S,C),l=r.at(-1);
+  $('segP').innerHTML=['all','y','q'].map(p=>`<button type="button" data-p="${p}" class="${p===P?'on':''}" aria-pressed="${p===P}">${t('pn')[p]}</button>`).join('');
+  const l=ser(S,C).at(-1);
   $('big').innerHTML=l?[['buy',l[1]],['sell',l[2]]].map(([k,v])=>`<p class="num"><b>${fmt(v)}<small>֏</small></b><span>${t(k)}</span></p>`).join(''):'';
-  const ld=D.latest[S]&&D.latest[S].day,oneDay=!!l&&l[3]===1&&!!ld&&ld.slice(0,7)===l[0];
-  $('bigL').textContent=l?(oneDay?day(ld):t('bigL')(mon(l[0]),l[3])):'';
-  if(l){const b=r.find(x=>x[0]===`${+l[0].slice(0,4)-1}${l[0].slice(4)}`),q=b&&b[2]?(l[2]/b[2]-1)*100:null,d=q==null?null:Math.abs(q)<.05?[0]:[Math.sign(q),fmt(Math.abs(q),1)];
-    $('say').textContent=t('say')([when(oneDay?ld:l[0]),t('who')[S]],t('one')[C],fmt(l[2]),d,b?when(b[0]):'',oneDay)}else $('say').textContent='';
-  lineChart();spread();latest();writeHash();
+  $('bigL').textContent=l?day(l[0]):'';
+  const off=v=>t('off')(l[4]==null?null:v-l[4],l[4]==null?'':fmt(Math.abs(v-l[4])));
+  $('say').textContent=l?t('say')([when(l[0]),t('who')[S]],t('one')[C],fmt(l[1]),fmt(l[2]),off(l[1]),off(l[2])):'';
+  charts();writeHash();
 }
 function axis(lo,hi){const span=hi-lo,step0=Math.pow(10,Math.floor(Math.log10(span/4)));const st=[1,2,5,10].map(s=>s*step0).find(s=>span/s<=6);const tk=[];for(let v=Math.floor(lo/st)*st;;v+=st){tk.push(+v.toFixed(10));if(v>=hi-1e-9)break}return tk}
 let HOUT=null;document.addEventListener('pointerdown',e=>{if(HOUT)HOUT(e)});
@@ -176,63 +170,61 @@ function hover(box,W,H,p,X,xs,rowsAt,title){
   const move=e=>{const r=svg.getBoundingClientRect(),pt=e.touches?e.touches[0]:e,x=(pt.clientX-r.left)*W/r.width;
     let k=xs[0],d=1e9;xs.forEach(v=>{const dd=Math.abs(X(v)-x);if(dd<d){d=dd;k=v}});
     ln.setAttribute('x1',X(k));ln.setAttribute('x2',X(k));ln.style.display='';
-    const rows=rowsAt(k);tip.innerHTML=`<b>${title(k)}</b>`+(rows.length?rows.map(([c,n,v,dash])=>`<div><span><i style="background:${c}"></i>${n}</span><span>${v}</span></div>`).join(''):`<div>${t('noData')}</div>`);
+    const rows=rowsAt(k);tip.innerHTML=`<b>${title(k)}</b>`+(rows.length?rows.map(([c,n,v])=>`<div><span><i style="background:${c}"></i>${n}</span><span>${v}</span></div>`).join(''):'');
     tip.style.display='block';const left=X(k)*r.width/W;tip.style.left=(left>r.width/2?Math.max(0,left-tip.offsetWidth-14):left+14)+'px'};
   const out=()=>{tip.style.display='none';ln.style.display='none'};
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')out()});
   const prev=HOUT;HOUT=e=>{if(prev)prev(e);if(!svg.contains(e.target))out()};
 }
-function frame(W,H,lo,hi,x0,x1,yfmt){
-  const tk=axis(lo,hi),p={l:Math.max(...tk.map(v=>yfmt(v).length))*9+14,r:20,t:12,b:34};
+// days on the horizontal axis: years, months or weeks, by the length of the period
+function ticks(x0,x1,W){
+  const o=[],a=new Date(x0),span=(x1-x0)/DAY,m3=i=>{const n=(L==='en'?ME:MH)[i];return L==='en'?n.slice(0,3):n.slice(0,3)};
+  if(span>800){const st=W<560?2:1;for(let y=a.getUTCFullYear()+1;Date.UTC(y,0,1)<=x1;y++)if((y-a.getUTCFullYear()-1)%st===0)o.push([Date.UTC(y,0,1),y])}
+  else{const st=span>200?(W<560?3:2):1;for(let k=1,i=0;;k++,i++){const d=Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+k,1);if(d>x1)break;if(i%st===0){const q=new Date(d);o.push([d,`${m3(q.getUTCMonth())} ${q.getUTCFullYear()}`])}}}
+  return o}
+function frame(W,H,tk,x0,x1,yfmt){
+  const p={l:Math.max(...tk.map(v=>yfmt(v).length))*9+14,r:20,t:12,b:34};
   const X=x=>p.l+(x-x0)/(x1-x0||1)*(W-p.l-p.r),Y=v=>H-p.b-(v-tk[0])/(tk.at(-1)-tk[0])*(H-p.t-p.b);
-  let g='';tk.forEach(v=>g+=`<g class="ax"><line${v===tk[0]?' class="z"':''} x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-10}" y="${Y(v)+5}" text-anchor="end">${yfmt(v)}</text></g>`);
-  const st=(x1-x0)>10?(W<560?4:2):1;for(let y=Math.ceil(x0);y<=Math.floor(x1);y++)if(y%st===0)g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
+  let g='';tk.forEach(v=>g+=`<g class="ax"><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${p.l-10}" y="${Y(v)+5}" text-anchor="end">${yfmt(v)}</text></g>`);
+  ticks(x0,x1,W).forEach(([d,l])=>{const x=X(d),a=x>W-44?'end':'middle';g+=`<line x1="${x}" x2="${x}" y1="${H-p.b}" y2="${H-p.b+6}" stroke="${CB}"/><text x="${a==='end'?W:x}" y="${H-6}" text-anchor="${a}">${l}</text>`});
   return {p,X,Y,g};
 }
-function path(pts,X,Y,gap){let d='',prev=null;pts.forEach(([x,v])=>{if(v==null){prev=null;return}d+=`${prev!=null&&x-prev<=gap?'L':'M'}${X(x).toFixed(1)},${Y(v).toFixed(1)}`;prev=x});return d}
-function lineChart(){
-  const r=ser(S,C);if(!r.length){$('line').innerHTML='';return}
-  const W=Math.min(1140,$('line').clientWidth||800),H=W<560?300:440;
-  const hasC=r.some(x=>x[5]!=null);let lo=1e9,hi=0;r.forEach(x=>[x[1],x[2],x[5]].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));
-  const pad=(hi-lo)*0.06||1;const x0=Math.floor(xm(r[0][0])),x1=Math.ceil(xm(r.at(-1)[0])+1/12);
-  const {p,X,Y,g:g0}=frame(W,H,lo-pad,hi+pad,x0,x1,v=>fmt(v,v<20?1:0));let g=g0;const gap=2.5/12;
-  // one band from the buy to the sell rate, and the official rate as a line on it: three lines a few drams apart cannot be told from each other
-  const run=[];r.forEach(x=>{const k=xm(x[0]),q=run.at(-1);q&&k-q.at(-1)[0]<=gap?q.push([k,x[1],x[2]]):run.push([[k,x[1],x[2]]])});
-  run.forEach(q=>{g+=q.length>1?`<path d="M${q.map(z=>`${X(z[0]).toFixed(1)},${Y(z[2]).toFixed(1)}`).join('L')}L${q.slice().reverse().map(z=>`${X(z[0]).toFixed(1)},${Y(z[1]).toFixed(1)}`).join('L')}Z" fill="${BAND}" stroke="${BAND}" stroke-width="3" stroke-linejoin="round"/>`
-    :`<path d="M${X(q[0][0]).toFixed(1)},${Y(q[0][2]).toFixed(1)}V${Y(q[0][1]).toFixed(1)}" stroke="${BAND}" stroke-width="6" stroke-linecap="round"/>`});
-  if(hasC)g+=`<path d="${path(r.map(x=>[xm(x[0]),x[5]]),X,Y,gap)}" fill="none" stroke="${CB}" stroke-width="1.75" stroke-linejoin="round"/>`;
+const GAP=7*DAY;
+const runs=r=>{const o=[];r.forEach(x=>{const q=o.at(-1);q&&x[0]-q.at(-1)[0]<=GAP?q.push(x):o.push([x])});return o};
+const pathOf=(q,X,Y,f)=>'M'+q.map(x=>`${X(x[0]).toFixed(1)},${Y(f(x)).toFixed(1)}`).join('L');
+function charts(){
+  const r=rowsOf(),z=dn(D.last),x1=z+DAY,x0=P==='all'?dn('2019-06-01'):z-(P==='y'?366:92)*DAY;
   $('tLine').textContent=t('tLine')(t('cn')[C],t('sn')[S]);$('sLine').textContent=t('sLine');
-  $('kLine').innerHTML=`<span><i class="band" style="color:${BAND}"></i>${t('bs')}</span>`+(hasC?`<span><i style="color:${CB}"></i>${t('cba')}</span>`:'');
-  $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('tLine')(t('cn')[C],t('sn')[S])}">${g}</svg>`;
-  $('nLine').textContent=t('nLine')+(D.cba?'':' '+t('noCba'));
-  const byX=new Map(r.map(x=>[xm(x[0]),x]));
-  hover($('line'),W,H,p,X,[...byX.keys()],k=>{const x=byX.get(k);if(!x)return [];const o=[[BAND,t('buy'),fmt(x[1])],[BAND,t('sell'),fmt(x[2])]];if(x[5]!=null)o.push([CB,t('cba'),fmt(x[5])]);o.push(['transparent',t('days'),x[3]]);o.push(['transparent',t('orgs'),x[4]]);return o},k=>mon(byX.get(k)[0]));
+  $('tGap').textContent=t('tGap')(t('cn')[C],t('sn')[S]);$('sGap').textContent=t('sGap')(t('sn')[S]);
+  $('nLine').textContent=t('nLine')+(r.some(x=>x[5]==null)?' '+t('noCba'):'');
+  $('kGap').innerHTML=`<span><i style="color:${SELL}"></i>${t('kS')}</span><span><i style="color:${BUY}"></i>${t('kB')}</span><span><i style="color:${CB}"></i>${t('kZ')}</span>`;
+  $('kLine').innerHTML=`<span><i class="band" style="color:${BAND}"></i>${t('bs')}</span><span><i style="color:${CB}"></i>${t('cba')}</span>`;
+  if(!r.length){$('line').innerHTML=$('spr').innerHTML=`<p>${t('none')}</p>`;return}
+  const rad=r.length>400?1.6:r.length>150?2.2:3.5,dot=(x,X,Y,f,c)=>`<circle cx="${X(x[0]).toFixed(1)}" cy="${Y(f(x)).toFixed(1)}" r="${rad}" fill="${c}"/>`;
+  gapChart(r.filter(x=>x[5]!=null),x0,x1,dot);lineChart(r,x0,x1,dot);
 }
-function yearly(s){const by={};ser(s,C).forEach(x=>{const y=+x[0].slice(0,4);(by[y]=by[y]||[]).push(100*(x[2]-x[1])/((x[2]+x[1])/2))});
-  return Object.entries(by).filter(([y,v])=>v.length>=3).map(([y,v])=>[+y,v.reduce((a,b)=>a+b,0)/v.length])}
-function spread(){
-  const W=Math.min(1140,$('spr').clientWidth||800),H=W<560?260:360;const ss=D.series.map(s=>[s,yearly(s)]).filter(x=>x[1].length);
-  if(!ss.length){$('spr').innerHTML='';return}
-  let hi=0,x0=1e9,x1=0;ss.forEach(([s,v])=>v.forEach(([y,p])=>{hi=Math.max(hi,p);x0=Math.min(x0,y);x1=Math.max(x1,y)}));
-  const {p,X,Y,g:g0}=frame(W,H,0,hi*1.1,x0,x1,v=>fmt(v,Number.isInteger(v)?0:1)+'%');let g=g0;
-  ss.forEach(([s,v])=>{g+=`<path d="${path(v,X,Y,1)}" fill="none" stroke="${SC[s]}" stroke-width="${s===S?4:2.5}" stroke-linejoin="round"/>`;
-    v.forEach(([y,q],i)=>{const iso=!(v[i-1]&&y-v[i-1][0]===1)&&!(v[i+1]&&v[i+1][0]-y===1);if(iso)g+=`<circle cx="${X(y)}" cy="${Y(q)}" r="4" fill="${SC[s]}"/>`})});
-  $('tSpr').textContent=t('tSpr');$('sSpr').textContent=t('sSpr')(t('cn')[C]);$('nSpr').textContent=t('nSpr');
-  $('kSpr').innerHTML=ss.map(([s])=>`<span><i style="color:${SC[s]}"></i>${t('sn')[s]}</span>`).join('');
-  $('spr').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('tSpr')}, ${t('cn')[C]}">${g}</svg>`;
-  const ys=[];for(let y=x0;y<=x1;y++)ys.push(y);
-  hover($('spr'),W,H,p,X,ys,y=>ss.map(([s,v])=>{const q=v.find(z=>z[0]===y);return q?[SC[s],t('sn')[s],fmt(q[1])+'%']:null}).filter(Boolean),y=>y);
+const tipRows=x=>{const d=v=>x[5]==null?'':` (${signed(v-x[5])})`;const o=[[SELL,t('sell'),fmt(x[3])+d(x[3])],[BUY,t('buy'),fmt(x[2])+d(x[2])]];if(x[5]!=null)o.push([CB,t('cba'),fmt(x[5])]);o.push(['transparent',t('orgs'),x[4]]);return o};
+function gapChart(r,x0,x1,dot){
+  const W=Math.min(1140,$('spr').clientWidth||800),H=W<560?300:400;if(!r.length){$('spr').innerHTML=`<p>${t('none')}</p>`;return}
+  const s=x=>x[3]-x[5],b=x=>x[2]-x[5],top=Math.max(...r.map(x=>Math.max(Math.abs(s(x)),Math.abs(b(x)))))*1.05,up=axis(0,top).filter(v=>v>0);
+  const tk=[...up.map(v=>-v).reverse(),0,...up],de=top<.1?3:top<2?2:top<5?1:0;
+  const {p,X,Y,g:g0}=frame(W,H,tk,x0,x1,v=>v===0?'0':(v>0?'+':'-')+fmt(Math.abs(v),de));let g=g0;
+  runs(r).forEach(q=>{if(q.length>1)g+=`<path d="${pathOf(q,X,Y,s)}" fill="none" stroke="${SELL}" stroke-width="2" stroke-linejoin="round"/><path d="${pathOf(q,X,Y,b)}" fill="none" stroke="${BUY}" stroke-width="2" stroke-linejoin="round"/>`});
+  r.forEach(x=>{g+=dot(x,X,Y,s,SELL)+dot(x,X,Y,b,BUY)});
+  g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="${CB}" stroke-width="2.5"/>`;
+  $('spr').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('tGap')(t('cn')[C],t('sn')[S])}">${g}</svg>`;
+  const by=new Map(r.map(x=>[x[0],x]));hover($('spr'),W,H,p,X,[...by.keys()],k=>tipRows(by.get(k)),k=>day(by.get(k)[1]));
 }
-function latest(){
-  const lt=D.latest[S];if(!lt){$('lt').innerHTML='';return}
-  const k=D.cur.indexOf(C)+1,rows=lt.rows.map((r,i)=>[L==='en'&&lt.en?lt.en[i]:r[0],r[k]]).filter(r=>r[1]).map(r=>[r[0],r[1][0],r[1][1]]);
-  $('tLt').textContent=t('tLt')(t('sn')[S],day(lt.day));$('sLt').textContent=t('sLt')(t('cn')[C]);
-  if(!rows.length){$('lt').innerHTML=`<p>${t('ltNo')}</p>`;return}
-  const bb=Math.max(...rows.map(r=>r[1])),bs=Math.min(...rows.map(r=>r[2]));rows.sort((a,b)=>a[2]-b[2]||b[1]-a[1]);
-  const cb=lt.cba&&typeof lt.cba[C]==='number'?`<p class="note cba">${t('cba')}: <b>${fmt(lt.cba[C])}</b></p>`:'';
-  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  $('lt').innerHTML=`<div class="tw"><table class="tbl"><thead><tr><th>${t('org')}</th><th class="n">${t('buy')}</th><th class="n">${t('sell')}</th><th class="n">${t('gap')}</th></tr></thead><tbody>`+
-    rows.slice(0,ALL||rows.length<20?rows.length:15).map(([o,b,s])=>`<tr><td>${esc(o)}</td><td class="n${b===bb?' best':''}">${b===bb?'<b>':''}${fmt(b)}${b===bb?'</b>':''}</td><td class="n${s===bs?' best':''}">${s===bs?'<b>':''}${fmt(s)}${s===bs?'</b>':''}</td><td class="n">${fmt(s-b)}</td></tr>`).join('')+`</tbody></table></div>`+(rows.length>=20?`<p class="acts"><button type="button" class="zb zb-2" id="more">${ALL?t('less'):t('more')(rows.length)}</button></p>`:'')+cb;
+function lineChart(r,x0,x1,dot){
+  const W=Math.min(1140,$('line').clientWidth||800),H=W<560?300:440;
+  let lo=1e9,hi=0;r.forEach(x=>[x[2],x[3],x[5]].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));const pad=(hi-lo)*.06||1;
+  const tk=axis(lo-pad,hi+pad),de=(tk[1]-tk[0])<.1?2:(tk[1]-tk[0])<1?1:0,{p,X,Y,g:g0}=frame(W,H,tk,x0,x1,v=>fmt(v,de));let g=g0,c='';
+  // one band from the buy to the sell rate, and the official rate as a line on it: three lines a few drams apart cannot be told from each other
+  runs(r).forEach(q=>{g+=q.length>1?`<path d="${pathOf(q,X,Y,x=>x[3])}L${pathOf(q.slice().reverse(),X,Y,x=>x[2]).slice(1)}Z" fill="${BAND}" stroke="${BAND}" stroke-width="2" stroke-linejoin="round"/>`
+    :`<path d="M${X(q[0][0]).toFixed(1)},${Y(q[0][3]).toFixed(1)}V${Y(q[0][2]).toFixed(1)}" stroke="${BAND}" stroke-width="5" stroke-linecap="round"/>`;
+    const o=q.filter(x=>x[5]!=null);if(o.length>1)c+=`<path d="${pathOf(o,X,Y,x=>x[5])}" fill="none" stroke="${CB}" stroke-width="1.75" stroke-linejoin="round"/>`;else if(o.length)c+=dot(o[0],X,Y,x=>x[5],CB)});
+  $('line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('tLine')(t('cn')[C],t('sn')[S])}">${g+c}</svg>`;
+  const by=new Map(r.map(x=>[x[0],x]));hover($('line'),W,H,p,X,[...by.keys()],k=>tipRows(by.get(k)),k=>day(by.get(k)[1]));
 }
 // The text goes to the clipboard; where a browser refuses, it is marked on the page, ready to copy.
 const copy=x=>navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject();
@@ -243,8 +235,8 @@ const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.
 const back=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true})};   // the buttons are drawn anew: the pressed one keeps the focus
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
   if(b.dataset.l){L=b.dataset.l;const q=new URLSearchParams(location.search);L==='en'?q.set('lang','en'):q.delete('lang');history.replaceState(null,'',`${location.pathname}${q.toString()?'?'+q:''}${location.hash}`);draw()}
-  else if(b.id==='more'){ALL=!ALL;latest();back('#more')}
   else if(b.dataset.c){C=b.dataset.c;draw();back(`[data-c="${C}"]`)}
+  else if(b.dataset.p){P=b.dataset.p;draw();back(`[data-p="${P}"]`)}
   else if(b.dataset.s){S=b.dataset.s;draw();back(`[data-s="${S}"]`)}
   else if(b.id==='bCite'){const c=$('citeBox');cite(CITE);c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
   else if(b.id==='bCopy')copy($('citeT').textContent).then(()=>flash(b,t('done'),t('copy'))).catch(mark);

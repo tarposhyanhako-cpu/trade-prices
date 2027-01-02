@@ -56,4 +56,11 @@ chk("next cash and non-cash", z$rows[org == "Acba bank" & rate_type == "cash", b
 chk("next RUR is RUB, empty sell is NA", z$rows[currency == "RUB", is.na(sell) & buy == 4.7 & rate_type == "card"])
 chk("next name falls back to code", "ameriabank" %in% z$rows$org)
 chk("next update time in Yerevan", substr(z$rows$updated[1], 1, 10) == format(as.POSIXct(1791126911, origin = "1970-01-01", tz = "Asia/Yerevan"), "%Y-%m-%d"))
+# the daily reading: the day of the reading counts, old and card rates are left out
+Sys.setenv(RATES_LIVE_TEST = "1"); source("R/rates_daily.R")
+lv <- data.table(kind = "bank", org = c("A", "B", "C", "D"), org_code = c("a", "b", "c", "d"), rate_type = c("cash", "cash", "card", "cash"), currency = c("USD", "USD", "USD", "CHF"),
+                 unit = 1, buy = 380, sell = 384, updated = c("2026-10-02 16:00", "2026-09-20 16:00", "2026-10-02 16:00", "2026-10-02 16:00"))
+w <- live_rows(lv, "bank", as.POSIXct("2026-10-02 21:30:00", tz = "UTC"), "u")
+chk("live: old, card and other currencies left out", identical(w$org, "A"))
+chk("live: day of the reading in Yerevan", w$rate_day == as.Date("2026-10-03"))
 cat(sprintf("%d of %d reader tests passed\n", ok, ok + bad)); if (bad) quit(status = 1)
