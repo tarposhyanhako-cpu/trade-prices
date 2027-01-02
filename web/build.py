@@ -481,6 +481,7 @@ def open_now(root, arg=""):
 # ---------- events: the list on the Events page and a page for each ----------
 # A new event: an entry in web/events.json and a page web/pages/events/SLUG/index.html that holds the title, the description and
 # {{event:SLUG}}. The rest is made here. Nothing is invented: a speaker without a name is shown as "To be announced".
+# "tools" names the one dataset or tool that is about the event's own topic, and no other (Jigyar, 2 Jan 2027).
 # On the day after an event the next build moves it from "Upcoming events" to "Past events" by itself.
 EVENTS = sorted(json.load(open(os.path.join(WEB, "events.json"), encoding="utf-8")), key=lambda e: e["date"])
 # the date in Yerevan; BUILD_DATE=2027-05-04 shows how the page will look on another day
@@ -549,7 +550,7 @@ def event_page(root, slug):
         + sec(True, "agenda", "Agenda", f'<ol class="ev-r">{age}</ol>')
         + sec(False, "about", "About the event", about)
         + sec(True, "partners", "Partners", f'<p class="lede">Organised by {E(FULL)}. Partners will be announced here.</p>')
-        + open_now(root, "Facts for the debate|" + e["tools"]))
+        + sec(False, "facts", "Facts for the debate", strip(root, [e["tools"]]).replace("three mini", "three mini one")))
 
 
 def event_ld(e):
@@ -1197,15 +1198,17 @@ for folder, _, files in os.walk(SITE):
             if m:
                 fail(f"{os.path.join(folder, f)}: {m.group(0)} has no version, so browsers could show an old one.")
 
-# ---------- 3c. a tool opens in a new tab ----------
+# ---------- 3c. a tool or an event opens in a new tab ----------
 # Jigyar, 2 Jan 2027: the page a visitor comes from stays open behind the tool. So every link to a tool or its landing page,
 # the Start button on a landing page included, opens a new tab. Datasets, reports and the other pages open in the same tab.
+# The page of an event opens in a new tab too, and the list of events stays open (Jigyar, 2 Jan 2027).
 TOOL_PAGES = {p for t in menu_tools for p in (t["href"], t.get("landing")) if p} | {"tools/navigator/start/"}
+EVENT_PAGES = {f"events/{e['slug']}/" for e in EVENTS}
 SCRIPT_OR_A = re.compile(r"<script\b.*?</script>|<a\b[^>]*>", re.S)
 
 
 def new_tabs(path):
-    """Mark the links to a tool so that they open in a new tab. Links inside scripts are left alone."""
+    """Mark the links to a tool or an event so that they open in a new tab. Links inside scripts are left alone."""
     page = open(path, encoding="utf-8").read()
     if "This page has moved" in page:
         return 0
@@ -1222,7 +1225,7 @@ def new_tabs(path):
         if not h or " target=" in tag:
             return tag
         u = re.split(r"[?#]", urllib.parse.urljoin(at, html.unescape(h.group(1))))[0]
-        if u == me or not u.startswith(SITE_URL) or u[len(SITE_URL):] not in TOOL_PAGES:
+        if u == me or not u.startswith(SITE_URL) or u[len(SITE_URL):] not in TOOL_PAGES | EVENT_PAGES:
             return tag
         count += 1
         return tag[:-1] + ' target="_blank" rel="noopener">'

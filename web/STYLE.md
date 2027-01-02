@@ -49,7 +49,7 @@ stacks. Nothing else may set columns of its own.
 | `.two` | Heading in the left third, matter in the right two thirds |
 | `.mv` | A row of heading, statement and line drawing (About, Podcasts, Blog) |
 | `.three` + `.do` | Three things side by side, each with a picture |
-| `.three.mini` | The same as a low strip: small picture, name, one line. `{{open_now:Heading\|href,href,href}}` on pages that have nothing of their own yet, "See also" at the end of a tool |
+| `.three.mini` | The same as a low strip: small picture, name, one line. `{{open_now:Heading\|href,href,href}}` on pages that have nothing of their own yet, "See also" at the end of a tool. `.one`: a single larger item, on an event page: only the dataset about its topic |
 | `.ways` | Two ways to act side by side (Support) |
 | `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
 | `.row.row-s` | A report: its whole first page in one column, its words in two |

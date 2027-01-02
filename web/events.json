@@ -18,7 +18,7 @@
       "Officials, companies and investors see how far Armenia’s productivity has come, what has driven it and where growth can come from next.",
       "Productica presents its findings from the {{link:productivity/}}. An economist and a company leader then discuss what drives growth and what holds it back, and the audience asks its questions in the live chat."
     ],
-    "tools": "productivity/,tools/edge/,trade/"
+    "tools": "productivity/"
   },
   {
     "slug": "economic-complexity-2027",
@@ -42,7 +42,7 @@
       "Officials and company leaders see which products Armenia could make and sell next, where world demand grows and rivals are few.",
       "The discussion rests on {{link:tools/edge/}} and the {{link:tools/navigator/}}. It moves from the map of possible exports to the policy that would help companies reach them."
     ],
-    "tools": "tools/edge/,tools/navigator/,trade/"
+    "tools": "tools/edge/"
   },
   {
     "slug": "competitiveness-2027", "art": "competitiveness",
@@ -68,7 +68,7 @@
       "Government and business leaders leave with a short list of actions that would make Armenia more competitive, and an independent report to measure progress against.",
       "Productica launches its yearly report on Armenia’s competitiveness. A panel then weighs which actions come first, and a second session looks at how capital can be turned into productivity."
     ],
-    "tools": "productivity/,tools/edge/,tools/navigator/"
+    "tools": "productivity/"
   },
   {
     "slug": "ageing-longevity-2027",
@@ -89,6 +89,6 @@
       "In October 2024 the Government adopted its Strategy for Improving the Demographic Situation 2024-2040, which covers families, health, active old age and emigration.",
       "The roundtable is by invitation only, for about 25-40 senior participants."
     ],
-    "tools": "productivity/,tools/edge/,tools/navigator/"
+    "tools": "productivity/"
   }
 ]
