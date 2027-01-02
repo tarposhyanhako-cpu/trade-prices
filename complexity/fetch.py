@@ -25,8 +25,6 @@ save("countries", "{locationCountry{countryId iso3Code nameShortEn}}")
 save("flags_all", "{dataFlags{countryId inRankings inCp}}")
 save("country_year_hs92", "{countryYear(productClass:HS92){countryId year eci eciFixed coi growthProj}}")
 save("country_year_hs12", "{countryYear(productClass:HS12){countryId year eci eciFixed coi growthProj}}")
-save("country_year_sitc", "{countryYear(productClass:SITC){countryId year eci}}")   # older classification, the only one with years before 1995
-save("armenia_products_sitc_4", "{countryProductYear(productClass:SITC,productLevel:4,countryId:51,yearMin:1992,yearMax:1996){productId year exportValue exportRca}}")
 save("products_hs92_4", "{productHs92(productLevel:4){productId code nameShortEn topParent{nameShortEn}}}")
 save("product_year_hs92_4", "{productYear(productClass:HS92,productLevel:4){productId year exportValue pci}}")
 save("armenia_products_hs92_4", "{countryProductYear(productClass:HS92,productLevel:4,countryId:51){productId year exportValue importValue exportRca}}")

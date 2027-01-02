@@ -832,28 +832,6 @@
    "Libya"
   ]
  },
- "early_years_sitc": {
-  "1992": {
-   "rank": 36,
-   "exports_musd": 11.8
-  },
-  "1993": {
-   "rank": 69,
-   "exports_musd": 47.7
-  },
-  "1994": {
-   "rank": 75,
-   "exports_musd": 58.6
-  },
-  "1995": {
-   "rank": 79,
-   "exports_musd": 86.4
-  },
-  "1996": {
-   "rank": 27,
-   "exports_musd": 185.7
-  }
- },
  "exports_2024": {
   "total_musd": 13155.1,
   "top": {
@@ -1133,52 +1111,6 @@
    ]
   }
  },
- "early_estimate": {
-  "2022": {
-   "countries": 131,
-   "estimate": [
-    66,
-    46
-   ],
-   "published_same_countries": [
-    64,
-    42
-   ]
-  },
-  "2023": {
-   "countries": 129,
-   "estimate": [
-    44,
-    40
-   ],
-   "published_same_countries": [
-    42,
-    38
-   ]
-  },
-  "2024": {
-   "countries": 119,
-   "estimate": [
-    39,
-    48
-   ],
-   "published_same_countries": [
-    38,
-    43
-   ]
-  },
-  "2025": {
-   "countries": 105,
-   "estimate": [
-    46,
-    47
-   ],
-   "published_same_countries": [
-    43,
-    null
-   ]
-  }
- },
  "comtrade": {
   "2021": {
    "exports": 2965,
@@ -1238,21 +1170,6 @@
    "monitors": [
     266,
     252
-   ]
-  },
-  "2025": {
-   "exports": 8338,
-   "gold": [
-    1351,
-    2295
-   ],
-   "phones": [
-    899,
-    1085
-   ],
-   "monitors": [
-    144,
-    151
    ]
   }
  },
@@ -1846,6 +1763,19 @@
   "complex_strong": 24,
   "also_on_the_list": 24,
   "phones_percent_of_world_trade": 1.49
+ },
+ "scores_2024": {
+  "8457": 1.64,
+  "8458": 1.25,
+  "8501": 0.88,
+  "8525": 0.68,
+  "7607": 0.56,
+  "0705": 0.32,
+  "7408": -0.21,
+  "2208": -0.52,
+  "2402": -1.14,
+  "2603": -2.65,
+  "7108": -2.65
  },
  "foil_and_rubber": {
   "7607": {
