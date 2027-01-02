@@ -531,10 +531,18 @@ def event_page(root, slug):
     about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z/]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
     sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
     ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote("Register: " + e["title"])}">Register your interest</a></p>' if coming(e) else "")
+    # its own wide picture (web/art-src/event_art.py): the thing on the left, the title in two weights on the right. Without "art" the band stays plain
+    band, art, head, line = "ph-plain ph-ev", "", E(e["title"]), E(e["line"])
+    if e.get("art"):
+        a, (big, _, rest) = f"{root}assets/art/ev-{e['art']}", e["title"].partition(": ")
+        band, head = "ph-evp", f'<b>{E(big)}{"<i class=vh>:</i>" if rest else ""}</b>' + (f" <span>{E(rest)}</span>" if rest else "")
+        line = f'<time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time>, {E(e["city"] + " and online" if e["city"] and e["online"] else e["city"] or "online")}'
+        art = (f'<picture class="ph-art"><source media="(max-width:1080px)" srcset="{a}-tile-1200.webp" width="1200" height="900">'
+               f'<img src="{a}-band-1920.webp" srcset="{a}-band-1920.webp 1920w, {a}-band-2880.webp 2880w" sizes="1920px" width="2880" height="960" alt="" fetchpriority="high"></picture>')
     return (
-        f'<section class="ph ph-plain ph-ev">\n  <div class="in">'
+        f'<section class="ph {band}">{art}\n  <div class="in">'
         f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
-        f'<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
+        f'<h1>{head}</h1><p class="intro">{line}</p>{ask}</div>\n</section>\n'
         + sec(True, "when", "Date and place", f'<p class="big"><time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time></p><dl class="facts"><dt>Time</dt><dd>{E(when)}</dd>'
               f'<dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>')
         + sec(False, "speakers", "Speakers", f'<ul class="ev-r">{ppl}</ul>')
