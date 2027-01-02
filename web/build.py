@@ -80,6 +80,17 @@ FLOW_JS = ("<script>(function(){var h=document.documentElement,c=h.classList;if(
            "t.finished.then(function(){c.remove('vt','vt-back','vt-pic','vt-shot');if(p)p.style.viewTransitionName=''})})})()</script>\n")
 
 
+# Pages open at once: while the pointer rests on a link, Chrome and Edge build that page in the background, pictures included.
+# Files to download are left out. The page before a tool builds the tool at once: its Open button is the next step. Other browsers and the pages of the menu: web/assets/fast.js.
+FAST = ('<script type="speculationrules">' + json.dumps({"prerender": [{"eagerness": "moderate", "where": {"and": [
+    {"href_matches": "/*"}, {"not": {"href_matches": "/*.*"}}, {"not": {"selector_matches": "[download]"}}]}},
+    {"eagerness": "immediate", "where": {"selector_matches": "main>:first-child a.zb[target]"}}]}, separators=(",", ":")) + "</script>\n")
+
+
+def fast(root):
+    return FAST + f'<script src="{root}assets/fast.js" defer></script>\n'
+
+
 def shadow(root, inner, extra=""):
     """A piece of the site (header or footer) inside a tool page. It sits in a shadow root, so the site's CSS and the
     tool's CSS do not touch each other. Its colours and sizes are the first :root block of site.css."""
@@ -115,7 +126,7 @@ def with_bar(page, root, home, here="tools/", after="", menu=True):
                       f'l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="{root}assets/fonts/"+f+".woff2";document.head.appendChild(l)}})</script>\n')
         out = out.replace('<link rel="stylesheet"', early + '<link rel="stylesheet"', 1)
         out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/motion.css">\n<script>document.documentElement.classList.add("js")</script>\n{FLOW_JS}'
-                          f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n</head>', 1)
+                          f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{fast(root)}</head>', 1)
         i = out.rindex("</main>")
         return out[:i] + after + "</main>" + f'\n<div lang="en">{footer(root)}</div>' + out[i + len("</main>"):]
     if 'id="pq-hd"' in page:
@@ -127,7 +138,7 @@ def with_bar(page, root, home, here="tools/", after="", menu=True):
     out, n = re.subn(spot, lambda m: m.group(0) + "\n" + bar, page, count=1)
     if n != 1 or "</body>" not in out:
         fail("a tool page has no place to put the site header or footer in.")
-    out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/fonts.css">\n</head>', 1)
+    out = out.replace("</head>", f'<link rel="stylesheet" href="{root}assets/fonts.css">\n{fast(root)}</head>', 1)
     foot = f'<div id="pq-ft" lang="en">{shadow(root, footer(root))}</div>\n</body>'
     i = out.rindex("</body>")
     return out[:i] + foot + out[i + len("</body>"):]
@@ -1043,7 +1054,7 @@ for dirpath, _, files in os.walk(PAGES):
             f'<link rel="stylesheet" href="{root}assets/site.css">\n'
             + (f'<link rel="stylesheet" href="{root}assets/{m.group(3)}.css">\n' if m.group(3) else "") +
             f'<link rel="stylesheet" href="{root}assets/motion.css">\n'
-            f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{hl_js(root, body)}</head>\n<body>\n'
+            f'<script src="{root}assets/site.js" defer></script>\n<script src="{root}assets/motion.js" defer></script>\n{fast(root)}{hl_js(root, body)}</head>\n<body>\n'
             f'{header(root, here)}\n<main id="main">\n{body}</main>\n{footer(root)}\n</body>\n</html>\n')
         out = os.path.join(SITE, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -1242,7 +1253,7 @@ if not tabs:
     fail("no link to a tool opens in a new tab: the links or the addresses of the tools have changed.")
 
 # ---------- 4. checks ----------
-need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js", "assets/motion.js",
+need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js", "assets/motion.js", "assets/fast.js",
          "sitemap.xml", "robots.txt", "llms.txt", "404.html", "assets/logo-1024.png", "assets/share.jpg", "assets/fonts.css",
          "assets/fonts/inter-latin-wght-normal.woff2", "assets/fonts/newsreader-display-latin.woff2"]
         + [n["href"] + "index.html" for n in CFG["nav"]])

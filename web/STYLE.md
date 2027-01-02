@@ -106,6 +106,11 @@ Nothing fades in on scroll, nothing loops, and text is always readable without w
 crosses Mount Ararat once, on the first page of a visit. Tool pages get only the page change and the buttons. Visitors who
 switch motion off get none, and without JavaScript or on paper every page is complete.
 
+**Speed.** Pages open at once because they are fetched before the click: `web/assets/fast.js` (the menu pages and their top
+pictures, once a page has loaded) and the speculation rules in `FAST` in `web/build.py` (the page under the resting pointer, and a
+tool from its own landing page). Nothing is stored beyond the browser's ten-minute cache. Do not start timers, downloads or
+requests to other sites on page load: they would run for pages that are only being prepared.
+
 ## Words
 
 Simple and concrete. The audience is "Companies". Productica is an institute, not an agency: never "we help". No
