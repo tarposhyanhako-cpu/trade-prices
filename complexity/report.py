@@ -34,10 +34,10 @@ def fig_rank():
 
 NAMES = {"7108": "Gold", "7113": "Jewellery", "8525": "Phones and similar equipment", "2603": "Copper ore", "7106": "Silver", "7102": "Diamonds", "7110": "Platinum", "2402": "Cigarettes and cigars", "2208": "Spirits", "8528": "Televisions and monitors"}
 def fig_exports():
-    q = F["exports_2024"]["top"]; W, L, rh = 250, 130, 15.5; H = rh * len(q) + 2; o = []
+    q = F["exports_2024"]["top"]; W, L, rh = 505, 135, 13; H = rh * len(q) + 2; o = []
     for i, (k, (_, _, v, cx)) in enumerate(q.items()):
-        y = i * rh + 2; w = max(1.5, v / 43 * (W - L - 24))
-        o.append(tx(0, y + 9, NAMES[k]) + f'<rect x="{L}" y="{y}" width="{w:.1f}" height="11.5" fill="{VIOLET if cx else "#B9BAC4"}"/>' + tx(L + w + 5, y + 9, f"{v:.0f}", w=700))
+        y = i * rh + 2; w = max(1.5, v / 43 * (W - L - 30))
+        o.append(tx(0, y + 9, NAMES[k]) + f'<rect x="{L}" y="{y}" width="{w:.1f}" height="9.5" fill="{VIOLET if cx else "#B9BAC4"}"/>' + tx(L + w + 5, y + 9, f"{v:.0f}", w=700))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
 # Plain names for the goods of Tables 1, 3 and 4; the key is the four-digit product code
@@ -70,12 +70,44 @@ def goods97():
 def next_goods():
     o = "".join(f"<tr><th>{SAY[k]}</th><td>{v[3]:.1f}</td><td>{v[6]:.1f}</td><td>{v[4]}</td><td>{v[1]:.2f}</td></tr>" for k, v in NG["goods"].items())
     return f'<table class="imf"><thead><tr><th></th><th>World<br>trade</th><th>Demand<br>growth</th><th>Rivals</th><th>Armenia’s<br>exports</th></tr><tr class="unit"><th></th><th>(Billions of<br>US dollars)</th><th>(Percent)</th><th>(Number)</th><th>(Millions of<br>US dollars)</th></tr></thead><tbody>{o}</tbody></table>'
-def fig_scores():
-    """How complex a few goods are. The line in the middle is the average of all goods."""
-    say = {"8458": "Lathes", "8501": "Electric motors", "8525": "Phones", "7607": "Aluminium foil", "0705": "Lettuce", "7408": "Copper wire", "2208": "Spirits", "2402": "Cigarettes", "2603": "Copper ore", "7108": "Gold"}
-    q = sorted(((F["scores_2024"][k], n) for k, n in say.items()), reverse=True); W, rh, L = 250, 15, 74; H = rh * len(q) + 16; X = lambda v: L + (v + 3) / 5 * (W - L - 6); o = []
-    for v in (-3, -2, -1, 0, 1, 2): o.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="0" y2="{H - 13}" stroke="{INK if v == 0 else LINE}" stroke-width=".7"/>' + tx(X(v), H - 3, v, "middle"))
-    for i, (v, n) in enumerate(q): o.append(tx(0, i * rh + 11, n) + f'<rect x="{min(X(0), X(v)):.1f}" y="{i * rh + 2}" width="{max(.8, abs(X(v) - X(0))):.1f}" height="10.5" fill="{VIOLET if v > 0 else "#B9BAC4"}"/>')
+def imf(head, rows, cls=""):
+    return f'<table class="imf {cls}"><thead><tr>' + "".join(f"<th>{x}</th>" for x in head) + "</tr></thead><tbody>" + "".join(f'<tr{" class=grp" if len(w) == 1 else ""}><th>{w[0]}</th>' + "".join(f"<td>{x}</td>" for x in w[1:]) + "</tr>" for w in rows) + "</tbody></table>"
+def indicators():
+    """Table 1: the indicators as rows and the years as columns."""
+    ys = ["1997", "2008", "2016", "2022", "2023", "2024"]; C = F["climbers"]["ARM"]; g = F["goods"]
+    return imf([""] + ys, [["Rank in the Economic Complexity Index (1 = most complex)"] + [F["armenia_rank"][y] for y in ys], ["Goods exports (millions of US dollars)"] + [f"{g[y]['exports_musd']:,.0f}" for y in ys],
+                           ["Goods in which Armenia does well (number)"] + [int(g[y]["specialised_goods"]) for y in ys], ["Of which: complex goods (number)"] + [C["complex_goods"][y] for y in ys], ["Complex goods in exports (percent)"] + [f"{F['complex_share'][y]:.0f}" for y in ys],
+                           ["Gold in exports (percent)"] + [f"{100 * g[y]['gold_musd'] / g[y]['exports_musd']:.0f}" for y in ys]], "yrs")
+def ranks_table():
+    """Table 2: three groups of countries, Armenia first."""
+    o = []; ks = ["1996-2002", "2003-2009", "2010-2014", "2015-2019"]
+    for h, isos in (("", ["ARM"]), ("Neighbours and Russia", ["TUR", "GEO", "RUS", "IRN", "AZE"]), ("Baltic countries", ["EST", "LTU", "LVA"]), ("Other countries that climbed", ["VNM", "TUN", "CRI"])):
+        if h: o.append([h])
+        for i in isos: d = int(T.loc[i, "1996-2002"] - T.loc[i, "2024"]); o.append([T.loc[i, "country"].replace("Turkiye", "Türkiye")] + [f"{T.loc[i, k]:.0f}" for k in ks + ["2024"]] + [f"{d:+d}"])
+    return imf([""] + ks + ["2024", "Change"], o, "in rk")
+def climb_table():
+    C = F["climbers"]; n = lambda i, y: C[i]["complex_goods"][y]; h = lambda i, y: f"{C[i]['complex_share'][y]:.0f}"
+    say = {"LTU": ("Lithuania", "Scientists of Soviet institutes who sold abroad early", "Laboratory reagents, lasers"), "CRI": ("Costa Rica", "An agency that prepared workers and sites for chosen investors", "Medical devices, for a time chips"),
+           "TUN": ("Tunisia", "Tax relief for exporters, grants for machines", "Car and aircraft parts, meters"), "VNM": ("Vietnam", "One very large investor with long tax relief", "Phones, electronics")}
+    rows = "".join(f'<tr><th>{a}</th><td>{T.loc[i, "1996-2002"]:.0f}</td><td>{T.loc[i, "2024"]:.0f}</td><td>{h(i, "1997")}</td><td>{h(i, "2024")}</td><td class="w">{b}</td><td class="w">{d}</td></tr>' for i, (a, b, d) in say.items())
+    arm = f'<tr><th>Armenia</th><td>{T.loc["ARM", "1996-2002"]:.0f}</td><td>{T.loc["ARM", "2024"]:.0f}</td><td>{h("ARM", "1997")}</td><td>{h("ARM", "2024")}</td><td class="w"></td><td class="w"></td></tr>'
+    return f'<table class="imf clm"><thead><tr class="top"><th></th><th colspan="2">Rank</th><th colspan="2">Complex goods in<br>exports (percent)</th><th class="w"></th><th class="w"></th></tr><tr><th></th><th>1996-2002</th><th>2024</th><th>1997</th><th>2024</th><th class="w">What started the climb</th><th class="w">Main new goods</th></tr></thead><tbody>{rows}{arm}</tbody></table>'
+def steps():
+    q = [("1. Count Armenian goods and resold goods separately in export statistics", "Armenia’s own test: 36 of 42 complex goods are also imported", "Support for goods that only pass through"),
+         ("2. Give Enterprise Armenia a short list of industries, and let it approach firms by name, for example makers of meters", "Costa Rica: one agency and one minister dealt with Intel", "Relying on one investor, who may leave"),
+         ("3. Train workers together with the investor before the plant opens", "Costa Rica: a one-year certificate open to any employer", "Courses that serve one firm only"),
+         ("4. Share the cost of new machines with small firms, and prepare them to supply foreign plants", "Tunisia: grants with a share paid by the firm. Vietnam: experts sent to suppliers", "Tax relief without an end date, and plants without local suppliers"),
+         ("5. Found an institute that turns research into products, and venture funds that pay for the first steps", "Lithuania: scientists founded firms and found buyers abroad", "Waiting: in Lithuania it took more than ten years"),
+         ("6. Raise the minimum pay of teachers, and open ARMATH engineering laboratories in more schools", "Lithuania: most laser workers come from one faculty", "Equipment without teachers"),
+         ("7. Let every industry, and not only high-tech firms, deduct twice its researchers’ pay{c18}. Turn dominant firms into open joint-stock companies, and adopt one national plan for innovation", "Dissertation: firms without rivals have little reason to innovate", "A plan for science alone, such as the programme of 2026{c20}")]
+    return '<table class="imf stp"><thead><tr><th>Step</th><th>Experience behind it</th><th>What to avoid</th></tr></thead><tbody>' + "".join("<tr>" + "".join(f"<td>{x.replace('{c18}', c(18)).replace('{c20}', c(20))}</td>" for x in w) + "</tr>" for w in q) + "</tbody></table>"
+def fig_climb():
+    W, H, L, B, TOP = 505, 150, 26, 16, 6; X = lambda y: L + 6 + (y - 1996) / 28 * (W - L - 78); Y = lambda r: TOP + (r - 1) / 109 * (H - TOP - B); o = []
+    for r in (1, 25, 50, 75, 100): o.append(f'<line x1="{L}" x2="{X(2024):.1f}" y1="{Y(r):.1f}" y2="{Y(r):.1f}" stroke="{LINE}" stroke-width=".7"/>' + tx(L - 6, Y(r) + 3, r, "end"))
+    for y in range(1996, 2025, 4): o.append(tx(X(y), H - 3, y, "middle"))
+    for iso, name, col, w, dy in (("LTU", "Lithuania", "#C97F00", 1.7, -4), ("VNM", "Vietnam", INK, 1.7, -9), ("TUN", "Tunisia", "#7C7C86", 1.7, 9.5), ("CRI", "Costa Rica", "#1E7A6D", 1.7, 3), ("ARM", "Armenia", VIOLET, 2.8, 0)):
+        q = R[R.iso3 == iso].sort_values("year"); v = int(q["rank"].iloc[-1])
+        o.append(f'<polyline fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" points="' + " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in zip(q.year, q["rank"])) + f'"/><circle cx="{X(2024):.1f}" cy="{Y(v):.1f}" r="2.4" fill="{col}"/>' + tx(X(2024) + 8, Y(v) + 3 + dy, f"{name} {v}", w=700 if iso == "ARM" else 400, size=9))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 def all24():
     """Annex: every complex good of 2024, in two halves side by side under the same headings."""
@@ -83,12 +115,12 @@ def all24():
     o = "".join(f'<tr>{cell(ks[i])}<td class="gap"></td>{cell(ks[i + h])}</tr>' for i in range(h)); hd = "<th></th><th>Exports</th><th>Imports</th>"
     return f'<table class="imf pair"><thead><tr>{hd}<th class="gap"></th>{hd}</tr></thead><tbody>{o}</tbody></table>'
 def fig_story():
-    W, H, L, B, TOP = 520, 190, 24, 18, 8; X = lambda y: L + (y - 1996) / 28 * (W - L - 8); Y = lambda v: TOP + (1 - v / 125) * (H - TOP - B); o = []
+    W, H, L, B, TOP = 520, 106, 24, 15, 6; X = lambda y: L + (y - 1996) / 28 * (W - L - 8); Y = lambda v: TOP + (1 - v / 125) * (H - TOP - B); o = []
     for v in (0, 25, 50, 75, 100, 125): o.append(f'<line x1="{L}" x2="{W - 8}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{LINE}" stroke-width=".7"/>' + tx(L - 5, Y(v) + 3, v, "end"))
     for y in (1996, 2003, 2010, 2017, 2024): o.append(tx(X(y) + (8 if y == 2024 else 0), H - 3, y, "end" if y == 2024 else "middle"))
     for k, col, w in (("4002", INK, 1.8), ("7607", VIOLET, 2.6)): o.append(f'<polyline fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" points="' + " ".join(f"{X(int(y)):.1f},{Y(v):.1f}" for y, v in FR[k].items()) + '"/>')
-    o.append(f'<line x1="{X(2006):.1f}" x2="{X(2006):.1f}" y1="{Y(108):.1f}" y2="{Y(0):.1f}" stroke="{INK}" stroke-width=".8" stroke-dasharray="2 2"/>' + tx(X(2006) - 3, Y(108) + 6, "Foil plant reopens", "end") + tx(X(2006) - 3, Y(108) + 16, "in 2006", "end"))
-    o.append(tx(X(2015), Y(52), "Aluminium foil", "middle", 700, 9) + tx(X(2017.4), Y(7), "Synthetic rubber", "middle", 700, 9))
+    o.append(f'<line x1="{X(2006):.1f}" x2="{X(2006):.1f}" y1="{Y(108):.1f}" y2="{Y(0):.1f}" stroke="{INK}" stroke-width=".8" stroke-dasharray="2 2"/>' + tx(X(2006) - 3, Y(108) + 6, "Foil plant reopens", "end") + tx(X(2006) - 3, Y(108) + 15, "in 2006", "end"))
+    o.append(tx(X(2015), Y(52), "Aluminium foil", "middle", 700, 9) + tx(X(2017.4), Y(9), "Synthetic rubber", "middle", 700, 9))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
 r, g, t = F["armenia_rank"], F["goods"], F["rank_tests"]
@@ -117,17 +149,53 @@ assert max(F["complex_1997"], key=lambda k: F["complex_1997"][k][1]) == "4002" a
 assert sum(v[3] for k, v in F["complex_2024"].items() if k not in F["complex_1997"]) > 25, "most newer goods are also imported"
 assert all((F["scores_2024"][k] > 0) == up for k, up in (("8458", 1), ("8501", 1), ("0705", 1), ("7408", 0), ("2603", 0), ("7108", 0)))
 assert F["fall_rank"] == 6 and N["rank"] == F["rank_hs12_2024"]
+CL = F["climbers"]; share = lambda i: f"{CL[i]['complex_share']['2024']:.0f}"
+def good(i, k, y): v = CL[i]["goods"][k][str(y)]; return f"{v:,.0f}" if v >= 10 else f"{v:.1f}"
+bn = lambda i, k, y: f"{CL[i]['goods'][k][str(y)] / 1000:.1f}"
+rk0 = lambda i: int(med(i, "1996-2002")) - rk(i, 2024)
 c = lambda *n: '<sup>' + ",".join(map(str, n)) + '</sup>'
 
+# Fills the pages in order. Text runs on over a page break, a figure that does not fit goes to the top of the next page and the text goes on before it.
+PAGINATE = """() => {
+  const main = document.querySelector('main'), todo = [...main.children], LIM = 12 * 3.78; let page, n = 0, held = [];
+  const over = () => { const e = page.lastElementChild; return e && e.getBoundingClientRect().bottom > page.getBoundingClientRect().bottom - LIM - 2 * 3.78 };
+  const open = () => { page = document.createElement('div'); page.className = 'page' + (n ? '' : ' first'); n++; document.body.append(page); const h = held; held = []; h.forEach(f => page.append(f)); };
+  const head = e => e && /^H[23]$/.test(e.tagName);
+  const next = () => { const tail = []; while (head(page.lastElementChild)) { tail.unshift(page.lastElementChild); page.lastElementChild.remove() } open(); tail.forEach(t => page.append(t)) };
+  open();
+  while (todo.length) {
+    const b = todo.shift();
+    if (b.classList.contains('newpage') || (b.tagName == 'H2' && held.length)) next();
+    page.append(b); if (!over()) continue;
+    if (b.matches('.cols, ol.refs')) {
+      const rest = b.cloneNode(false); while (over() && b.children.length) rest.prepend(b.lastElementChild);
+      if (b.matches('ol')) rest.start = (b.start || 1) + b.children.length;
+      if (!b.children.length) b.remove();
+      if (rest.children.length == 1 && b.children.length > 2 && !b.matches('ol')) rest.prepend(b.lastElementChild);
+      next(); todo.unshift(rest);
+    } else if (b.matches('figure')) { b.remove(); held.push(b); if (head(page.lastElementChild)) { next() } }
+    else { b.remove(); next(); todo.unshift(b) }
+  }
+  if (held.length) open();
+  main.remove();
+  document.querySelectorAll('.page').forEach((p, i) => { const s = document.createElement('b'); s.className = 'no'; s.textContent = i + 1; p.append(s) });
+}"""
 REFS = (HERE / "sources.html").read_text()
 BODY = eval("f\'\'\'" + TEXT.read_text() + "\'\'\'")
+# Sources are numbered in the order in which the text first cites them; a source that nothing cites is left out
+li = re.findall(r"<li>.*?</li>", REFS, re.S); main_, tail = BODY.split(REFS); order = []
+for m in re.findall(r"<sup>([\d,]+)</sup>", main_): order += [int(k) for k in m.split(",") if int(k) not in order]
+main_ = re.sub(r"<sup>([\d,]+)</sup>", lambda m: "<sup>" + ",".join(map(str, sorted(order.index(int(k)) + 1 for k in m[1].split(",")))) + "</sup>", main_)
+assert max(order) <= len(li); print("sources cited:", len(order), "left out:", sorted(set(range(1, len(li) + 1)) - set(order)))
+BODY = main_ + REFS.replace("\n".join(li), "\n".join(li[k - 1] for k in order)) + tail
+assert all(li[k - 1] in BODY for k in order) and BODY.count("<li>") == main_.count("<li>") + len(order)
 fonts = (ROOT / "web/assets/fonts").as_uri()
 CSS = f"""
 @font-face{{font-family:N;font-weight:400 600;src:url({fonts}/newsreader-display-latin.woff2)}}@font-face{{font-family:I;font-weight:100 900;src:url({fonts}/inter-latin-wght-normal.woff2)}}
 @page{{size:A4;margin:0}}.page{{position:relative;width:210mm;height:296.8mm;padding:14mm 16mm 12mm;overflow:hidden;break-after:page}}.page:last-child{{break-after:auto}}.first{{padding-top:0}}.no{{position:absolute;right:16mm;bottom:7mm;font:400 8.6pt I}}
 *{{box-sizing:border-box}}body{{margin:0;font:10pt/1.46 I;color:{INK};-webkit-print-color-adjust:exact}}
 h1,h2{{font-family:N;font-weight:500;margin:0;break-after:avoid}}h2{{font-size:18pt;line-height:1.15;margin:0 0 2.4mm}}h3{{font:700 10pt/1.35 I;margin:0 0 .8mm}}p{{margin:0 0 2.1mm}}.nw{{white-space:nowrap}}sup{{font-size:6.6pt;line-height:0;margin-left:.3mm}}
-section{{margin-bottom:5mm}}.cols+figure{{margin-top:3.5mm}}figure+.cols{{margin-top:3.5mm}}.cols+ul{{margin-top:2mm}}.brief{{margin-bottom:6mm}}.brief p{{font-size:11pt}}figcaption,.src{{line-height:1.35}}figcaption{{font-size:9.35pt}}.imf .gap{{width:7mm;min-width:7mm}}.pair tbody th:nth-child(5){{padding-left:0}}.cols{{columns:2;column-gap:7mm}}.cols p{{orphans:2;widows:2}}
+section{{margin-bottom:5mm}}h2{{padding-top:3mm}}.page>h2:first-child{{padding-top:0}}h3{{padding-top:1.5mm}}.cols+figure,.split{{margin-top:3.5mm}}.split{{margin-bottom:4mm}}.cols{{margin-bottom:1mm}}figure+.cols{{margin-top:3.5mm}}.cols+ul{{margin-top:2mm}}.brief{{margin-bottom:6mm}}.brief p{{font-size:11pt}}figcaption,.src{{line-height:1.35}}figcaption{{font-size:9.35pt}}.imf .gap{{width:7mm;min-width:7mm}}.pair tbody th:nth-child(5){{padding-left:0}}.pair tbody td,.pair tbody th{{padding-top:.25mm;padding-bottom:.25mm}}.cols{{columns:2;column-gap:7mm}}.cols p{{orphans:2;widows:2}}
 header{{position:relative;margin:0 -16mm 5mm;padding:9mm 16mm 6mm;background:{INK};color:#fff;height:70mm;overflow:hidden}}header .art{{position:absolute;right:-22mm;top:0;height:100%;width:auto}}header>*:not(.art){{position:relative}}
 header h1{{font-size:26pt;line-height:1.08;width:118mm;margin:6mm 0 3mm}}header p{{font-size:11pt;line-height:1.35;width:104mm;margin:0 0 2mm}}header p.date{{font-size:9.35pt;margin:0}}
 .logo{{display:flex;gap:3mm;align-items:center}}.logo svg{{width:10mm}}.logo b{{display:block;font:500 14pt/1 N}}.logo span{{font-size:8.6pt}}
@@ -138,7 +206,7 @@ figure{{margin:0 0 3.6mm;break-inside:avoid}}figcaption{{margin-bottom:1.4mm;lin
 table{{border-collapse:collapse;width:100%;font-size:8.4pt;line-height:1.2;font-variant-numeric:tabular-nums}}td{{text-align:right;padding:.33mm 1.3mm}}th{{font-weight:400;text-align:left;padding:.33mm 0;white-space:nowrap}}thead th{{text-align:right;padding:.6mm 1.3mm .9mm;border-bottom:.3mm solid {INK};vertical-align:bottom}}thead th:first-child{{text-align:left;padding-left:0}}.me *{{font-weight:700;background:#E9DAFB}}.t1{{font-size:9pt}}.t1 td,.t1 th{{padding:.4mm 1.3mm;border-bottom:.2mm solid {LINE}}}.grp th{{font-weight:700;padding-top:1.6mm}}
 .v{{color:{VIOLET}}}.split.wide{{grid-template-columns:1fr 1.12fr;gap:5mm}}.split figure:last-child{{margin-bottom:0}}.story .split{{margin:0}}.story figure{{margin-bottom:2mm}}.imf{{font-size:9pt;line-height:1.25;border-top:.35mm solid {INK};border-bottom:.35mm solid {INK}}}.imf th,.imf td{{padding:.42mm 1.3mm}}.imf th:first-child{{padding-left:0}}.imf thead th{{border:0;padding:.8mm 1.3mm;font-weight:600}}.imf thead tr:last-child th{{border-bottom:.2mm solid {INK}}}.imf .unit th{{font-weight:400;font-size:8.4pt;padding-top:0}}.imf tbody tr:first-child>*{{padding-top:1.2mm}}.imf tbody tr:last-child>*{{padding-bottom:1mm}}.imf .grp th{{font-weight:700;padding-top:1.4mm}}.imf.in tr:not(.grp):not(.sum)>th:first-child{{padding-left:4mm}}.imf .sum>*{{font-weight:700;padding-top:1.2mm}}.imf.in td,.imf.in thead th:not(:first-child){{width:31mm}}
 .g97 tbody th{{white-space:normal;width:33mm;vertical-align:top}}.g97 td{{vertical-align:top}}.g97 td:nth-child(2),.g97 thead th:nth-child(2){{text-align:left;line-height:1.35}}.g97 tbody tr:not(.sum)>*{{padding-bottom:1mm}}
-.fine p{{margin-bottom:2mm}}.refs ol{{margin:0;padding-left:5mm;columns:2;column-gap:12mm}}.refs{{line-height:1.3}}.last .refs li{{margin:0 0 .8mm;break-inside:avoid}}footer{{font-size:9pt}}.last li{{margin-bottom:.9mm}}ul.do{{list-style:disc;padding-left:4.5mm}}.do li{{margin-bottom:1.3mm}}.do li::marker{{color:{VIOLET}}}
+.fine p{{margin-bottom:2mm}}.lg.top{{display:block;margin:0 0 1.2mm -2.5mm;font-size:9pt}}.yrs td,.rk td{{width:17mm}}.clm th,.clm td{{vertical-align:top}}.clm .w,.stp td,.stp th{{text-align:left;white-space:normal}}.clm td.w{{padding-left:4mm}}.clm thead th.w{{padding-left:4mm}}.imf.clm thead .top th{{border:0;text-align:center}}.stp td{{vertical-align:top;padding:.9mm 3mm .9mm 0;line-height:1.32;width:33%}}.stp td:first-child{{width:42%}}.stp thead th{{padding-left:0}}h3{{break-after:avoid}}ol.refs{{margin:0 0 2mm;padding-left:5mm;columns:2;column-gap:9mm;font-size:8.6pt;line-height:1.24}}.refs li{{margin:0 0 .4mm;break-inside:avoid}}footer{{font-size:9pt}}.last li{{margin-bottom:.9mm}}ul.do{{list-style:disc;padding-left:4.5mm}}.do li{{margin-bottom:1.3mm}}.do li::marker{{color:{VIOLET}}}
 """
 BODY = re.sub(r"(?<![\d>])(\d{4}-\d{4})(?!\d)", r'<span class="nw">\1</span>', BODY)   # a period never breaks over two lines
 html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Armenia’s Product Complexity Report 2026</title><meta name="author" content="Productica"><style>{CSS}</style></head><body>{BODY}</body></html>'
@@ -148,6 +216,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
     pg = b.new_page(); pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready")
     pg.emulate_media(media="print")
+    pg.evaluate(PAGINATE)
     room = pg.evaluate("[...document.querySelectorAll('.page')].map(p => { const e = [...p.children].filter(x => x.className != 'no').pop(); return Math.round((p.getBoundingClientRect().bottom - e.getBoundingClientRect().bottom) / 3.78) })")
     print("mm left under each page's text:", room)
     assert min(room) >= 12 or os.environ.get("DRAFT"), "a page overflows"

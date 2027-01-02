@@ -6,9 +6,10 @@ ranks.csv          Score and rank in the Economic Complexity Index, 146 countrie
 rank_periods.csv   Median rank of each country in five periods, its rank in 2024 and the change
 armenia_goods.csv  Armenia by year: number of goods with strong exports, complex goods of its own and also imported, exports in million US dollars
 rank_tests.csv     Armenia's rank after goods that are also imported are removed, 2021 to 2024
-facts.json         Numbers quoted in the report, with the largest exports
-                   of 2024 (Figure 3), the complex goods of 2024 and 1997 by name (Table 1, Annex Tables 1 and 2), exports of foil and rubber
-                   by year (Figure 4), complexity scores of a few goods (Figure 1), the eleven goods within reach (Table 2)
+facts.json         Numbers quoted in the report: the largest exports of 2024 (Chart 1), the complex goods of 2024 and 1997 by name
+                   (Table 3, Annex Tables 1 and 2), exports of foil and rubber by year (Chart 3), the eleven goods within reach
+                   (Table 4), and for Lithuania, Costa Rica, Tunisia and Vietnam the complex goods and the exports of a few
+                   goods by year (Table 5 and the text)
 fetch.py           Downloads the raw data from the Growth Lab's public interface
 build.py           Makes all the files above from the raw data (the customs figures come from UN Comtrade files kept by Productica)
 
@@ -16,7 +17,7 @@ DEFINITIONS
 Rank             Countries ordered by the Growth Lab's published score (field eciFixed) among the countries in its ranking
 Complex good     Product Complexity Index above 0, the average of all goods in that year
 Does well in a good (strong export)   Revealed comparative advantage of 1 or more in the Growth Lab's data. For 2024 a plain comparison of shares gives 24 complex goods, not 42
-Also imported    Imports of the good are worth at least half of the exports of it, in the Growth Lab's data or (Table 1) in Armenia's customs records
+Also imported    Imports of the good are worth at least half of the exports of it, in the Growth Lab's data or (Table 3) in Armenia's customs records
 
 
 Goods within reach  Complex goods that Armenia does not yet export strongly and that pass three tests. Near: in the nearest

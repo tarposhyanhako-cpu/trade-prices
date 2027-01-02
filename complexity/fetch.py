@@ -29,6 +29,10 @@ save("products_hs92_4", "{productHs92(productLevel:4){productId code nameShortEn
 save("product_year_hs92_4", "{productYear(productClass:HS92,productLevel:4){productId year exportValue pci}}")
 save("armenia_products_hs92_4", "{countryProductYear(productClass:HS92,productLevel:4,countryId:51){productId year exportValue importValue exportRca}}")
 save("armenia_distance_hs92_4", "{countryProductYear(productClass:HS92,productLevel:4,countryId:51,yearMin:2024,yearMax:2024){productId distance}}")
+# The four countries of the chapter on how others climbed, all years
+os.makedirs(f"{RAW}/bench", exist_ok=True)
+for n, i in (("LTU", 440), ("CRI", 188), ("TUN", 788), ("VNM", 704)):
+    save(f"bench/{n}", "{countryProductYear(productClass:HS92,productLevel:4,countryId:%d){productId year exportValue importValue exportRca}}" % i)
 for f in json.load(open(f"{RAW}/flags_all.json"))["dataFlags"]:
     if f["inRankings"]:
         i = int(f["countryId"].split("-")[1])

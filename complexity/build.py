@@ -128,6 +128,13 @@ F["complex_2024"], F["complex_1997"] = named(2024), named(1997, 1e5)
 y24 = a[a.year == 2024]; plain = (y24.exportValue / y24.exportValue.sum()) / (y24.world / py[(py.year == 2024) & py.productId.isin(pr.productId)].world.sum())
 F["plain_shares_2024"] = {"complex_strong": int(((plain >= 1) & y24.complex).sum()), "also_on_the_list": int(((plain >= 1) & y24.complex & y24.special).sum()),
                           "phones_percent_of_world_trade": round(float(py[(py.year == 2024) & (py.productId == y24[y24.code == "8525"].productId.iloc[0])].world.iloc[0] / py[(py.year == 2024) & py.productId.isin(pr.productId)].world.sum() * 100), 2)}
+# How four countries climbed: number of complex goods, their share of goods exports, and the goods the text names, in million US dollars
+F["climbers"] = {}
+for n in ("ARM", "LTU", "CRI", "TUN", "VNM"):
+    e = a if n == "ARM" else goods(table(f"bench/{n}")); e = e[e.pci.notna() & (e.year >= 1996)]; cx = e[e.pci > 0]
+    F["climbers"][n] = {"complex_goods": {int(y): int(v) for y, v in cx[cx.exportRca >= 1].groupby("year").size().items()},
+                        "complex_share": {int(y): round(float(v), 1) for y, v in (100 * cx.groupby("year").exportValue.sum() / e.groupby("year").exportValue.sum()).items()},
+                        "goods": {k: {int(y): round(v / 1e6, 1) for y, v in e[e.code == k].set_index("year").exportValue.items()} for k in ("3822", "9013", "9018", "8542", "8803", "9028", "8525")}}
 # Scores of a few goods, for the picture that explains what complex means
 q = py[py.year == 2024].merge(pr[["productId", "code"]], on="productId").set_index("code").pci
 F["scores_2024"] = {k: round(float(q[k]), 2) for k in ("8457", "8458", "8501", "8525", "7607", "0705", "7408", "2208", "2402", "2603", "7108")}
