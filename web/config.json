@@ -18,12 +18,12 @@
       "menu": "tools"
     },
     {
-      "label": "Reports",
-      "href": "reports/"
-    },
-    {
       "label": "Data",
       "href": "data/"
+    },
+    {
+      "label": "Reports",
+      "href": "reports/"
     },
     {
       "label": "Events",

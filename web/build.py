@@ -691,7 +691,7 @@ def footer(root):
     def lst(title, items):
         li = "".join(f'<li><a href="{root}{h}">{E(l)}</a></li>' for h, l in items)
         return f'<div><p class="ft-h">{title}</p><ul>{li}</ul></div>'
-    work = [(h, href[h]) for h in ("reports/", "data/", "tools/") if h in href]
+    work = [(h, href[h]) for h in ("data/", "reports/", "tools/") if h in href]
     media = [(h, href[h]) for h in ("events/", "podcasts/", "blog/") if h in href]
     known = {h for h, _ in work + media} | {"about/"}
     inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("careers/", "Careers")]
