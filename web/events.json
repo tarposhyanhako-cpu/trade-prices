@@ -69,5 +69,26 @@
       "Productica launches its yearly report on Armenia’s competitiveness. A panel then weighs which actions come first, and a second session looks at how capital can be turned into productivity."
     ],
     "tools": "productivity/,tools/edge/,tools/navigator/"
+  },
+  {
+    "slug": "ageing-longevity-2027",
+    "title": "The Economics of Ageing and Longevity: Leveraging Demographic Change for Productivity and Economic Growth",
+    "line": "How Armenia can stay competitive while its workforce shrinks and ages.",
+    "type": "Policy roundtable by invitation",
+    "date": "2027-10-04",
+    "start": "", "end": "", "time": "60-90 minutes, the start time will be announced",
+    "ask": "Ask for an invitation",
+    "city": "Yerevan", "online": false, "place": "Yerevan, the venue will be announced",
+    "speakers": [["Host", "Productica"], ["Speakers", ""]],
+    "agenda": [
+      ["Topics", "The list of topics is still open", "It may include health and ageing, skills and the workforce, sources of productivity, export diversification, institutions, regulation and innovation"]
+    ],
+    "about": [
+      "Armenia’s population is ageing and its pool of workers is shrinking. The roundtable asks which policies on health, ageing and immigration can turn this change into higher productivity and a more competitive economy.",
+      "In 2024 women in Armenia had 1.7 children on average, below the 2.1 that keep a population stable. In 2025 there were about 22 people aged 65 and over for every 100 people aged 15-64 (World Bank, World Development Indicators).",
+      "In October 2024 the Government adopted its Strategy for Improving the Demographic Situation 2024-2040, which covers families, health, active old age and emigration.",
+      "The roundtable is by invitation only, for about 25-40 senior participants."
+    ],
+    "tools": "productivity/,tools/edge/,tools/navigator/"
   }
 ]
