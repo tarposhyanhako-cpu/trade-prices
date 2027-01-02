@@ -214,6 +214,7 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .mini .do-h{font-size:22px;line-height:1.25;text-wrap:balance}.mini .do-d{margin-top:8px;font-size:17px;line-height:1.5}
 @media (max-width:860px){.three.mini{gap:28px}.mini .do{grid-template-columns:180px minmax(0,1fr)}.mini .do-h{align-self:start}}
 @media (max-width:620px){.mini .do{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.mini:not(.full) .do{align-items:center;grid-template-rows:auto}.mini:not(.full) .do .pic{grid-row:1;margin:0}.mini:not(.full) .do-h{align-self:center}.mini:not(.full) .do-d{display:none}}
+@media (min-width:621px){.mini.one{grid-template-columns:minmax(0,1fr)}.mini.one .do{grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:32px}.mini.one .do-h{font-size:28px}.mini.one .do-d{font-size:19px;max-width:34em}}   /* one dataset, in the right column of an event page */
 @media (min-width:621px) and (max-width:860px){.three:not(.mini)>.do{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:32px}.three:not(.mini)>.do .pic{grid-row:1/3;margin:0}.three:not(.mini) .do-h{align-self:end}.do-d{align-self:start}}   /* tablets: picture left, words right */
 
 /* who our work serves: names down the left, their points and picture on the right */
