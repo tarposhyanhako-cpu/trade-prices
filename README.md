@@ -66,7 +66,7 @@ The comparison with the Long-Term Productivity database (version 2.6) was done o
 
 ## Dram exchange rates (`/rates/`)
 
-Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks and exchange points, day by day,
+Buy and sell rates of the dram for the US dollar, euro and rouble at banks and exchange points, day by day,
 against the official rate of the Central Bank. rate.am does not keep past rates. From January 2027 the site is read
 every day; for earlier days the only record is the copies that the Internet Archive saved, and it did not save every day. Days
 without data stay empty and are never filled in.

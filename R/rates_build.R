@@ -26,10 +26,10 @@ suppressPackageStartupMessages({ library(data.table); library(jsonlite); library
 IN <- file.path("data", "rates", c("live", "archive/rows"))
 PUB <- file.path("data", "rates", "published")
 REPORT <- file.path("data", "rates", "report.md")
-CUR <- c("USD", "EUR", "RUB", "GEL", "GBP")
+CUR <- c("USD", "EUR", "RUB")
 SERIES <- c("all_cash", "bank_cash", "point_cash", "bank_noncash")
 MIN_ORGS <- 3L
-MIN_MONTHS <- 24L
+MIN_DAYS <- 30L   # a series with fewer days would give an almost empty chart
 
 fs <- list.files(IN, pattern = "\\.csv$", full.names = TRUE)
 if (!length(fs)) { message("Dram rates: no rows yet, page not built."); quit(status = 0) }
@@ -65,7 +65,7 @@ setorder(d, series, currency, day)
 d[, month := format(day, "%Y-%m")]
 m <- d[, .(days = .N, orgs = max(orgs), buy = mean(buy), sell = mean(sell),
            cba = if (all(!is.na(cba))) mean(cba) else NA_real_), by = .(series, currency, month)]
-keep <- m[, .N, by = .(series, currency)][N >= MIN_MONTHS]
+keep <- d[, .N, by = .(series, currency)][N >= MIN_DAYS]
 m <- m[keep[, .(series, currency)], on = .(series, currency)]
 d <- d[keep[, .(series, currency)], on = .(series, currency)]
 m[, `:=`(spread = sell - buy, spread_pct = 100 * (sell - buy) / ((sell + buy) / 2))]
@@ -77,7 +77,7 @@ add <- function(id, ok, msg, warn = FALSE) chk[[length(chk) + 1]] <<- list(id = 
 nd <- uniqueN(d$day)
 add("days", nd >= 300, sprintf("%d days with rates from at least %d organisations.", nd, MIN_ORGS))
 add("series", all(paste0(SERIES, "|USD") %in% keep[, paste(series, currency, sep = "|")]),
-    sprintf("Series kept (at least %d months): %s.", MIN_MONTHS, paste(keep[, paste(series, currency)], collapse = ", ")))
+    sprintf("Series kept (at least %d days): %s.", MIN_DAYS, paste(keep[, paste(series, currency)], collapse = ", ")))
 add("order", m[, all(sell >= buy)], "Monthly sell rate is never below the buy rate.")
 cmp <- m[!is.na(cba)]
 far <- cmp[abs((buy + sell) / 2 / cba - 1) > 0.15]

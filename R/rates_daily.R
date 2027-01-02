@@ -10,7 +10,7 @@ LIVE <- file.path("data", "rates", "live"); dir.create(LIVE, recursive = TRUE, s
 PAGES <- c(bank = "https://www.rate.am/hy/armenian-dram-exchange-rates/banks",
            `exchange point` = "https://www.rate.am/hy/armenian-dram-exchange-rates/exchange-points")
 MIN_ORGS <- c(bank = 10, `exchange point` = 10)
-CUR <- c("USD", "EUR", "RUB", "GEL", "GBP")
+CUR <- c("USD", "EUR", "RUB")
 MAX_AGE <- 3
 
 live_rows <- function(rows, k, now, url) {   # the rows of one page that count for the day of the reading

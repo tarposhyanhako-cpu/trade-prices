@@ -846,7 +846,7 @@ def data_table(root):
         dl = "".join(f' <a href="{root}rates/data/{f}">{lab}</a>' for f, lab in (("rates.xlsx", "Excel"), ("months.csv", "CSV, monthly"), ("days.csv", "CSV, daily"))
                      if os.path.exists(os.path.join(SITE, "rates", "data", f)))
         rows.append((f"{root}rates/?lang=en", "Dram Strength Monitor",
-                     f"Buy and sell rates of the dram for the US dollar, euro, rouble, lari and pound at banks (cash and non-cash) "
+                     f"Buy and sell rates of the dram for the US dollar, euro and rouble at banks (cash and non-cash) "
                      f"and exchange points, {RT['days']:,} days from {fmt_date(RT['first'])}, with monthly averages."
                      f"{f'<br>Download:{dl}' if dl else ''}",
                      "rate.am copies in the Internet Archive; Central Bank of Armenia", fmt_date(RT["last"])))

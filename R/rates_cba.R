@@ -9,7 +9,7 @@ invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages(library(data.table))
 source(file.path("R", "cba_fx.R"))
 
-KEEP <- c("USD", "EUR", "RUB", "GEL", "GBP")
+KEEP <- c("USD", "EUR", "RUB")
 OUT <- file.path("data", "rates", "cba.csv")
 MAX_MIN <- as.numeric(Sys.getenv("RATES_CBA_MAX_MINUTES", "60"))
 PAUSE <- as.numeric(Sys.getenv("RATES_CBA_PAUSE", "0.5"))

@@ -52,7 +52,7 @@ const ME=['January','February','March','April','May','June','July','August','Sep
 const T={
 hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյալներ'],
  dtitle:(a,b)=>`Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${b}`,
- stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո, ռուբլի, լարի և ֆունտ՝ ըստ օրերի։',
+ stand:'Ինչ փոխարժեքով են Հայաստանի բանկերն ու փոխանակման կետերը գնում և վաճառում ԱՄՆ դոլար, եվրո և ռուբլի՝ ըստ օրերի։',
  metaL:(a,b,s)=>`${s}. վերջին օրը, որի համար տվյալներ կան՝ ${b}։ Թարմացվել է ${a}։`,
  wait:'Տվյալները բեռնվում են',bDl:'Ներբեռնել (Excel)',bCsv:'CSV',bCite:'Հղում',bShare:'Կիսվել',fail:'Տվյալները չբեռնվեցին։ Ստուգեք ինտերնետ կապը և վերաբեռնեք էջը։',copied:'Հղումը պատճենվեց',copy:'Պատճենել',done:'Պատճենվեց',copyc:'Պատճենել հղումը',
  cite:(b,a,z)=>`Productica (${b.slice(-4)})։ «Դրամի փոխարժեքները բանկերում և փոխանակման կետերում, ${a}-${z}», տվյալների բազա, թարմացված՝ ${b}։ https://productica.org/rates/`,
@@ -60,11 +60,11 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  <p><b>Արխիվը ամեն օր չի պահպանել։</b> ${cover(d)} Առանց տվյալի օրերը բաց են թողնված։ Մենք դրանք չենք լրացնում։</p>`,
  cover:(y,z)=>`Բանկերի և փոխանակման կետերի կանխիկ փոխարժեքներ, օրերի թիվը՝ ${y}։`,
  tEx:'Առքի և վաճառքի փոխարժեքներն ըստ օրերի',cur:'Արժույթ',ser:'Ում մոտ',
- cn:{USD:'ԱՄՆ դոլար',EUR:'Եվրո',RUB:'Ռուսական ռուբլի',GEL:'Վրացական լարի',GBP:'Բրիտանական ֆունտ'},
+ cn:{USD:'ԱՄՆ դոլար',EUR:'Եվրո',RUB:'Ռուսական ռուբլի'},
  sn:{all_cash:'Բանկեր և կետեր, կանխիկ',bank_cash:'Բանկեր, կանխիկ',point_cash:'Փոխանակման կետեր, կանխիկ',bank_noncash:'Բանկեր, անկանխիկ'},
- per:'Ժամանակաշրջան',pn:{all:'Ամբողջը',y:'1 տարի',q:'3 ամիս'},
+ per:'Ժամանակաշրջան (տվյալ ունեցող օրեր)',pn:{all:'Ամբողջը',100:'Վերջին 100-ը',30:'Վերջին 30-ը'},
  buy:'Առք',sell:'Վաճառք',bs:'Առքից մինչև վաճառք',cba:'ԿԲ պաշտոնական փոխարժեք',
- who:{all_cash:'բանկերն ու փոխանակման կետերը',bank_cash:'բանկերը',bank_noncash:'բանկերը',point_cash:'փոխանակման կետերը'},one:{USD:'մեկ ԱՄՆ դոլարը',EUR:'մեկ եվրոն',RUB:'մեկ ռուսական ռուբլին',GEL:'մեկ վրացական լարին',GBP:'մեկ բրիտանական ֆունտը'},
+ who:{all_cash:'բանկերն ու փոխանակման կետերը',bank_cash:'բանկերը',bank_noncash:'բանկերը',point_cash:'փոխանակման կետերը'},one:{USD:'մեկ ԱՄՆ դոլարը',EUR:'մեկ եվրոն',RUB:'մեկ ռուսական ռուբլին'},
  say:(w,c,b,v,x,y)=>`${w[0]} ${w[1]} ${c} գնել են ${b} դրամով և վաճառել ${v} դրամով։ ԿԲ պաշտոնական փոխարժեքի համեմատ առքը ${x}, վաճառքը՝ ${y}։`,
  off:(v,f)=>v==null?'-':Math.abs(v)<.005?'նույնն է':`${f} դրամով ${v<0?'ցածր':'բարձր'} է`,
  tGap:(c,s)=>`${c}. տարբերությունը ԿԲ փոխարժեքից`,sGap:s=>`${s}, օրական մեդիան՝ հանած նույն օրվա ԿԲ պաշտոնական փոխարժեքը, դրամ։ Զրոյի գիծը ԿԲ փոխարժեքն է։`,
@@ -86,7 +86,7 @@ hy:{brand:'Դրամի փոխարժեքներ',crumb:['Գլխավոր','Տվյա�
  dec:',',grp:' '},
 en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  dtitle:(a,b)=>`Dram Strength Monitor, ${a}-${b}`,
- stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros, roubles, lari and pounds, day by day.',
+ stand:'The rates at which Armenia’s banks and exchange points buy and sell US dollars, euros and roubles, day by day.',
  metaL:(a,b,s)=>`${s}: the latest day with data is ${b}. Updated on ${a}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:(b,a,z)=>`Productica (${b.slice(-4)}). Dram Strength Monitor, ${a}-${z}. Dataset, updated ${b}. https://productica.org/rates/?lang=en`,
@@ -94,11 +94,11 @@ en:{brand:'Dram Strength Monitor',crumb:['Home','Data'],
  <p><b>The Archive did not save every day.</b> ${cover(d)} Days without data are skipped. We do not fill them in.</p>`,
  cover:y=>`Days with cash rates from both banks and exchange points: ${y}.`,
  tEx:'Buy and sell rates, day by day',cur:'Currency',ser:'Where',
- cn:{USD:'US dollar',EUR:'Euro',RUB:'Russian rouble',GEL:'Georgian lari',GBP:'British pound'},
+ cn:{USD:'US dollar',EUR:'Euro',RUB:'Russian rouble'},
  sn:{all_cash:'Banks and exchange points, cash',bank_cash:'Banks, cash',point_cash:'Exchange points, cash',bank_noncash:'Banks, non-cash'},
- per:'Period',pn:{all:'All',y:'1 year',q:'3 months'},
+ per:'Period (days with data)',pn:{all:'All',100:'Last 100',30:'Last 30'},
  buy:'Buy',sell:'Sell',bs:'From buy to sell rate',cba:'Central Bank official rate',
- who:{all_cash:'banks and exchange points',bank_cash:'banks',bank_noncash:'banks',point_cash:'exchange points'},one:{USD:'one US dollar',EUR:'one euro',RUB:'one Russian rouble',GEL:'one Georgian lari',GBP:'one British pound'},
+ who:{all_cash:'banks and exchange points',bank_cash:'banks',bank_noncash:'banks',point_cash:'exchange points'},one:{USD:'one US dollar',EUR:'one euro',RUB:'one Russian rouble'},
  say:(w,c,b,v,x,y)=>`On ${w[0]} ${w[1]} bought ${c} for ${b} drams and sold it for ${v}. Against the Central Bank rate, the buy rate was ${x} and the sell rate ${y}.`,
  off:(v,f)=>v==null?'-':Math.abs(v)<.005?'the same':`${f} ${v<0?'lower':'higher'}`,
  tGap:(c,s)=>`${c}: difference from the Central Bank rate`,sGap:s=>`${s}: daily median minus the Central Bank official rate of the same day, in drams. The zero line is the Central Bank rate.`,
@@ -127,10 +127,13 @@ const when=s=>L==='en'?day(s):`${s.slice(0,4)}\u00a0թ․ ${MH[+s.slice(5,7)-1]}
 const dn=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
 const signed=v=>(v>0?'+':v<0?'-':'')+fmt(Math.abs(v));
 const ser=(s,c)=>D.d[`${s}|${c}`]||[];
-// the rows of the period: [time, day, buy, sell, organisations, official rate]; the periods end on the latest day with data
-const rowsOf=()=>{const r=ser(S,C).map(x=>[dn(x[0]),...x]),z=dn(D.last);return P==='all'?r:r.filter(x=>x[0]>z-(P==='y'?366:92)*DAY)};
+// A choice is offered only when its chart is full enough: a place with 30 days or more in that currency, and a period clearly shorter than the whole series.
+const FEW=30,places=c=>D.series.filter(s=>ser(s,c).length>=FEW),periods=()=>['all','100','30'].filter(p=>p==='all'||ser(S,C).length>=1.3*p);
+function settle(){const o=places(C);if(!o.includes(S))S=o.reduce((a,b)=>ser(b,C).length>ser(a,C).length?b:a,o[0]);if(!periods().includes(P))P='all'}
+// the rows of the period: [time, day, buy, sell, organisations, official rate]
+const rowsOf=()=>{const r=ser(S,C).map(x=>[dn(x[0]),...x]);return P==='all'?r:r.slice(-P)};
 const cover=d=>{const n=d.n.all_cash||{};return t('cover')(Object.keys(n).map(y=>`${n[y]} ${L==='en'?'in':'-'} ${y}`).join(', '))};
-function readHash(){const [c,s,p]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;if(D.series.includes(s))S=s;if(['all','y','q'].includes(p))P=p}
+function readHash(){const [c,s,p]=location.hash.slice(1).split('/');if(D.cur.includes(c))C=c;if(D.series.includes(s))S=s;P=['all','100','30'].includes(p)?p:'all';settle()}
 function writeHash(){history.replaceState(null,'',`${location.pathname}${location.search}#${C}/${S}/${P}`)}
 const parts=h=>h.split('<h2>').slice(1).map(x=>{const k=x.indexOf('</h2>');return [x.slice(0,k),x.slice(k+5)]});
 const sect=(h,b,paper)=>`<section class="sec${paper?' paper':''}"><div class="in two"><div class="sh"><h2>${h}</h2></div><div class="two-b">${b}</div></div></section>`;
@@ -151,10 +154,10 @@ function head(){
   $('text').innerHTML=sect(t('about'),t('intro')(D),true)+m.map(([h,x],k)=>sect(h,k===m.length-1?`<p id="cite2">${keep(t('cite')(bd,a,z))}</p><p class="acts"><button type="button" class="zb zb-2" id="bCopy2">${t('copyc')}</button></p>`:keep(x),k%2===1)).join('');
 }
 function draw(){
-  $('main').classList.remove('load');head();
+  $('main').classList.remove('load');$('segP').parentNode.hidden=periods().length<2;head();
   $('segC').innerHTML=D.cur.map(c=>`<button type="button" data-c="${c}" class="${c===C?'on':''}" aria-pressed="${c===C}" title="${t('cn')[c]}">${c}</button>`).join('');
-  $('segS').innerHTML=D.series.map(s=>`<button type="button" data-s="${s}" class="${s===S?'on':''}" aria-pressed="${s===S}">${t('sn')[s]}</button>`).join('');
-  $('segP').innerHTML=['all','y','q'].map(p=>`<button type="button" data-p="${p}" class="${p===P?'on':''}" aria-pressed="${p===P}">${t('pn')[p]}</button>`).join('');
+  $('segS').innerHTML=places(C).map(s=>`<button type="button" data-s="${s}" class="${s===S?'on':''}" aria-pressed="${s===S}">${t('sn')[s]}</button>`).join('');
+  $('segP').innerHTML=periods().map(p=>`<button type="button" data-p="${p}" class="${p===P?'on':''}" aria-pressed="${p===P}">${t('pn')[p]}</button>`).join('');
   const l=ser(S,C).at(-1);
   $('big').innerHTML=l?[['buy',l[1]],['sell',l[2]]].map(([k,v])=>`<p class="num"><b>${fmt(v)}<small>֏</small></b><span>${t(k)}</span></p>`).join(''):'';
   $('bigL').textContent=l?day(l[0]):'';
@@ -235,9 +238,9 @@ const flash=(b,x,o)=>{b.textContent=x;clearTimeout(b._t);b._t=setTimeout(()=>{b.
 const back=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true})};   // the buttons are drawn anew: the pressed one keeps the focus
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
   if(b.dataset.l){L=b.dataset.l;const q=new URLSearchParams(location.search);L==='en'?q.set('lang','en'):q.delete('lang');history.replaceState(null,'',`${location.pathname}${q.toString()?'?'+q:''}${location.hash}`);draw()}
-  else if(b.dataset.c){C=b.dataset.c;draw();back(`[data-c="${C}"]`)}
+  else if(b.dataset.c){C=b.dataset.c;settle();draw();back(`[data-c="${C}"]`)}
   else if(b.dataset.p){P=b.dataset.p;draw();back(`[data-p="${P}"]`)}
-  else if(b.dataset.s){S=b.dataset.s;draw();back(`[data-s="${S}"]`)}
+  else if(b.dataset.s){S=b.dataset.s;settle();draw();back(`[data-s="${S}"]`)}
   else if(b.id==='bCite'){const c=$('citeBox');cite(CITE);c.hidden=!c.hidden;b.setAttribute('aria-expanded',!c.hidden)}
   else if(b.id==='bCopy')copy($('citeT').textContent).then(()=>flash(b,t('done'),t('copy'))).catch(mark);
   else if(b.id==='bCopy2')copy($('cite2').textContent).then(()=>flash(b,t('done'),t('copyc'))).catch(()=>mark('cite2'));
