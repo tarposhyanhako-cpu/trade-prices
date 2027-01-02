@@ -43,7 +43,7 @@
       "The discussion rests on {{link:reports/armenia-product-complexity-2026/}} and {{link:tools/edge/}}. It moves from the map of possible exports to the policy that would help companies reach them."
     ],
     "tools": "reports/armenia-product-complexity-2026/",
-    "report": {"href": "reports/armenia-product-complexity-2026/", "label": "Armenia’s Product Complexity Report 2026", "art": "report",
+    "report": {"href": "reports/armenia-product-complexity-2026/", "label": "Armenia’s Product Complexity Report 2026", "art": "report", "page": true,
       "text": "How complex Armenia’s exports are, how that has changed since the 1990s, and which complex goods it could make next."}
   },
   {
@@ -73,7 +73,7 @@
     "tools": "productivity/"
   },
   {
-    "slug": "ageing-longevity-2027",
+    "slug": "ageing-longevity-2027", "art": "longevity",
     "title": "The Economics of Ageing and Longevity: Leveraging Demographic Change for Productivity and Economic Growth",
     "line": "How Armenia can stay competitive while its workforce shrinks and ages.",
     "type": "Policy roundtable by invitation",

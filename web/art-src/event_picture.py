@@ -23,7 +23,6 @@ ICON={
  'factory':'<path d="M12 16h.01M16 16h.01M8 16h.01M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/>',
  'building':'<path d="M10 12h4M10 8h4M14 21v-3a2 2 0 0 0-4 0v3M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
  'wheat':'<path d="M2 22 16 8M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0"/>',
- 'heart':'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7ZM3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
  'truck':'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'}
 def icon(n,x,y,s,w=1.5,col=ICE): return f'<g transform="translate({x-s/2:.1f} {y-s/2:.1f}) scale({s/24:.4f})" fill="none" stroke="{col}" stroke-width="{w*24/s:.3f}" stroke-linecap="round" stroke-linejoin="round">{ICON[n]}</g>'
 def line(pts,col,w,op=1,close=False,dash=''): return f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x,y in pts)}{"Z" if close else ""}" fill="none" stroke="{col}" stroke-width="{w}" stroke-opacity="{op}" stroke-linejoin="round"{dash and f" stroke-dasharray={chr(34)}{dash}{chr(34)}"}/>'
@@ -289,61 +288,112 @@ def leaves(W=W,H=H,seed=6):
             if g.random()>p*1.15: continue
             c=[V,IND,VL][g.choice(3,p=[.5,.3,.2])]; k=45 if (i+j)%2 else -45; o.append(poly(leaf(x-9*math.sin(math.radians(k)),y+9*math.cos(math.radians(k)),21,11,k),fill=c,opacity=f'{.3+.5*g.random():.2f}'))
     return ''.join(o)
+def inside(P,x,y):
+    c=False
+    for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]):
+        if (y0>y)!=(y1>y) and x<(x1-x0)*(y-y0)/(y1-y0)+x0: c=not c
+    return c
 def longevity():
-    """An old tree: the crown grows in three generations of leaves, the rings of its years stand behind it, and its roots spread as a
-    net under the ground."""
-    rng=np.random.default_rng(21); d=[];o=[]; cx,gy=448,404; C=(cx,300); DK='#1A0730'
+    """People in their best years, in two rows: each face is cut from planes of light, white hair in ice, clothes in the patterns of the
+    other pictures. Nobody in it exists. Behind them a line goes up."""
+    rng=np.random.default_rng(14); d=[];o=[]; cx=446; DK='#1A0730'; nn=[0]
     mix=lambda t:'#%02x%02x%02x'%tuple(int(np.interp(t,[0,.3,.55,.8,1],q)) for q in zip((0x2A,0x0C,0x52),(0x5A,0x1A,0xA8),V_,(0xC7,0x9B,0xF5),(0xF4,0xF6,0xFC)))
-    # the years: rings that are not quite round, as in wood
-    for k in range(15):
-        r=70+k*25; ph=k*.35; P=[pol(C[0],C[1]-26,r*(1+.018*math.sin(3*math.radians(a)+ph)+.012*math.sin(7*math.radians(a)-ph)),a) for a in range(-112,113,2)]; o.append(line(P,VL,1.7 if k%5 else 3,.72-k*.038))
-    # the roots, a net under the ground
-    Q=np.array([(cx+x,gy+6+y) for x,y in zip(rng.uniform(-330,330,90),rng.uniform(4,96,90)) if abs(x)<345-y*2.1]+[(x,gy) for x in range(cx-340,cx+341,40)]); E=set(); [E.update({tuple(sorted((f[i],f[(i+1)%3]))) for i in range(3)}) for f in Delaunay(Q).simplices]
-    for i,j in E:
-        if math.dist(Q[i],Q[j])<95: o.append(line([Q[i],Q[j]],VL,1.1,round(rng.uniform(.25,.7),2)))
-    for x,y in Q: o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rng.choice([2,2.6,4])}" fill="{rng.choice([VL,ICE])}"/>')
-    def limb(p0,p1,p2,w0,w1,col,n=24):      # a branch that gets thinner
-        T=np.linspace(0,1,n); B=[((1-t)**2*p0[0]+2*t*(1-t)*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*t*(1-t)*p1[1]+t*t*p2[1]) for t in T]; G=np.gradient(np.array(B),axis=0); G/=np.linalg.norm(G,axis=1)[:,None]; w=np.linspace(w0,w1,n)/2
-        return [(x-g[1]*q,y+g[0]*q) for (x,y),g,q in zip(B,G,w)]+[(x+g[1]*q,y-g[0]*q) for (x,y),g,q in list(zip(B,G,w))[::-1]]
-    for s,e,dep,w in ((-1,250,40,24),(1,262,46,24),(-1,150,74,20),(1,140,78,20),(-1,58,88,16),(1,48,90,16)): o.append(poly(limb((cx+s*12,gy-22),(cx+s*e*.35,gy+8),(cx+s*e,gy+dep),w,2,ICE),fill=mix(.9 if s<0 else .7)))
-    # leaves: one pattern each
-    nn=[0]
-    def put(x,y,L,w,a,kind,tone):
-        i=nn[0]; nn[0]+=1; P=leaf(x,y,L,w,a); t=math.radians(a); ax=lambda v,u:(x+v*math.sin(t)+u*math.cos(t),y-v*math.cos(t)+u*math.sin(t)); q=''
-        d.append(f'<clipPath id="l{i}">{poly(P)}</clipPath>')
-        if kind==0:      # two halves and folds along the veins
-            for s in (1,-1):
-                for k in range(9): v=-.25*L+k*L*.16; q+=poly([ax(v,0),ax(v+L*.16,0),ax(v+L*.16+w*.55,s*w*.62),ax(v+w*.55,s*w*.62)],fill=mix(np.clip(tone+(.13 if s>0 else -.16)+(.09 if k%2 else -.05),.03,1)))
-        elif kind==1:    # cut stone
-            R_=np.array([ax(v,u) for v,u in zip(rng.uniform(0,L,16),rng.uniform(-w/2,w/2,16))]+P[::2])
-            for f in Delaunay(R_).simplices: c=mix(np.clip(tone+rng.uniform(-.28,.3),.05,1)); q+=poly([tuple(R_[k]) for k in f],fill=c,stroke=c,stroke_width=.6)
-        elif kind==2:    # points
-            q=poly(P,fill=mix(.12))
-            for v in np.arange(6,L,10):
-                for u in np.arange(-w/2+4,w/2,10): X,Y=ax(v,u); q+=f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{1.4+2.9*v/L:.1f}" fill="{ICE if v>L*.55 else VL}"/>'
-        elif kind==3:    # lines around the edge, like the years again
-            q=poly(P,fill=mix(.2))+''.join(poly(leaf(*ax(L*(.06+.085*k),0),L*(.88-.17*k),w*(.86-.17*k),a),fill='none',stroke=VL if k%2 else ICE,stroke_width=2) for k in range(5))
-        else:            # a net
-            q=poly(P,fill=mix(.08)); R_=np.array([ax(v,u) for v,u in zip(rng.uniform(0,L,15),rng.uniform(-w/2,w/2,15))]+P[::3])
-            for f in Delaunay(R_).simplices: q+=poly([tuple(R_[k]) for k in f],fill='none',stroke=VL,stroke_width=1.1)
-            q+=''.join(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="2.6" fill="{ICE}"/>' for X,Y in R_[:12])
-        sh=''.join([poly([(X+4,Y+6) for X,Y in P],fill=DK,fill_opacity=.45)])
-        o.append(f'{sh}<g clip-path="url(#l{i})">{q}</g>'+line([ax(0,0),ax(L*.93,0)],ICE,1.6,.85)+poly(P,fill='none',stroke=ICE,stroke_width=1.8,stroke_linejoin='round'))
-    # where each generation begins (an ellipse), and how long its leaves are
-    G=((13,98,(238,166),(104,60),(0,2,1,4,3)),(10,88,(146,98),(96,56),(1,3,0,2,4)),(6,70,(62,38),(84,48),(0,1,3)))
-    tip=lambda a,rx,ry:(C[0]+rx*math.sin(math.radians(a)),C[1]-16-ry*math.cos(math.radians(a)))
-    top=(cx,gy-92)
-    for g,(n,A_,(rx,ry),_,_) in enumerate(G[:2]):
-        for a in np.linspace(-A_,A_,n): e=tip(a,rx,ry); o.append(poly(limb(top,(cx+(e[0]-cx)*.25,top[1]-30-.45*max(0,top[1]-e[1])),e,15-g*3,3,0),fill=mix(.75)))
-    for g,(n,A_,(rx,ry),(L,w),K) in enumerate(G):
-        for i,a in enumerate(np.linspace(-A_,A_,n)): x,y=tip(a,rx,ry); k=.9+.14*((i*7)%5)/4; put(x,y,L*k*(.84 if g==0 and abs(a)<30 else 1),w*k,a*.96,K[i%len(K)],(.45,.62,.85)[g]+.1*((i*3)%4-1.5)/1.5)
-    # the trunk, in facets of light and shade
-    T=[(cx-46,gy+3),(cx-25,gy-26),(cx-17,gy-70),(cx-21,gy-112),(cx,gy-98),(cx+21,gy-112),(cx+17,gy-70),(cx+25,gy-26),(cx+46,gy+3)]; M=[(cx-4,gy+3),(cx-6,gy-30),(cx+2,gy-66)]
-    for f,t in (((T[0],T[1],M[0]),.95),((T[1],M[1],M[0]),.8),((T[1],T[2],M[1]),1),((T[2],M[2],M[1]),.86),((T[2],T[3],M[2]),.95),((T[3],T[4],M[2]),.78),((T[4],T[5],M[2]),.6),((T[5],T[6],M[2]),.5),((T[6],M[1],M[2]),.62),((T[6],T[7],M[1]),.46),((T[7],M[0],M[1]),.58),((T[7],T[8],M[0]),.4)): o.append(poly(f,fill=mix(t),stroke=mix(t),stroke_width=.7))
-    o.append(line([(56,gy+3),(cx-44,gy+3)],ICE,2.5,.9)+line([(cx+44,gy+3),(826,gy+3)],ICE,2.5,.9))
-    for n,x,y,s in (('heart',250,gy-36,56),('cap',646,gy-36,58)): o.append(icon(n,x,y,s,2.4,'#EBDDFD'))
+    skin=lambda t:'#%02x%02x%02x'%tuple(int(np.interp(t,[0,.35,.7,1],q)) for q in zip((0x6A,0x35,0xB4),(0x9C,0x66,0xE0),(0xCF,0xAE,0xF7),(0xEF,0xE4,0xFD)))
+    hair=lambda t:'#%02x%02x%02x'%tuple(int(np.interp(t,[0,.4,.75,1],q)) for q in zip((0x8E,0x6C,0xCB),(0xC6,0xB2,0xEC),(0xEC,0xE6,0xFA),(0xFF,0xFF,0xFF)))
+    dark=lambda t:'#%02x%02x%02x'%tuple(int(np.interp(t,[0,.5,1],q)) for q in zip((0x25,0x0C,0x48),(0x4E,0x20,0x8C),(0x92,0x5A,0xD8)))
+    Lg=np.array([-.48,-.56,.67])
+    def zf(x,y):       # the surface of a face: x from -1 to 1, y from -1.35 to 1.33
+        g=lambda a,b,sx,sy,h: h*math.exp(-((x-a)/sx)**2-((y-b)/sy)**2)
+        return math.sqrt(max(0,1.02-(x/1.03)**2*.98-(y/1.62)**2))+g(0,.3,.17,.24,.42)+g(0,.0,.13,.3,.16)+sum(g(q*.58,.3,.25,.2,.13)+g(q*.43,-.08,.2,.13,-.14)+g(q*.45,-.36,.3,.1,.06) for q in(1,-1))+g(0,1.1,.28,.16,.13)
+    half=[(0,-1.35),(.5,-1.23),(.84,-.86),(1,-.3),(.98,.2),(.87,.68),(.58,1.08),(.24,1.3)]; mid=[(0,-.85),(0,-.32),(0,.02),(0,.36),(0,.52),(0,1.1),(0,1.33)]
+    inn=[(.44,-.8),(.74,-.5),(.2,-.36),(.5,-.44),(.8,-.24),(.2,-.06),(.7,-.06),(.45,.1),(.13,.06),(.23,.42),(.6,.3),(.84,.26),(.45,.62),(.68,.66),(.36,1.06),(.3,.9)]
+    F=np.array([p for p in half+inn if p[0]]+[(-x,y) for x,y in half+inn if x]+[half[0]]+mid); TF=Delaunay(F).simplices
+    def person(x,y,s,yaw,roll,style,cloth,tone,extra='',smile=(.4,.17),lid=.085):
+        i=nn[0]; nn[0]+=1; ya,ro=math.radians(yaw),math.radians(roll); E=lambda *k: any(q in extra.split() for q in k)
+        def at(u,v,z=None):
+            z=zf(u,v) if z is None else z; X=u*math.cos(ya)+(z-.35)*math.sin(ya); return x+s*(X*math.cos(ro)-v*math.sin(ro)),y+s*(X*math.sin(ro)+v*math.cos(ro))
+        def mass(P,n,ramp,bump=.9,c=(0,-.5),lo=0,hi=1):     # a faceted volume inside an outline
+            P=[tuple(map(float,q)) for q in P]; xs,ys=zip(*P); Q=list(P)
+            while len(Q)<len(P)+n:
+                u,v=rng.uniform(min(xs),max(xs)),rng.uniform(min(ys),max(ys))
+                if inside(P,u,v): Q.append((u,v))
+            Q=np.array(Q); rx,ry=max(abs(min(xs)-c[0]),abs(max(xs)-c[0]))*1.05,max(abs(min(ys)-c[1]),abs(max(ys)-c[1]))*1.05; z=np.array([bump*math.sqrt(max(0,1-((u-c[0])/rx)**2-((v-c[1])/ry)**2)) for u,v in Q])+rng.uniform(-.045,.045,len(Q)); q=''
+            for f in Delaunay(Q).simplices:
+                m=Q[f].mean(0)
+                if not inside(P,*m): continue
+                A=[np.array([*Q[k],z[k]]) for k in f]; n_=np.cross(A[1]-A[0],A[2]-A[0]); n_=n_/(np.linalg.norm(n_)+1e-9)*(1 if n_[2]>0 else -1); t=np.clip(lo+(hi-lo)*(.42+.62*(n_@Lg)),0,1); q+=poly([at(*Q[k],0.35) for k in f],fill=ramp(t),stroke=ramp(t),stroke_width=.7)
+            return q
+        puff=lambda r0,r1,cy_,k,amp=.07: [(r0*(1+amp*math.cos(a*.21))*math.sin(math.radians(a)),cy_-r1*(1+amp*math.sin(a*.27))*math.cos(math.radians(a))) for a in np.linspace(0,360,k+1)[:-1]]
+        ramp=dark if E('darkhair') else hair; q=''
+        # shoulders and clothes
+        bt=lambda u,v:(x+s*u,y+s*(v-.34)); B=[bt(u,v) for u,v in ((-.5,1.42),(-1.05,1.72),(-1.75,2.02),(-2.05,2.55),(-2.2,3.6),(-2.3,10),(2.3,10),(2.2,3.6),(2.05,2.55),(1.75,2.02),(1.05,1.72),(.5,1.42))]
+        d.append(f'<clipPath id="p{i}">{poly(B)}</clipPath>'); top,left=y+1.02*s,x-2.3*s; w=4.6*s; c=''
+        if cloth=='folds': c=''.join(poly([(x+(k-7)*s*.34,top),(x+(k-6)*s*.34,top),(x+(k-6)*s*.42,720),(x+(k-7)*s*.42,720)],fill=mix((.34,.44,.38,.5)[k%4]+(.1 if k<7 else -.08))) for k in range(15))
+        elif cloth=='stone':
+            Q=np.array([(left+u*w,top+v*(720-top)) for u,v in zip(rng.random(90),rng.random(90)**1.4)]+[(left,top),(left+w,top),(left,720),(left+w,720)])
+            for f in Delaunay(Q).simplices: t=np.clip(tone+rng.uniform(-.12,.12)+(.12 if Q[f].mean(0)[0]<x else -.08),.05,1); c+=poly([tuple(Q[k]) for k in f],fill=mix(t),stroke=mix(t),stroke_width=.7)
+        elif cloth=='dots': c=f'<rect x="{left}" y="{top}" width="{w}" height="500" fill="{mix(.26)}"/>'+''.join(f'<circle cx="{left+k*17+(j%2)*8.5:.1f}" cy="{top+j*13:.1f}" r="2.5" fill="{VL}" opacity=".8"/>' for j in range(32) for k in range(int(w/17)+1))
+        elif cloth=='net':
+            Q=np.array([(left+u*w,top+v*420) for u,v in zip(rng.random(96),rng.random(96))]); c=f'<rect x="{left}" y="{top}" width="{w}" height="500" fill="{mix(.1)}"/>'+''.join(poly([tuple(Q[k]) for k in f],fill='none',stroke=VL,stroke_width=1.2) for f in Delaunay(Q).simplices)+''.join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="2.8" fill="{ICE}"/>' for a,b in Q)
+        elif cloth=='waves': c=f'<rect x="{left}" y="{top}" width="{w}" height="500" fill="{mix(.2)}"/>'+''.join(line([(a,top+k*17+4*math.sin(a/22+k*.4)) for a in np.arange(left,left+w,6)],VL,2.4,.75) for k in range(25))
+        elif cloth=='bricks': c=f'<rect x="{left}" y="{top}" width="{w}" height="500" fill="{mix(.08)}"/>'+''.join(f'<rect x="{left+k*25+(j%2)*12:.1f}" y="{top+j*13:.1f}" width="22.5" height="10.5" fill="{mix(rng.choice([.38,.5,.62,.75]))}"/>' for j in range(32) for k in range(-1,int(w/25)+1))
+        q+=poly(B,fill=DK,stroke=DK,stroke_width=13,stroke_opacity=.55,stroke_linejoin='round')+f'<g clip-path="url(#p{i})">{c}</g>'+poly(B,fill='none',stroke=ICE,stroke_width=1.8,stroke_linejoin='round',stroke_opacity=.9)
+        # hair behind the head
+        H={'curl':puff(1.38,1.32,-.52,26),'bob':[(-.3,-1.72),(.35,-1.72),(.92,-1.45),(1.24,-.85),(1.3,-.1),(1.36,.55),(1.16,.98),(.7,.9),(-.7,.9),(-1.16,.98),(-1.36,.55),(-1.3,-.1),(-1.24,-.85),(-.92,-1.45)],
+           'bun':puff(1.16,1.2,-.42,20,amp=.03),'short':[(-1.06,.02),(-1.14,-.5),(-1.02,-1.1),(-.6,-1.52),(0,-1.64),(.6,-1.54),(1.02,-1.1),(1.14,-.5),(1.06,.02)],'side':[(-1.03,.1),(-1.2,-.1),(-1.2,-.55),(-1.0,-.95),(1.0,-.95),(1.2,-.55),(1.2,-.1),(1.03,.1)]}[style]
+        if style=='bun': q+=mass(puff(.5,.44,-1.72,12,amp=.03),8,ramp,c=(0,-1.72))
+        q+=poly([at(u*1.05,v*1.03,.35) for u,v in H],fill=DK,fill_opacity=.45)+mass(H,34,ramp,c=(0,-.5),lo=-.05,hi=.95)
+        # neck, collar
+        q+=poly([at(-.52,.7,.2),at(.52,.7,.2),bt(.62,1.78),bt(0,2.2),bt(-.62,1.78)],fill=skin(.16))+poly([at(-.52,.7,.2),at(-.1,1.2,.2),bt(-.05,2.16),bt(-.62,1.78)],fill=skin(.34))
+        if E('collar'): q+=poly([bt(-.56,1.4),bt(0,2.25),bt(-.5,2.55),bt(-1.0,1.72)],fill=ICE,stroke=DK,stroke_width=1)+poly([bt(.56,1.4),bt(0,2.25),bt(.5,2.55),bt(1.0,1.72)],fill='#D5C3F6',stroke=DK,stroke_width=1)
+        if E('tie'): q+=poly([bt(-.16,2.12),bt(.16,2.12),bt(.1,2.4),bt(.24,3.7),bt(0,4),bt(-.24,3.7),bt(-.1,2.4)],fill=V,stroke=ICE,stroke_width=1.2)
+        if E('beads'): q+=''.join(f'<circle cx="{bt(.78*math.sin(t),1.62+.86*math.cos(t))[0]:.1f}" cy="{bt(0,1.62+.86*math.cos(t))[1]:.1f}" r="{s*.105:.1f}" fill="{ICE if k%2 else VL}" stroke="{DK}" stroke-width="1"/>' for k,t in enumerate(np.linspace(-1.35,1.35,11)))
+        if E('scarf'): q+=poly([bt(-.72,1.35),bt(.72,1.35),bt(.95,1.85),bt(.1,2.35),bt(-.95,1.85)],fill=VL,stroke=ICE,stroke_width=1.4)+line([bt(-.86,1.62),bt(-.2,1.98),bt(.6,1.72)],ICE,1.4,.8)+poly([bt(.72,1.35),bt(.95,1.85),bt(.1,2.35),bt(0,1.9)],fill='#A566EE')
+        # ears
+        if style in('short','side'): q+=''.join(poly([at(g*.96,-.22,.1),at(g*1.1,-.27,.12),at(g*1.15,-.12,.12),at(g*1.12,.12,.12),at(g*1.02,.32,.12)],fill=skin(.55 if g<0 else .22)) for g in(-1,1))
+        elif E('ring'): q+=''.join(f'<circle cx="{at(g*.97,.42,.16)[0]:.1f}" cy="{at(g*.97,.42,.16)[1]:.1f}" r="{s*.085:.1f}" fill="#fff"/>' for g in(-1,1))
+        # the face
+        for f in TF:
+            A=[np.array([*F[k],zf(*F[k])]) for k in f]; n_=np.cross(A[1]-A[0],A[2]-A[0]); n_=n_/(np.linalg.norm(n_)+1e-9)*(1 if n_[2]>0 else -1); n_=np.array([n_[0]*math.cos(ya)+n_[2]*math.sin(ya),n_[1],n_[2]*math.cos(ya)-n_[0]*math.sin(ya)]); t=np.clip(.14+.84*max(0,n_@Lg)+(tone-.5)*.15,0,1); q+=poly([at(*F[k]) for k in f],fill=skin(t),stroke=skin(t),stroke_width=.8)
+        arc=lambda u0,v0,u1,v1,b,n=9: [at(u0+(u1-u0)*t,v0+(v1-v0)*t+b*4*t*(1-t)) for t in np.linspace(0,1,n)]
+        ln=lambda P,c_,w_: line(P,c_,round(w_*s/46,2)).replace('stroke-linejoin','stroke-linecap="round" stroke-linejoin')
+        for g in(-1,1):
+            q+=ln(arc(g*.22,-.37,g*.7,-.33,-.085),hair(.9) if not E('darkhair') else dark(.12),3.3)                      # brow
+            U,Lw=arc(g*.27,-.035,g*.63,-.03,-lid,11),arc(g*.27,-.035,g*.63,-.03,.045,11); ex,ey=at(g*.445,-.055); d.append(f'<clipPath id="y{i}{g+1}">{poly(U+Lw[::-1])}</clipPath>')
+            q+=poly(U+Lw[::-1],fill='#EDE2FC')+f'<g clip-path="url(#y{i}{g+1})"><circle cx="{ex:.1f}" cy="{ey:.1f}" r="{s*.098:.1f}" fill="#3A1470"/><circle cx="{ex-s*.03:.1f}" cy="{ey-s*.035:.1f}" r="{s*.026:.1f}" fill="#fff"/></g>'
+            q+=ln(U,'#3A1470',2)+ln(arc(g*.3,.075,g*.6,.075,.03),'#8C59D2',1.2)          # lid, and the fold of a smile below it
+            q+=ln([at(g*.74,-.06),at(g*.86,-.11)],'#8C59D2',1)+ln([at(g*.74,.0),at(g*.86,.02)],'#8C59D2',1)
+            q+=ln(arc(g*.27,.47,g*(smile[0]+.13),.7,-.02),'#8C59D2',1.3)
+        if E('lines'): q+=ln(arc(-.4,-.72,.4,-.72,-.05),'#8C59D2',1.3)+ln(arc(-.33,-.6,.33,-.6,-.04),'#8C59D2',1.3)
+        q+=ln([at(-.13,.47),at(0,.51),at(.13,.47)],'#6A35B4',1.8)
+        m,op=smile; U,Lw=arc(-m,.69,m,.69,.06+op*.12,13),arc(-m,.69,m,.69,.075+op,13)      # how wide, and how far open
+        if E('closed'): q+=ln(arc(-m,.68,m,.68,op),'#4A1A86',2.1)+ln(arc(-.14,.93+op*.3,.14,.93+op*.3,.02),'#8C59D2',1.2)
+        else: q+=poly(U+Lw[::-1],fill='#F7F2FE',stroke='#5B2A9C',stroke_width=round(1.5*s/46,2),stroke_linejoin='round')+ln(arc(-.16,.83+op,.16,.83+op,.02),'#8C59D2',1.2)
+        if E('moustache'): q+=mass([(0,.5),(.3,.54),(.56,.8),(.3,.76),(0,.7),(-.3,.76),(-.56,.8),(-.3,.54)],3,ramp,c=(0,.6),lo=.2)
+        if E('beard'): q+=mass([(-.97,.1),(-.8,.5),(-.5,.62),(-.44,.95),(0,1.05),(.44,.95),(.5,.62),(.8,.5),(.97,.1),(.93,.75),(.62,1.22),(.0,1.52),(-.62,1.22),(-.93,.75)],16,ramp,c=(0,.6))+mass([(0,.5),(.3,.54),(.56,.78),(.3,.75),(0,.68),(-.3,.75),(-.56,.78),(-.3,.54)],3,ramp,c=(0,.6),lo=.2)
+        # hair in front
+        T={'curl':[(-1.1,-.25),(-1.25,-.8),(-.9,-1.5),(-.3,-1.78),(.35,-1.78),(.95,-1.48),(1.25,-.8),(1.1,-.25),(.92,-.62),(.62,-.92),(.25,-.86),(-.08,-1.0),(-.45,-.86),(-.8,-.72)],
+           'bob':[(-1.14,.5),(-1.2,-.5),(-.86,-1.4),(-.2,-1.7),(.4,-1.68),(.95,-1.35),(1.2,-.5),(1.14,.5),(.96,-.1),(.86,-.66),(.4,-1.0),(-.1,-1.12),(-.5,-.9),(-.84,-.55),(-.95,0)],
+           'bun':[(-1.04,-.2),(-1.1,-.75),(-.75,-1.38),(0,-1.62),(.75,-1.38),(1.1,-.75),(1.04,-.2),(.86,-.72),(.4,-1.06),(0,-.98),(-.4,-1.06),(-.86,-.72)],
+           'short':[(-1.02,-.1),(-1.1,-.7),(-.82,-1.35),(-.2,-1.64),(.45,-1.6),(.92,-1.25),(1.1,-.7),(1.02,-.1),(.9,-.72),(.6,-1.02),(.1,-.94),(-.35,-1.1),(-.78,-.9),(-.92,-.55)],'side':None}[style]
+        if T: q+=mass(T,16,lambda t: ramp(max(t,.5 if ramp is hair else .3)),c=(0,-.6),lo=.1)
+        else: q+=''.join(mass([(g*.92,-.95),(g*1.16,-.6),(g*1.16,-.15),(g*1.0,.08),(g*.93,-.3)],4,ramp,c=(0,-.5),lo=.1) for g in(-1,1))
+        if E('glasses','round'):
+            rr=.27 if E('round') else .29; col='#fff' if E('light') else DK
+            for g in(-1,1):
+                P=[at(g*.45+rr*math.copysign(abs(math.cos(t))**(1 if E('round') else .6),math.cos(t)),-.04+rr*(.96 if E('round') else .8)*math.copysign(abs(math.sin(t))**(1 if E('round') else .6),math.sin(t)),zf(.45,-.04)+.16) for t in np.linspace(0,2*math.pi,28)[:-1]]; q+=poly(P,fill='#fff',fill_opacity=.16,stroke=col,stroke_width=round(3*s/46,2))+ln([at(g*.73,-.1),at(g*1.02,-.16,.1)],col,2.6)
+            q+=ln([at(-.18,-.09),at(0,-.14),at(.18,-.09)],col,2.6)
+        o.append(q)
+    # the line that goes up, and what a longer life is made of
+    for k in range(17): o.append(line([(cx+(r_:=150+k*19)*math.sin(t)*1.12,300-r_*math.cos(t)) for t in np.linspace(-1.75,1.75,70)],VL,1.5,round(.55-k*.026,2),dash='5 9'))
+    X=np.linspace(40,800,60); up=lambda a:112-84*((a-40)/760)**.72+5*math.sin((a-40)/760*math.pi*3)
+    o.append(line([(a,up(a)) for a in X],DK,13,.5)+line([(a,up(a)) for a in X],'#fff',5))
+    for a in (40,800): o.append(f'<circle cx="{a}" cy="{up(a):.1f}" r="{12 if a>700 else 8}" fill="#fff" stroke="{DK}" stroke-width="2.5"/>')
+    # the back row, then the front row
+    person(190,178,44,7,-3,'short','stone',.42,'collar glasses lines',(.36,.13)); person(334,162,42,6,3,'bob','waves',.6,'ring',(.4,.2)); person(486,160,43,-4,-2,'side','folds',.45,'collar tie beard round',(.3,.1),.075); person(630,166,42,-10,3,'curl','stone',.3,'darkhair ring beads',(.43,.22))
+    person(112,322,47,13,2,'curl','dots',.6,'round beads ring',(.4,.19),.075); person(260,332,49,5,-3,'bob','stone',.66,'glasses scarf light',(.34,.1)); person(410,326,49,0,2,'side','stone',.24,'collar moustache lines',(.34,.13)); person(562,334,48,-6,-2,'bun','folds',.6,'beads ring',(.44,.23),.07); person(712,322,47,-13,-2,'short','stone',.48,'collar glasses closed',(.38,.13))
     text=('<p class="k"><b>Productica</b> Policy Roundtable</p><h1>The <b>ECONOMICS</b> of<br><b>AGEING <br class=w>AND LONGEVITY</b></h1><p class="s">Leveraging <b>Demographic Change</b> for<br>Productivity and <b>Economic Growth</b></p><p class="d">4 October 2027, Yerevan, by invitation</p>')
-    return dict(defs=''.join(d),art=''.join(o),text=text,mid=(cx,262),corners=leaves,k=.8,bg=('#6C22B4','#411379','#210A42','#130A1C'),css='h1{font-size:72px}.card h1{font-size:58px}.card .s{font-size:30px}')
+    return dict(defs=''.join(d),art=''.join(o),text=text,mid=(418,250),corners=leaves,k=.72,bg=('#6C22B4','#411379','#210A42','#130A1C'),css='h1{font-size:72px}.t{left:862px}.card .t{left:632px}.card h1{font-size:56px}.card .s{font-size:29px}')
 
 ART={'longevity':longevity,'labour':labour,'complexity':complexity,'competitiveness':competitiveness}
 CSS="""*{margin:0;box-sizing:border-box}body{overflow:hidden;position:relative;font-family:I;color:#fff;background:#110A22}svg{position:absolute;inset:0}b{font-weight:760}
