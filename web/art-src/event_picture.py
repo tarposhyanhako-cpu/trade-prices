@@ -187,8 +187,8 @@ def complexity():
     for i,(x,y) in enumerate(way): o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{11 if i==len(way)-1 else 8}" fill="#fff" stroke="#0B0A33" stroke-width="2.5"/>')
     for n,x,y,s in (('gem',158,118,54),('grape',214,52,0),('shirt',160,404,54),('cpu',0,0,0)):
         if s: o.append(icon(n,x,y,s,2,'#DCCBFA'))
-    text=('<p class="k"><b>Productica</b> Conference</p><h1>Using <b>ECONOMIC <br class=w>COMPLEXITY</b><br>for <b>POLICYMAKING</b></h1><p class="s">The Case of <b>Armenia</b></p><p class="d">3 May 2027, Yerevan and online</p>')
-    return dict(defs=''.join(d),art=''.join(o),text=text,mid=(cx,cy),corners=hexagons,bg=('#2E2BA0','#1B1968','#120F40','#0D0B26'),css='h1{font-size:70px}.card h1{font-size:57px}')
+    text=('<p class="k"><b>Productica</b> Conference</p><h1>ARMENIA’S <br><b>PRODUCT <br class=w>COMPLEXITY</b></h1><p class="s">Which Products Armenia Could <br class=w><b>Make and Sell Next</b></p><p class="d">3 May 2027, Yerevan and online</p>')
+    return dict(defs=''.join(d),art=''.join(o),text=text,mid=(cx,cy),corners=hexagons,bg=('#2E2BA0','#1B1968','#120F40','#0D0B26'),css='')
 
 def diamonds(W=W,H=H,seed=6,r=12,gap=4):
     """Small diamonds, loose in the corners."""
