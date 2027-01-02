@@ -493,9 +493,10 @@ def event_kind(e):
 
 
 def event_rows(root, evs):
+    """Plain rows, as on the IMF's page of seminars: date, title, type and place (Jigyar, 2 Jan 2027: no pictures)."""
     return '<div class="evs">' + "".join(
-        f'<a class="do ev" href="{root}events/{e["slug"]}/">{art_tile(root, e["art"])}<div><p class="ev-d"><time datetime="{e["date"]}">{fmt_date(e["date"])}</time>'
-        f'<span>{E(event_kind(e))}</span></p><h3 class="do-h">{E(e["title"])}</h3><p class="do-d">{E(e["line"])}</p></div></a>' for e in evs) + "</div>"
+        f'<a class="ev" href="{root}events/{e["slug"]}/"><time datetime="{e["date"]}">{fmt_date(e["date"])}</time>'
+        f'<h3>{E(e["title"])}</h3><p>{E(event_kind(e))}</p></a>' for e in evs) + "</div>"
 
 
 def events_list(root):
@@ -512,7 +513,7 @@ def events_list(root):
 
 
 def event_page(root, slug):
-    """In the order think tanks use: title and picture, date and place, speakers, agenda, description, partners."""
+    """In the order think tanks use: title, date and place, speakers, agenda, description, partners."""
     e = next((e for e in EVENTS if e["slug"] == slug), None)
     if not e:
         fail(f"web/events.json has no event {slug}.")
@@ -531,7 +532,7 @@ def event_page(root, slug):
     sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
     ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote("Register: " + e["title"])}">Register your interest</a></p>' if coming(e) else "")
     return (
-        f'<section class="ph ph-ev">\n  {art_band(root, e["art"])}\n  <div class="in">'
+        f'<section class="ph ph-plain ph-ev">\n  <div class="in">'
         f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
         f'<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
         + sec(True, "when", "Date and place", f'<p class="big"><time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time></p><dl class="facts"><dt>Time</dt><dd>{E(when)}</dd>'
@@ -548,7 +549,7 @@ def event_ld(e):
     at = lambda t: f"{e['date']}T{t}:00+04:00" if t else e["date"]
     here, web = {"@type": "Place", "name": e["city"], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressCountry": "AM"}}, {"@type": "VirtualLocation", "url": url}
     d = {"@type": "Event", "@id": url + "#event", "name": e["title"], "description": e["line"], "url": url, "startDate": at(e["start"]),
-         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/{e['share']}.jpg", "inLanguage": "en",
+         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/events.jpg", "inLanguage": "en",
          "eventAttendanceMode": "https://schema.org/" + ("MixedEventAttendanceMode" if e["city"] and e["online"] else "OnlineEventAttendanceMode" if e["online"] else "OfflineEventAttendanceMode"),
          "location": [here] * bool(e["city"]) + [web] * e["online"], "organizer": {"@id": SITE_URL + "#org"}}
     if e["end"]:
@@ -904,7 +905,7 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
          "productivity/": "productivity", "rates/": "dram"}
 
 SHARE.update({f"reports/{r['slug']}/": r["share"] for r in REPORTS})
-SHARE.update({f"events/{e['slug']}/": e["share"] for e in EVENTS})
+SHARE.update({f"events/{e['slug']}/": "events" for e in EVENTS})
 
 
 def share_tags(url):

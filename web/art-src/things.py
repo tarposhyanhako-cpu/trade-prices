@@ -346,21 +346,8 @@ def t_edge():
 def t_hills():
     # nothing but the hills: the handshake of the page Support Our Work is drawn over them (handshake.py)
     mats()
-def rod(a,b,r,m,seed=1):
-    d=Vector(b)-Vector(a); lathe([(r,0),(r,d.length)],6,Matrix.Translation(a)@d.to_track_quat('Z','Y').to_matrix().to_4x4(),m,seed=seed)
-def t_network():
-    # products joined to the products that need the same skills; the bright ones are the next within reach
-    P=[((-2.9,.3,1.5),.62,0),((-1.55,-.5,3.05),.74,0),((-1.2,.5,.95),.50,0),((.1,-.2,2.0),.92,0),((.35,.4,4.3),.60,0),((1.75,-.5,3.35),.72,1),((1.95,.3,1.05),.66,0),((3.25,.2,2.35),.60,1),((2.75,.5,4.75),.46,1),((-2.5,.6,4.45),.42,0)]
-    for i,j in ((0,1),(0,2),(1,3),(2,3),(1,4),(3,4),(3,5),(3,6),(5,6),(5,7),(6,7),(5,8),(4,8),(1,9),(4,9)): rod(P[i][0],P[j][0],.07,ML if P[i][2] and P[j][2] else MV,seed=90+i+j)
-    for k,(c,R,on) in enumerate(P): lathe([(0,-R),(R*.72,-R*.69),(R,-.05*R),(R*.74,R*.66),(0,R)],7,T(*c)@rz(23*k)@rx(11*k),ML if on else MV,seed=100+k,jit=.05)
-def t_steps():
-    # measures taken one after another, and where they lead
-    M=rz(-20); n=5
-    for i in range(n):
-        h=.55*(i+1); boxf(1.26,2.3,h,M@T(-2.52+1.26*i,0,h/2),ML if i==n-1 else (MV if i%2 else MX),seed=300+12*i,s=.62)
-    mark(M@T(2.52,0,2.75+1.12)@rx(90),ML,ML,k=.042,depth=.5,s=.5)
 THINGS={k[2:]:v for k,v in list(globals().items()) if k.startswith('t_')}
-FRAME={'network':(0,2.6),'steps':(0,2.45),'hills':(0,3.0),'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
+FRAME={'hills':(0,3.0),'hour':(0,2.74),'about':(0,2.7),'lost':(1.0,2.45),'report':(.2,1.8),'data':(0,2.5),'events':(0,1.0),'careers':(0,2.6),'tools':(0,float(os.environ.get('FZ','3.15'))),'podcast':(0,2.85),'blog':(.6,2.3),'price':(0,2.45),'edge':(0,3.05),'dram':(0,1.95),'industry':(.35,1.75)}
 if __name__=='__main__':
     name,mode,w,h,spp=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:6]); s=reset(w,h,spp); mats()
     if name=='hills': os.environ.setdefault('RIDGE','.010')      # low hills, behind a light drawing

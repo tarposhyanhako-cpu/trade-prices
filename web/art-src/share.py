@@ -15,9 +15,6 @@ PAGES = {
     "export-edge": ("Armenia’s Export Edge", "edge", 880), "productivity": ("Productivity Monitor", "output", 852),
     "dram": ("Dram Strength Monitor", "dram", 880),
     "complexity-report": ("Armenia’s Economic Complexity Report 2026", "report", 890),
-    "event-productivity": ("Labour Productivity in Armenia: Recent Trends and Shifting Drivers of Growth", "hour", 930),
-    "event-complexity": ("Using Economic Complexity for Policymaking: the Case of Armenia", "network", 950),
-    "event-competitiveness": ("Policy Actions for Strengthening Armenia’s Competitiveness", "steps", 950),
 }
 MARK = ('<svg viewBox="0 0 60 60" width="76" height="76"><path d="M50.57,18.64 A24,24 0 1 1 28.95,7.02" fill="none" stroke="#fff" stroke-width="5.5"/>'
         '<path d="M30.74,29.58 L32.41,2.28 A27.35,27.35 0 0 1 52.14,12.56 Z" fill="#C79BF5"/></svg>')
@@ -39,7 +36,7 @@ with sync_playwright() as p:
         # in every band the thing stands 17% of the width right of the middle: .67 x 2160 = 1447
         open(tmp, "w", encoding="utf-8").write(
             f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><img src="file://{A}art/{art}-band-2880.webp" style="left:{mid - 1447 * k:.0f}px;width:{2160 * k:.0f}px;height:{630 * k:.0f}px;top:{315 * (1 - k):.0f}px"><div class="f"></div>'
-            f'<div class="l">{MARK}Productica</div><h1{" style=font-size:56px;line-height:1.1" if len(title) > 50 else ""}>{title}</h1>')
+            f'<div class="l">{MARK}Productica</div><h1>{title}</h1>')
         g.goto("file://" + os.path.abspath(tmp)); g.evaluate("document.fonts.ready"); g.wait_for_timeout(150)
         im = Image.open(io.BytesIO(g.screenshot())).convert("RGB")
         out = f"{A}share/{name}.jpg"

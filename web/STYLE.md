@@ -55,8 +55,8 @@ stacks. Nothing else may set columns of its own.
 | `.row.row-s` | A report: its whole first page in one column, its words in two |
 | `.mv.mv-h` | Opens a list (Data, Reports): the title left, the line drawing of the page in the last column, the items below. Items come and go, this part stays |
 | `{{report:SLUG}}` + `.win` | The page of a report: Download, Cite, Share, main findings. Its words are in `web/reports.json`; Cite and Share open a window |
-| `{{events_list}}` + `.ev` | The Events page: upcoming events in date order, past ones below, each with picture, date, type, title and one line. All words are in `web/events.json`; an event moves to "Past events" by itself |
-| `{{event:SLUG}}` + `.ev-r` | The page of an event: title and picture, date and place, speakers, agenda, description, partners. A name that is not known yet says "To be announced" |
+| `{{events_list}}` + `.ev` | The Events page: upcoming events in date order, past ones below, as plain rows in turn ice and white: date, title, type and place. No pictures. All words are in `web/events.json`; an event moves to "Past events" by itself |
+| `{{event:SLUG}}` + `.ev-r` | The page of an event, without a picture: title, date and place, speakers, agenda, description, partners. A name that is not known yet says "To be announced" |
 | `.wl` | A list. The bullet is the wedge of the logo |
 | `.zb` / `.zb.zb-2` | First button (violet) / second button (outline). At most one violet button in a group |
 | `.close` | The one violet block, at the end of Home |

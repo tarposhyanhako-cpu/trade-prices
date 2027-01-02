@@ -314,20 +314,20 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 @media (max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.cols2{grid-template-columns:minmax(0,1fr)}}
 
-/* events: the list (picture left, words right), and the rows of speakers and agenda on the page of an event */
-.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3));gap:var(--g);align-items:center;padding:clamp(32px,3.4vw,48px) 0;border-top:1px solid var(--rule)}
-.ev:last-child{padding-bottom:0}#past .ev:first-child{padding-top:0;border-top:0}
-.ev .pic{margin:0}.ev p{margin:0}.ev>div{max-width:740px}
-.ev-d{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:20px;line-height:1.4}.ev-d time{font-weight:650}
-.ev .do-h{margin-top:12px}.ev .do-d{margin-top:12px;font-size:var(--lead);line-height:1.5}
-.ph-ev h1{font-size:clamp(34px,1.5rem + 1.7vw,50px);line-height:1.1}   /* the titles of events are long */
+/* events: plain rows in turn white and ice (date, title, type and place), and the rows of speakers and agenda on the page of an event */
+.ev{display:block;padding:24px;color:var(--ink);text-decoration:none}.ev:hover{color:var(--ink)}
+.ev:nth-child(odd){background:var(--bg)}#past .ev:nth-child(odd){background:var(--paper)}
+.ev time{display:block;font-weight:650}.ev p{margin:6px 0 0}
+.ev h3{margin-top:8px;font-size:clamp(24px,2vw,28px);font-weight:600;text-decoration:underline;text-decoration-color:var(--violet-l);text-decoration-thickness:2px;text-underline-offset:.16em;transition:text-decoration-color var(--t2) var(--ease)}
+.ev:is(:hover,:focus-visible) h3{text-decoration-color:var(--violet)}
+@media (max-width:620px){.ev{padding:20px 16px}}
+.ph-ev h1{max-width:900px;font-size:clamp(34px,1.5rem + 1.7vw,50px);line-height:1.1}   /* the titles of events are long, and there is no picture beside them */
 .ev-r{list-style:none;margin:0;padding:0}
 .ev-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px var(--g);padding:18px 0;border-top:1px solid var(--rule)}
 .ev-r li:first-child{padding-top:0;border-top:0}.ev-r li:last-child{padding-bottom:0}
 .ev-l{font-weight:650}
 .ev-r h3{font-size:24px;line-height:1.25}.ev-r h3+p{margin-top:6px}
 #when .big{margin-bottom:0}
-@media (max-width:860px){.ev{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media (max-width:620px){.ev-r li{grid-template-columns:minmax(0,1fr)}}
 
 /* long text, tables, legal pages */

@@ -7,7 +7,7 @@ and nothing was made by an image generator.
 | Script | Makes |
 | --- | --- |
 | `facets.py` | The shared kit: facets, light, camera, and the colour ramp from graphite over violet to ice |
-| `things.py NAME band 2880 840 40` / `NAME tile 1200 900 40` | One object on its hills, wide or 4:3. Names: about, report, hour, data, events, tools, price, edge, dram, industry, podcast, blog, careers, hills, lost, network, steps |
+| `things.py NAME band 2880 840 40` / `NAME tile 1200 900 40` | One object on its hills, wide or 4:3. Names: about, report, hour, data, events, tools, price, edge, dram, industry, podcast, blog, careers, hills, lost |
 | `handshake.py band 2880 840` / `handshake.py tile 1200 900` | The handshake on Support Our Work: Jigyar's own picture, `support-handshake.png`, cut out and set on the hills of `things.py hills` (render those first). It is not redrawn |
 | `elevation.py`, then `ararat.py 3200 1200 48 hero` | Mount Ararat on the home page, from measured heights (SRTM, courtesy of the U.S. Geological Survey, from the Terrain Tiles collection). Heights are drawn 1.42 times taller than they are |
 | `close.py` | The hills in the violet block at the end of the home page |

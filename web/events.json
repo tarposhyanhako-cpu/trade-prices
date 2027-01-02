@@ -7,7 +7,6 @@
     "date": "2027-04-05",
     "start": "", "end": "", "time": "60 minutes, the start time will be announced",
     "city": "", "online": true, "place": "Online",
-    "art": "hour", "share": "event-productivity",
     "speakers": [["Presentation", "Productica"], ["Moderator", ""], ["Economist", ""], ["Company leader", ""]],
     "agenda": [
       ["5 min", "Welcome", "Moderator"],
@@ -29,7 +28,6 @@
     "date": "2027-05-03",
     "start": "09:30", "end": "13:00", "time": "",
     "city": "Yerevan", "online": true, "place": "Yerevan and online, the venue will be announced",
-    "art": "network", "share": "event-complexity",
     "speakers": [["Opening and findings", "Productica"], ["Keynote speaker", ""], ["Chair of the panel", ""], ["Government", ""], ["Company leader", ""], ["Economist", ""]],
     "agenda": [
       ["9:30-10:00", "Welcome coffee", ""],
@@ -54,7 +52,6 @@
     "date": "2027-09-06",
     "start": "09:30", "end": "13:30", "time": "",
     "city": "Yerevan", "online": true, "place": "Yerevan and online, the venue will be announced",
-    "art": "steps", "share": "event-competitiveness",
     "speakers": [["Launch of the report", "Productica"], ["Opening speech", ""], ["Chair of the panel", ""], ["Senior official", ""], ["Economist", ""], ["Business association", ""], ["Session on capital", ""]],
     "agenda": [
       ["9:30-10:00", "Check-in and coffee", ""],
