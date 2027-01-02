@@ -50,7 +50,7 @@ The approver is Jigyar: agents report and suggest; they never publish, merge or 
 - Looks like a serious institute's site (Bruegel, CEPR, ERIA), not a template. Before designing a part of the site, check how about 10 top think tanks do it.
 - Pictures: abstract generated art (deep blue, faceted, data lines, origami), stored on the site (no hotlinks), credited where needed.
 - The header sits on the hero picture with no colour band and stays fixed. The home hero's right side is an image.
-- Menu: Tools, Reports, Data, Events, Podcasts, Blog, About (from `web/config.json` `nav`).
+- Menu: Tools, Data, Reports, Events, Podcasts, Blog, About (from `web/config.json` `nav`).
 
 ## 6. Privacy and security
 - Pages make no requests to other sites (fonts, images, scripts all served from productica.org).
