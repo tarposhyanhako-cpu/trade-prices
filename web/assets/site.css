@@ -79,12 +79,12 @@ button,select,input{font:inherit;color:inherit}
 #nav{margin-left:auto}
 #nav>ul{display:flex;align-items:center;gap:clamp(16px,1.9vw,28px);list-style:none;margin:0;padding:0}
 #nav>ul>li>a,.dd-btn{position:relative;display:inline-flex;align-items:center;min-height:44px;color:#fff;font:500 17px/1 var(--sans);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
-#nav>ul>li:not(.nav-sup)>a::before,.dd-btn::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--violet-l);transform:scaleX(0);transform-origin:left;transition:transform var(--t2) var(--ease)}
-#nav>ul>li>a:hover::before,.dd-btn:hover::before,#nav>ul>li>a[aria-current]::before,.dd-btn.cur::before,.dd.open .dd-btn::before{transform:scaleX(1)}
-.dd-link{display:none!important}
-.dd-btn::after{content:"";width:8px;height:8px;margin:-4px 2px 0 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--t2) var(--ease),margin var(--t2) var(--ease)}
+#nav>ul>li:not(.nav-sup)>a::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--violet-l);transform:scaleX(0);transform-origin:left;transition:transform var(--t2) var(--ease)}
+#nav>ul>li>a:hover::before,#nav>ul>li>a[aria-current]::before,.dd.open .dd-link::before{transform:scaleX(1)}
+.dd-btn::after{content:"";width:8px;height:8px;margin:-4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--t2) var(--ease),margin var(--t2) var(--ease)}
 .dd.open .dd-btn::after{transform:rotate(225deg);margin-top:4px}
-html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{display:none}
+.dd{display:flex;align-items:center}.dd-btn{justify-content:center;width:32px;margin-right:-8px}   /* Tools is a link; the chevron beside it opens the panel */
+html:not(.js) .dd-btn{display:none}
 #nav .nav-sup a{padding:0 18px;border:1.5px solid #fff;border-radius:var(--r);font-weight:600;transition:background-color var(--t2) var(--ease),color var(--t2) var(--ease)}
 #nav .nav-sup a:hover,#nav .nav-sup a[aria-current=page]{background:#fff;color:var(--ink)}
 .menu-btn{display:none;min-height:44px;margin-left:auto;padding:0 18px;border:1.5px solid #fff;border-radius:var(--r);background:none;color:#fff;font:600 17px/1 var(--sans);cursor:pointer}
@@ -111,9 +111,8 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
   .hd-small>.in{height:var(--hh)}
   #nav>ul{flex-direction:column;align-items:stretch;gap:0}
   #nav>ul>li{border-bottom:1px solid var(--rule-d)}
-  #nav>ul>li>a,.dd-btn{width:100%;min-height:58px;font:500 24px/1.2 var(--serif)}
-  #nav>ul>li:not(.nav-sup)>a::before,.dd-btn::before{right:auto;width:40px;bottom:9px}
-  .dd-btn::after{margin-left:auto}
+  #nav>ul>li>a{width:100%;min-height:58px;font:500 24px/1.2 var(--serif)}.dd{flex-wrap:wrap}#nav>ul>.dd>.dd-link{flex:1;width:auto}.dd-btn{width:58px;min-height:58px;margin-right:-20px}.mm{width:100%}
+  #nav>ul>li:not(.nav-sup)>a::before{right:auto;width:40px;bottom:9px}
   #nav .nav-sup{border:0;padding-top:24px}
   #nav .nav-sup a{justify-content:center;min-height:52px;font:600 17px/1 var(--sans)}
   .mm{position:static;display:none;visibility:visible;clip-path:none;box-shadow:none;padding:0 0 20px;transition:none}
@@ -145,7 +144,8 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 .ph h1{max-width:min(700px,50vw)}.ph .intro,.ph-lead{max-width:min(620px,47vw)}   /* clear of the object on the right */
 .ph .intro{font-size:var(--lead);line-height:1.5;margin:20px 0 0}
 .ph-lead{font:460 clamp(24px,2.1vw,30px)/1.3 var(--serif);margin:16px 0 0;text-wrap:balance}
-.ph .intro+.intro{margin-top:14px}
+.ph .intro+.intro,.ph-lead+.intro{margin-top:14px}
+.ph .quo{font-size:17px;line-height:1.5;margin:14px 0 0;max-width:min(620px,47vw)}
 .crumb{font-size:17px;margin-bottom:20px}
 .crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .crumb span[aria-hidden]{margin:0 8px}
@@ -160,7 +160,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
   .ph{flex-direction:column;min-height:0}
   .ph>.in{padding-bottom:40px}
   .ph-tool .ph-art{display:none}
-  .ph h1,.ph .intro,.ph-lead{max-width:680px}
+  .ph h1,.ph .intro,.ph-lead,.ph .quo{max-width:680px}
   .ph-art{position:static;order:2}
   .ph-art img{position:static;transform:none;width:100%;height:clamp(300px,42vw,350px);object-fit:cover;object-position:100% 50%;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
   .ph-plain>.in{padding-bottom:48px}
@@ -206,6 +206,7 @@ html:not(.js) .dd-link{display:inline-flex!important}html:not(.js) .dd-btn{displ
 a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) .do-h{text-decoration-color:var(--violet)}   /* the names of cards that are links are underlined, others not */
 .mini .do-h{text-decoration-thickness:1.5px}
 .do-d{text-wrap:pretty;display:block;margin-top:10px}
+.do-l{display:block;font:500 22px/1.3 var(--serif);margin-bottom:8px}.mini .do-l{font-size:19px;margin-bottom:4px}   /* the short line of Data, Research and Events */
 @media (max-width:860px){.three{grid-template-columns:minmax(0,1fr);gap:44px}}
 [lang=hy] .next{display:none}   /* its names and lines exist in English only */
 /* a strip of three: small picture, name and one line */
@@ -241,13 +242,14 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 @media (max-width:700px){.who-p{grid-template-columns:minmax(0,1fr)}.who-p .pic{aspect-ratio:4/3;order:-1}.who-p .pic img{object-fit:cover}}
 
 /* Board: four places */
-.bd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
-.bd li{display:flex;align-items:center;gap:20px;padding:28px;border:1px solid var(--rule);border-radius:var(--rl);background:var(--paper)}
+.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
+.bd li{display:flex;align-items:center;gap:18px;padding:28px 22px;border:1px solid var(--rule);border-radius:var(--rl);background:var(--paper)}
 .bd svg{width:56px;height:56px;flex:none}
 .bd .mk-r{stroke:var(--ink)}.bd .mk-w{fill:var(--violet)}
 .bd p{margin:0}
 .bd-n{font:500 22px/1.25 var(--serif)}
 .paper .bd li{background:var(--bg);border-color:var(--bg)}
+@media (max-width:1180px){.bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.bd{grid-template-columns:minmax(0,1fr);gap:12px}.bd li{padding:20px}}
 
 /* the one violet block at the end of a page */
@@ -276,6 +278,10 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 /* a report: its whole first page takes one column, its words two */
 .row-s>.shot{aspect-ratio:210/297}
 .row-s{grid-template-columns:minmax(0,1fr) minmax(0,calc((200% - var(--g))/3))}
+/* the Tools page: pictures 30% smaller than on Data (Jigyar, 2 Jan 2027) */
+.row.row-t{grid-template-columns:minmax(0,calc((200% - var(--g))/3*.7)) minmax(0,1fr);gap:clamp(32px,4.6vw,64px)}
+@media (max-width:620px){.row.row-t{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media (min-width:621px) and (max-width:860px){.row.row-t{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g)}}
 /* the windows Cite and Share on the page of a report (same look as "Write to us" in site.js) */
 .win{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:32px;border:0;border-radius:16px;background:#fff;color:var(--ink)}
 .win::backdrop{background:rgba(22,22,22,.72)}
@@ -302,9 +308,9 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .mv-p{margin:18px 0 0;line-height:1.55;max-width:24em}
 .mv .fig{border:0;border-radius:0;align-self:center}
 .mv .fig-stage{margin:-9% 0 -3%}   /* the drawings leave room above for their movement */
-.mv-h{align-items:start;padding-bottom:clamp(32px,3vw,44px)!important}.mv-h h2{grid-column:span 2}   /* over a list (Data, Reports): the title left, the line drawing in the last column */
-@media (max-width:1080px){.mv{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;row-gap:16px}.mv .fig{grid-area:1/2/3/3}.mv-h h2{grid-column:auto}.mv-t,.mv>div,.mv .vals{align-self:start}}
-@media (max-width:620px){.mv{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mv .fig{grid-area:auto;width:100%;max-width:300px;margin:0 auto}}
+.mv-h{align-items:stretch;padding-bottom:28px!important}.mv-h>div{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:40px}.mv-h .mv-t{max-width:24em}   /* over a list (Data, Reports, Events): a sentence on top, the line drawing in the last column, and the title at the foot, right above the first item */
+@media (max-width:1080px){.mv{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;row-gap:16px}.mv .fig{grid-area:1/2/3/3}.mv-h>div{grid-column:auto;grid-row:1/3}.mv-t,.mv>div,.mv .vals{align-self:start}.mv-h>div{align-self:stretch}}
+@media (max-width:620px){.mv-h{display:flex!important;flex-direction:column}.mv-h>div{display:contents}.mv-h h2{order:3}.mv{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mv .fig{grid-area:auto;width:100%;max-width:300px;margin:0 auto}}
 .vals{list-style:none;margin:0;padding:0}
 .vals li{text-wrap:balance;font:460 clamp(21px,1.75vw,25px)/1.3 var(--serif);padding:13px 0;border-top:1px solid var(--rule)}
 .vals li:last-child{border-bottom:1px solid var(--rule)}
@@ -357,7 +363,7 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
 .ft a:hover{color:var(--violet-l)}
 .ft-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:40px clamp(28px,4vw,60px)}
 .ft .wm-d{display:block!important;white-space:normal;text-wrap:balance}
-.ft-m{max-width:400px;margin:24px 0 0}
+.ft-brand{display:flex;flex-direction:column;align-items:flex-start}
 .ft-btn{margin-top:28px}
 .ft-h{font:500 21px/1.2 var(--serif);margin:3px 0 10px;white-space:nowrap}
 .ft-h a{text-decoration:none}
@@ -401,7 +407,7 @@ body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)){color:var(--ink);backgroun
 body:has(.nvx) .hd-small:not(.nav-open):not(:has(.dd.open)){background:var(--bg);box-shadow:none}
 body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) :is(.logo,#nav>ul>li>a,.dd-btn,.menu-btn){color:var(--ink);border-color:var(--ink)}
 body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) .mk-w{fill:var(--violet)}
-body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) :is(#nav>ul>li>a,.dd-btn)::before{background:var(--violet)}
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) #nav>ul>li>a::before{background:var(--violet)}
 body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) #nav .nav-sup a:hover{background:var(--ink);color:#fff}
 body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) :focus-visible{outline-color:var(--violet)}
 .nvx-bg{position:fixed;inset:0;z-index:0;background:var(--bg);overflow:hidden}

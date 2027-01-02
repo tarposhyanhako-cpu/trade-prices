@@ -16,6 +16,7 @@
     <div class="ph-bar"><nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-l="hy" lang="hy">ՀԱՅ</button><button type="button" data-l="en" lang="en">ENG</button></div></div>
     <h1 id="title"></h1>
     <p class="intro" id="stand"></p>
+    <p class="quo" id="by"></p>
     <p class="acts" id="btns"></p>
     <div class="cite" id="citeBox" hidden><p id="citeT"></p><button type="button" id="bCopy"></button></div>
     <p class="when" id="meta"></p>
@@ -103,11 +104,13 @@ dec:',',grp:' ',full:'։',
 en:{brand:'Productivity Monitor',
  crumb:['Home','Data'],
  dtitle:'Productivity in Armenia and 26 countries, 1990-2025',
- stand:'What one hour of work produces in Armenia and in 26 other countries. The Excel file adds output per person and per worker, capital, hours and total factor productivity.',
+ lead:'What one hour of work produces in Armenia and in 26 other countries. The Excel file adds output per person and per worker, capital, hours and total factor productivity.',   // search engines show this line (web/build.py, page_leads)
+ quote:'“The only way a country can raise its standard of living sustainably is to produce more with existing or fewer resources. You cannot do that without improving productivity. It’s that simple.”',
+ by:'Gita Bhatt, Editor-in-Chief, <a href="https://www.imf.org/en/publications/fandd/issues/2024/09/editor-letter-productivity-and-prosperity-gita-bhatt"><i>Finance &amp; Development</i>, International Monetary Fund</a>, September 2024',
  metaL:(a,b)=>a===b?`Published on ${a}.`:`Published on ${a}, updated on ${b}.`,
  wait:'Loading the data',bDl:'Download (Excel)',bCsv:'CSV',bCite:'Cite',bShare:'Share',fail:'The data did not load. Check your internet connection and reload the page.',copied:'Link copied',copy:'Copy',done:'Copied',copyc:'Copy the citation',
  cite:b=>`Productica (${b.slice(-4)}). Productivity Monitor, 1990-2025. Dataset, updated ${b}. https://productica.org/productivity/?lang=en`,
- intro:`<p>Productivity decides how much a country can pay its workers and how fast living standards can grow. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
+ intro:`<p>Higher productivity is key to improving living standards and sustaining economic growth. This database brings together official data for Armenia and 26 comparison countries. It builds the same measures for all of them with one method, so the numbers can be compared.</p>
  <h3>The database includes the following data</h3>
  <ul class="wl"><li>GDP per person, 1990-2025.</li><li>GDP per worker, 1991-2025.</li><li>GDP per hour worked and hours worked per worker, 2005-2025 (from 1990 for 16 countries).</li><li>Capital (machines and buildings) per hour worked.</li><li>Total factor productivity (TFP), compared with the United States and as an index with 2010&nbsp;=&nbsp;100.</li></ul>
  <p>All money values are US dollars at market exchange rates, the unit that Armenia’s Ministry of Economy uses. The Excel file also has the values in purchasing power parity (PPP) dollars and GDP per person since 1950.</p>`,
@@ -173,7 +176,7 @@ function head(){
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
   const bd=D?day(D.updated):'',cr=t('crumb');
   $('crumb').innerHTML=`<a href="../">${cr[0]}</a> <span aria-hidden="true">›</span> <a href="../data/">${cr[1]}</a> <span aria-hidden="true">›</span> <span aria-current="page">${t('brand')}</span>`;
-  $('title').textContent=shy(t('brand'));$('stand').textContent=t('stand');
+  $('title').textContent=shy(t('brand'));$('stand').textContent=t('quote')||t('stand');$('by').innerHTML=t('by')||'';$('by').hidden=!t('by');
   $('meta').textContent=bd?t('metaL')(day('2026-11-30'),bd):'\u00a0';
   $('btns').innerHTML=`<a class="zb" href="productivity.xlsx" download="productica-productivity.xlsx">${t('bDl')}</a><a class="zb zb-2" href="productivity.csv" download="productica-productivity.csv">${t('bCsv')}</a><button type="button" class="zb zb-2 more" id="bCite" aria-expanded="${!$('citeBox').hidden}" aria-controls="citeBox">${t('bCite')}</button><button type="button" class="zb zb-2 more" id="bShare">${t('bShare')}</button>`;
   cite(t('cite')(bd));$('bCopy').textContent=t('copy');$('pickX').textContent=t('close');$('tEx').textContent=shy(t('tEx'));
