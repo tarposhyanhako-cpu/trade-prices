@@ -322,6 +322,10 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .ev:is(:hover,:focus-visible) h3{text-decoration-color:var(--violet)}
 @media (max-width:620px){.ev{padding:20px 16px}}
 .ph-ev h1{max-width:900px;font-size:clamp(34px,1.5rem + 1.7vw,50px);line-height:1.1}   /* the titles of events are long, and there is no picture beside them */
+/* an event with its own finished picture: nothing stands on the picture; the title, the facts and the button come under it */
+.evp{background:var(--navy);padding-top:var(--hh)}.evp img{display:block;width:100%;height:auto}
+.evp-t{padding-top:clamp(36px,3.6vw,52px)}.evp-t h1{max-width:920px;font-size:clamp(34px,1.5rem + 1.7vw,50px);line-height:1.1;margin-bottom:20px}.evp-t .acts{margin-top:28px}
+.evp-t .two{margin-top:clamp(40px,4.4vw,64px);padding-top:clamp(40px,4.4vw,64px);border-top:1px solid var(--rule)}
 .ev-r{list-style:none;margin:0;padding:0}
 .ev-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px var(--g);padding:18px 0;border-top:1px solid var(--rule)}
 .ev-r li:first-child{padding-top:0;border-top:0}.ev-r li:last-child{padding-bottom:0}

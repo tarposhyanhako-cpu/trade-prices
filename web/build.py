@@ -531,12 +531,20 @@ def event_page(root, slug):
     about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z/]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
     sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
     ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote("Register: " + e["title"])}">Register your interest</a></p>' if coming(e) else "")
+    crumb = f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
+    facts = f'<dt>Time</dt><dd>{E(when)}</dd><dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>'
+    date = f'<time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time>'
+    if e.get("art"):   # a finished picture with the title in it (web/art-src/event_picture.py): wide on top, as a card on phones; once on the page, never in the list (Jigyar, 2 Jan 2027)
+        a = f"{root}assets/art/evp-{e['art']}"
+        top = (f'<section class="evp"><picture><source media="(max-width:620px)" srcset="{a}-card-1200.webp" width="1200" height="630">'
+               f'<img src="{a}-1600.webp" srcset="{a}-1600.webp 1600w, {a}-3000.webp 3000w" sizes="100vw" width="2000" height="512" alt="" fetchpriority="high"></picture></section>\n'
+               f'<section class="sec paper evp-t" id="when"><div class="in">{crumb}<h1>{E(e["title"])}</h1><p class="lede">{E(e["line"])}</p>{ask}</div>'
+               f'<div class="in two"><div class="sh"><h2>Date and place</h2></div><div class="two-b"><p class="big">{date}</p><dl class="facts">{facts}</div></div></section>\n')
+    else:
+        top = (f'<section class="ph ph-plain ph-ev">\n  <div class="in">{crumb}<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
+               + sec(True, "when", "Date and place", f'<p class="big">{date}</p><dl class="facts">{facts}'))
     return (
-        f'<section class="ph ph-plain ph-ev">\n  <div class="in">'
-        f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
-        f'<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
-        + sec(True, "when", "Date and place", f'<p class="big"><time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time></p><dl class="facts"><dt>Time</dt><dd>{E(when)}</dd>'
-              f'<dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>')
+        top
         + sec(False, "speakers", "Speakers", f'<ul class="ev-r">{ppl}</ul>')
         + sec(True, "agenda", "Agenda", f'<ol class="ev-r">{age}</ol>')
         + sec(False, "about", "About the event", about)
@@ -549,7 +557,7 @@ def event_ld(e):
     at = lambda t: f"{e['date']}T{t}:00+04:00" if t else e["date"]
     here, web = {"@type": "Place", "name": e["city"], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressCountry": "AM"}}, {"@type": "VirtualLocation", "url": url}
     d = {"@type": "Event", "@id": url + "#event", "name": e["title"], "description": e["line"], "url": url, "startDate": at(e["start"]),
-         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/events.jpg", "inLanguage": "en",
+         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/{'event-' + e['art'] if e.get('art') else 'events'}.jpg", "inLanguage": "en",
          "eventAttendanceMode": "https://schema.org/" + ("MixedEventAttendanceMode" if e["city"] and e["online"] else "OnlineEventAttendanceMode" if e["online"] else "OfflineEventAttendanceMode"),
          "location": [here] * bool(e["city"]) + [web] * e["online"], "organizer": {"@id": SITE_URL + "#org"}}
     if e["end"]:
@@ -910,7 +918,7 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
          "productivity/": "productivity", "rates/": "dram"}
 
 SHARE.update({f"reports/{r['slug']}/": r["share"] for r in REPORTS})
-SHARE.update({f"events/{e['slug']}/": "events" for e in EVENTS})
+SHARE.update({f"events/{e['slug']}/": f"event-{e['art']}" if e.get("art") else "events" for e in EVENTS})
 
 
 def share_tags(url):
