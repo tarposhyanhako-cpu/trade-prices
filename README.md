@@ -96,6 +96,8 @@ The published site is the think tank's website, with the three tools under a **T
 | `/trade/` | Export and Import Price Monitor, the tool itself | `site/index.html` (unchanged source file) |
 | `/productivity/` | Productivity | `productivity/index.html` |
 
+Every link to a tool or its landing page opens a new tab (`web/build.py`, step 3c). A landing page has the full site menu; the tool behind it has only the logo. Armenia's Export Edge has no landing page, so it keeps the menu.
+
 - **Name:** Productica, Institute for Competitiveness and Productivity (short name: Productica). The name, email and menu are in `web/config.json`; change them there only.
 - **Charts and releases:** the home page charts, the tool thumbnails and the "Latest releases" list are computed by `web/build.py` from the checked data: `data/qc/last_good.json` (trade), and `data/productivity/productivity.csv`. If some data is missing, the blocks that need it are left out.
 - **Build:** `python3 web/build.py` runs in both workflows as the last step before publishing, after every tool is built.

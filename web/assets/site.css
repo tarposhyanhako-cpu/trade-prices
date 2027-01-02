@@ -400,22 +400,23 @@ code{font:500 .92em/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backg
   p,li{orphans:3;widows:3}
 }
 
-/* ---------- Go-to-Market Navigator, landing page: four screens over one world map (its own small header) ---------- */
+/* ---------- Go-to-Market Navigator, landing page: four screens over one world map (the site header in light colours, no footer) ---------- */
 html:has(.nvx){scroll-padding-top:0;background:var(--bg)}
-body:has(.nvx) :is(.hd,.ft){display:none}
-.nvx-hd{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;height:var(--hh);padding:0 max(var(--gut),50% - var(--w)/2)}
-.nvx-logo{color:var(--ink)}.nvx-logo:hover{color:var(--ink)}
-.nvx-logo .mk-w{fill:var(--violet)}
-.nvx-hd .zb{min-height:44px;padding:0 20px}
+body:has(.nvx) .ft{display:none}
+/* the site header in the light colours of this page; with the Tools panel or the phone menu open it is the usual graphite bar */
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)){color:var(--ink);background:transparent}
+body:has(.nvx) .hd-small:not(.nav-open):not(:has(.dd.open)){background:var(--bg);box-shadow:none}
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) :is(.logo,#nav>ul>li>a,.dd-btn,.menu-btn){color:var(--ink);border-color:var(--ink)}
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) .mk-w{fill:var(--violet)}
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) :is(#nav>ul>li>a,.dd-btn)::before{background:var(--violet)}
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) #nav .nav-sup a:hover{background:var(--ink);color:#fff}
+body:has(.nvx) .hd:not(.nav-open):not(:has(.dd.open)) :focus-visible{outline-color:var(--violet)}
 .nvx-bg{position:fixed;inset:0;z-index:0;background:var(--bg);overflow:hidden}
-/* The same map twice: soft under the words, sharp away from them. Fading the map itself, and not a veil over it, keeps the sea one even colour. */
+/* The same map twice: very soft under the words, slightly soft away from them. Fading the map itself, and not a veil over it, keeps the sea one even colour. */
 .nvx-map{--m0:#DEDEE6;--m2:var(--violet)}
 .nvx-far{--m2:#DEDEE6;filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 44%,transparent 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 44%,transparent 60%)}
-.nvx-near{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 60%);mask-image:linear-gradient(90deg,transparent 46%,#000 60%)}
+.nvx-near{filter:blur(2.5px);-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 54%);mask-image:linear-gradient(90deg,transparent 46%,#000 54%)}
 .nvx-map{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);max-width:none}
-.nvx-cap{position:absolute;right:max(var(--gut),50% - var(--w)/2);bottom:28px;display:grid;gap:6px;max-width:44%;margin:0;font-size:16px;line-height:1.4;text-wrap:balance}
-.nvx-cap span{position:relative;padding-left:24px}
-.nvx-cap span::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:3px;background:var(--violet)}
 .nvx-s{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;scroll-margin-top:0}
 .nvx-in{width:min(var(--w),100% - 2*var(--gut));margin-inline:auto;padding:calc(var(--hh) + 24px) 0 88px}
 .nvx-t{max-width:600px}
@@ -437,15 +438,14 @@ body:has(.nvx) :is(.hd,.ft){display:none}
 .nvx-next svg{width:24px;height:24px}
 .nvx-next:hover{background:var(--ink);color:#fff}
 @media (max-width:1080px){
-  .nvx-hd{background:var(--bg)}
+  body:has(.nvx) .hd:not(.nav-open){background:var(--bg)}
   .nvx-dots,.nvx-next{display:none}
   .nvx-s{min-height:0;padding:0}.nvx-s .nvx-in{padding:40px 0}.nvx-open .nvx-in{padding-top:calc(var(--hh) + 40px)}.nvx-s:last-of-type .nvx-in{padding-bottom:88px}
   /* on a phone the text needs the whole width, so the map stands after the first screen instead of behind it */
   .nvx{display:flex;flex-direction:column}.nvx-open{order:0}.nvx-bg{order:1;position:static}.nvx-open~.nvx-s{order:2}
-  .nvx-far{display:none}.nvx-near{position:static;display:block;width:121%;height:auto;margin:-24px 0 -48px -18%;-webkit-mask-image:none;mask-image:none}
-  .nvx-cap{position:relative;right:auto;bottom:auto;max-width:none;margin:20px var(--gut) 24px}
+  .nvx-far{display:none}.nvx-near{position:static;display:block;width:121%;height:auto;margin:-24px 0 -24px -18%;filter:blur(1px);-webkit-mask-image:none;mask-image:none}
 }
-@media (max-width:480px){.nvx-act{display:grid;justify-content:start}.nvx-hd .zb{display:none}.nvx-n{width:42px;height:42px;font-size:19px}.nvx-t h2{gap:14px}}
+@media (max-width:480px){.nvx-act{display:grid;justify-content:start}.nvx-n{width:42px;height:42px;font-size:19px}.nvx-t h2{gap:14px}}
 
 /* ---------- Support Our Work: everything in the middle, as Jigyar drew it on 2 January 2027 ---------- */
 .sup{text-align:center}.sup h2{font-weight:560}.sup h3{font-weight:600}
