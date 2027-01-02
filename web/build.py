@@ -34,12 +34,12 @@ DATA = os.path.join(ROOT, "data")
 CFG = json.load(open(os.path.join(WEB, "config.json"), encoding="utf-8"))
 E = html.escape
 # Names, all from web/config.json. "name" is the short name people say (Productica); "descriptor" is the line
-# under it in the logo. "short" is used in phrases such as "Support ..."; left empty, the site says "the Institute".
+# under it in the logo. "short" is used in phrases such as "About ..."; left empty, the site says "the Institute".
 NAME = CFG["name"]
 DESC = CFG.get("descriptor", "").strip()
 FULL = f"{NAME}, {DESC}" if DESC else NAME
 ABBR = CFG.get("short", "").strip()
-SHORT = ABBR or "the Institute"                                   # Support ...
+SHORT = ABBR or "the Institute"                                   # About ...
 ADJ = ABBR or "Institute"                                         # ... chart, ... home
 # ... productivity dataset: "the ITP" for letters, "Productica's" for a name
 OWN = (f"the {ABBR}" if ABBR.isupper() else f"{ABBR}'s") if ABBR else "the Institute's"
@@ -505,7 +505,7 @@ def events_list(root):
     up, past = [e for e in EVENTS if coming(e)], [e for e in EVENTS if not coming(e)][::-1]
     fig = '<figure class="fig" data-hl="hall"><div class="fig-stage"></div></figure>'
     if up:
-        top = f'<div class="mv mv-h"><h2>Upcoming events</h2>{fig}</div>{event_rows(root, up)}'
+        top = f'<div class="mv mv-h"><div><p class="mv-t">A place for policymakers, firms and researchers to debate how Armenia can compete and grow.</p><h2>Upcoming events</h2></div>{fig}</div>{event_rows(root, up)}'
     else:
         top = (f'<div class="mv"><h2>Upcoming events</h2><div><p class="mv-t">New dates will be announced on this page.</p></div>{fig}</div>')
     out = f'<section class="sec paper" id="upcoming"><div class="in">{top}</div></section>\n'
@@ -645,11 +645,10 @@ def header(root, here, menu=True):
                 + wordmark().replace("{root}", root or "./") + '</div></header>')
 
     def col(t):
-        u = tool_updated(t)
         pic = (f'<span class="mm-i"><img src="{root}assets/art/{t["art"]}-tile-640.webp" width="640" height="480" alt="" loading="lazy"></span>'
                if t.get("art") else "")
         return (f'<a class="mm-col" href="{tool_url(root, t)}">{pic}<span class="mm-t">{E(t["label"])}</span>'
-                f'<span class="mm-d">{E(t["text"])}</span>{f"<span class=mm-u>{E(u)}</span>" if u else ""}</a>')
+                f'<span class="mm-d">{E(t["text"])}</span></a>')
     def soon(t):
         # A tool that is announced but not built yet (Jigyar, 19 Dec 2026): it links to its card on the Tools page.
         return (f'<a class="mm-col" href="{root}{t["href"]}"><span class="mm-t">{E(t["label"])}</span>'
@@ -660,9 +659,9 @@ def header(root, here, menu=True):
         cur = (' aria-current="page"' if here == n["href"] else
                ' aria-current="true"' if n["href"] and here.startswith(n["href"]) or (here, n["href"]) == ("careers/", "about/") else "")
         if n.get("menu") == "tools" and len(menu_tools) > 1:
-            # Without JavaScript the plain link shows; with it, the button that opens the panel.
+            # The name opens the Tools page (Jigyar, 2 Jan 2027); the chevron beside it opens the panel, and so does the mouse over either.
             nav.append(f'<li class="dd"><a class="dd-link" href="{root}{n["href"]}"{cur}>{E(n["label"])}</a>'
-                       f'<button type="button" class="dd-btn{" cur" if cur else ""}" aria-expanded="false" aria-controls="tools-menu">{E(n["label"])}</button>'
+                       f'<button type="button" class="dd-btn" aria-expanded="false" aria-controls="tools-menu" aria-label="Show the tools"></button>'
                        f'<div class="mm" id="tools-menu"><div class="in">{"".join(col(t) for t in menu_tools)}{"".join(soon(t) for t in CFG.get("tools_soon", []))}'
                        f'<p class="mm-all"><a href="{root}{n["href"]}">All tools</a></p></div></div></li>')
             continue
@@ -671,12 +670,12 @@ def header(root, here, menu=True):
         '<a class="skip" href="#main">Skip to content</a>'
         '<header class="hd"><div class="in">' + wordmark().replace("{root}", root or "./") +
         '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>'
-        f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support {E(SHORT)}</a></li></ul></nav>'
+        f'<nav id="nav" aria-label="Main"><ul>{"".join(nav)}<li class="nav-sup"><a href="{root}support/"{" aria-current=page" if here == "support/" else ""}>Support us</a></li></ul></nav>'
         '</div></header>')
 
 
 def footer(root):
-    # Brand and mission on the left, then three short link lists and the contact details (as Bruegel and PIIE do).
+    # Brand on the left, then three short link lists and the contact details (as Bruegel and PIIE do).
     href = {n["href"]: n["label"] for n in CFG["nav"]}
     def lst(title, items):
         li = "".join(f'<li><a href="{root}{h}">{E(l)}</a></li>' for h, l in items)
@@ -684,15 +683,14 @@ def footer(root):
     work = [(h, href[h]) for h in ("reports/", "data/", "tools/") if h in href]
     media = [(h, href[h]) for h in ("events/", "podcasts/", "blog/") if h in href]
     known = {h for h, _ in work + media} | {"about/"}
-    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("about/#funding", "Funding"), ("careers/", "Careers")]
+    inst = ([("about/", href.get("about/", "About")), ("about/#board", "Board"), ("careers/", "Careers")]
             + [(h, l) for h, l in href.items() if h not in known])
     mail = f'<a href="mailto:{E(CFG["email"])}">{E(CFG["email"])}</a>' if CFG.get("email") else ""
     contact = f'<a href="mailto:{E(CFG["email"])}">Contact</a>' if mail else "Contact"
     return (
         f'<footer class="ft"><div class="in ft-top">'
         f'<div class="ft-brand">{wordmark("logo-inv").replace("{root}", root or "./")}'
-        f'<p class="ft-m">{E(SHORT)} helps Armenia raise its productivity and compete in world markets, through open, <span class="nw">fact-based</span> research, data and debate.</p>'
-        f'<a class="zb zb-2 ft-btn" href="{root}support/">Support {E(SHORT)}</a></div>'
+        f'<a class="zb zb-2 ft-btn" href="{root}support/">Support us</a></div>'
         + lst("Our work", work) + lst("Events and media", media) + lst("Institute", inst) +
         # Never name a class "ad": ad blockers hide it (".ft-ad" is on their lists, and the address was gone for those visitors).
         f'<div><p class="ft-h">{contact}</p><address class="ft-where">{mail}<span>Azatutyan Street, 2nd Line</span>'

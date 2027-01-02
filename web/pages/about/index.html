@@ -1,12 +1,12 @@
 <!-- title: About
-description: About Productica, Institute for Competitiveness and Productivity: our mission, vision and values, what we do, our Board and how we are funded. -->
+description: About Productica, Institute for Competitiveness and Productivity: our mission, vision and values, our name, what we do and our Board. -->
 <section class="ph">
   {{art:about}}
   <div class="in">
     <nav class="crumb" aria-label="Breadcrumb"><a href="{{root}}">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">About</span></nav>
     <h1>About {{name}}</h1>
     <p class="intro">{{name}}, the Institute for Competitiveness and Productivity, is an independent think tank on Armenia&rsquo;s economy, founded in December 2025.</p>
-    <p class="intro">{{name}} comes from the Latin <i lang="la">producere</i>, to lead forward. We study what Armenia produces and how it can produce more, sell further and compete better.</p>
+    <p class="intro">Higher productivity is key to improving living standards and sustaining economic growth. Achieving it requires sound decisions. Productica contributes to these decisions by developing reliable economic data, conducting independent research and bringing together leaders from government, business and academia to discuss findings and explore policy options.</p>
   </div>
 </section>
 
@@ -27,6 +27,11 @@ description: About Productica, Institute for Competitiveness and Productivity: o
       <ul class="vals"><li>Integrity</li><li>Analytical rigour</li><li>Practical relevance</li><li>Open collaboration</li><li>A deep commitment to Armenia&rsquo;s future</li></ul>
       <figure class="fig" data-hl="dial"><div class="fig-stage"></div></figure>
     </div>
+    <div class="mv" id="name">
+      <h2>Our name</h2>
+      <p class="mv-t">{{name}} comes from the Latin <i lang="la">producere</i>, to lead forward. We study what Armenia produces and how it can produce more, sell further and compete better.</p>
+      <figure class="fig" data-hl="lead"><div class="fig-stage"></div></figure>
+    </div>
   </div>
 </section>
 
@@ -34,9 +39,9 @@ description: About Productica, Institute for Competitiveness and Productivity: o
   <div class="in">
     <div class="sh"><h2>What we do</h2></div>
     <div class="three mini full">
-      <a class="do" href="{{root}}reports/">{{tile:report}}<span class="do-h">Research</span><span class="do-d">Evidence on what makes Armenia more productive and competitive, for government, firms and the public.</span></a>
-      <a class="do" href="{{root}}data/">{{tile:data}}<span class="do-h">Data</span><span class="do-d">Open data on Armenia&rsquo;s productivity and exchange rates that fills gaps in what is published today, free for anyone to use and check.</span></a>
-      <a class="do" href="{{root}}events/">{{tile:events}}<span class="do-h">Events</span><span class="do-d">A place where policymakers, firms and researchers debate how Armenia can compete and grow.</span></a>
+      <a class="do" href="{{root}}data/">{{tile:data}}<span class="do-h">Data</span><span class="do-d"><span class="do-l">Building the evidence.</span>We develop accessible and reliable economic datasets that provide the foundation for rigorous analysis.</span></a>
+      <a class="do" href="{{root}}reports/">{{tile:report}}<span class="do-h">Research</span><span class="do-d"><span class="do-l">Turning evidence into insight.</span>We translate economic data into actionable insights on productivity, competitiveness and <span class="nw">long-term</span> growth.</span></a>
+      <a class="do" href="{{root}}events/">{{tile:events}}<span class="do-h">Events</span><span class="do-d"><span class="do-l">Bringing insights into dialogue.</span>We bring together leaders from government, business and academia to exchange perspectives, discuss findings and inform economic decisions.</span></a>
     </div>
   </div>
 </section>
@@ -53,7 +58,7 @@ description: About Productica, Institute for Competitiveness and Productivity: o
 </section>
 
 <section class="sec" id="board">
-  <div class="in two">
+  <div class="in">
     <div class="sh"><h2>Board</h2><p>{{short}} is overseen by a Board of four members. Their names will be published here.</p></div>
     {{board}}
   </div>
@@ -61,13 +66,9 @@ description: About Productica, Institute for Competitiveness and Productivity: o
 
 <section class="sec paper">
   <div class="in">
-    <div class="two" id="funding">
-      <div class="sh"><h2>Funding</h2></div>
-      <div class="two-b"><p class="lede">Membership is open to anyone who wants to support our work.</p><p class="acts"><a class="zb" href="{{root}}support/">Support {{short}}</a></p></div>
-    </div>
     <div class="two" id="contact">
       <div class="sh"><h2>Contact</h2></div>
-      <div class="two-b"><p class="lede">Write to us at <a href="mailto:{{email}}">{{email}}</a>. Open positions are posted on our <a href="{{root}}careers/">Careers</a> page.</p><address class="where">Azatutyan Street, 2nd Line<br>Jrvezh 2227, Kotayk Province<br>Armenia</address><p class="acts"><a class="zb zb-2" href="mailto:{{email}}">Write to us</a></p></div>
+      <div class="two-b"><p class="lede">Write to us at <a href="mailto:{{email}}">{{email}}</a>.</p><address class="where">Azatutyan Street, 2nd Line<br>Jrvezh 2227, Kotayk Province<br>Armenia</address><p class="acts"><a class="zb zb-2" href="mailto:{{email}}">Write to us</a></p></div>
     </div>
   </div>
 </section>

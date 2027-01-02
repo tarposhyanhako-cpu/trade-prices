@@ -53,7 +53,8 @@ stacks. Nothing else may set columns of its own.
 | `.ways` | Two ways to act side by side (Support) |
 | `.row` + `.shot` + `.facts` | A dataset or tool: screenshot of its page, name, one sentence, facts, buttons |
 | `.row.row-s` | A report: its whole first page in one column, its words in two |
-| `.mv.mv-h` | Opens a list (Data, Reports): the title left, the line drawing of the page in the last column, the items below. Items come and go, this part stays |
+| `.row.row-t` | A tool on the Tools page: its picture is 30% smaller than on Data |
+| `.mv.mv-h` | Opens a list (Data, Reports, Events): a sentence on what the page is for, under it the title right above the first item, and the line drawing of the page in the last column. Items come and go, this part stays |
 | `{{report:SLUG}}` + `.win` | The page of a report: Download, Cite, Share, main findings. Its words are in `web/reports.json`; Cite and Share open a window |
 | `{{events_list}}` + `.ev` | The Events page: upcoming events in date order, past ones below, as plain rows in turn ice and white: date, title, type and place. No pictures. All words are in `web/events.json`; an event moves to "Past events" by itself |
 | `{{event:SLUG}}` + `.evp` | The page of one event. With `"art"` in `web/events.json` it opens with that event's own finished picture (`web/art-src/event_picture.py`), once, with nothing standing on it; the title and the button come under it. The picture never goes into the Events list |
@@ -78,7 +79,7 @@ reload the page. On phones the header is solid graphite, tables show their most 
 
 One landscape, many things: every band is the same night scene of faceted hills with one object. How they are made:
 `web/art-src/README.md`. A new page gets a new object, rendered with the same light and camera, never a photo.
-A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. Pictures of datasets start below the header and the dark band. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
+A tool or dataset is shown by a screenshot of its page: `{{shot:NAME}}` writes the picture in two sizes (1920 and 1080 px wide, WebP), which `web/screenshots.py` takes. Every picture starts below the header and the dark band. The Price Monitor's card shows the tool itself, because without its band the landing page is text only. `{{years:productivity/}}` writes a dataset's years after its name, read from the data.
 On white rows use a line drawing instead (`<figure class="fig" data-hl="NAME">`, from `web/assets/hairline/`).
 
 Phones get pictures of their own where a scaled-down one would be unreadable: `ararat-phone.webp`, `price-monitor-phone.webp`,
@@ -89,6 +90,12 @@ and the 1080 px screenshots. Each page also has a picture for shared links, `web
 `web/assets/fonts.css` holds two stand-in fonts with the measures of Inter and Newsreader, so nothing moves when the fonts
 arrive. Flags are emoji; where a computer has none (Windows), `fonts/flags.woff2` is loaded. Every page prints with the logo on
 top, charts in colour, no menus and no buttons: the `@media print` block at the end of `site.css`.
+
+## Menu and footer
+
+Tools in the menu is a link to the Tools page. The chevron beside it opens the panel with the tools; so does the mouse over either. The button for
+supporters says "Support us" everywhere. The footer holds no mission text and no Funding link (Jigyar, 2 January 2027).
+Data, Research and Events keep this order and the same short line and sentence on Home, About and at the top of their own pages.
 
 ## Motion
 
