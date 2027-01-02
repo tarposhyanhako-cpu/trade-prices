@@ -322,18 +322,11 @@ a.do .do-h{text-decoration-color:var(--violet-l)}a.do:is(:hover,:focus-visible) 
 .ev:is(:hover,:focus-visible) h3{text-decoration-color:var(--violet)}
 @media (max-width:620px){.ev{padding:20px 16px}}
 .ph-ev h1{max-width:900px;font-size:clamp(34px,1.5rem + 1.7vw,50px);line-height:1.1}   /* the titles of events are long, and there is no picture beside them */
-/* an event with its own wide picture: the thing stands left of the middle, the title right of it */
-.ph-evp{min-height:clamp(560px,44.5vw,640px);align-items:center}
-.ph-evp>.in{padding:calc(var(--hh) + 16px) 0 48px}.ph-evp>.in>*{margin-left:54.5%}
-.ph-evp .ph-art img{height:min(640px,44.5vw)}
-.ph-evp h1{max-width:none;font-size:clamp(32px,2.5vw,37px);line-height:1.2;font-weight:400}
-.ph-evp h1 b{display:block;font-size:clamp(46px,4.1vw,57px);line-height:1.04;font-weight:600;margin-bottom:16px}
-.ph-evp .intro{max-width:none}
-@media (max-width:1080px){
-  .ph-evp{min-height:0;align-items:stretch}.ph-evp>.in{padding-bottom:16px}.ph-evp>.in>*{margin-left:0}
-  .ph-evp h1{font-size:clamp(27px,4vw,36px)}.ph-evp h1 b{font-size:clamp(40px,7vw,60px)}
-  .ph-evp .ph-art img{height:auto;aspect-ratio:4/3;max-width:820px;margin-inline:auto;display:block;-webkit-mask-image:none;mask-image:none}
-}
+/* an event with its own finished picture: nothing stands on the picture; the title, the facts and the button come under it */
+.evp{background:var(--navy);padding-top:var(--hh)}.evp img{display:block;width:100%;height:auto}
+.evp-t{padding-top:clamp(40px,4.4vw,64px)}.evp-t .sh img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.evp-t h1{font-size:clamp(34px,1.5rem + 1.5vw,46px);line-height:1.12;margin-bottom:20px}.evp-t .acts{margin-top:32px}
+@media (max-width:860px){.evp-t .sh{display:none}}
 .ev-r{list-style:none;margin:0;padding:0}
 .ev-r li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px var(--g);padding:18px 0;border-top:1px solid var(--rule)}
 .ev-r li:first-child{padding-top:0;border-top:0}.ev-r li:last-child{padding-bottom:0}
