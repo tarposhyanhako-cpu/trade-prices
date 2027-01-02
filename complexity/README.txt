@@ -32,6 +32,6 @@ The re-ranking follows the published score closely (correlation 0.99) without co
 Tests with customs records add Armenia's own import records for Armenia only, not for other countries.
 
 SOURCES AND TERMS
-Growth Lab at Harvard University, The Atlas of Economic Complexity, atlas.hks.harvard.edu, built on UN Comtrade. Accessed 31 December 2026.
+Growth Lab at Harvard University, The Atlas of Economic Complexity, atlas.hks.harvard.edu, built on UN Comtrade. Accessed 2 January 2027.
 UN Comtrade, Armenia's reported trade, 2021 to 2025.
 Please cite the Atlas and UN Comtrade as well as Productica. The scores remain under the Growth Lab's own terms.

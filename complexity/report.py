@@ -51,7 +51,7 @@ amount = lambda v: f"{v:,.0f}" if v >= 99.5 else f"{v:.1f}"
 def goods24():
     q = F["complex_2024"]; own = [k for k in q if not q[k][3]]; also = [k for k in q if q[k][3]]
     li = lambda ks: "".join(f"<li><span>{SAY[k]}</span><b>{amount(q[k][1])}</b></li>" for k in ks)
-    return f'<div class="g24"><div class="own"><h3>Imported little, {len(own)} goods</h3><ul>{li(own)}</ul></div><div><h3>Also imported in large amounts, {len(also)} goods</h3><ul class="three">{li(also)}</ul></div></div>'
+    return f'<div class="g24"><div class="own"><h3>Imported little, {len(own)} goods</h3><ul>{li(own)}</ul></div><div><h3>Also imported, {len(also)} goods</h3><ul class="three">{li(also)}</ul></div></div>'
 KIND = {"Machine tools and machines": "8459 8458 8446 8462 8413 8477 8460 8447 8461 8468 8453 8454 8451 8427 8480 8456 8445 8434 8432", "Electrical goods and instruments": "8504 8501 8502 8537 9005 9101 8526 9209", "Metals and metal goods": "7202 7304 7207 7305 7228 7607 7213 7110 7216 7215 7302 7211 7224 7407 8108 7226 7222 8102 8205 7315", "Chemicals and other": "4002 2815 2825 2918 2929 9406 8605 5403"}
 def goods97():
     q = F["complex_1997"]; now = F["complex_2024"]; o = []
