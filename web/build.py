@@ -534,12 +534,12 @@ def event_page(root, slug):
     crumb = f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
     facts = f'<dt>Time</dt><dd>{E(when)}</dd><dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>'
     date = f'<time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time>'
-    if e.get("art"):   # a finished picture with the title in it (web/art-src/event_picture.py): wide on top, as a card on phones and beside the title
+    if e.get("art"):   # a finished picture with the title in it (web/art-src/event_picture.py): wide on top, as a card on phones; once on the page, never in the list (Jigyar, 2 Jan 2027)
         a = f"{root}assets/art/evp-{e['art']}"
         top = (f'<section class="evp"><picture><source media="(max-width:620px)" srcset="{a}-card-1200.webp" width="1200" height="630">'
                f'<img src="{a}-1600.webp" srcset="{a}-1600.webp 1600w, {a}-3000.webp 3000w" sizes="100vw" width="2000" height="512" alt="" fetchpriority="high"></picture></section>\n'
-               f'<section class="sec paper evp-t" id="when"><div class="in two"><div class="sh"><img src="{a}-card-1200.webp" width="1200" height="630" alt=""></div><div class="two-b">'
-               f'{crumb}<h1>{E(e["title"])}</h1><p class="lede">{E(e["line"])}</p><dl class="facts"><dt>Date</dt><dd>{date}</dd>{facts}{ask}</div></div></section>\n')
+               f'<section class="sec paper evp-t" id="when"><div class="in">{crumb}<h1>{E(e["title"])}</h1><p class="lede">{E(e["line"])}</p>{ask}</div>'
+               f'<div class="in two"><div class="sh"><h2>Date and place</h2></div><div class="two-b"><p class="big">{date}</p><dl class="facts">{facts}</div></div></section>\n')
     else:
         top = (f'<section class="ph ph-plain ph-ev">\n  <div class="in">{crumb}<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
                + sec(True, "when", "Date and place", f'<p class="big">{date}</p><dl class="facts">{facts}'))

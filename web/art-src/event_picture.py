@@ -1,5 +1,5 @@
 """The finished picture of one event: artwork and title in one wide image, 2000 x 512, for the top of the event page, and the same as a
-card, 1200 x 630, for phones, the small place further down, link previews and posts.
+card, 1200 x 630, for phones, link previews and posts.
 Usage: event_picture.py labour -> assets/art/evp-labour-3000/1600.webp, evp-labour-card-1200.webp, assets/share/event-labour.jpg, out/evp-labour(-card).png.
 Every event gets its own drawing function. Icons: Lucide (ISC licence). Needs Playwright; CHROME: path of a browser, if it has none."""
 import base64,csv,io,math,os,sys
