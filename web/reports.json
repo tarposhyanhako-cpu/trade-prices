@@ -1,18 +1,22 @@
 [
   {
-    "slug": "armenia-economic-complexity-2026",
-    "title": "Armenia’s Economic Complexity Report 2026",
-    "lead": "In 2024 Armenia ranked 46th of 146 countries. It has won back much of the place it lost since the 1990s.",
-    "date": "2026-12-31",
+    "slug": "armenia-product-complexity-2026",
+    "was": [
+      "armenia-economic-complexity-2026"
+    ],
+    "title": "Armenia’s Product Complexity Report 2026",
+    "lead": "In 2024 Armenia ranked 46th of 146 countries by the complexity of its exports.",
+    "date": "2027-01-02",
     "shot": "complexity-report",
     "share": "complexity-report",
     "covers": "146 countries, 1996 to 2024",
     "length": "4 pages, in English",
     "findings": [
-      "Armenia ranks 46th of 146 countries in the Economic Complexity Index for 2024, up from 67th in 2021.",
-      "The long-term trend is a fall and a partial return, from 23rd place in 1997 to 81st in 2016 and back to 46th.",
-      "Armenia is a strong exporter of 42 complex goods. It also imports 32 of them in large amounts."
+      "Armenia ranks 46th of 146 countries in the Economic Complexity Index for 2024.",
+      "Over the long term Armenia fell, then recovered in part: from 23rd place in 1997 to 81st in 2016 and back to 46th.",
+      "Armenia has 42 complex goods among its strong exports. It also imports 36 of them in large amounts.",
+      "Eleven more complex goods deserve a closer look, among them electricity meters, vermouth and aluminium oxide."
     ],
-    "llms": "Where Armenia stands in the Economic Complexity Index in 2024, its long-term trend since 1996, what lies behind the rise after 2021 and what would make it last."
+    "llms": "Where Armenia stands in the Economic Complexity Index in 2024, its complex export goods by name, why aluminium foil lasted and synthetic rubber disappeared, and eleven goods it could make next."
   }
 ]

@@ -1,6 +1,6 @@
 """Typeset the Armenia complexity report: numbers from data/complexity, words from body.html, PDF through Chrome.
 
-  python3 complexity/report.py          writes web/pages/reports/armenia-economic-complexity-2026.pdf
+  python3 complexity/report.py          writes web/pages/reports/armenia-product-complexity-2026.pdf
 Needs: pip install playwright pandas, and Google Chrome.
 """
 import json, os, pathlib, re
@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = ROOT / "data/complexity"
 HERE = pathlib.Path(__file__).resolve().parent
-TEXT, PDF = HERE / "body.html", ROOT / "web/pages/reports/armenia-economic-complexity-2026.pdf"
+TEXT, PDF = HERE / "body.html", ROOT / "web/pages/reports/armenia-product-complexity-2026.pdf"
 F = json.load(open(D / "facts.json"))
 R = pd.read_csv(D / "ranks.csv"); T = pd.read_csv(D / "rank_periods.csv").set_index("iso3"); G = pd.read_csv(D / "armenia_goods.csv").set_index("year")
 INK, VIOLET, ICE, LINE = "#161616", "#8A2BE2", "#F4F6FC", "#D5D9E6"
@@ -122,7 +122,7 @@ table{{border-collapse:collapse;width:100%;font-size:8.4pt;line-height:1.2;font-
 .fine{{font-size:9pt;line-height:1.35;margin-bottom:3mm}}.fine h2{{font-size:12pt;margin-bottom:1mm}}.refs ol{{margin:0;padding-left:5mm;columns:2;column-gap:12mm}}.refs{{line-height:1.22}}.last .refs li{{margin:0 0 .2mm;break-inside:avoid}}footer{{font-size:9pt}}.last li{{margin-bottom:.9mm}}
 """
 BODY = re.sub(r"(?<![\d>])(\d{4}-\d{4})(?!\d)", r'<span class="nw">\1</span>', BODY)   # a period never breaks over two lines
-html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Armenia’s Economic Complexity Report 2026</title><meta name="author" content="Productica"><style>{CSS}</style></head><body>{BODY}</body></html>'
+html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Armenia’s Product Complexity Report 2026</title><meta name="author" content="Productica"><style>{CSS}</style></head><body>{BODY}</body></html>'
 assert not re.search("[\u2012-\u2015\u2212]", html), "only the hyphen is used, never a longer dash"
 tmp = pathlib.Path(os.environ.get("TMPDIR", "/tmp")) / "complexity-report.html"; tmp.write_text(html)
 with sync_playwright() as p:

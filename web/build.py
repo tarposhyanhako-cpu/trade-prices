@@ -917,6 +917,8 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
          "tools/navigator/": "navigator", "tools/navigator/start/": "navigator", "tools/edge/": "export-edge",
          "productivity/": "productivity", "rates/": "dram"}
 
+# pages that moved: old address -> new one. A renamed report lists its old slugs under "was" in web/reports.json
+MOVED = {"data/edge/": "tools/edge/", **{f"reports/{o}/": f"reports/{r['slug']}/" for r in REPORTS for o in r.get("was", [])}}
 SHARE.update({f"reports/{r['slug']}/": r["share"] for r in REPORTS})
 SHARE.update({f"events/{e['slug']}/": f"event-{e['art']}" if e.get("art") else "events" for e in EVENTS})
 
@@ -937,7 +939,7 @@ def seo_head(here, title, desc, body):
     if here == "404.html":
         return '<meta name="robots" content="noindex">\n'
     moved = "This page has moved" in body
-    canon = SITE_URL + "tools/edge/" if (moved and here == "data/edge/") else url
+    canon = SITE_URL + MOVED[here] if (moved and here in MOVED) else url
     out = [f'<link rel="canonical" href="{canon}">\n']
     out.append(f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{E(NAME)}">\n'
                f'<meta property="og:title" content="{E(title)}">\n<meta property="og:description" content="{E(desc)}">\n'
@@ -950,7 +952,7 @@ def seo_head(here, title, desc, body):
         out.append(ld_script(org_ld(), prod_dataset_ld()))
     elif here.startswith("data/armenia/"):
         out.append(ld_script(org_ld(), *armenia_ld(here, title, desc)))
-    elif here.startswith("reports/") and here != "reports/":
+    elif here.startswith("reports/") and here != "reports/" and not moved:
         r = next(r for r in REPORTS if report_url(r) == url)
         out.append(ld_script(org_ld(), {"@type": "Report", "@id": url + "#report", "name": r["title"], "description": desc, "datePublished": r["date"], "inLanguage": "en", "url": url,
                                         "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": f"{SITE_URL}reports/{r['slug']}.pdf"},
@@ -1150,6 +1152,11 @@ open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write("\n".join(line
 
 # ---------- 3. assets ----------
 shutil.copytree(os.path.join(WEB, "assets"), os.path.join(SITE, "assets"), dirs_exist_ok=True)
+for r in REPORTS:   # links to the files of a renamed report keep working: the old names give the new files
+    for o in r.get("was", []):
+        for end in (".pdf", "-data.zip"):
+            if os.path.exists(os.path.join(SITE, "reports", r["slug"] + end)):
+                shutil.copyfile(os.path.join(SITE, "reports", r["slug"] + end), os.path.join(SITE, "reports", o + end))
 if not ARM_ON:
     shutil.rmtree(os.path.join(SITE, "assets", "armenia"), ignore_errors=True)
     for f in ("tools/armenia.webp", "tools/armenia-1080.webp", "share/armenia.jpg"):

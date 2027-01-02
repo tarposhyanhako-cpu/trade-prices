@@ -1,4 +1,4 @@
-Armenia's Economic Complexity Report 2026: data and method
+Armenia's Product Complexity Report 2026: data and method
 Productica, Institute for Competitiveness and Productivity, productica.org. Data version of 17 August 2026, trade data up to 2024.
 
 FILES
