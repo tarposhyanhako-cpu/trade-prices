@@ -1,6 +1,6 @@
 """Typeset the Armenia complexity report: numbers from data/complexity, words from body.html, PDF through Chrome.
 
-  python3 complexity/report.py          writes web/pages/reports/armenia-economic-complexity-2026.pdf
+  python3 complexity/report.py          writes web/pages/reports/armenia-product-complexity-2026.pdf
 Needs: pip install playwright pandas, and Google Chrome.
 """
 import json, os, pathlib, re
@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = ROOT / "data/complexity"
 HERE = pathlib.Path(__file__).resolve().parent
-TEXT, PDF = HERE / "body.html", ROOT / "web/pages/reports/armenia-economic-complexity-2026.pdf"
+TEXT, PDF = HERE / "body.html", ROOT / "web/pages/reports/armenia-product-complexity-2026.pdf"
 F = json.load(open(D / "facts.json"))
 R = pd.read_csv(D / "ranks.csv"); T = pd.read_csv(D / "rank_periods.csv").set_index("iso3"); G = pd.read_csv(D / "armenia_goods.csv").set_index("year")
 INK, VIOLET, ICE, LINE = "#161616", "#8A2BE2", "#F4F6FC", "#D5D9E6"
@@ -35,7 +35,7 @@ def fig_rank():
     for y in (1997, 2016): v = F["armenia_rank"][str(y)]; o.append(tx(X(y), Y(v) + (-6 if y == 1997 else 13), f"{v} in {y}", "middle", 700, 9))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
-NAMES = {"7108": "Gold", "7113": "Jewellery", "8525": "Phones and similar equipment", "2603": "Copper ore", "7106": "Silver", "7102": "Diamonds", "7110": "Platinum", "2402": "Cigarettes and cigars", "2208": "Spirits", "8528": "Monitors and projectors"}
+NAMES = {"7108": "Gold", "7113": "Jewellery", "8525": "Phones and similar equipment", "2603": "Copper ore", "7106": "Silver", "7102": "Diamonds", "7110": "Platinum", "2402": "Cigarettes and cigars", "2208": "Spirits", "8528": "Televisions and monitors"}
 def fig_exports():
     q = F["exports_2024"]["top"]; W, L, rh = 250, 130, 15.5; H = rh * len(q) + 2; o = []
     for i, (k, (_, _, v, cx)) in enumerate(q.items()):
@@ -43,37 +43,36 @@ def fig_exports():
         o.append(tx(0, y + 9, NAMES[k]) + f'<rect x="{L}" y="{y}" width="{w:.1f}" height="11.5" fill="{VIOLET if cx else "#B9BAC4"}"/>' + tx(L + w + 5, y + 9, f"{v:.0f}", w=700))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
-def fig_goods():
-    W, H, L, B, TOP = 505, 136, 22, 16, 6
-    n = len(G); step = (W - L) / n; bw = step - 3; mx = 84; Y = lambda v: TOP + (1 - v / mx) * (H - TOP - B); o = []
-    for v in (0, 20, 40, 60, 80): o.append(f'<line x1="{L}" x2="{W}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{LINE}" stroke-width=".7"/>' + tx(L - 5, Y(v) + 3, v, "end"))
-    for i, (y, r) in enumerate(G.iterrows()):
-        x = L + i * step + 1.5; a, b = int(r.complex_own), int(r.complex_also_imported)
-        o.append(f'<rect x="{x:.1f}" y="{Y(a):.1f}" width="{bw:.1f}" height="{Y(0) - Y(a):.1f}" fill="{VIOLET}"/><rect x="{x:.1f}" y="{Y(a + b):.1f}" width="{bw:.1f}" height="{Y(a) - Y(a + b) - 1:.1f}" fill="#B9BAC4"/>')
-        if y in (1997, 2005, 2009, 2015, 2021, 2024):
-            o.append(tx(x + bw / 2, Y(a) + 9.5, a, "middle", 700, 8.6, "#fff") + tx(x + bw / 2, Y(a + b) + 9.5, b, "middle", 700, 8.6))
-        if y % 4 == 0: o.append(tx(x + bw / 2 if y < 2024 else W, H - 3, y, "middle" if y < 2024 else "end"))
+# Plain names for the goods of Tables 1, 3 and 4; the key is the four-digit product code
+SAY = {"8525": "Phones and similar", "7110": "Platinum", "8528": "Televisions, monitors", "7607": "Aluminium foil", "9021": "Orthopaedic aids", "8509": "Home appliances", "8518": "Headphones", "8450": "Washing machines", "9001": "Spectacle lenses", "2206": "Fermented drinks", "9003": "Spectacle frames", "7115": "Precious metal goods", "9609": "Pencils and crayons", "9603": "Brooms and brushes", "9004": "Glasses", "8520": "Sound recorders", "8451": "Fabric machines", "3306": "Dental care products", "8436": "Poultry equipment", "1601": "Sausages", "8112": "Rare metals", "6909": "Technical ceramics", "4014": "Rubber hygiene goods", "8605": "Railway coaches", "8454": "Casting machines", "8510": "Electric shavers", "8519": "Sound players", "8311": "Welding wire", "8459": "Drilling machines", "8447": "Knitting machines", "6912": "Ceramic tableware", "4303": "Fur clothing", "7017": "Laboratory glassware", "9106": "Time recorders", "3702": "Photographic film", "8442": "Printing machinery", "8410": "Water turbines", "4006": "Raw rubber rods", "4304": "Artificial fur", "9110": "Clock movements", "5005": "Silk waste yarn", "9204": "Accordions",
+ "4002": "Synthetic rubber", "8504": "transformers", "8501": "electric motors", "8458": "lathes", "7202": "ferroalloys", "9406": "Prefabricated buildings", "8446": "looms", "7304": "seamless steel pipes", "8462": "metal presses", "8502": "generating sets", "7207": "semi-finished steel", "8413": "pumps", "8477": "rubber and plastics machines", "7305": "large steel pipes", "7228": "alloy steel bars", "8460": "grinding machines", "8537": "switchboards", "9005": "binoculars", "7213": "hot-rolled steel bars", "8461": "metal planing machines", "8468": "soldering machines", "8453": "leather machines", "8427": "fork-lift trucks", "9101": "precious metal watches", "8526": "radar", "8480": "casting moulds", "7216": "steel angles", "2815": "caustic soda", "7215": "other steel bars", "7302": "railway track material", "8456": "laser cutting machines", "7211": "narrow steel strip", "2825": "metal oxides", "9209": "musical instrument parts", "2918": "organic acids", "7224": "alloy steel ingots", "8445": "spinning machines", "7407": "copper bars", "5403": "artificial yarn", "2929": "chemicals for plastic foam", "8108": "titanium", "7226": "alloy steel strip", "7222": "stainless steel bars", "8434": "dairy machines", "8102": "molybdenum", "8205": "hand tools", "8432": "ploughs and other soil machines", "7315": "steel chain",
+ "9028": "Gas, water, electricity meters", "8212": "Razors", "4301": "Raw furs", "0705": "Lettuce and chicory", "8606": "Railway wagons", "5703": "Tufted carpets", "2818": "Aluminium oxide", "4302": "Tanned furs", "2209": "Vinegar", "5515": "Synthetic fibre fabrics", "2205": "Vermouth and flavoured wine"}
+amount = lambda v: f"{v:,.0f}" if v >= 99.5 else f"{v:.1f}"
+def goods24():
+    q = F["complex_2024"]; own = [k for k in q if not q[k][3]]; also = [k for k in q if q[k][3]]
+    li = lambda ks: "".join(f"<li><span>{SAY[k]}</span><b>{amount(q[k][1])}</b></li>" for k in ks)
+    return f'<div class="g24"><div class="own"><h3>Imported little, {len(own)} goods</h3><ul>{li(own)}</ul></div><div><h3>Also imported, {len(also)} goods</h3><ul class="three">{li(also)}</ul></div></div>'
+KIND = {"Machine tools and machines": "8459 8458 8446 8462 8413 8477 8460 8447 8461 8468 8453 8454 8451 8427 8480 8456 8445 8434 8432", "Electrical goods and instruments": "8504 8501 8502 8537 9005 9101 8526 9209", "Metals and metal goods": "7202 7304 7207 7305 7228 7607 7213 7110 7216 7215 7302 7211 7224 7407 8108 7226 7222 8102 8205 7315", "Chemicals and other": "4002 2815 2825 2918 2929 9406 8605 5403"}
+def goods97():
+    q = F["complex_1997"]; now = F["complex_2024"]; o = []
+    assert sorted(" ".join(KIND.values()).split()) == sorted(q), "every good of 1997 has one industry"
+    for h, ks in KIND.items():
+        ks = sorted(ks.split(), key=lambda k: -q[k][1]); w = [SAY[k][0].lower() + SAY[k][1:] for k in ks]; w[0] = w[0][0].upper() + w[0][1:]
+        o.append(f"<tr><th>{h}</th><td>" + ", ".join(f'<b class="v">{n}</b>' if k in now else n for k, n in zip(ks, w)) + "</td></tr>")
+    return f'<table class="g97">{"".join(o)}</table>'
+def next_goods():
+    o = "".join(f"<tr><th>{SAY[k]}</th><td>{v[3]:.1f}</td><td>{v[6]:.1f}</td><td>{v[4]}</td><td>{v[1]:.2f}</td></tr>" for k, v in NG["goods"].items())
+    return f'<table class="t1"><thead><tr><th>Good</th><th>World trade,<br>$ billion</th><th>Demand<br>growth, %</th><th>Strong<br>exporters</th><th>Armenia<br>sells, $m</th></tr></thead><tbody>{o}</tbody></table>'
+def fig_story():
+    W, H, L, B, TOP = 250, 128, 22, 16, 8; X = lambda y: L + (y - 1996) / 28 * (W - L - 8); Y = lambda v: TOP + (1 - v / 125) * (H - TOP - B); o = []
+    for v in (0, 25, 50, 75, 100, 125): o.append(f'<line x1="{L}" x2="{W - 8}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{LINE}" stroke-width=".7"/>' + tx(L - 5, Y(v) + 3, v, "end"))
+    for y in (1996, 2003, 2010, 2017, 2024): o.append(tx(X(y) + (8 if y == 2024 else 0), H - 3, y, "end" if y == 2024 else "middle"))
+    for k, col, w in (("4002", INK, 1.8), ("7607", VIOLET, 2.6)): o.append(f'<polyline fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" points="' + " ".join(f"{X(int(y)):.1f},{Y(v):.1f}" for y, v in FR[k].items()) + '"/>')
+    o.append(f'<line x1="{X(2006):.1f}" x2="{X(2006):.1f}" y1="{Y(108):.1f}" y2="{Y(0):.1f}" stroke="{INK}" stroke-width=".8" stroke-dasharray="2 2"/>' + tx(X(2006) - 3, Y(108) + 6, "Foil plant reopens", "end") + tx(X(2006) - 3, Y(108) + 16, "in 2006", "end"))
+    o.append(tx(X(2015), Y(50), "Aluminium foil", "middle", 700, 9) + tx(X(2017.4), Y(7), "Synthetic rubber", "middle", 700, 9))
     return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
 
 E25 = F["early_estimate"]["2025"]["estimate"]
-GII = [("Institutions", 78, 37), ("Human capital and research", 99, 62), ("Infrastructure", 70, 72), ("Market sophistication", 80, 57), ("Business sophistication", 80, 72), None, ("Knowledge and technology", 60, 70), ("Creative outputs", 45, 70)]
-def fig_gii():
-    W, L, rh = 250, 118, 15.5; X = lambda r: L + (r - 30) / 75 * (W - L - 6); y = 24; o = []
-    H = 24 + rh * 7 + 36
-    for r in (40, 60, 80, 100): o.append(f'<line x1="{X(r):.1f}" x2="{X(r):.1f}" y1="12" y2="{H - 14}" stroke="{LINE}" stroke-width=".7"/>' + tx(X(r), H - 3, r, "middle"))
-    o.append(tx(0, 14, "What goes in", w=700))
-    for g in GII:
-        if g is None: y += 14; o.append(tx(0, y - 3, "What comes out", w=700)); y += 8; continue
-        n, a, b = g; y0 = y + 5
-        o.append(f'<line x1="{X(a):.1f}" x2="{X(b):.1f}" y1="{y0}" y2="{y0}" stroke="#B9BAC4" stroke-width="1.6"/><circle cx="{X(b):.1f}" cy="{y0}" r="3.6" fill="{INK}"/><circle cx="{X(a):.1f}" cy="{y0}" r="4.4" fill="{VIOLET}"/>' + tx(0, y0 + 3, n)); y += rh
-    return f'<svg viewBox="0 0 {W} {H}">{"".join(o)}</svg>'
-
-def tab():
-    per = ["1996-2002", "2003-2009", "2010-2014", "2015-2019", "2024"]; f = lambda v: f"{v:.0f}" if v == int(v) else f"{v:.1f}"
-    row = lambda i: f'<tr{" class=me" if i == "ARM" else ""}><th>{T.country[i].replace("Turkiye", "Türkiye")}</th>' + "".join(f"<td>{f(T.loc[i, k])}</td>" for k in per) + "</tr>"
-    grp = lambda h, q: f'<tr class="grp"><th colspan="6">{h}</th></tr>' + "".join(row(i) for i in T.loc[q.split()].sort_values("2024").index)
-    return '<table class="t1"><thead><tr><th>Country</th>' + "".join(f"<th>{k[:5]}<br>{k[5:]}</th>" if "-" in k else f"<th>{k}</th>" for k in per) + "</tr></thead><tbody>" + row("ARM") + grp("Neighbours and region", "TUR GEO AZE IRN RUS BLR UKR KAZ") + grp("Selected other countries", "CHN EST ROU LVA HUN POL") + "</tbody></table>"
-
 r, g, t = F["armenia_rank"], F["goods"], F["rank_tests"]
 P = T.loc["ARM"]; a24, a97, a21 = g["2024"], g["1997"], g["2021"]; ct = F["comtrade"]; ex = F["examples"]
 cust = [v for k, v in t.items() if "customs" in k]; tests = [v for k, v in t.items() if k != "no test" and "customs" not in k]; lo24, hi24 = min(v["2024"] for v in tests), max(v["2024"] for v in tests); lo21, hi21 = min(v["2021"] for v in tests), max(v["2021"] for v in tests)
@@ -85,6 +84,8 @@ N = dict(cg0=min(cg), cg1=max(cg), clo24=min(v["2024"] for v in cust), chi24=max
          rub=ex["4002"]["1997"][1], rubr=round(ex["4002"]["1997"][3]), rub24=ex["4002"]["2024"][1] * 1000, cop97=ex["2603"]["1997"][1], cop24=round(ex["2603"]["2024"][1]),
          ph=round(ex["8525"]["2024"][1]), phm=round(ex["8525"]["2024"][2]), ph21=ex["8525"]["2021"][1],
          e24=ct["2024"]["exports"] / 1000, e25=ct["2025"]["exports"] / 1000, g24=ct["2024"]["gold"][0] / 1000, g25=ct["2025"]["gold"][0] / 1000, p24=ct["2024"]["phones"][0], p25=ct["2025"]["phones"][0], pm25=ct["2025"]["phones"][1] / 1000)
+n_also = sum(v[3] for v in F["complex_2024"].values()); n_own = len(F["complex_2024"]) - n_also
+NG, FR = F["next_goods"], F["foil_and_rubber"]
 L97, TOP, EY = F["goods_1997"], F["fall_among_top"], F["early_years_sitc"]; rk = lambda iso, y: int(R[(R.iso3 == iso) & (R.year == y)]["rank"].iloc[0]); med = lambda iso, k: f"{T.loc[iso, k]:.0f}"
 assert list(TOP["largest"])[0] == "Armenia" and TOP["countries"] == 40 and TOP["largest"]["Armenia"] == N["fall"] and F["fall_1997_2016"]["larger"] == ["Libya"] and (rk("DNK", 1997), rk("ARM", 1997), rk("DOM", 2016), rk("ARM", 2016), rk("KAZ", 2016)) == (22, 23, 80, 81, 82)
 assert all(abs(v["estimate"][1] - v["published_same_countries"][1]) <= 5 for y, v in F["early_estimate"].items() if y != "2025")
@@ -93,7 +94,10 @@ X24, CS = F["exports_2024"]["top"], F["complex_share"]
 assert all(r[str(y)] >= r["2023"] for y in range(2008, 2023)) and r["2007"] < r["2023"] and max(r.values()) == r["2016"] and min(r.values()) == r["1997"]
 assert 0.72 < CS["2024"] * X24["7108"][1] / X24["7108"][2] / (CS["2023"] * g["2023"]["exports_musd"] / 100) < 0.77
 assert 2.7 < g["2024"]["gold_musd"] / g["2023"]["gold_musd"] < 3
-assert F["fall_rank"] == 6 and N["rank"] == F["rank_hs12_2024"] and all(v["2024"] < v["2021"] for v in tests + cust) and min(v["2021"] - v["2024"] for v in tests) >= t["no test"]["2021"] - t["no test"]["2024"]
+assert len(NG["goods"]) == 11 and len(NG["stricter_or_looser"]["nearest fifth"]) == 7 and sum(k in F["complex_2024"] for k in F["complex_1997"]) == 7 and sum(not v[3] for v in X24.values()) == 7
+assert N["ownc"] == 6 and (rk("BIH", 2024), rk("TUN", 2024)) == (45, 47) and list(NG["goods"])[0] == "9028" and 0 < NG["goods"]["8212"][6] < .5
+assert (n_own, n_also) == (6, 36) and F["plain_shares_2024"]["also_on_the_list"] == F["plain_shares_2024"]["complex_strong"] and len(NG["stricter_or_looser"]["at most 15 rivals"]) == 5
+assert F["fall_rank"] == 6 and N["rank"] == F["rank_hs12_2024"]
 c = lambda *n: '<sup>' + ",".join(map(str, n)) + '</sup>'
 
 REFS = (HERE / "sources.html").read_text()
@@ -113,10 +117,12 @@ figure{{margin:0 0 3.6mm;break-inside:avoid}}figcaption{{margin-bottom:1.4mm;lin
 .lg{{display:inline-block;margin-left:2mm}}.lg i{{display:inline-block;width:2.8mm;height:2.8mm;margin:0 1.2mm 0 2.5mm;vertical-align:-.3mm}}.lg i.o{{border-radius:50%}}
 .split{{display:grid;grid-template-columns:1.12fr 1fr;gap:7mm}}.two{{grid-template-columns:1fr 1fr}}.two figure .lg{{display:block;margin:.8mm 0 0 -2.5mm}}
 table{{border-collapse:collapse;width:100%;font-size:8.4pt;line-height:1.2;font-variant-numeric:tabular-nums}}td{{text-align:right;padding:.33mm 1.3mm}}th{{font-weight:400;text-align:left;padding:.33mm 0;white-space:nowrap}}thead th{{text-align:right;padding:.6mm 1.3mm .9mm;border-bottom:.3mm solid {INK};vertical-align:bottom}}thead th:first-child{{text-align:left;padding-left:0}}.me *{{font-weight:700;background:#E9DAFB}}.t1{{font-size:9pt}}.t1 td,.t1 th{{padding:.4mm 1.3mm;border-bottom:.2mm solid {LINE}}}.grp th{{font-weight:700;padding-top:1.6mm}}
-.fine{{font-size:9pt;line-height:1.38;margin-bottom:4mm}}.fine h2{{font-size:12pt;margin-bottom:1mm}}.refs ol{{margin:0;padding-left:5mm;columns:2;column-gap:12mm}}.refs{{line-height:1.27}}.last .refs li{{margin:0 0 .5mm;break-inside:avoid}}footer{{font-size:9pt}}.last li{{margin-bottom:1.4mm}}
+.v{{color:{VIOLET}}}.split.wide{{grid-template-columns:1fr 1.12fr;gap:5mm}}.split figure:last-child{{margin-bottom:0}}.story .split{{margin:0}}.story figure{{margin-bottom:2mm}}h3{{font:700 9pt/1.3 I;margin:0 0 .8mm}}.g24{{display:grid;grid-template-columns:1fr 3.3fr;gap:6mm;font-size:9pt;line-height:1.25}}.g24 li{{display:flex;justify-content:space-between;gap:2mm;margin:0;padding:.5mm 0;border-bottom:.2mm solid {LINE};break-inside:avoid}}.g24 li b{{font-weight:400;font-variant-numeric:tabular-nums}}.g24 .own li *{{font-weight:600}}.g24 .own h3{{color:{VIOLET}}}.three{{columns:3;column-gap:5mm}}
+.g97{{font-size:9pt;line-height:1.35}}.g97 th{{font-weight:700;white-space:normal;width:34mm;vertical-align:top;padding:.7mm 3mm .7mm 0}}.g97 td{{text-align:left;padding:.7mm 0}}.g97 tr *{{border:0}}.g97 tr{{border-bottom:.2mm solid {LINE}}}
+.fine{{font-size:9pt;line-height:1.35;margin-bottom:3mm}}.fine h2{{font-size:12pt;margin-bottom:1mm}}.refs ol{{margin:0;padding-left:5mm;columns:2;column-gap:12mm}}.refs{{line-height:1.22}}.last .refs li{{margin:0 0 .2mm;break-inside:avoid}}footer{{font-size:9pt}}.last li{{margin-bottom:.9mm}}
 """
 BODY = re.sub(r"(?<![\d>])(\d{4}-\d{4})(?!\d)", r'<span class="nw">\1</span>', BODY)   # a period never breaks over two lines
-html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Armenia’s Economic Complexity Report 2026</title><meta name="author" content="Productica"><style>{CSS}</style></head><body>{BODY}</body></html>'
+html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Armenia’s Product Complexity Report 2026</title><meta name="author" content="Productica"><style>{CSS}</style></head><body>{BODY}</body></html>'
 assert not re.search("[\u2012-\u2015\u2212]", html), "only the hyphen is used, never a longer dash"
 tmp = pathlib.Path(os.environ.get("TMPDIR", "/tmp")) / "complexity-report.html"; tmp.write_text(html)
 with sync_playwright() as p:
