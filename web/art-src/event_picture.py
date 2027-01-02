@@ -23,6 +23,7 @@ ICON={
  'factory':'<path d="M12 16h.01M16 16h.01M8 16h.01M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/>',
  'building':'<path d="M10 12h4M10 8h4M14 21v-3a2 2 0 0 0-4 0v3M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
  'wheat':'<path d="M2 22 16 8M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0"/>',
+ 'heart':'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7ZM3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
  'truck':'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'}
 def icon(n,x,y,s,w=1.5,col=ICE): return f'<g transform="translate({x-s/2:.1f} {y-s/2:.1f}) scale({s/24:.4f})" fill="none" stroke="{col}" stroke-width="{w*24/s:.3f}" stroke-linecap="round" stroke-linejoin="round">{ICON[n]}</g>'
 def line(pts,col,w,op=1,close=False,dash=''): return f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x,y in pts)}{"Z" if close else ""}" fill="none" stroke="{col}" stroke-width="{w}" stroke-opacity="{op}" stroke-linejoin="round"{dash and f" stroke-dasharray={chr(34)}{dash}{chr(34)}"}/>'
@@ -273,7 +274,78 @@ def competitiveness():
     text=('<p class="k"><b>Productica</b> Conference</p><h1><b>POLICY ACTIONS</b> for<br><span>Strengthening Armenia’s</span><br><b>COMPETITIVENESS</b></h1><p class="d">6 September 2027, Yerevan and online</p>')
     return dict(defs=''.join(d),art=''.join(o),text=text,mid=(cx,262),corners=diamonds,k=.78,bg=('#5B1C9E','#36115F','#1E0A38','#130A1C'),css='h1{font-size:78px;line-height:1.08;margin-bottom:0}h1 span{font-size:58px;position:relative;top:-7px}.card h1{font-size:54px}.card h1 span{font-size:42px;top:-4px}')
 
-ART={'labour':labour,'complexity':complexity,'competitiveness':competitiveness}
+def leaf(x,y,L,w,a,n=14):
+    """A leaf from its stalk (x, y), L long and w wide, pointing a degrees clockwise from twelve."""
+    t=math.radians(a); P=[]
+    for s,T in ((1,np.linspace(0,1,n)),(-1,np.linspace(1,0,n)[1:])):
+        for q in T: u=s*w/2*math.sin(math.pi*q**.82)**1.05 if 0<q<1 else 0; v=L*q; P.append((x+v*math.sin(t)+u*math.cos(t),y-v*math.cos(t)+u*math.sin(t)))
+    return P
+def leaves(W=W,H=H,seed=6):
+    """Small leaves, loose in the corners."""
+    g=np.random.default_rng(seed); o=[]; st=23
+    for j in range(H//st+2):
+        for i in range(W//st+2):
+            x,y=i*st+(j%2)*st/2,j*st; L=x<W/2; a,b=(110 if W>1300 else 60,190) if L else ((330,190) if W>1300 else (250,120)); p=max(0,1-math.hypot(min(x,W-x)/a,min(y,H-y)/b))**1.1
+            if g.random()>p*1.15: continue
+            c=[V,IND,VL][g.choice(3,p=[.5,.3,.2])]; k=45 if (i+j)%2 else -45; o.append(poly(leaf(x-9*math.sin(math.radians(k)),y+9*math.cos(math.radians(k)),21,11,k),fill=c,opacity=f'{.3+.5*g.random():.2f}'))
+    return ''.join(o)
+def longevity():
+    """An old tree: the crown grows in three generations of leaves, the rings of its years stand behind it, and its roots spread as a
+    net under the ground."""
+    rng=np.random.default_rng(21); d=[];o=[]; cx,gy=448,404; C=(cx,300); DK='#1A0730'
+    mix=lambda t:'#%02x%02x%02x'%tuple(int(np.interp(t,[0,.3,.55,.8,1],q)) for q in zip((0x2A,0x0C,0x52),(0x5A,0x1A,0xA8),V_,(0xC7,0x9B,0xF5),(0xF4,0xF6,0xFC)))
+    # the years: rings that are not quite round, as in wood
+    for k in range(15):
+        r=70+k*25; ph=k*.35; P=[pol(C[0],C[1]-26,r*(1+.018*math.sin(3*math.radians(a)+ph)+.012*math.sin(7*math.radians(a)-ph)),a) for a in range(-112,113,2)]; o.append(line(P,VL,1.7 if k%5 else 3,.72-k*.038))
+    # the roots, a net under the ground
+    Q=np.array([(cx+x,gy+6+y) for x,y in zip(rng.uniform(-330,330,90),rng.uniform(4,96,90)) if abs(x)<345-y*2.1]+[(x,gy) for x in range(cx-340,cx+341,40)]); E=set(); [E.update({tuple(sorted((f[i],f[(i+1)%3]))) for i in range(3)}) for f in Delaunay(Q).simplices]
+    for i,j in E:
+        if math.dist(Q[i],Q[j])<95: o.append(line([Q[i],Q[j]],VL,1.1,round(rng.uniform(.25,.7),2)))
+    for x,y in Q: o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rng.choice([2,2.6,4])}" fill="{rng.choice([VL,ICE])}"/>')
+    def limb(p0,p1,p2,w0,w1,col,n=24):      # a branch that gets thinner
+        T=np.linspace(0,1,n); B=[((1-t)**2*p0[0]+2*t*(1-t)*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*t*(1-t)*p1[1]+t*t*p2[1]) for t in T]; G=np.gradient(np.array(B),axis=0); G/=np.linalg.norm(G,axis=1)[:,None]; w=np.linspace(w0,w1,n)/2
+        return [(x-g[1]*q,y+g[0]*q) for (x,y),g,q in zip(B,G,w)]+[(x+g[1]*q,y-g[0]*q) for (x,y),g,q in list(zip(B,G,w))[::-1]]
+    for s,e,dep,w in ((-1,250,40,24),(1,262,46,24),(-1,150,74,20),(1,140,78,20),(-1,58,88,16),(1,48,90,16)): o.append(poly(limb((cx+s*12,gy-22),(cx+s*e*.35,gy+8),(cx+s*e,gy+dep),w,2,ICE),fill=mix(.9 if s<0 else .7)))
+    # leaves: one pattern each
+    nn=[0]
+    def put(x,y,L,w,a,kind,tone):
+        i=nn[0]; nn[0]+=1; P=leaf(x,y,L,w,a); t=math.radians(a); ax=lambda v,u:(x+v*math.sin(t)+u*math.cos(t),y-v*math.cos(t)+u*math.sin(t)); q=''
+        d.append(f'<clipPath id="l{i}">{poly(P)}</clipPath>')
+        if kind==0:      # two halves and folds along the veins
+            for s in (1,-1):
+                for k in range(9): v=-.25*L+k*L*.16; q+=poly([ax(v,0),ax(v+L*.16,0),ax(v+L*.16+w*.55,s*w*.62),ax(v+w*.55,s*w*.62)],fill=mix(np.clip(tone+(.13 if s>0 else -.16)+(.09 if k%2 else -.05),.03,1)))
+        elif kind==1:    # cut stone
+            R_=np.array([ax(v,u) for v,u in zip(rng.uniform(0,L,16),rng.uniform(-w/2,w/2,16))]+P[::2])
+            for f in Delaunay(R_).simplices: c=mix(np.clip(tone+rng.uniform(-.28,.3),.05,1)); q+=poly([tuple(R_[k]) for k in f],fill=c,stroke=c,stroke_width=.6)
+        elif kind==2:    # points
+            q=poly(P,fill=mix(.12))
+            for v in np.arange(6,L,10):
+                for u in np.arange(-w/2+4,w/2,10): X,Y=ax(v,u); q+=f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{1.4+2.9*v/L:.1f}" fill="{ICE if v>L*.55 else VL}"/>'
+        elif kind==3:    # lines around the edge, like the years again
+            q=poly(P,fill=mix(.2))+''.join(poly(leaf(*ax(L*(.06+.085*k),0),L*(.88-.17*k),w*(.86-.17*k),a),fill='none',stroke=VL if k%2 else ICE,stroke_width=2) for k in range(5))
+        else:            # a net
+            q=poly(P,fill=mix(.08)); R_=np.array([ax(v,u) for v,u in zip(rng.uniform(0,L,15),rng.uniform(-w/2,w/2,15))]+P[::3])
+            for f in Delaunay(R_).simplices: q+=poly([tuple(R_[k]) for k in f],fill='none',stroke=VL,stroke_width=1.1)
+            q+=''.join(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="2.6" fill="{ICE}"/>' for X,Y in R_[:12])
+        sh=''.join([poly([(X+4,Y+6) for X,Y in P],fill=DK,fill_opacity=.45)])
+        o.append(f'{sh}<g clip-path="url(#l{i})">{q}</g>'+line([ax(0,0),ax(L*.93,0)],ICE,1.6,.85)+poly(P,fill='none',stroke=ICE,stroke_width=1.8,stroke_linejoin='round'))
+    # where each generation begins (an ellipse), and how long its leaves are
+    G=((13,98,(238,166),(104,60),(0,2,1,4,3)),(10,88,(146,98),(96,56),(1,3,0,2,4)),(6,70,(62,38),(84,48),(0,1,3)))
+    tip=lambda a,rx,ry:(C[0]+rx*math.sin(math.radians(a)),C[1]-16-ry*math.cos(math.radians(a)))
+    top=(cx,gy-92)
+    for g,(n,A_,(rx,ry),_,_) in enumerate(G[:2]):
+        for a in np.linspace(-A_,A_,n): e=tip(a,rx,ry); o.append(poly(limb(top,(cx+(e[0]-cx)*.25,top[1]-30-.45*max(0,top[1]-e[1])),e,15-g*3,3,0),fill=mix(.75)))
+    for g,(n,A_,(rx,ry),(L,w),K) in enumerate(G):
+        for i,a in enumerate(np.linspace(-A_,A_,n)): x,y=tip(a,rx,ry); k=.9+.14*((i*7)%5)/4; put(x,y,L*k*(.84 if g==0 and abs(a)<30 else 1),w*k,a*.96,K[i%len(K)],(.45,.62,.85)[g]+.1*((i*3)%4-1.5)/1.5)
+    # the trunk, in facets of light and shade
+    T=[(cx-46,gy+3),(cx-25,gy-26),(cx-17,gy-70),(cx-21,gy-112),(cx,gy-98),(cx+21,gy-112),(cx+17,gy-70),(cx+25,gy-26),(cx+46,gy+3)]; M=[(cx-4,gy+3),(cx-6,gy-30),(cx+2,gy-66)]
+    for f,t in (((T[0],T[1],M[0]),.95),((T[1],M[1],M[0]),.8),((T[1],T[2],M[1]),1),((T[2],M[2],M[1]),.86),((T[2],T[3],M[2]),.95),((T[3],T[4],M[2]),.78),((T[4],T[5],M[2]),.6),((T[5],T[6],M[2]),.5),((T[6],M[1],M[2]),.62),((T[6],T[7],M[1]),.46),((T[7],M[0],M[1]),.58),((T[7],T[8],M[0]),.4)): o.append(poly(f,fill=mix(t),stroke=mix(t),stroke_width=.7))
+    o.append(line([(56,gy+3),(cx-44,gy+3)],ICE,2.5,.9)+line([(cx+44,gy+3),(826,gy+3)],ICE,2.5,.9))
+    for n,x,y,s in (('heart',250,gy-36,56),('cap',646,gy-36,58)): o.append(icon(n,x,y,s,2.4,'#EBDDFD'))
+    text=('<p class="k"><b>Productica</b> Policy Roundtable</p><h1>The <b>ECONOMICS</b> of<br><b>AGEING <br class=w>AND LONGEVITY</b></h1><p class="s">Leveraging <b>Demographic Change</b> for<br>Productivity and <b>Economic Growth</b></p><p class="d">4 October 2027, Yerevan, by invitation</p>')
+    return dict(defs=''.join(d),art=''.join(o),text=text,mid=(cx,262),corners=leaves,k=.8,bg=('#6C22B4','#411379','#210A42','#130A1C'),css='h1{font-size:72px}.card h1{font-size:58px}.card .s{font-size:30px}')
+
+ART={'longevity':longevity,'labour':labour,'complexity':complexity,'competitiveness':competitiveness}
 CSS="""*{margin:0;box-sizing:border-box}body{overflow:hidden;position:relative;font-family:I;color:#fff;background:#110A22}svg{position:absolute;inset:0}b{font-weight:760}
 .t{position:absolute;left:846px;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
 .k{font-size:36px;font-weight:330;letter-spacing:.035em}h1{font-size:77px;line-height:1.1;font-weight:300;letter-spacing:-.018em;margin:20px 0 14px}.s{font-size:41px;font-weight:330;letter-spacing:-.01em}.d{font-size:32px;font-weight:400;margin-top:24px}
