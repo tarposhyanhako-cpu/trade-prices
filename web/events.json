@@ -21,9 +21,9 @@
     "tools": "productivity/"
   },
   {
-    "slug": "economic-complexity-2027",
+    "slug": "economic-complexity-2027", "art": "complexity",
     "title": "Armenia’s Product Complexity",
-    "line": "Which products Armenia could make and sell next.",
+    "line": "A pathway to more competitive exports.",
     "type": "Conference",
     "date": "2027-05-03",
     "start": "09:30", "end": "13:00", "time": "",
@@ -40,9 +40,11 @@
     ],
     "about": [
       "Officials and company leaders see which products Armenia could make and sell next, where world demand grows and rivals are few.",
-      "The discussion rests on {{link:tools/edge/}} and the {{link:tools/navigator/}}. It moves from the map of possible exports to the policy that would help companies reach them."
+      "The discussion rests on {{link:reports/armenia-product-complexity-2026/}} and {{link:tools/edge/}}. It moves from the map of possible exports to the policy that would help companies reach them."
     ],
-    "tools": "tools/edge/"
+    "tools": "reports/armenia-product-complexity-2026/",
+    "report": {"href": "reports/armenia-product-complexity-2026/", "label": "Armenia’s Product Complexity Report 2026", "art": "report",
+      "text": "How complex Armenia’s exports are, how that has changed since the 1990s, and which complex goods it could make next."}
   },
   {
     "slug": "competitiveness-2027", "art": "competitiveness",
@@ -89,6 +91,6 @@
       "In October 2024 the Government adopted its Strategy for Improving the Demographic Situation 2024-2040, which covers families, health, active old age and emigration.",
       "The roundtable is by invitation only, for about 25-40 senior participants."
     ],
-    "tools": "productivity/"
+    "tools": ""
   }
 ]

@@ -462,9 +462,9 @@ def board():
     return f'<ul class="bd" aria-label="Board members, to be named">{li * 4}</ul>'
 
 
-def strip(root, hrefs):
-    """Three tools or datasets side by side: a small picture ("art"), the name and one line, all from config.json."""
-    by = {t["href"]: t for t in tools}
+def strip(root, hrefs, more=()):
+    """Three tools or datasets side by side: a small picture ("art"), the name and one line, all from config.json. more: other pages, described alike."""
+    by = {t["href"]: t for t in [*tools, *more]}
     items = "".join(f'<a class="do" href="{tool_url(root, by[h])}">{art_tile(root, by[h]["art"])}<span class="do-h">{E(by[h]["label"]).replace("Go-to-Market", '<span class="nw">Go-to-Market</span>')}</span>'
                     f'<span class="do-d">{E(by[h]["text"])}</span></a>' for h in hrefs if h in by)
     return f'<div class="three mini">{items}</div>' if items else ""
@@ -481,7 +481,8 @@ def open_now(root, arg=""):
 # ---------- events: the list on the Events page and a page for each ----------
 # A new event: an entry in web/events.json and a page web/pages/events/SLUG/index.html that holds the title, the description and
 # {{event:SLUG}}. The rest is made here. Nothing is invented: a speaker without a name is shown as "To be announced".
-# "tools" names the one dataset or tool that is about the event's own topic, and no other (Jigyar, 2 Jan 2027).
+# "tools" names the one page that is about the event's own topic: a dataset, or a report described in "report". If none fits, it is empty and
+# the part "Facts for the debate" is left out (Jigyar, 2 Jan 2027).
 # On the day after an event the next build moves it from "Upcoming events" to "Past events" by itself.
 EVENTS = sorted(json.load(open(os.path.join(WEB, "events.json"), encoding="utf-8")), key=lambda e: e["date"])
 # the date in Yerevan; BUILD_DATE=2027-05-04 shows how the page will look on another day
@@ -525,11 +526,12 @@ def event_page(root, slug):
     row = lambda a, b: f'<li><span class="ev-l">{a}</span><div>{b}</div></li>'
     ppl = "".join(row(E(r), f'<p class="ev-n">{E(n or tba)}</p>') for r, n in e["speakers"])
     age = "".join(row(f'<span class="nw">{E(t)}</span>', f'<h3>{E(what)}</h3>' + (f"<p>{E(who)}</p>" if who else "")) for t, what, who in e["agenda"])
-    by = {t["href"]: t for t in tools}
+    own = [e["report"]] if e.get("report") else []
+    by = {t["href"]: t for t in [*tools, *own]}
     def link(m):
         t = by.get(m.group(1)) or next(t for t in CFG["tools"] if t["href"] == m.group(1))
         return f'<a href="{tool_url(root, t)}">{E(t["label"])}</a>' if t["href"] in by else E(t["label"])
-    about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z/]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
+    about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z0-9/-]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
     sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
     ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote(("Invitation: " if e.get("ask") else "Register: ") + e["title"])}">{E(e.get("ask") or "Register your interest")}</a></p>' if coming(e) else "")
     crumb = f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
@@ -550,7 +552,7 @@ def event_page(root, slug):
         + sec(True, "agenda", "Agenda", f'<ol class="ev-r">{age}</ol>')
         + sec(False, "about", "About the event", about)
         + sec(True, "partners", "Partners", f'<p class="lede">Organised by {E(FULL)}. Partners will be announced here.</p>')
-        + sec(False, "facts", "Facts for the debate", strip(root, [e["tools"]]).replace("three mini", "three mini one")))
+        + (sec(False, "facts", "Facts for the debate", strip(root, [e["tools"]], own).replace("three mini", "three mini one")) if e["tools"] else ""))
 
 
 def event_ld(e):
