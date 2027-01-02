@@ -73,25 +73,23 @@ F["examples"] = {k: {int(y): [round(float(v), 2) for v in (r.pci, r.exportValue 
 d = goods(pd.concat([pd.DataFrame(json.load(open(f))["countryProductYear"]).assign(cid=os.path.basename(f)[:-5]) for f in glob.glob(f"{RAW}/cpy/*.json")]))
 d = d[d.pci.notna()].reset_index(drop=True)
 E = h.assign(cid=h.countryId.str.split("-").str[1]).set_index(["cid", "year"]).eciFixed
-def score(v):
-    own = v / v.groupby([d.cid, d.year]).transform("sum")
-    world = v.groupby([d.code, d.year]).transform("sum") / v.groupby(d.year).transform("sum")
-    r = (own / world).fillna(0); m = r / (1 + r)
-    q = pd.DataFrame({"cid": d.cid, "year": d.year, "a": m * d.pci, "m": m}).groupby(["cid", "year"]).sum()
-    return q.a / q.m, m
 def place(x): return {int(y): int(x.xs(y, level="year").rank(ascending=False)["51"]) for y in (2021, 2022, 2023, 2024)}
 V, I = d.exportValue, d.importValue
-base, m = score(V)
+# The published measure of strong exports is used for the test, so that it matches the goods in the tables
+W = d.exportRca.fillna(0)
+def without(out):
+    r = W.where(~out, 0); m = r / (1 + r); q = pd.DataFrame({"cid": d.cid, "year": d.year, "a": m * d.pci, "m": m}).groupby(["cid", "year"]).sum(); return q.a / q.m
+base = without(W < 0)
 j = pd.concat([base, E], axis=1, keys=["m", "e"]).dropna()
 F["replica_correlation"] = round(float(min(x.m.corr(x.e) for _, x in j.groupby("year"))), 4)
 T = {"no test": place(base)}
-for k in (.25, .5, 1): T[f"imports below {k} of exports"] = place(score(V.where(I < k * V, 0))[0])
+for k in (.25, .5, 1): T[f"imports below {k} of exports"] = place(without(I >= k * V))
 # Armenia's own customs records (UN Comtrade) for its imports as well
 cm = pd.concat([pd.read_csv(f"data/compare/{f}_{y}.csv.gz", dtype={"cmdCode": str}).query("reporterCode==51 and partnerCode==0").assign(f=f, y=y) for f in "XM" for y in range(2021, 2025)])
 cm = cm[cm.cmdCode.str.len() == 6]; N = cm.groupby([cm.cmdCode.str[:4], "y", "f"]).primaryValue.sum().unstack(fill_value=0)
 for k in (.25, .5, 1):
     hit = set(N.index[N.M >= k * N.X]); own = (d.cid == "51") & pd.Series([z in hit for z in zip(d.code, d.year)])
-    T[f"imports below {k} of exports, customs records too"] = place(score(V.where((I < k * V) & ~own, 0))[0])
+    T[f"imports below {k} of exports, customs records too"] = place(without((I >= k * V) | own))
 F["rank_tests"] = T
 pd.DataFrame(T).T.rename_axis("test").to_csv(f"{OUT}/rank_tests.csv")
 # Two-way trade is common: the share of complex goods with strong exports that a country also imports, Armenia and the median ranked country
@@ -140,5 +138,35 @@ for y in range(2021, 2026):
     q = {f: pd.read_csv(f"data/compare/{f}_{y}.csv.gz", dtype={"cmdCode": str}).query("reporterCode==51 and partnerCode==0") for f in "XM"}
     q = {f: x[x.cmdCode.str.len() == 6] for f, x in q.items()}
     F["comtrade"][y] = {"exports": round(q["X"].primaryValue.sum() / 1e6), **{n: [round(q[f][q[f].cmdCode.str[:4] == k].primaryValue.sum() / 1e6) for f in "XM"] for n, k in (("gold", "7108"), ("phones", "8517"), ("monitors", "8528"))}}
+# The complex goods themselves: all with strong exports in 2024 and those of 1997 worth $0.1 million or more
+customs = set(N.index[N.M >= .5 * N.X])   # goods that Armenia's own customs records show as also imported (2021 to 2024)
+def named(y, least=0):
+    q = a[(a.year == y) & a.special & a.complex & (a.exportValue >= least)].sort_values("exportValue", ascending=False)
+    return {r.code: [r.nameShortEn, round(r.exportValue / 1e6, 2), round(r.importValue / 1e6, 2), bool(r.also_imported or (r.code, y) in customs)] for _, r in q.iterrows()}
+F["complex_2024"], F["complex_1997"] = named(2024), named(1997, 1e5)
+# The Growth Lab's measure and a plain comparison of shares: they part in 2024, when gold dominates Armenia's exports
+y24 = a[a.year == 2024]; plain = (y24.exportValue / y24.exportValue.sum()) / (y24.world / py[(py.year == 2024) & py.productId.isin(pr.productId)].world.sum())
+F["plain_shares_2024"] = {"complex_strong": int(((plain >= 1) & y24.complex).sum()), "also_on_the_list": int(((plain >= 1) & y24.complex & y24.special).sum()),
+                          "phones_percent_of_world_trade": round(float(py[(py.year == 2024) & (py.productId == y24[y24.code == "8525"].productId.iloc[0])].world.iloc[0] / py[(py.year == 2024) & py.productId.isin(pr.productId)].world.sum() * 100), 2)}
+F["foil_and_rubber"] = {k: {int(y): round(v / 1e6, 2) for y, v in a[a.code == k].set_index("year").exportValue.sort_index().items()} for k in ("7607", "4002")}
+
+# Complex goods that Armenia could export next. The demand and rivals tests are those of Armenia's Export Edge (edge/compute.py), at four digits.
+# Near: in the nearest quarter by the Growth Lab's distance, and by our own count that leaves out goods Armenia also imports.
+x = d[d.year == 2024].pivot(index="cid", columns="code", values="exportRca").fillna(0); S = (x >= 1).astype(float); S = S.loc[:, S.sum() > 0]
+k = S.sum().values; phi = (S.T @ S).values / np.maximum.outer(k, k); np.fill_diagonal(phi, 0)
+z = a[a.year == 2024].set_index("code"); mine = S.loc["51"] * ~z.also_imported.reindex(S.columns).fillna(True).astype(bool) * [(g, 2024) not in customs for g in S.columns]
+dist = table("armenia_distance_hs92_4").merge(pr[["productId", "code"]], on="productId").set_index("code").distance
+def imported(y):
+    q = pd.read_csv(f"data/compare/M_{y}.csv.gz", usecols=["reporterCode", "partnerCode", "cmdCode", "primaryValue"], dtype={"cmdCode": str}).query("partnerCode==0")
+    q = q[q.cmdCode.str.len() == 6]; return q.groupby([q.cmdCode.str[:4], "reporterCode"]).primaryValue.sum().unstack(fill_value=0)
+m0, m1 = imported(2022), imported(2024); both = m0.columns.intersection(m1.columns)
+n = z[["nameShortEn", "exportValue", "importValue", "exportRca", "pci", "world"]].assign(rivals=S.sum(), near_all=dist, near_own=-pd.Series(phi @ mine.values.astype(float) / phi.sum(axis=0), index=S.columns),
+    demand=m1[both].sum(axis=1) / m0[both].sum(axis=1) - 1)
+n = n[(n.exportRca < 1) & (n.pci > 0)]; near = lambda q: (n.near_all.rank(pct=True) <= q) & (n.near_own.rank(pct=True) <= q)
+pick = lambda q, r, g=0: n[near(q) & (n.rivals <= r) & (n.demand > g)]
+F["next_goods"] = {"tested": len(n), "importers": len(both), "goods": {r.Index: [r.nameShortEn, round(r.exportValue / 1e6, 2), round(r.importValue / 1e6, 2), round(r.world / 1e9, 1), int(r.rivals), round(float(r.pci), 2), round(float(r.demand) * 100, 1)]
+                   for r in pick(.25, 20).sort_values("pci", ascending=False).itertuples()},
+                   "world_imports": round(float(m1[both].values.sum() / m0[both].values.sum() - 1) * 100, 1), "foil_demand": round(float(m1[both].loc["7607"].sum() / m0[both].loc["7607"].sum() - 1) * 100, 1),
+                   "stricter_or_looser": {"nearest fifth": list(pick(.2, 20).index), "nearest third": list(pick(1 / 3, 20).index), "at most 15 rivals": list(pick(.25, 15).index), "at most 25 rivals": list(pick(.25, 25).index)}}
 F["atlas_version"] = table("metadata").iloc[0].to_dict() if False else json.load(open(f"{RAW}/metadata.json"))["metadata"]
 json.dump(F, open(f"{OUT}/facts.json", "w"), indent=1)

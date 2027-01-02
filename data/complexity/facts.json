@@ -750,48 +750,48 @@
    ]
   }
  },
- "replica_correlation": 0.9895,
+ "replica_correlation": 0.9953,
  "rank_tests": {
   "no test": {
    "2021": 68,
-   "2022": 46,
-   "2023": 43,
-   "2024": 51
+   "2022": 44,
+   "2023": 41,
+   "2024": 49
   },
   "imports below 0.25 of exports": {
-   "2021": 79,
+   "2021": 80,
    "2022": 64,
-   "2023": 56,
-   "2024": 57
+   "2023": 58,
+   "2024": 59
   },
   "imports below 0.5 of exports": {
    "2021": 75,
-   "2022": 62,
+   "2022": 65,
    "2023": 46,
-   "2024": 54
+   "2024": 55
   },
   "imports below 1 of exports": {
-   "2021": 78,
-   "2022": 53,
-   "2023": 47,
-   "2024": 56
+   "2021": 79,
+   "2022": 54,
+   "2023": 46,
+   "2024": 53
   },
   "imports below 0.25 of exports, customs records too": {
-   "2021": 81,
-   "2022": 67,
-   "2023": 78,
-   "2024": 71
+   "2021": 83,
+   "2022": 68,
+   "2023": 80,
+   "2024": 73
   },
   "imports below 0.5 of exports, customs records too": {
    "2021": 75,
    "2022": 75,
-   "2023": 61,
-   "2024": 71
+   "2023": 63,
+   "2024": 72
   },
   "imports below 1 of exports, customs records too": {
-   "2021": 79,
-   "2022": 60,
-   "2023": 52,
+   "2021": 80,
+   "2022": 62,
+   "2023": 53,
    "2024": 56
   }
  },
@@ -1253,6 +1253,824 @@
    "monitors": [
     144,
     151
+   ]
+  }
+ },
+ "complex_2024": {
+  "8525": [
+   "Transmission apparatus for radio, telephone and TV",
+   670.26,
+   728.18,
+   true
+  ],
+  "7110": [
+   "Platinum",
+   463.49,
+   351.15,
+   true
+  ],
+  "8528": [
+   "Monitors and projectors",
+   234.0,
+   53.9,
+   true
+  ],
+  "7607": [
+   "Aluminum foil < 0.2 mm",
+   63.03,
+   7.29,
+   false
+  ],
+  "9021": [
+   "Orthopedic appliances",
+   42.79,
+   33.56,
+   true
+  ],
+  "8509": [
+   "Electromechanical domestic appliances",
+   33.57,
+   41.96,
+   true
+  ],
+  "8518": [
+   "Microphones",
+   27.69,
+   34.78,
+   true
+  ],
+  "8450": [
+   "Household- or laundry-type washing machines",
+   19.32,
+   24.44,
+   true
+  ],
+  "9001": [
+   "Optical fibers",
+   14.76,
+   17.25,
+   true
+  ],
+  "2206": [
+   "Other fermented beverages",
+   13.16,
+   0.3,
+   false
+  ],
+  "9003": [
+   "Frames for spectacles, goggles",
+   9.78,
+   7.85,
+   true
+  ],
+  "7115": [
+   "Other articles of precious metals",
+   9.48,
+   0.06,
+   false
+  ],
+  "9609": [
+   "Pencils, crayons, pastels, etc.",
+   8.15,
+   16.63,
+   true
+  ],
+  "9603": [
+   "Brooms and mops",
+   6.33,
+   11.32,
+   true
+  ],
+  "9004": [
+   "Glasses",
+   5.71,
+   7.82,
+   true
+  ],
+  "8520": [
+   "Magnetic tape recorders",
+   5.55,
+   4.36,
+   true
+  ],
+  "8451": [
+   "Machinery for processing fabrics",
+   5.18,
+   6.34,
+   true
+  ],
+  "3306": [
+   "Dental hygiene products",
+   4.65,
+   7.51,
+   true
+  ],
+  "8436": [
+   "Other agricultural machinery",
+   4.02,
+   6.47,
+   true
+  ],
+  "1601": [
+   "Sausages",
+   3.71,
+   7.71,
+   true
+  ],
+  "8112": [
+   "Other metals",
+   3.26,
+   0.1,
+   false
+  ],
+  "6909": [
+   "Ceramic wares for technical ware",
+   2.72,
+   0.58,
+   false
+  ],
+  "4014": [
+   "Rubber hygenic or pharmeceutical items",
+   2.51,
+   2.22,
+   true
+  ],
+  "8605": [
+   "Railway coaches, not self-propelled",
+   2.46,
+   0.0,
+   false
+  ],
+  "8454": [
+   "Machines used in metallurgy",
+   2.42,
+   1.46,
+   true
+  ],
+  "8510": [
+   "Electric shavers and hair clippers",
+   2.37,
+   3.88,
+   true
+  ],
+  "8519": [
+   "Sound reproducing apparatus",
+   2.2,
+   1.68,
+   true
+  ],
+  "8311": [
+   "Wire etc. used for welding",
+   1.4,
+   3.28,
+   true
+  ],
+  "8459": [
+   "Machine tools for drilling by removing metal",
+   1.31,
+   3.72,
+   true
+  ],
+  "8447": [
+   "Knitting machines",
+   1.2,
+   1.07,
+   true
+  ],
+  "6912": [
+   "Ceramic household articles",
+   1.19,
+   10.74,
+   true
+  ],
+  "4303": [
+   "Furskin apparel",
+   0.85,
+   1.25,
+   true
+  ],
+  "7017": [
+   "Laboratory, hygienic or pharmaceutical glassware",
+   0.81,
+   0.71,
+   true
+  ],
+  "9106": [
+   "Apparatus for measuring intervals of time",
+   0.59,
+   0.58,
+   true
+  ],
+  "3702": [
+   "Photographic film in rolls",
+   0.57,
+   0.28,
+   true
+  ],
+  "8442": [
+   "Machinery for making printing components",
+   0.57,
+   1.04,
+   true
+  ],
+  "8410": [
+   "Hydraulic turbines, water wheels and regulators",
+   0.48,
+   0.33,
+   true
+  ],
+  "4006": [
+   "Unvulcanized rubber rods",
+   0.4,
+   0.27,
+   true
+  ],
+  "4304": [
+   "Artificial fur",
+   0.37,
+   0.41,
+   true
+  ],
+  "9110": [
+   "Clock movements, complete, unassembled",
+   0.19,
+   0.0,
+   true
+  ],
+  "5005": [
+   "Yarn from silk waste",
+   0.08,
+   0.02,
+   true
+  ],
+  "9204": [
+   "Accordions and similar instruments",
+   0.07,
+   0.11,
+   true
+  ]
+ },
+ "complex_1997": {
+  "4002": [
+   "Synthetic rubber",
+   7.42,
+   0.13,
+   false
+  ],
+  "8504": [
+   "Electrical transformers",
+   3.39,
+   0.61,
+   false
+  ],
+  "8459": [
+   "Machine tools for drilling by removing metal",
+   2.79,
+   0.07,
+   false
+  ],
+  "8501": [
+   "Electric motors and generators",
+   2.52,
+   0.24,
+   false
+  ],
+  "8458": [
+   "Lathes for removing metal",
+   2.45,
+   0.0,
+   false
+  ],
+  "7202": [
+   "Ferroalloys",
+   2.28,
+   0.13,
+   false
+  ],
+  "9406": [
+   "Prefabricated buildings",
+   1.83,
+   0.42,
+   false
+  ],
+  "8446": [
+   "Looms",
+   1.71,
+   0.0,
+   false
+  ],
+  "7304": [
+   "Tubes, seamless, of iron or steel",
+   1.45,
+   0.68,
+   false
+  ],
+  "8462": [
+   "Machine tools for molding and forging metals",
+   1.25,
+   0.06,
+   false
+  ],
+  "8502": [
+   "Electric generating sets and rotary converters",
+   1.23,
+   0.25,
+   false
+  ],
+  "7207": [
+   "Semifinished products of iron or nonalloy steel",
+   1.12,
+   0.11,
+   false
+  ],
+  "8413": [
+   "Pumps for liquids",
+   1.0,
+   0.4,
+   false
+  ],
+  "8477": [
+   "Machinery for working rubber or plastics",
+   0.94,
+   0.64,
+   true
+  ],
+  "7305": [
+   "Other tubes and pipes, diameter > 406.4 mm, of iron or steel",
+   0.92,
+   0.02,
+   false
+  ],
+  "7228": [
+   "Other bars and rods of other alloy steel",
+   0.9,
+   0.26,
+   false
+  ],
+  "8460": [
+   "Machines with grinding stones for finishing metal",
+   0.88,
+   0.0,
+   false
+  ],
+  "8537": [
+   "Electrical boards",
+   0.85,
+   0.04,
+   false
+  ],
+  "9005": [
+   "Binoculars and telescopes",
+   0.7,
+   0.02,
+   false
+  ],
+  "8447": [
+   "Knitting machines",
+   0.69,
+   0.01,
+   false
+  ],
+  "7607": [
+   "Aluminum foil < 0.2 mm",
+   0.68,
+   0.15,
+   false
+  ],
+  "7213": [
+   "Hot rolled bars of iron",
+   0.64,
+   0.12,
+   false
+  ],
+  "8461": [
+   "Other machine tools for planing and cutting metals",
+   0.63,
+   0.01,
+   false
+  ],
+  "8468": [
+   "Machinery for soldering",
+   0.62,
+   0.0,
+   false
+  ],
+  "8453": [
+   "Machinery for preparing leather",
+   0.6,
+   0.0,
+   false
+  ],
+  "8454": [
+   "Machines used in metallurgy",
+   0.59,
+   0.08,
+   false
+  ],
+  "7110": [
+   "Platinum",
+   0.59,
+   0.01,
+   false
+  ],
+  "8451": [
+   "Machinery for processing fabrics",
+   0.57,
+   0.01,
+   false
+  ],
+  "8427": [
+   "Fork-lift trucks",
+   0.54,
+   0.32,
+   true
+  ],
+  "9101": [
+   "Watches with precious metal",
+   0.46,
+   0.03,
+   false
+  ],
+  "8526": [
+   "Radar",
+   0.44,
+   0.13,
+   false
+  ],
+  "8605": [
+   "Railway coaches, not self-propelled",
+   0.42,
+   0.0,
+   false
+  ],
+  "8480": [
+   "Molding boxes for metal foundry",
+   0.41,
+   0.17,
+   false
+  ],
+  "7216": [
+   "Angles of iron or nonalloy steel",
+   0.36,
+   0.35,
+   true
+  ],
+  "2815": [
+   "Sodium hydroxide",
+   0.35,
+   0.5,
+   true
+  ],
+  "7215": [
+   "Other bars and rods of iron or nonalloy steel",
+   0.31,
+   0.03,
+   false
+  ],
+  "7302": [
+   "Railway construction material of iron or steel",
+   0.24,
+   0.06,
+   false
+  ],
+  "8456": [
+   "Machines for working materials by laser and similar means",
+   0.24,
+   0.04,
+   false
+  ],
+  "7211": [
+   "Flat-rolled iron, width < 600mm, not clad",
+   0.22,
+   0.03,
+   false
+  ],
+  "2825": [
+   "Metal base oxides, n.e.c.",
+   0.22,
+   0.04,
+   false
+  ],
+  "9209": [
+   "Parts of musical instruments",
+   0.22,
+   0.0,
+   false
+  ],
+  "2918": [
+   "Carboxylic acids with additional oxygen function",
+   0.21,
+   0.1,
+   false
+  ],
+  "7224": [
+   "Other alloy steel in primary form",
+   0.21,
+   0.02,
+   false
+  ],
+  "8445": [
+   "Machines for preparing textile fibers",
+   0.2,
+   0.0,
+   false
+  ],
+  "7407": [
+   "Copper bars, rods and profiles",
+   0.19,
+   0.19,
+   true
+  ],
+  "5403": [
+   "Artificial filament yarn",
+   0.16,
+   0.01,
+   false
+  ],
+  "2929": [
+   "Isocyanates",
+   0.16,
+   0.06,
+   false
+  ],
+  "8108": [
+   "Titanium",
+   0.15,
+   0.0,
+   false
+  ],
+  "7226": [
+   "Flat-rolled products of other alloy steel, width < 600 mm",
+   0.15,
+   0.0,
+   false
+  ],
+  "7222": [
+   "Other bars and rods of stainless steel",
+   0.15,
+   0.02,
+   false
+  ],
+  "8434": [
+   "Dairy machinery",
+   0.13,
+   0.02,
+   false
+  ],
+  "8102": [
+   "Molybdenum",
+   0.12,
+   0.0,
+   false
+  ],
+  "8205": [
+   "Hand tools n.e.c.",
+   0.11,
+   0.2,
+   true
+  ],
+  "8432": [
+   "Machinery for soil preparation or cultivation",
+   0.11,
+   0.0,
+   false
+  ],
+  "7315": [
+   "Chain of iron or steel",
+   0.1,
+   0.0,
+   false
+  ]
+ },
+ "plain_shares_2024": {
+  "complex_strong": 24,
+  "also_on_the_list": 24,
+  "phones_percent_of_world_trade": 1.49
+ },
+ "foil_and_rubber": {
+  "7607": {
+   "1996": 2.33,
+   "1997": 0.68,
+   "1998": 0.05,
+   "1999": 0.29,
+   "2000": 0.51,
+   "2001": 7.1,
+   "2002": 10.55,
+   "2003": 20.94,
+   "2004": 1.3,
+   "2005": 0.17,
+   "2006": 2.49,
+   "2007": 29.17,
+   "2008": 28.37,
+   "2009": 51.65,
+   "2010": 73.97,
+   "2011": 84.69,
+   "2012": 67.13,
+   "2013": 70.54,
+   "2014": 75.91,
+   "2015": 71.51,
+   "2016": 64.9,
+   "2017": 85.03,
+   "2018": 67.21,
+   "2019": 68.34,
+   "2020": 65.89,
+   "2021": 95.27,
+   "2022": 122.73,
+   "2023": 82.35,
+   "2024": 63.03
+  },
+  "4002": {
+   "1996": 3.61,
+   "1997": 7.42,
+   "1998": 4.83,
+   "1999": 4.11,
+   "2000": 7.27,
+   "2001": 11.18,
+   "2002": 4.94,
+   "2003": 3.6,
+   "2004": 7.52,
+   "2005": 6.11,
+   "2006": 20.33,
+   "2007": 23.9,
+   "2008": 16.0,
+   "2009": 5.46,
+   "2010": 8.81,
+   "2011": 0.18,
+   "2012": 0.03,
+   "2013": 0.0,
+   "2014": 0.0,
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.01,
+   "2024": 0.04
+  }
+ },
+ "next_goods": {
+  "tested": 620,
+  "importers": 147,
+  "goods": {
+   "9028": [
+    "Gas, liquid or electricity meters",
+    0.47,
+    7.7,
+    9.7,
+    19,
+    0.74,
+    15.7
+   ],
+   "8212": [
+    "Razors",
+    0.27,
+    2.44,
+    4.2,
+    16,
+    0.5,
+    0.1
+   ],
+   "4301": [
+    "Other raw furskins",
+    0.14,
+    0.04,
+    0.9,
+    14,
+    0.41,
+    32.6
+   ],
+   "0705": [
+    "Lettuce",
+    0.08,
+    0.12,
+    3.4,
+    14,
+    0.32,
+    6.0
+   ],
+   "8606": [
+    "Railway cars, not self-propelled",
+    0.0,
+    0.08,
+    6.7,
+    14,
+    0.3,
+    32.6
+   ],
+   "5703": [
+    "Carpets, tufted",
+    0.31,
+    3.0,
+    6.8,
+    20,
+    0.26,
+    2.8
+   ],
+   "2818": [
+    "Aluminum oxide",
+    0.05,
+    0.06,
+    20.8,
+    13,
+    0.21,
+    1.7
+   ],
+   "4302": [
+    "Other tanned furskins",
+    0.39,
+    0.13,
+    1.2,
+    20,
+    0.1,
+    45.8
+   ],
+   "2209": [
+    "Vinegars",
+    0.01,
+    0.19,
+    0.9,
+    20,
+    0.05,
+    18.1
+   ],
+   "5515": [
+    "Other woven fabrics of synthetic staple fibers",
+    0.11,
+    2.01,
+    4.0,
+    17,
+    0.03,
+    5.2
+   ],
+   "2205": [
+    "Wine, flavored",
+    0.11,
+    0.22,
+    0.8,
+    15,
+    0.02,
+    10.0
+   ]
+  },
+  "world_imports": -4.7,
+  "foil_demand": -18.0,
+  "stricter_or_looser": {
+   "nearest fifth": [
+    "5515",
+    "8212",
+    "2205",
+    "4302",
+    "9028",
+    "4301",
+    "2818"
+   ],
+   "nearest third": [
+    "7304",
+    "2209",
+    "8606",
+    "5515",
+    "8212",
+    "2205",
+    "4302",
+    "5703",
+    "9028",
+    "8413",
+    "2706",
+    "3003",
+    "4301",
+    "0705",
+    "2818"
+   ],
+   "at most 15 rivals": [
+    "8606",
+    "2205",
+    "4301",
+    "0705",
+    "2818"
+   ],
+   "at most 25 rivals": [
+    "2209",
+    "8606",
+    "8438",
+    "5515",
+    "3303",
+    "8212",
+    "2205",
+    "4302",
+    "5703",
+    "9028",
+    "0408",
+    "4011",
+    "6507",
+    "8702",
+    "4301",
+    "0705",
+    "8310",
+    "4017",
+    "2818"
    ]
   }
  },
