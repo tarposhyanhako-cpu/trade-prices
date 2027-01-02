@@ -250,7 +250,7 @@ function monthIdx(p){return (+p.slice(0,4)-+META.first.slice(0,4))*12+(+p.slice(
 const ok=r=>{if(!r.ok)throw new Error(r.status);return r.json()};
 const HASH=decodeURIComponent(location.hash.slice(1)).split('/'),FIRST=/^\d{6}$/.test(HASH[0])?HASH[0]:'220820';
 const GET={list:fetch('data/products.json',{cache:'no-cache'}).then(ok),parts:fetch('data/partners.json',{cache:'no-cache'}).then(ok),
-  world:fetch('vendor/countries-50m.json').then(ok),first:fetch(`data/p/${FIRST}.json`,{cache:'no-cache'}).then(ok).catch(()=>null)};
+  world:fetch('vendor/countries-50m.json',{priority:'low'}).then(ok),first:fetch(`data/p/${FIRST}.json`,{cache:'no-cache'}).then(ok).catch(()=>null)};
 function words(){
   document.documentElement.lang=L==='hy'?'hy':'en';
   $('lhy').setAttribute('aria-pressed',L==='hy');$('len').setAttribute('aria-pressed',L==='en');
