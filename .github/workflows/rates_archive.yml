@@ -8,6 +8,9 @@ on:
       limit:
         description: "Read at most this many new copies (0 = all)"
         default: "0"
+      live:
+        description: "Also read today's rates from rate.am (yes or no)"
+        default: "no"
 
 permissions:
   contents: write   # saves new data to the repository
@@ -24,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}   # main on schedule; a branch when it is started there by hand
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
@@ -32,6 +35,10 @@ jobs:
         run: Rscript -e 'install.packages(c("httr2", "jsonlite", "data.table", "xml2"))'
       - name: Test the readers
         run: Rscript tests/rates/test_readers.R
+      - name: Today's rates from rate.am
+        if: github.event.inputs.live == 'yes'
+        continue-on-error: true
+        run: Rscript R/rates_daily.R
       - name: Read rate.am copies from the Internet Archive
         env:
           RATES_LIMIT: ${{ github.event.inputs.limit || '0' }}

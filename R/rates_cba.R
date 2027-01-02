@@ -1,5 +1,5 @@
 # Official dram rates of the Central Bank of Armenia (CBA) for every day that has bank or exchange point rates
-# in data/rates/archive/rows/, so the rates page can show the official rate next to the market rates.
+# in data/rates/archive/rows/ and data/rates/live/, so the rates page can show the official rate next to the market rates.
 # Saved in data/rates/cba.csv (asked_day, rate_day, currency, amount, rate). Only days not saved before are asked.
 # The CBA service helpers are in R/cba_fx.R. A day without a CBA rate (weekend, holiday)
 # takes the rate of the closest earlier day, and rate_day says which day that was.
@@ -15,7 +15,7 @@ MAX_MIN <- as.numeric(Sys.getenv("RATES_CBA_MAX_MINUTES", "60"))
 PAUSE <- as.numeric(Sys.getenv("RATES_CBA_PAUSE", "0.5"))
 T0 <- Sys.time()
 
-fs <- list.files(file.path("data", "rates", "archive", "rows"), pattern = "\\.csv$", full.names = TRUE)
+fs <- list.files(file.path("data", "rates", c("archive/rows", "live")), pattern = "\\.csv$", full.names = TRUE)
 if (!length(fs)) { message("No rate.am rows yet: nothing to ask the CBA."); quit(status = 0) }
 days <- sort(unique(as.IDate(unlist(lapply(fs, function(f) fread(f, select = "rate_day", encoding = "UTF-8")$rate_day)))))
 

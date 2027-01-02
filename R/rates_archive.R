@@ -3,7 +3,7 @@
 #
 # 1. Asks the Archive which copies of the rate.am rate pages exist (home page, banks, exchange points,
 #    in Armenian, English and Russian).
-# 2. Keeps one copy per week for banks and one for exchange points, and downloads only copies not read before.
+# 2. Keeps one copy per day and page type from RATES_FROM on, and downloads only copies not read before.
 # 3. Reads the rates table. rate.am changed its design twice, so there are three readers:
 #      2009-2011  table "list_tbl"   (bank, then buy and sell for each currency)
 #      2012-2024  table "rb"         (bank, branches, time of the bank's last change, buy and sell
@@ -14,6 +14,7 @@
 #
 # Settings (environment): RATES_MAX_MINUTES (default 300) stops the run in time to save;
 # RATES_LIMIT (default 0 = no limit) reads at most this many new copies, for test runs;
+# RATES_SAMPLE: day (default) or week, one copy per day or per week; RATES_FROM (default 2019-06-01): the first day read;
 # RATES_PAUSE (default 1.5) seconds between two downloads, to be polite to the Archive.
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 suppressPackageStartupMessages({ library(httr2); library(jsonlite); library(data.table); library(xml2) })
@@ -24,7 +25,9 @@ MAX_MIN <- as.numeric(Sys.getenv("RATES_MAX_MINUTES", "300"))
 LIMIT <- as.integer(Sys.getenv("RATES_LIMIT", "0"))
 PAUSE <- as.numeric(Sys.getenv("RATES_PAUSE", "1.5"))
 T0 <- Sys.time()
-UA <- "trade-prices research (github.com/tarposhyanhako-cpu/trade-prices)"
+UA <- "Mozilla/5.0 (compatible; exchange-rate-monitor/1.0)"
+SAMPLE <- Sys.getenv("RATES_SAMPLE", "day")
+FROM <- as.Date(Sys.getenv("RATES_FROM", "2019-06-01"))
 
 # ---------- helpers ----------
 # a rate of 0 means the bank does not trade that currency: kept as empty
@@ -215,12 +218,15 @@ m <- regmatches(cands$path, regexec("/(20[0-9]{2})/([0-9]{2})/([0-9]{2})/([0-9]{
 cands[, url_date := as.Date(vapply(m, function(x) if (length(x)) paste(x[2], x[3], x[4], sep = "-") else NA_character_, ""))]
 cands[, snap_day := as.Date(format(yerevan(ts), tz = "Asia/Yerevan"))]
 cands[, day := fifelse(is.na(url_date), snap_day, url_date)]
-# One copy per week for banks and one for exchange points (RATES_SAMPLE=day: one per day and page type).
-# Preferred copy in a week: a normal page (not rate.am's own view of a past date), then the cash page,
+cands <- cands[day >= FROM]
+if (!nrow(cands)) stop("The Archive gave no copies since ", FROM, ". Nothing changed.")
+# One copy per day and page type (card pages are not used), or with RATES_SAMPLE=week one per week for banks and one for
+# exchange points. Preferred copy in a week: a normal page (not rate.am's own view of a past date), then the cash page,
 # then the home page, then non-cash, then card; then the latest one. Every rate keeps its own date and type.
 cands[, hist := !is.na(url_date)]
 cands[, pref := fifelse(hist, 10L, 0L) + fcase(url_type == "cash", 1L, is.na(url_type), 2L, url_type == "non-cash", 3L, default = 4L)]
-if (Sys.getenv("RATES_SAMPLE", "week") == "day") {
+if (SAMPLE == "day") {
+  cands <- cands[is.na(url_type) | url_type != "card"]
   setorder(cands, day, kind, url_type, -ts)
   pick <- cands[, .SD[1], by = .(day, kind, url_type, hist)]
 } else {
@@ -228,7 +234,7 @@ if (Sys.getenv("RATES_SAMPLE", "week") == "day") {
   setorder(cands, week, kind, pref, -ts)
   pick <- cands[, .SD[1], by = .(week, kind)]
 }
-message(nrow(cands), " copies found, ", nrow(pick), " kept (", Sys.getenv("RATES_SAMPLE", "week"), " sample), ",
+message(nrow(cands), " copies found, ", nrow(pick), " kept (", SAMPLE, " sample), ",
         uniqueN(pick$day), " days from ", min(pick$day), " to ", max(pick$day))
 
 SNAP <- file.path(OUT, "snapshots.csv")
@@ -297,8 +303,8 @@ if (length(fs)) {
   setorder(cov, month, kind, rate_type); fwrite(cov, file.path(OUT, "coverage.csv"))
   st <- done[, .N, by = .(status, layout)]
   writeLines(c("# rate.am rates from the Internet Archive", "",
-    sprintf("Copies found: %d. Kept (one per week and page type): %d. Read so far: %d (ok %d, empty %d, error %d).",
-            nrow(cands), nrow(pick), nrow(done), sum(done$status == "ok"), sum(done$status == "empty"), sum(done$status == "error")),
+    sprintf("Copies found since %s: %d. Kept (one per %s and page type): %d. Read so far, all years: %d (ok %d, empty %d, error %d).",
+            format(FROM), nrow(cands), SAMPLE, nrow(pick), nrow(done), sum(done$status == "ok"), sum(done$status == "empty"), sum(done$status == "error")),
     sprintf("Days with rates: %d, from %s to %s. Months with at least one day: %d.", uniqueN(a$rate_day), min(a$rate_day), max(a$rate_day), uniqueN(a$month)),
     "", "Copies read, by result and page design:", paste0("- ", st$status, ", ", st$layout, ": ", st$N)),
     file.path(OUT, "report.md"))
