@@ -97,16 +97,16 @@ def icons(root):
             f'<link rel="apple-touch-icon" href="{root}assets/icon-180.png">\n')
 
 
-def with_bar(page, root, home, here="tools/", after=""):
+def with_bar(page, root, home, here="tools/", after="", menu=True):
     """Put the site header on top of a tool page and the site footer under it.
-    A tool page that uses site.css (productivity, rates, trade) gets them as they are on every other page. A tool with
+    menu=False leaves the logo only. A tool page that uses site.css (productivity, rates, trade) gets them as they are on every other page. A tool with
     its own CSS (the Navigator) gets them in shadow roots."""
     if 'rel="icon"' not in page:
         page = page.replace("</head>", icons(root) + "</head>", 1)
     if "assets/site.css" in page:
         if '<header class="hd"' in page:
             return page
-        out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + f'<div lang="en">{header(root, here)}</div>', page, count=1)
+        out, n = re.subn(r"<body[^>]*>", lambda m: m.group(0) + "\n" + f'<div lang="en">{header(root, here, menu)}</div>', page, count=1)
         if n != 1 or "</body>" not in out:
             fail("a tool page has no place to put the site header or footer in.")
         early = "".join(f'<link rel="preload" href="{root}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in ("inter-latin-wght-normal", "newsreader-display-latin"))
@@ -121,7 +121,7 @@ def with_bar(page, root, home, here="tools/", after=""):
     if 'id="pq-hd"' in page:
         return page
     bar = (f'<div id="pq-hd" lang="en">'
-           + shadow(root, header(root, here), ":host{position:relative;z-index:100}.hd{position:relative;background:var(--navy)}.hd-small>.in{height:var(--hh)}")
+           + shadow(root, header(root, here, menu), ":host{position:relative;z-index:100}.hd{position:relative;background:var(--navy)}.hd-small>.in{height:var(--hh)}")
            + f'</div><script src="{root}assets/site.js" defer></script>')
     spot = r'<div class="dark">' if '<div class="dark">' in page else r"<body[^>]*>"
     out, n = re.subn(spot, lambda m: m.group(0) + "\n" + bar, page, count=1)
@@ -531,12 +531,20 @@ def event_page(root, slug):
     about = "".join(f'<p{" class=lede" if i == 0 else ""}>{re.sub(r"{{link:([a-z/]+)}}", link, E(p))}</p>' for i, p in enumerate(e["about"]))
     sec = lambda paper, i, head, body: (f'<section class="sec{" paper" if paper else ""}" id="{i}"><div class="in two"><div class="sh"><h2>{head}</h2></div><div class="two-b">{body}</div></div></section>\n')
     ask = (f'<p class="acts"><a class="zb" href="mailto:{E(CFG["email"])}?subject={urllib.parse.quote("Register: " + e["title"])}">Register your interest</a></p>' if coming(e) else "")
+    crumb = f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
+    facts = f'<dt>Time</dt><dd>{E(when)}</dd><dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>'
+    date = f'<time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time>'
+    if e.get("art"):   # a finished picture with the title in it (web/art-src/event_picture.py): wide on top, as a card on phones; once on the page, never in the list (Jigyar, 2 Jan 2027)
+        a = f"{root}assets/art/evp-{e['art']}"
+        top = (f'<section class="evp"><picture><source media="(max-width:620px)" srcset="{a}-card-1200.webp" width="1200" height="630">'
+               f'<img src="{a}-1600.webp" srcset="{a}-1600.webp 1600w, {a}-3000.webp 3000w" sizes="100vw" width="2000" height="512" alt="" fetchpriority="high"></picture></section>\n'
+               f'<section class="sec paper evp-t" id="when"><div class="in">{crumb}<h1>{E(e["title"])}</h1><p class="lede">{E(e["line"])}</p>{ask}</div>'
+               f'<div class="in two"><div class="sh"><h2>Date and place</h2></div><div class="two-b"><p class="big">{date}</p><dl class="facts">{facts}</div></div></section>\n')
+    else:
+        top = (f'<section class="ph ph-plain ph-ev">\n  <div class="in">{crumb}<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
+               + sec(True, "when", "Date and place", f'<p class="big">{date}</p><dl class="facts">{facts}'))
     return (
-        f'<section class="ph ph-plain ph-ev">\n  <div class="in">'
-        f'<nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> <span aria-hidden="true">›</span> <a href="{root}events/">Events</a></nav>'
-        f'<h1>{E(e["title"])}</h1><p class="intro">{E(e["line"])}</p>{ask}</div>\n</section>\n'
-        + sec(True, "when", "Date and place", f'<p class="big"><time datetime="{e["date"]}">{day:%A}, {fmt_date(e["date"])}</time></p><dl class="facts"><dt>Time</dt><dd>{E(when)}</dd>'
-              f'<dt>Place</dt><dd>{E(e["place"])}</dd><dt>Type</dt><dd>{E(e["type"])}</dd></dl>')
+        top
         + sec(False, "speakers", "Speakers", f'<ul class="ev-r">{ppl}</ul>')
         + sec(True, "agenda", "Agenda", f'<ol class="ev-r">{age}</ol>')
         + sec(False, "about", "About the event", about)
@@ -549,7 +557,7 @@ def event_ld(e):
     at = lambda t: f"{e['date']}T{t}:00+04:00" if t else e["date"]
     here, web = {"@type": "Place", "name": e["city"], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressCountry": "AM"}}, {"@type": "VirtualLocation", "url": url}
     d = {"@type": "Event", "@id": url + "#event", "name": e["title"], "description": e["line"], "url": url, "startDate": at(e["start"]),
-         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/events.jpg", "inLanguage": "en",
+         "eventStatus": "https://schema.org/EventScheduled", "image": f"{SITE_URL}assets/share/{'event-' + e['art'] if e.get('art') else 'events'}.jpg", "inLanguage": "en",
          "eventAttendanceMode": "https://schema.org/" + ("MixedEventAttendanceMode" if e["city"] and e["online"] else "OnlineEventAttendanceMode" if e["online"] else "OfflineEventAttendanceMode"),
          "location": [here] * bool(e["city"]) + [web] * e["online"], "organizer": {"@id": SITE_URL + "#org"}}
     if e["end"]:
@@ -628,7 +636,11 @@ def tool_updated(t):
     return ""
 
 
-def header(root, here):
+def header(root, here, menu=True):
+    if not menu:   # a tool itself: the logo alone leads back (Jigyar, 2 Jan 2027). The page that explains the tool has the full menu.
+        return ('<a class="skip" href="#main">Skip to content</a><header class="hd"><div class="in">'
+                + wordmark().replace("{root}", root or "./") + '</div></header>')
+
     def col(t):
         u = tool_updated(t)
         pic = (f'<span class="mm-i"><img src="{root}assets/art/{t["art"]}-tile-640.webp" width="640" height="480" alt="" loading="lazy"></span>'
@@ -692,10 +704,11 @@ for t in [t for t in tools if not t.get("page")]:   # the tool pages were copied
     page = open(tp, encoding="utf-8").read()   # read before the file is opened for writing
     root = "" if t["href"] == "trade/" else "../" * t["href"].count("/")   # the trade page has <base href="../">
     open(tp, "w", encoding="utf-8").write(with_bar(page, root, root or "./", here="data/" if t.get("kind") == "dataset" else "tools/",
-                                                          after=see_also(root, t["href"], paper=t["href"] != "productivity/")))   # the section above it there is white
+                                                          after=see_also(root, t["href"], paper=t["href"] != "productivity/"),
+                                                          menu=not t.get("landing")))   # the section above it there is white
 if os.path.exists(NAV_TOOL):   # the Navigator tool itself, one level below its landing page
     page = open(NAV_TOOL, encoding="utf-8").read()
-    open(NAV_TOOL, "w", encoding="utf-8").write(with_bar(page, "../../../", "../../../"))
+    open(NAV_TOOL, "w", encoding="utf-8").write(with_bar(page, "../../../", "../../../", menu=False))
 
 
 # ---------- home page blocks ----------
@@ -905,7 +918,7 @@ SHARE = {"tools/": "tools", "reports/": "reports", "data/": "data", "events/": "
          "productivity/": "productivity", "rates/": "dram"}
 
 SHARE.update({f"reports/{r['slug']}/": r["share"] for r in REPORTS})
-SHARE.update({f"events/{e['slug']}/": "events" for e in EVENTS})
+SHARE.update({f"events/{e['slug']}/": f"event-{e['art']}" if e.get("art") else "events" for e in EVENTS})
 
 
 def share_tags(url):
@@ -1176,6 +1189,45 @@ for folder, _, files in os.walk(SITE):
             m = re.search(r'(?:assets|vendor)/[\w./-]+\.(?:css|js|webp|png|jpg|svg)["\s\']', open(os.path.join(folder, f), encoding="utf-8").read())
             if m:
                 fail(f"{os.path.join(folder, f)}: {m.group(0)} has no version, so browsers could show an old one.")
+
+# ---------- 3c. a tool opens in a new tab ----------
+# Jigyar, 2 Jan 2027: the page a visitor comes from stays open behind the tool. So every link to a tool or its landing page,
+# the Start button on a landing page included, opens a new tab. Datasets, reports and the other pages open in the same tab.
+TOOL_PAGES = {p for t in menu_tools for p in (t["href"], t.get("landing")) if p} | {"tools/navigator/start/"}
+SCRIPT_OR_A = re.compile(r"<script\b.*?</script>|<a\b[^>]*>", re.S)
+
+
+def new_tabs(path):
+    """Mark the links to a tool so that they open in a new tab. Links inside scripts are left alone."""
+    page = open(path, encoding="utf-8").read()
+    if "This page has moved" in page:
+        return 0
+    rel = os.path.relpath(path, SITE).replace(os.sep, "/")
+    me = SITE_URL + re.sub(r"index\.html$", "", rel)
+    base = re.search(r'<base href="([^"]*)"', page)                    # the trade tool has one
+    at = urllib.parse.urljoin(me, base.group(1)) if base else me
+    count = 0
+
+    def one(m):
+        nonlocal count
+        tag = m.group(0)
+        h = None if tag.startswith("<script") else re.search(r'\shref="([^"]*)"', tag)
+        if not h or " target=" in tag:
+            return tag
+        u = re.split(r"[?#]", urllib.parse.urljoin(at, html.unescape(h.group(1))))[0]
+        if u == me or not u.startswith(SITE_URL) or u[len(SITE_URL):] not in TOOL_PAGES:
+            return tag
+        count += 1
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    new = SCRIPT_OR_A.sub(one, page)
+    if count:
+        open(path, "w", encoding="utf-8").write(new)
+    return count
+
+
+tabs = sum(new_tabs(os.path.join(folder, f)) for folder, _, files in os.walk(SITE) for f in files if f.endswith(".html"))
+if not tabs:
+    fail("no link to a tool opens in a new tab: the links or the addresses of the tools have changed.")
 
 # ---------- 4. checks ----------
 need = (["index.html", "trade/index.html", "support/index.html", "assets/site.css", "assets/site.js", "assets/motion.js",

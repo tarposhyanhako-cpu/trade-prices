@@ -12,6 +12,7 @@ and nothing was made by an image generator.
 | `elevation.py`, then `ararat.py 3200 1200 48 hero` | Mount Ararat on the home page, from measured heights (SRTM, courtesy of the U.S. Geological Survey, from the Terrain Tiles collection). Heights are drawn 1.42 times taller than they are |
 | `close.py` | The hills in the violet block at the end of the home page |
 | `audience.py NAME sq 1200 1200 48` | The five pictures of "Who our work serves" on Home: gov, biz, res, don, med. `audience.py abacus …` makes the abacus of the Data page. The exact calls stand at the top of the file |
+| `event_picture.py labour` | The finished picture of the April event, title included: wide (2000 x 512) for the top of its page, and a card (1200 x 630) for phones, link previews and posts. A clock at four o’clock with Ararat, a turbine and a network in it; the white line is Armenia’s output per hour worked, 2008-2024, the thin ones total factor productivity and hours per worker. Icons: Lucide (ISC licence) |
 | `export.py [NAME ...]` | Turns the renders in `out/` into the WebP files in `web/assets/art/` |
 | `logos.py` | Logo and icon PNGs and the link picture of the home page (needs Playwright) |
 | `share.py [NAME ...]` | The link picture of every other page: logo, title and the thing from the page's band (needs Playwright; set CHROME if it has no browser) |
